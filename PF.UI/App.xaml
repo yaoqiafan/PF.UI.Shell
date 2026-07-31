@@ -16,8 +16,13 @@
                         <ResourceDictionary Source="pack://application:,,,/PF.UI.Resources;component/Themes/Default.xaml" />
                     </ResourceDictionary.MergedDictionaries>
                 </ResourceDictionary>
-                <!--  字体（可选）：覆盖 GlobalFontFamily 默认值，未引用 PF.UI.Fonts.SourceHan 时不受影响  -->
-                <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.SourceHan;component/Fonts/SourceHan.xaml" />
+                <!--
+                    字体（可选）：覆盖 GlobalFontFamily 默认值。只保留一行生效，换字体即换这一行；
+                    对应的字体包必须在 PF.UI.csproj 里有 ProjectReference，否则 pack URI 解析不到、启动即报错。
+                    整段删掉也可以，会回落到系统字体。
+                -->
+                <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.LXGW;component/Fonts/LXGW.xaml" />
+                <!-- <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.SourceHan;component/Fonts/SourceHan.xaml" /> -->
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

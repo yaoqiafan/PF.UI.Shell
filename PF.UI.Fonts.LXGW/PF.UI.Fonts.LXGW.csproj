@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<Import Project="..\Common.Desktop.props" Condition="Exists('..\Common.Desktop.props')" />
+
+	<ItemGroup>
+		<None Remove="Fonts\Font\LXGWWenKai-Light.ttf" />
+		<None Remove="Fonts\Font\LXGWWenKai-Regular.ttf" />
+		<None Remove="Fonts\Font\LXGWWenKai-Medium.ttf" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Fonts\Font\LXGWWenKai-Light.ttf" />
+		<Resource Include="Fonts\Font\LXGWWenKai-Regular.ttf" />
+		<Resource Include="Fonts\Font\LXGWWenKai-Medium.ttf" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="LICENSE-OFL.txt" Pack="True" PackagePath="" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<IsPackable>true</IsPackable>
+		<Version>1.0.0</Version>
+		<PackageReleaseNotes>v1.0.0 - 初始版本：霞鹜文楷 3 字重（LXGW WenKai：Light/Regular/Medium，SIL OFL 1.1，基于 Fontworks Klee One），随包附带 LICENSE-OFL.txt</PackageReleaseNotes>
+		<Description>可选字体包：霞鹜文楷 3 字重（LXGW WenKai，楷体/手写风格），覆盖 PF.UI.Resources 的 GlobalFontFamily 键实现全局换字体</Description>
+		<!-- 本包主体内容为霞鹜文楷字体文件，许可为 SIL OFL 1.1，覆盖 Directory.Build.props 中为代码设置的 MIT 声明 -->
+		<PackageLicenseExpression></PackageLicenseExpression>
+		<PackageLicenseFile>LICENSE-OFL.txt</PackageLicenseFile>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
+	</PropertyGroup>
+
+</Project>

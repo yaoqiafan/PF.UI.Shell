@@ -12,6 +12,11 @@
   <ItemGroup>
     <ProjectReference Include="..\PF.UI.Controls\PF.UI.Controls.csproj" />
     <ProjectReference Include="..\PF.UI.Resources\PF.UI.Resources.csproj" />
+    <!--
+      两个字体包都引用进来，App.xaml 里合并哪一个就用哪一个。
+      pack URI 只在程序集被引用时才可解析，缺引用会在启动合并字典时直接抛异常。
+    -->
     <ProjectReference Include="..\PF.UI.Fonts.SourceHan\PF.UI.Fonts.SourceHan.csproj" />
+    <ProjectReference Include="..\PF.UI.Fonts.LXGW\PF.UI.Fonts.LXGW.csproj" />
   </ItemGroup>
 </Project>
