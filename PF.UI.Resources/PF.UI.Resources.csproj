@@ -75,8 +75,30 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>2.0.1</Version>
+		<Version>2.1.0</Version>
 		<PackageReleaseNotes>
+			v2.1.0 — 全局语言机制 + 图标按钮文字压图标修复
+
+			[新增：多语言]
+			- Themes/Basic/12_Strings.xaml：控件库全部 26 条用户可见文案抽为 Lang.* 资源键，
+			简体中文作为「地板」随 Default.xaml 一起发布。下游不做任何配置时文案照常显示，
+			不是破坏性变更。
+			- Languages/en-US.xaml：内置英文包（刻意放在 Themes/ 之外，避免被 XAMLTools
+			自动并入 Default.xaml）。
+			- 主题中 47 处硬编码中文改为 {DynamicResource Lang.*}，配合 PF.UI.Shared 的
+			LanguageManager 可运行时热切换；目标语言缺失的键自动回落到地板，不会空白。
+			下游可注册自有语言字典参与切换，详见 PF.UI.Shared v1.1.0 说明。
+
+			[修复]
+			- ButtonIcon / ButtonIconCircular：模板内 Path 与 ContentPresenter 在同一 Grid
+			单元重叠摆放，而 WPF 会给 DatePicker、Calendar 等控件的图标按钮运行时注入
+			「显示日历」「上一个按钮」之类辅助文本，原「Content 为 null 才隐藏」的触发器因此
+			失效，文字被裁切后压在图标上。规则改为「有图标就只显图标，无图标才回落显示
+			Content」，一次性覆盖 DatePicker / DateTimePicker / TimePicker 的 15 处按钮
+			与 Calendar 的上/下月按钮。若此前依赖该样式同时显示图标与文字，请改用
+			ButtonDefault 等常规按钮样式。
+			- FlowDocument 阅读器工具栏两处放大/缩小提示互换的错误。
+
 			v2.0.0 (2026-07-30) — 全局字体机制 + 思源黑体拆分为独立包（破坏性变更）
 
 			[破坏性变更]

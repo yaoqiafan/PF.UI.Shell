@@ -127,6 +127,20 @@ namespace PF.UI.Views
             CompositionTarget.Rendering += renderHandler;
         }
 
+        // ─── 语言切换 ─────────────────────────────────────────────────────
+
+        private void ToggleLanguageBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var next = LanguageManager.CurrentLanguage == LanguageManager.BaseLanguage
+                ? "en-US"
+                : LanguageManager.BaseLanguage;
+
+            // syncCulture: 连日期控件的年月/星期名一起切（那些文案来自 .NET CultureInfo，
+            // 不在资源字典里，只换语言字典是切不动的）
+            LanguageManager.Apply(next, syncCulture: true);
+            LangText.Text = next == LanguageManager.BaseLanguage ? "中" : "EN";
+        }
+
         // ─── 主题持久化 ──────────────────────────────────────────────────
 
         private static string? ReadSavedTheme()

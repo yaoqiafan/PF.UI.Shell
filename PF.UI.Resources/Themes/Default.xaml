@@ -14,6 +14,7 @@ Themes\Basic\07_Paths.xaml
 Themes\Basic\09_Sizes.xaml
 Themes\Basic\10_Behaviors.xaml
 Themes\Basic\11_ControlBaseStyle.xaml
+Themes\Basic\12_Strings.xaml
 Themes\Styles\Base\AutoCompleteTextBoxBaseStyle.xaml
 Themes\Styles\Base\BadgeBaseStyle.xaml
 Themes\Styles\Base\ButtonBaseStyle.xaml
@@ -715,6 +716,32 @@ Themes\Styles\Custom\Window.xaml
       <PowerEase />
     </pf:FluidMoveBehavior.EaseY>
   </pf:FluidMoveBehavior>
+  <system:String x:Key="Lang.Confirm">确认</system:String>
+  <system:String x:Key="Lang.Cancel">取消</system:String>
+  <system:String x:Key="Lang.All">全部</system:String>
+  <system:String x:Key="Lang.NoData">无数据</system:String>
+  <system:String x:Key="Lang.GoTo">跳转</system:String>
+  <system:String x:Key="Lang.Find">查找</system:String>
+  <system:String x:Key="Lang.Close">关闭</system:String>
+  <system:String x:Key="Lang.CloseAll">关闭全部</system:String>
+  <system:String x:Key="Lang.CloseOther">关闭其他</system:String>
+  <system:String x:Key="Lang.PreviousPage">上一页</system:String>
+  <system:String x:Key="Lang.NextPage">下一页</system:String>
+  <system:String x:Key="Lang.ZoomIn">放大</system:String>
+  <system:String x:Key="Lang.ZoomOut">缩小</system:String>
+  <system:String x:Key="Lang.PageMode">页面模式</system:String>
+  <system:String x:Key="Lang.TwoPageMode">双页模式</system:String>
+  <system:String x:Key="Lang.ScrollMode">滚动模式</system:String>
+  <system:String x:Key="Lang.Tip">提示</system:String>
+  <system:String x:Key="Lang.PngImageFilter">PNG 图像|*.png</system:String>
+  <system:String x:Key="Lang.InvalidImageSize">图片尺寸无效</system:String>
+  <system:String x:Key="Lang.TimeSelect">时间选择</system:String>
+  <system:String x:Key="Lang.StartTime">开始时间：</system:String>
+  <system:String x:Key="Lang.EndTime">结束时间：</system:String>
+  <system:String x:Key="Lang.TimeFilter">时间筛选：</system:String>
+  <system:String x:Key="Lang.Today">当天</system:String>
+  <system:String x:Key="Lang.LastWeek">近一周</system:String>
+  <system:String x:Key="Lang.LastMonth">近一月</system:String>
   <SineEase x:Key="SineEaseOut" EasingMode="EaseOut" />
   <ItemsPanelTemplate x:Key="ButtonGroupHorizontalUniformItemsPanelTemplate">
     <UniformGrid FocusVisualStyle="{x:Null}" Rows="1" />
@@ -844,11 +871,6 @@ Themes\Styles\Custom\Window.xaml
       </DrawingGroup>
     </DrawingBrush.Drawing>
   </DrawingBrush>
-  <ContextMenu x:Key="TabItemMenu" x:Shared="False">
-    <MenuItem Command="pfcontrol:ControlCommands.Close" Header="关闭" />
-    <MenuItem Command="pfcontrol:ControlCommands.CloseAll" Header="关闭全部" />
-    <MenuItem Command="pfcontrol:ControlCommands.CloseOther" Header="关闭其他" />
-  </ContextMenu>
   <Style x:Key="ToolBarTrayBaseStyle" TargetType="ToolBarTray">
     <Setter Property="Background" Value="Transparent" />
   </Style>
@@ -2657,7 +2679,7 @@ Themes\Styles\Custom\Window.xaml
     </DrawingBrush.Drawing>
   </DrawingBrush>
   <Rectangle x:Key="LogoRectangle4Empty" Width="64" Height="41" HorizontalAlignment="Center" x:Shared="False" Fill="{StaticResource EmptySimpleLogo}" />
-  <TextBlock x:Key="DescriptionTextBlock4Empty" Margin="0,10,0,0" HorizontalAlignment="Center" x:Shared="False" Foreground="{DynamicResource ThirdlyTextBrush}" Text="无数据" />
+  <TextBlock x:Key="DescriptionTextBlock4Empty" Margin="0,10,0,0" HorizontalAlignment="Center" x:Shared="False" Foreground="{DynamicResource ThirdlyTextBrush}" Text="{DynamicResource Lang.NoData}" />
   <Style x:Key="EmptyBaseStyle" TargetType="pfcontrol:Empty">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Logo" Value="{StaticResource LogoRectangle4Empty}" />
@@ -2706,9 +2728,9 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <RepeatButton Grid.Column="0" Width="20" Height="20" Padding="5,8" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource SubGeometry}" Command="NavigationCommands.DecreaseZoom" IsEnabled="{TemplateBinding CanDecreaseZoom}" ToolTip="放大" />
+                <RepeatButton Grid.Column="0" Width="20" Height="20" Padding="5,8" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource SubGeometry}" Command="NavigationCommands.DecreaseZoom" IsEnabled="{TemplateBinding CanDecreaseZoom}" ToolTip="{DynamicResource Lang.ZoomOut}" />
                 <Slider Grid.Column="1" Width="180" HorizontalAlignment="Stretch" VerticalAlignment="Center" pf:TipElement.Placement="Top" pf:TipElement.Visibility="Visible" LargeChange="{TemplateBinding ZoomIncrement}" Maximum="{TemplateBinding MaxZoom}" Minimum="{TemplateBinding MinZoom}" SmallChange="{TemplateBinding ZoomIncrement}" TickFrequency="{TemplateBinding ZoomIncrement}" Value="{Binding Zoom, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
-                <RepeatButton Grid.Column="2" Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource AddGeometry}" Command="NavigationCommands.IncreaseZoom" IsEnabled="{TemplateBinding CanIncreaseZoom}" ToolTip="缩小" />
+                <RepeatButton Grid.Column="2" Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource AddGeometry}" Command="NavigationCommands.IncreaseZoom" IsEnabled="{TemplateBinding CanIncreaseZoom}" ToolTip="{DynamicResource Lang.ZoomIn}" />
               </Grid>
             </Grid>
             <Border Margin="{TemplateBinding Padding}" Panel.ZIndex="0" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
@@ -2741,7 +2763,7 @@ Themes\Styles\Custom\Window.xaml
               </Grid.ColumnDefinitions>
               <Border x:Name="PART_FindToolBarHost" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" />
               <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
-                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="NavigationCommands.PreviousPage" IsEnabled="{TemplateBinding CanGoToPreviousPage}" ToolTip="上一页" />
+                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="NavigationCommands.PreviousPage" IsEnabled="{TemplateBinding CanGoToPreviousPage}" ToolTip="{DynamicResource Lang.PreviousPage}" />
                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
                   <Run Text=" " />
                   <InlineUIContainer>
@@ -2755,7 +2777,7 @@ Themes\Styles\Custom\Window.xaml
                   </InlineUIContainer>
                   <Run Text=" " />
                 </TextBlock>
-                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="NavigationCommands.NextPage" IsEnabled="{TemplateBinding CanGoToNextPage}" ToolTip="下一页" />
+                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="NavigationCommands.NextPage" IsEnabled="{TemplateBinding CanGoToNextPage}" ToolTip="{DynamicResource Lang.NextPage}" />
               </StackPanel>
               <Grid Grid.Column="2" Margin="32,0,0,0" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
@@ -2763,9 +2785,9 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <RepeatButton Grid.Column="0" Width="20" Height="20" Padding="5,8" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource SubGeometry}" Command="NavigationCommands.DecreaseZoom" IsEnabled="{TemplateBinding CanDecreaseZoom}" ToolTip="缩小" />
+                <RepeatButton Grid.Column="0" Width="20" Height="20" Padding="5,8" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource SubGeometry}" Command="NavigationCommands.DecreaseZoom" IsEnabled="{TemplateBinding CanDecreaseZoom}" ToolTip="{DynamicResource Lang.ZoomOut}" />
                 <Slider Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Center" pf:TipElement.Placement="Top" pf:TipElement.Visibility="Visible" LargeChange="{TemplateBinding ZoomIncrement}" Maximum="{TemplateBinding MaxZoom}" Minimum="{TemplateBinding MinZoom}" SmallChange="{TemplateBinding ZoomIncrement}" TickFrequency="{TemplateBinding ZoomIncrement}" Value="{Binding Zoom, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
-                <RepeatButton Grid.Column="2" Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource AddGeometry}" Command="NavigationCommands.IncreaseZoom" IsEnabled="{TemplateBinding CanIncreaseZoom}" ToolTip="放大" />
+                <RepeatButton Grid.Column="2" Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource AddGeometry}" Command="NavigationCommands.IncreaseZoom" IsEnabled="{TemplateBinding CanIncreaseZoom}" ToolTip="{DynamicResource Lang.ZoomIn}" />
               </Grid>
             </Grid>
             <Border Margin="{TemplateBinding Padding}" Panel.ZIndex="0" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
@@ -2799,11 +2821,11 @@ Themes\Styles\Custom\Window.xaml
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
               <StackPanel Orientation="Horizontal">
-                <ToggleButton x:Name="FindButton" Width="24" Height="24" Margin="0,0,10,0" Padding="5" pf:IconElement.Geometry="{StaticResource SearchGeometry}" Command="ApplicationCommands.Find" ToolTip="查找" />
+                <ToggleButton x:Name="FindButton" Width="24" Height="24" Margin="0,0,10,0" Padding="5" pf:IconElement.Geometry="{StaticResource SearchGeometry}" Command="ApplicationCommands.Find" ToolTip="{DynamicResource Lang.Find}" />
                 <Border x:Name="PART_FindToolBarHost" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="Collapsed" />
               </StackPanel>
               <StackPanel x:Name="PageCountAndButtons" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Orientation="Horizontal">
-                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="NavigationCommands.PreviousPage" IsEnabled="{TemplateBinding CanGoToPreviousPage}" ToolTip="上一页" />
+                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="NavigationCommands.PreviousPage" IsEnabled="{TemplateBinding CanGoToPreviousPage}" ToolTip="{DynamicResource Lang.PreviousPage}" />
                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
                   <Run Text=" " />
                   <InlineUIContainer>
@@ -2817,7 +2839,7 @@ Themes\Styles\Custom\Window.xaml
                   </InlineUIContainer>
                   <Run Text=" " />
                 </TextBlock>
-                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="NavigationCommands.NextPage" IsEnabled="{TemplateBinding CanGoToNextPage}" ToolTip="下一页" />
+                <RepeatButton Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="NavigationCommands.NextPage" IsEnabled="{TemplateBinding CanGoToNextPage}" ToolTip="{DynamicResource Lang.NextPage}" />
               </StackPanel>
               <Grid Grid.Column="2" Margin="32,0,0,0" VerticalAlignment="Center">
                 <Grid.ColumnDefinitions>
@@ -2827,13 +2849,13 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
                 <pf:ButtonGroup Width="90">
-                  <RadioButton x:Name="PageViewButton" Padding="0" pf:IconElement.Geometry="{StaticResource PageModeGeometry}" Command="FlowDocumentReader.SwitchViewingModeCommand" CommandParameter="Page" GroupName="ViewingMode" IsEnabled="{TemplateBinding IsPageViewEnabled}" ToolTip="页面模式" />
-                  <RadioButton x:Name="TwoPageViewButton" Padding="0" pf:IconElement.Geometry="{StaticResource TwoPageModeGeometry}" Command="FlowDocumentReader.SwitchViewingModeCommand" CommandParameter="TwoPage" GroupName="ViewingMode" IsEnabled="{TemplateBinding IsTwoPageViewEnabled}" ToolTip="双页模式" />
-                  <RadioButton x:Name="ScrollViewButton" Padding="0" pf:IconElement.Geometry="{StaticResource ScrollModeGeometry}" Command="FlowDocumentReader.SwitchViewingModeCommand" CommandParameter="Scroll" GroupName="ViewingMode" IsEnabled="{TemplateBinding IsScrollViewEnabled}" ToolTip="滚动模式" />
+                  <RadioButton x:Name="PageViewButton" Padding="0" pf:IconElement.Geometry="{StaticResource PageModeGeometry}" Command="FlowDocumentReader.SwitchViewingModeCommand" CommandParameter="Page" GroupName="ViewingMode" IsEnabled="{TemplateBinding IsPageViewEnabled}" ToolTip="{DynamicResource Lang.PageMode}" />
+                  <RadioButton x:Name="TwoPageViewButton" Padding="0" pf:IconElement.Geometry="{StaticResource TwoPageModeGeometry}" Command="FlowDocumentReader.SwitchViewingModeCommand" CommandParameter="TwoPage" GroupName="ViewingMode" IsEnabled="{TemplateBinding IsTwoPageViewEnabled}" ToolTip="{DynamicResource Lang.TwoPageMode}" />
+                  <RadioButton x:Name="ScrollViewButton" Padding="0" pf:IconElement.Geometry="{StaticResource ScrollModeGeometry}" Command="FlowDocumentReader.SwitchViewingModeCommand" CommandParameter="Scroll" GroupName="ViewingMode" IsEnabled="{TemplateBinding IsScrollViewEnabled}" ToolTip="{DynamicResource Lang.ScrollMode}" />
                 </pf:ButtonGroup>
-                <RepeatButton Grid.Column="1" Width="20" Height="20" Margin="32,0,0,0" Padding="5,8" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource SubGeometry}" Command="NavigationCommands.DecreaseZoom" IsEnabled="{TemplateBinding CanDecreaseZoom}" ToolTip="缩小" />
+                <RepeatButton Grid.Column="1" Width="20" Height="20" Margin="32,0,0,0" Padding="5,8" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource SubGeometry}" Command="NavigationCommands.DecreaseZoom" IsEnabled="{TemplateBinding CanDecreaseZoom}" ToolTip="{DynamicResource Lang.ZoomOut}" />
                 <Slider Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" pf:TipElement.Placement="Top" pf:TipElement.Visibility="Visible" LargeChange="{TemplateBinding ZoomIncrement}" Maximum="{TemplateBinding MaxZoom}" Minimum="{TemplateBinding MinZoom}" SmallChange="{TemplateBinding ZoomIncrement}" TickFrequency="{TemplateBinding ZoomIncrement}" Value="{Binding Zoom, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
-                <RepeatButton Grid.Column="3" Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource AddGeometry}" Command="NavigationCommands.IncreaseZoom" IsEnabled="{TemplateBinding CanIncreaseZoom}" ToolTip="放大" />
+                <RepeatButton Grid.Column="3" Width="20" Height="20" Padding="4" pf:BorderElement.CornerRadius="10" pf:IconElement.Geometry="{StaticResource AddGeometry}" Command="NavigationCommands.IncreaseZoom" IsEnabled="{TemplateBinding CanIncreaseZoom}" ToolTip="{DynamicResource Lang.ZoomIn}" />
               </Grid>
             </Grid>
             <Border x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" Panel.ZIndex="0" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" KeyboardNavigation.IsTabStop="False" KeyboardNavigation.TabIndex="1" KeyboardNavigation.TabNavigation="Local" />
@@ -4706,6 +4728,11 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </Style.Triggers>
   </Style>
+  <ContextMenu x:Key="TabItemMenu" x:Shared="False">
+    <MenuItem Command="pfcontrol:ControlCommands.Close" Header="{DynamicResource Lang.Close}" />
+    <MenuItem Command="pfcontrol:ControlCommands.CloseAll" Header="{DynamicResource Lang.CloseAll}" />
+    <MenuItem Command="pfcontrol:ControlCommands.CloseOther" Header="{DynamicResource Lang.CloseOther}" />
+  </ContextMenu>
   <Style x:Key="SlidingTabContainerBaseStyle" TargetType="pfcontrol:SlidingTabContainer">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -5176,7 +5203,7 @@ Themes\Styles\Custom\Window.xaml
               </Grid.RowDefinitions>
               <Border Grid.ColumnSpan="2" Height="42" Margin="4" VerticalAlignment="Top" Background="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
               <ContentPresenter x:Name="PART_CalendarPresenter" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Margin="-8,-4,-8,-8" />
-              <GroupBox Grid.Row="1" Grid.Column="1" Margin="4" pf:TitleElement.Foreground="{TemplateBinding Foreground}" Background="Transparent" BorderBrush="{StaticResource SecondaryBorderBrush}" Foreground="{TemplateBinding Foreground}" Header="时间选择">
+              <GroupBox Grid.Row="1" Grid.Column="1" Margin="4" pf:TitleElement.Foreground="{TemplateBinding Foreground}" Background="Transparent" BorderBrush="{StaticResource SecondaryBorderBrush}" Foreground="{TemplateBinding Foreground}" Header="{DynamicResource Lang.TimeSelect}">
                 <ContentPresenter x:Name="PART_ClockPresenter" />
               </GroupBox>
             </Grid>
@@ -9864,14 +9891,24 @@ Themes\Styles\Custom\Window.xaml
             <pf:Ripple CornerRadius="{Binding (pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
               <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                 <Path x:Name="PathIcon" Width="{TemplateBinding pfcontrol:IconElement.Width}" Height="{TemplateBinding pfcontrol:IconElement.Height}" Data="{TemplateBinding pfcontrol:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="ContentHost" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                <!--
+                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                -->
+                <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
               </Grid>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
+            <!-- 没有图标时才把 Content 显示出来 -->
             <Trigger Property="pfcontrol:IconElement.Geometry" Value="{x:Null}">
               <Setter TargetName="PathIcon" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
             </Trigger>
+            <!-- 必须排在上一条之后：无图标且无内容时仍保持隐藏 -->
             <Trigger Property="Content" Value="{x:Null}">
               <Setter TargetName="ContentHost" Property="Visibility" Value="Collapsed" />
             </Trigger>
@@ -9913,14 +9950,24 @@ Themes\Styles\Custom\Window.xaml
             <pf:Ripple>
               <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                 <Path x:Name="PathIcon" Width="{TemplateBinding pfcontrol:IconElement.Width}" Height="{TemplateBinding pfcontrol:IconElement.Height}" Data="{TemplateBinding pfcontrol:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="ContentHost" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                <!--
+                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                -->
+                <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
               </Grid>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
+            <!-- 没有图标时才把 Content 显示出来 -->
             <Trigger Property="pfcontrol:IconElement.Geometry" Value="{x:Null}">
               <Setter TargetName="PathIcon" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
             </Trigger>
+            <!-- 必须排在上一条之后：无图标且无内容时仍保持隐藏 -->
             <Trigger Property="Content" Value="{x:Null}">
               <Setter TargetName="ContentHost" Property="Visibility" Value="Collapsed" />
             </Trigger>
@@ -10292,7 +10339,7 @@ Themes\Styles\Custom\Window.xaml
               <Border Grid.ColumnSpan="2" Height="42" Margin="4" VerticalAlignment="Top" Background="{Binding Path=(pfcontrol:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
               <ContentPresenter x:Name="PART_CalendarPresenter" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Margin="-8,-4,-8,-8" />
               <ContentPresenter x:Name="PART_ClockPresenter" Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Margin="-8,-4,-8,-8" />
-              <Button Name="PART_ButtonConfirm" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Width="180" Margin="0,0,0,19" HorizontalAlignment="Center" VerticalAlignment="Bottom" Content="确认" Style="{StaticResource ButtonPrimary}" Visibility="{TemplateBinding ShowConfirmButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <Button Name="PART_ButtonConfirm" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Width="180" Margin="0,0,0,19" HorizontalAlignment="Center" VerticalAlignment="Bottom" Content="{DynamicResource Lang.Confirm}" Style="{StaticResource ButtonPrimary}" Visibility="{TemplateBinding ShowConfirmButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </pf:SimplePanel>
         </ControlTemplate>
@@ -10344,7 +10391,7 @@ Themes\Styles\Custom\Window.xaml
               </Canvas>
               <pf:ClockRadioButton x:Name="PART_ButtonAm" Grid.Row="1" Grid.Column="0" Width="30" Height="30" Margin="16,0,0,16" HorizontalAlignment="Left" VerticalAlignment="Bottom" Background="{DynamicResource PrimaryBrush}" Content="AM" IsChecked="True" Style="{StaticResource ClockRadioButtonStyle}" />
               <pf:ClockRadioButton x:Name="PART_ButtonPm" Grid.Row="1" Grid.Column="2" Width="30" Height="30" Margin="0,0,16,16" HorizontalAlignment="Right" VerticalAlignment="Bottom" Background="{DynamicResource PrimaryBrush}" Content="PM" Style="{StaticResource ClockRadioButtonStyle}" />
-              <Button Name="PART_ButtonConfirm" Grid.Row="1" Grid.Column="1" Width="60" Height="24" Margin="0,0,0,19" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="Transparent" Content="确认" Foreground="{DynamicResource PrimaryBrush}" Style="{StaticResource ButtonCustom}" Visibility="{TemplateBinding ShowConfirmButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <Button Name="PART_ButtonConfirm" Grid.Row="1" Grid.Column="1" Width="60" Height="24" Margin="0,0,0,19" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="Transparent" Content="{DynamicResource Lang.Confirm}" Foreground="{DynamicResource PrimaryBrush}" Style="{StaticResource ButtonCustom}" Visibility="{TemplateBinding ShowConfirmButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </pf:SimplePanel>
         </ControlTemplate>
@@ -10419,7 +10466,7 @@ Themes\Styles\Custom\Window.xaml
               <ListBox x:Name="PART_MinuteList" Grid.Row="0" Grid.Column="1" Padding="0" pf:BorderElement.CornerRadius="0" BorderThickness="1,0" Style="{StaticResource ClockListBoxStyle}" />
               <ListBox x:Name="PART_SecondList" Grid.Row="0" Grid.Column="2" Padding="0" pf:BorderElement.CornerRadius="0" Style="{StaticResource ClockListBoxStyle}" />
               <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Height="1" VerticalAlignment="Bottom" Background="{DynamicResource BorderBrush}" Visibility="{Binding Visibility, ElementName=PART_ButtonConfirm}" />
-              <Button Name="PART_ButtonConfirm" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10" HorizontalAlignment="Center" Background="Transparent" Content="确认" Foreground="{DynamicResource PrimaryBrush}" Style="{StaticResource ButtonCustom}" Visibility="{TemplateBinding ShowConfirmButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <Button Name="PART_ButtonConfirm" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10" HorizontalAlignment="Center" Background="Transparent" Content="{DynamicResource Lang.Confirm}" Foreground="{DynamicResource PrimaryBrush}" Style="{StaticResource ButtonCustom}" Visibility="{TemplateBinding ShowConfirmButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </pf:SimplePanel>
         </ControlTemplate>
@@ -10467,8 +10514,8 @@ Themes\Styles\Custom\Window.xaml
                 <RowDefinition Height="Auto" MinHeight="30" />
               </Grid.RowDefinitions>
               <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
-              <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="开始时间：" />
-              <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="结束时间：" />
+              <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
               <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
@@ -10481,9 +10528,9 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition Width="*" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <RadioButton x:Name="PART_RadioDay" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="当天" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="DAY" />
-                <RadioButton x:Name="PART_RadioWeek" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="近一周" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="WEEK" />
-                <RadioButton x:Name="PART_RadioMonth" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="近一月" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="MONTH" />
+                <RadioButton x:Name="PART_RadioDay" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.Today}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="DAY" />
+                <RadioButton x:Name="PART_RadioWeek" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastWeek}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="WEEK" />
+                <RadioButton x:Name="PART_RadioMonth" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastMonth}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="MONTH" />
               </Grid>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
                 <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
@@ -10545,8 +10592,8 @@ Themes\Styles\Custom\Window.xaml
                 <RowDefinition Height="*" />
                 <RowDefinition Height="*" />
               </Grid.RowDefinitions>
-              <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="开始时间：" />
-              <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="结束时间：" />
+              <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
               <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
@@ -10572,11 +10619,11 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
-                <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H2.Title}" FontWeight="Black" Text="时间筛选：" />
+                <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H2.Title}" FontWeight="Black" Text="{DynamicResource Lang.TimeFilter}" />
                 <pf:ButtonGroup Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                  <RadioButton x:Name="PART_RadioDay" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="当天" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="DAY" />
-                  <RadioButton x:Name="PART_RadioWeek" Grid.Column="2" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="近一周" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="WEEK" />
-                  <RadioButton x:Name="PART_RadioMonth" Grid.Column="4" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="近一月" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="MONTH" />
+                  <RadioButton x:Name="PART_RadioDay" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.Today}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="DAY" />
+                  <RadioButton x:Name="PART_RadioWeek" Grid.Column="2" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.LastWeek}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="WEEK" />
+                  <RadioButton x:Name="PART_RadioMonth" Grid.Column="4" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.LastMonth}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="MONTH" />
                 </pf:ButtonGroup>
               </Grid>
             </pf:Card.Header>
@@ -10627,11 +10674,11 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <CheckBox x:Name="PART_CheckBox" Grid.Column="0" Height="{TemplateBinding CheckBoxHeight}" Margin="10,0" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
-                <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H2.Title}" FontWeight="Black" Text="时间筛选：" />
+                <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H2.Title}" FontWeight="Black" Text="{DynamicResource Lang.TimeFilter}" />
                 <pf:ButtonGroup Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                  <RadioButton x:Name="PART_RadioDay" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="当天" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="DAY" />
-                  <RadioButton x:Name="PART_RadioWeek" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="近一周" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="WEEK" />
-                  <RadioButton x:Name="PART_RadioMonth" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="近一月" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="MONTH" />
+                  <RadioButton x:Name="PART_RadioDay" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.Today}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="DAY" />
+                  <RadioButton x:Name="PART_RadioWeek" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.LastWeek}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="WEEK" />
+                  <RadioButton x:Name="PART_RadioMonth" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.LastMonth}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="MONTH" />
                 </pf:ButtonGroup>
               </Grid>
             </pf:Card.Header>
@@ -10642,11 +10689,11 @@ Themes\Styles\Custom\Window.xaml
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
-              <TextBlock Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="开始时间：" />
+              <TextBlock Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
               <Border Grid.Column="1" Height="32" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
-              <TextBlock Grid.Column="2" Margin="20,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="结束时间：" />
+              <TextBlock Grid.Column="2" Margin="20,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
               <Border Grid.Column="3" Height="32" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
@@ -10864,7 +10911,7 @@ Themes\Styles\Custom\Window.xaml
             </StackPanel>
             <Button x:Name="PART_ButtonRight" MinWidth="30" Margin="-1,0,0,0" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="pfcontrol:ControlCommands.Next" />
             <pf:NumericUpDown x:Name="PART_Jump" Margin="6,0,0,0" IsEnabled="{TemplateBinding IsJumpEnabled}" Maximum="{Binding MaxPageCount, RelativeSource={RelativeSource TemplatedParent}}" Minimum="1" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
-            <Button Margin="6,0,0,0" Command="pfcontrol:ControlCommands.Jump" Content="跳转" IsEnabled="{TemplateBinding IsJumpEnabled}" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
+            <Button Margin="6,0,0,0" Command="pfcontrol:ControlCommands.Jump" Content="{DynamicResource Lang.GoTo}" IsEnabled="{TemplateBinding IsJumpEnabled}" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
           </StackPanel>
         </ControlTemplate>
       </Setter.Value>
@@ -10922,8 +10969,8 @@ Themes\Styles\Custom\Window.xaml
                 <StackPanel>
                   <TextBlock Name="MyTextBlock" MinHeight="110" MaxWidth="300" Padding="32" Background="{TemplateBinding Background}" Foreground="{DynamicResource PrimaryTextBrush}" Text="{TemplateBinding ContentStr}" TextAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" />
                   <StackPanel Margin="0,0,0,32" HorizontalAlignment="Center" Background="{DynamicResource RegionBrush}" Orientation="Horizontal">
-                    <Button MinWidth="80" Margin="0,0,16,0" Command="pfcontrol:ControlCommands.Cancel" Content="取消" IsCancel="True" Visibility="{TemplateBinding ShowCancel,                                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
-                    <Button MinWidth="80" Command="pfcontrol:ControlCommands.Confirm" Content="确认" IsDefault="True" Style="{StaticResource ButtonPrimary}" />
+                    <Button MinWidth="80" Margin="0,0,16,0" Command="pfcontrol:ControlCommands.Cancel" Content="{DynamicResource Lang.Cancel}" IsCancel="True" Visibility="{TemplateBinding ShowCancel,                                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    <Button MinWidth="80" Command="pfcontrol:ControlCommands.Confirm" Content="{DynamicResource Lang.Confirm}" IsDefault="True" Style="{StaticResource ButtonPrimary}" />
                   </StackPanel>
                 </StackPanel>
               </Border>
@@ -12337,7 +12384,7 @@ Themes\Styles\Custom\Window.xaml
                     <RowDefinition Height="Auto" />
                     <RowDefinition />
                   </Grid.RowDefinitions>
-                  <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="全部" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                  <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="{DynamicResource Lang.All}" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                   <ScrollViewer x:Name="DropDownScrollViewer" Grid.Row="1">
                     <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                   </ScrollViewer>
@@ -12415,7 +12462,7 @@ Themes\Styles\Custom\Window.xaml
                       <RowDefinition Height="Auto" />
                       <RowDefinition />
                     </Grid.RowDefinitions>
-                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="全部" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="{DynamicResource Lang.All}" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                     <ScrollViewer x:Name="DropDownScrollViewer" Grid.Row="1">
                       <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>
@@ -12494,7 +12541,7 @@ Themes\Styles\Custom\Window.xaml
                       <RowDefinition Height="Auto" />
                       <RowDefinition />
                     </Grid.RowDefinitions>
-                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="全部" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="{DynamicResource Lang.All}" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                     <ScrollViewer x:Name="DropDownScrollViewer" Grid.Row="1">
                       <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>
@@ -12575,7 +12622,7 @@ Themes\Styles\Custom\Window.xaml
                       <RowDefinition Height="Auto" />
                       <RowDefinition />
                     </Grid.RowDefinitions>
-                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="全部" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="{DynamicResource Lang.All}" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                     <ScrollViewer x:Name="DropDownScrollViewer" Grid.Row="1">
                       <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>
@@ -12677,7 +12724,7 @@ Themes\Styles\Custom\Window.xaml
                       <RowDefinition Height="Auto" />
                       <RowDefinition />
                     </Grid.RowDefinitions>
-                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="全部" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    <pf:CheckComboBoxItem x:Name="PART_SelectAll" HorizontalContentAlignment="Stretch" Content="{DynamicResource Lang.All}" IsEnabled="{TemplateBinding ShowSelectAllButton}" Style="{TemplateBinding ItemContainerStyle}" Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                     <ScrollViewer x:Name="DropDownScrollViewer" Grid.Row="1">
                       <ItemsPresenter x:Name="ItemsPresenter" KeyboardNavigation.DirectionalNavigation="Contained" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </ScrollViewer>

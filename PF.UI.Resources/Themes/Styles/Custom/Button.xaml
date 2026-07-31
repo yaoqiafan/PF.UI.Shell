@@ -174,16 +174,27 @@
                                       Fill="{TemplateBinding Foreground}"
                                       SnapsToDevicePixels="True"
                                       Stretch="Uniform" />
+                                <!--
+                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                -->
                                 <ContentPresenter x:Name="ContentHost"
+                                                  Visibility="Collapsed"
                                                   RecognizesAccessKey="True"
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </Grid>
                         </pfcontrol:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <!-- 没有图标时才把 Content 显示出来 -->
                         <Trigger Property="pfcontrol:IconElement.Geometry" Value="{x:Null}">
                             <Setter TargetName="PathIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
                         </Trigger>
+                        <!-- 必须排在上一条之后：无图标且无内容时仍保持隐藏 -->
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="ContentHost" Property="Visibility" Value="Collapsed" />
                         </Trigger>
@@ -246,16 +257,27 @@
                                       Fill="{TemplateBinding Foreground}"
                                       SnapsToDevicePixels="True"
                                       Stretch="Uniform" />
+                                <!--
+                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                -->
                                 <ContentPresenter x:Name="ContentHost"
+                                                  Visibility="Collapsed"
                                                   RecognizesAccessKey="True"
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </Grid>
                         </pfcontrol:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
+                        <!-- 没有图标时才把 Content 显示出来 -->
                         <Trigger Property="pfcontrol:IconElement.Geometry" Value="{x:Null}">
                             <Setter TargetName="PathIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
                         </Trigger>
+                        <!-- 必须排在上一条之后：无图标且无内容时仍保持隐藏 -->
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="ContentHost" Property="Visibility" Value="Collapsed" />
                         </Trigger>

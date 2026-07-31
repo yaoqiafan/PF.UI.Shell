@@ -174,7 +174,7 @@
                         <Button
                             Margin="6,0,0,0"
                             Command="pfcontrol:ControlCommands.Jump"
-                            Content="跳转"
+                            Content="{DynamicResource Lang.GoTo}"
                             IsEnabled="{TemplateBinding IsJumpEnabled}"
                             Visibility="{TemplateBinding IsJumpEnabled,
                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />

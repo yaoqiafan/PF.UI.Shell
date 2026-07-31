@@ -11,8 +11,9 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "FlipClock",     Title = "FlipClock",     Sub = "翻转数字时钟" },
             new DemoTocItem { Anchor = "Clock",         Title = "Clock",         Sub = "圆形 / 列表时钟" },
             new DemoTocItem { Anchor = "Pickers",       Title = "Pickers",       Sub = "TimePicker · DateTimePicker" },
-            new DemoTocItem { Anchor = "DateTimeRange", Title = "范围选择",      Sub = "DateTimeSelector · CalendarWithClock" },
-            new DemoTocItem { Anchor = "ListClock",     Title = "ListClock 对比", Sub = "CalendarWithListClock" },
+            new DemoTocItem { Anchor = "DateTimeRange", Title = "范围选择",      Sub = "DateTimeSelector" },
+            new DemoTocItem { Anchor = "CalendarWithClock", Title = "CalendarWithClock", Sub = "日历 + 圆形时钟" },
+            new DemoTocItem { Anchor = "ListClock",     Title = "CalendarWithListClock", Sub = "日历 + 列表时钟" },
         };
 
         private string _lastResult = "与下方控件交互查看效果...";
@@ -102,11 +103,17 @@ namespace PF.UI.ViewModels.Demos
         public const string XamlDateTimeRange = @"<!-- DateTimeSelector — 起止时间范围选择器 -->
 <pf:DateTimeSelector
     StartTime=""{Binding StartTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}""
-    EndTime=""{Binding EndTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"" />
+    EndTime=""{Binding EndTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"" />";
 
-<!-- CalendarWithClock — 日历 + 圆形时钟组合面板 -->
+        public const string XamlCalendarWithClock = @"<!-- CalendarWithClock — 日历 + 圆形时钟组合面板 -->
 <pf:CalendarWithClock ShowConfirmButton=""True""
-                      SelectedDateTime=""{Binding PickerDateTime, Mode=TwoWay}"" />";
+                      SelectedDateTime=""{Binding PickerDateTime, Mode=TwoWay}"" />
+
+<!-- 不需要确认步骤时关掉按钮，选中即生效 -->
+<pf:CalendarWithClock ShowConfirmButton=""False"" />
+
+<!-- 表头的年月与星期名取自当前区域性，切换语言时会一起变；
+     控件内部不写死 Language / FirstDayOfWeek，交由 CultureInfo 决定 -->";
 
         public const string XamlListClock = @"<!-- CalendarWithListClock — 日历 + 列表式时钟（更紧凑，适合小屏）-->
 <pf:CalendarWithListClock ShowConfirmButton=""True""

@@ -202,7 +202,7 @@ public class PopupWindow : System.Windows.Window
             IsDialog = true,
             WindowStartupLocation = WindowStartupLocation.CenterScreen,
             ShowBorder = true,
-            Title = string.IsNullOrEmpty(title) ? "提示" : title,
+            Title = string.IsNullOrEmpty(title) ? LanguageManager.GetString("Lang.Tip", "提示") : title,
             ShowCancel = showCancel
         };
         return window.ShowDialog();

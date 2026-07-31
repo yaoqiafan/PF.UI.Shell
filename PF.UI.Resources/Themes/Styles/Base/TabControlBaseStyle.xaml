@@ -191,9 +191,9 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
     </Style>
 
     <ContextMenu x:Key="TabItemMenu" x:Shared="False">
-        <MenuItem Command="pfcontrol:ControlCommands.Close" Header="关闭" />
-        <MenuItem Command="pfcontrol:ControlCommands.CloseAll" Header="关闭全部" />
-        <MenuItem Command="pfcontrol:ControlCommands.CloseOther" Header="关闭其他" />
+        <MenuItem Command="pfcontrol:ControlCommands.Close" Header="{DynamicResource Lang.Close}" />
+        <MenuItem Command="pfcontrol:ControlCommands.CloseAll" Header="{DynamicResource Lang.CloseAll}" />
+        <MenuItem Command="pfcontrol:ControlCommands.CloseOther" Header="{DynamicResource Lang.CloseOther}" />
     </ContextMenu>
 
     <Style x:Key="TabItemPlusBaseStyle" TargetType="pfcontrol:TabItem">

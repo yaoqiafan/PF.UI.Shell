@@ -65,7 +65,7 @@
                                 Margin="0,0,0,19"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Bottom"
-                                Content="确认"
+                                Content="{DynamicResource Lang.Confirm}"
                                 Style="{StaticResource ButtonPrimary}"
                                 Visibility="{TemplateBinding ShowConfirmButton,
                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />

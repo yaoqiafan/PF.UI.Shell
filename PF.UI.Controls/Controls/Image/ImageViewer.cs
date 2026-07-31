@@ -38,10 +38,9 @@ public class ImageViewer : Control
 
     #region Data
 
-    private static readonly SaveFileDialog SaveFileDialog = new()
-    {
-        Filter = "PNG 图像|*.png"
-    };
+    // Filter 不在此处初始化：静态构造可能早于资源字典合并，且语言可在运行时切换，
+    // 故改为每次弹窗前用 LanguageManager 现取（见 SaveAs）。
+    private static readonly SaveFileDialog SaveFileDialog = new();
 
     private Panel _panelMain;
     private Canvas _canvasSmallImg;
@@ -375,7 +374,7 @@ public class ImageViewer : Control
 
         if (Math.Abs(height) < 0.001 || Math.Abs(width) < 0.001)
         {
-            MessageBox.Show("图片尺寸无效");
+            MessageBox.Show(LanguageManager.GetString("Lang.InvalidImageSize", "图片尺寸无效"));
             return;
         }
 
@@ -450,6 +449,7 @@ public class ImageViewer : Control
     private void ButtonSave_OnClick(object sender, RoutedEventArgs e)
     {
         if (ImageSource == null) return;
+        SaveFileDialog.Filter = LanguageManager.GetString("Lang.PngImageFilter", "PNG 图像|*.png");
         SaveFileDialog.FileName = $"{DateTime.Now:yyyy-M-d-H-m-s-fff}";
         if (SaveFileDialog.ShowDialog() == true)
         {

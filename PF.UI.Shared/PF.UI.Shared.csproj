@@ -4,8 +4,24 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>1.0.1</Version>
-		<PackageReleaseNotes>v1.0.0 - 初始版本</PackageReleaseNotes>
+		<Version>1.1.0</Version>
+		<PackageReleaseNotes>
+v1.1.0 — 新增全局语言管理器
+
+[新增]
+- LanguageManager：运行时热切换界面语言。控件库文案以 Lang.* 为键、经
+  {DynamicResource} 引用；简体中文作为「地板」已烘进 PF.UI.Resources 的
+  Themes/Default.xaml，下游不做任何配置时文案照常显示，非破坏性变更。
+- Register(language, uri)：下游可在自己的程序集里放同键名字典并注册，同一语言
+  可注册多份（库自带 + App 自有），按注册顺序合并，后注册者优先。
+- Apply(language, syncCulture)：切换语言。目标语言未翻译的键自动回落到地板，
+  不会出现空白文案。syncCulture 默认 false，置 true 时一并切换 CultureInfo，
+  使 Calendar/DatePicker 的年月与星期名跟随（这些文案来自 .NET 而非资源字典），
+  并强制刷新已渲染的日期控件。
+- GetString(key, fallback)：C# 侧取文案，与 XAML 共用同一份字典。
+
+v1.0.0 - 初始版本
+		</PackageReleaseNotes>
 		<Description>WPF UI 共享工具：Drawing、Media、Shape 辅助类</Description>
 		<GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
 		<NoWarn>$(NoWarn);CS1591</NoWarn>

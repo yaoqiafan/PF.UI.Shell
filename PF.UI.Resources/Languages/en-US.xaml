@@ -1,0 +1,51 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        English (en-US) language pack.
+
+        注意：本文件必须留在 Themes/ 目录之外。Themes/**/*.xaml 会被 XAMLTools 自动合并进
+        Default.xaml，若放进去会与 zh-CN 地板一起被烘入主题、并由文件名排序决定谁生效。
+
+        由 LanguageManager.Apply("en-US") 在运行时追加到 Application.Resources 末尾以覆盖地板。
+    -->
+
+    <!-- 通用动作 -->
+    <system:String x:Key="Lang.Confirm">OK</system:String>
+    <system:String x:Key="Lang.Cancel">Cancel</system:String>
+    <system:String x:Key="Lang.All">All</system:String>
+    <system:String x:Key="Lang.NoData">No data</system:String>
+    <system:String x:Key="Lang.GoTo">Go</system:String>
+    <system:String x:Key="Lang.Find">Find</system:String>
+
+    <!-- 标签页右键菜单 -->
+    <system:String x:Key="Lang.Close">Close</system:String>
+    <system:String x:Key="Lang.CloseAll">Close all</system:String>
+    <system:String x:Key="Lang.CloseOther">Close others</system:String>
+
+    <!-- 文档阅读器 -->
+    <system:String x:Key="Lang.PreviousPage">Previous page</system:String>
+    <system:String x:Key="Lang.NextPage">Next page</system:String>
+    <system:String x:Key="Lang.ZoomIn">Zoom in</system:String>
+    <system:String x:Key="Lang.ZoomOut">Zoom out</system:String>
+    <system:String x:Key="Lang.PageMode">Page mode</system:String>
+    <system:String x:Key="Lang.TwoPageMode">Two-page mode</system:String>
+    <system:String x:Key="Lang.ScrollMode">Scroll mode</system:String>
+
+    <!-- 提示与对话框（C# 侧经 LanguageManager.GetString 取用） -->
+    <system:String x:Key="Lang.Tip">Notice</system:String>
+    <system:String x:Key="Lang.PngImageFilter">PNG image|*.png</system:String>
+    <system:String x:Key="Lang.InvalidImageSize">Invalid image size</system:String>
+
+    <!-- 时间选择 -->
+    <system:String x:Key="Lang.TimeSelect">Select time</system:String>
+    <system:String x:Key="Lang.StartTime">From:</system:String>
+    <system:String x:Key="Lang.EndTime">To:</system:String>
+    <system:String x:Key="Lang.TimeFilter">Time range:</system:String>
+    <system:String x:Key="Lang.Today">Today</system:String>
+    <system:String x:Key="Lang.LastWeek">Last 7 days</system:String>
+    <system:String x:Key="Lang.LastMonth">Last 30 days</system:String>
+
+</ResourceDictionary>

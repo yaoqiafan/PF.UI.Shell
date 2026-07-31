@@ -187,7 +187,7 @@
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Bottom"
                                 Background="Transparent"
-                                Content="确认"
+                                Content="{DynamicResource Lang.Confirm}"
                                 Foreground="{DynamicResource PrimaryBrush}"
                                 Style="{StaticResource ButtonCustom}"
                                 Visibility="{TemplateBinding ShowConfirmButton,
@@ -329,7 +329,7 @@
                                 Margin="0,10"
                                 HorizontalAlignment="Center"
                                 Background="Transparent"
-                                Content="确认"
+                                Content="{DynamicResource Lang.Confirm}"
                                 Foreground="{DynamicResource PrimaryBrush}"
                                 Style="{StaticResource ButtonCustom}"
                                 Visibility="{TemplateBinding ShowConfirmButton,

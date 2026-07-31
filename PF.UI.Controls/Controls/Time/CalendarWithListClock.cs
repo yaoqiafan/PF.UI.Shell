@@ -177,16 +177,19 @@ namespace PF.UI.Controls
             TitleElement.SetBackground(_clock, Brushes.Transparent);
             _clock.DisplayTimeChanged += Clock_DisplayTimeChanged;
 
+            // 不要在这里写死 Language 与 FirstDayOfWeek：
+            // Calendar 一旦被显式赋过 Language，就会优先用它而忽略 CurrentCulture，
+            // 该控件会被永久钉在某一种语言上，切换语言时表头的年月与星期名不再跟随；
+            // FirstDayOfWeek 同理——各语言的一周起始日不同，写死会与同库的
+            // CalendarWithClock 表现不一致。两者都交给当前区域性决定。
             _calendar = new Calendar
             {
                 BorderThickness = new Thickness(),
                 Background = Brushes.Transparent,
                 Focusable = false,
                 DisplayMode = CalendarMode.Month,
-                FirstDayOfWeek = DayOfWeek.Sunday,
                 VerticalAlignment = VerticalAlignment.Bottom,
-                SelectionMode = CalendarSelectionMode.SingleDate,
-                Language = System.Windows.Markup.XmlLanguage.GetLanguage("zh-CN"),
+                SelectionMode = CalendarSelectionMode.SingleDate
             };
             TitleElement.SetBackground(_calendar, Brushes.Transparent);
             _calendar.SelectedDatesChanged += Calendar_SelectedDatesChanged;

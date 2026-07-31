@@ -41,7 +41,7 @@
         HorizontalAlignment="Center"
         x:Shared="False"
         Foreground="{DynamicResource ThirdlyTextBrush}"
-        Text="无数据" />
+        Text="{DynamicResource Lang.NoData}" />
 
     <Style x:Key="EmptyBaseStyle" TargetType="pfcontrol:Empty">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />

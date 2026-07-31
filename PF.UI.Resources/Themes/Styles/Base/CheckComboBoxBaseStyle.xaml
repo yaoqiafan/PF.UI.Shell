@@ -177,7 +177,7 @@
                                     <pfcontrol:CheckComboBoxItem
                                         x:Name="PART_SelectAll"
                                         HorizontalContentAlignment="Stretch"
-                                        Content="全部"
+                                        Content="{DynamicResource Lang.All}"
                                         IsEnabled="{TemplateBinding ShowSelectAllButton}"
                                         Style="{TemplateBinding ItemContainerStyle}"
                                         Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
@@ -352,7 +352,7 @@
                                         <pfcontrol:CheckComboBoxItem
                                             x:Name="PART_SelectAll"
                                             HorizontalContentAlignment="Stretch"
-                                            Content="全部"
+                                            Content="{DynamicResource Lang.All}"
                                             IsEnabled="{TemplateBinding ShowSelectAllButton}"
                                             Style="{TemplateBinding ItemContainerStyle}"
                                             Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
@@ -515,7 +515,7 @@
                                         <pfcontrol:CheckComboBoxItem
                                             x:Name="PART_SelectAll"
                                             HorizontalContentAlignment="Stretch"
-                                            Content="全部"
+                                            Content="{DynamicResource Lang.All}"
                                             IsEnabled="{TemplateBinding ShowSelectAllButton}"
                                             Style="{TemplateBinding ItemContainerStyle}"
                                             Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
@@ -708,7 +708,7 @@
                                         <pfcontrol:CheckComboBoxItem
                                             x:Name="PART_SelectAll"
                                             HorizontalContentAlignment="Stretch"
-                                            Content="全部"
+                                            Content="{DynamicResource Lang.All}"
                                             IsEnabled="{TemplateBinding ShowSelectAllButton}"
                                             Style="{TemplateBinding ItemContainerStyle}"
                                             Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
@@ -909,7 +909,7 @@
                                         <pfcontrol:CheckComboBoxItem
                                             x:Name="PART_SelectAll"
                                             HorizontalContentAlignment="Stretch"
-                                            Content="全部"
+                                            Content="{DynamicResource Lang.All}"
                                             IsEnabled="{TemplateBinding ShowSelectAllButton}"
                                             Style="{TemplateBinding ItemContainerStyle}"
                                             Visibility="{Binding ShowSelectAllButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />

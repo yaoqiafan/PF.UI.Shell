@@ -91,14 +91,14 @@
                                             MinWidth="80"
                                             Margin="0,0,16,0"
                                             Command="pfcontrol:ControlCommands.Cancel"
-                                            Content="取消"
+                                            Content="{DynamicResource Lang.Cancel}"
                                             IsCancel="True"
                                             Visibility="{TemplateBinding ShowCancel,
                                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
                                         <Button
                                             MinWidth="80"
                                             Command="pfcontrol:ControlCommands.Confirm"
-                                            Content="确认"
+                                            Content="{DynamicResource Lang.Confirm}"
                                             IsDefault="True"
                                             Style="{StaticResource ButtonPrimary}" />
                                     </StackPanel>

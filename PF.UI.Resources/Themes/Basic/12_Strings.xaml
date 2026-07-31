@@ -1,0 +1,54 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:PF.UI.Resources"
+    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        控件库内置文案（简体中文基准语言 / 地板）。
+
+        本文件被 XAMLTools 自动合并进 Themes/Default.xaml，因此下游 App 不做任何配置时
+        文案照常显示——这是保证向后兼容的关键，不要把它移出 Themes/ 目录。
+
+        切换语言：由 LanguageManager 在 Application.Resources 末尾追加一份语言字典
+        （如 Languages/en-US.xaml）覆盖同名键；后合并者优先，缺失的键自动回落到本文件，
+        因此下游只翻译部分键也不会出现空白文案。
+    -->
+
+    <!-- 通用动作 -->
+    <system:String x:Key="Lang.Confirm">确认</system:String>
+    <system:String x:Key="Lang.Cancel">取消</system:String>
+    <system:String x:Key="Lang.All">全部</system:String>
+    <system:String x:Key="Lang.NoData">无数据</system:String>
+    <system:String x:Key="Lang.GoTo">跳转</system:String>
+    <system:String x:Key="Lang.Find">查找</system:String>
+
+    <!-- 标签页右键菜单 -->
+    <system:String x:Key="Lang.Close">关闭</system:String>
+    <system:String x:Key="Lang.CloseAll">关闭全部</system:String>
+    <system:String x:Key="Lang.CloseOther">关闭其他</system:String>
+
+    <!-- 文档阅读器 -->
+    <system:String x:Key="Lang.PreviousPage">上一页</system:String>
+    <system:String x:Key="Lang.NextPage">下一页</system:String>
+    <system:String x:Key="Lang.ZoomIn">放大</system:String>
+    <system:String x:Key="Lang.ZoomOut">缩小</system:String>
+    <system:String x:Key="Lang.PageMode">页面模式</system:String>
+    <system:String x:Key="Lang.TwoPageMode">双页模式</system:String>
+    <system:String x:Key="Lang.ScrollMode">滚动模式</system:String>
+
+    <!-- 提示与对话框（C# 侧经 LanguageManager.GetString 取用） -->
+    <system:String x:Key="Lang.Tip">提示</system:String>
+    <system:String x:Key="Lang.PngImageFilter">PNG 图像|*.png</system:String>
+    <system:String x:Key="Lang.InvalidImageSize">图片尺寸无效</system:String>
+
+    <!-- 时间选择 -->
+    <system:String x:Key="Lang.TimeSelect">时间选择</system:String>
+    <system:String x:Key="Lang.StartTime">开始时间：</system:String>
+    <system:String x:Key="Lang.EndTime">结束时间：</system:String>
+    <system:String x:Key="Lang.TimeFilter">时间筛选：</system:String>
+    <system:String x:Key="Lang.Today">当天</system:String>
+    <system:String x:Key="Lang.LastWeek">近一周</system:String>
+    <system:String x:Key="Lang.LastMonth">近一月</system:String>
+
+</ResourceDictionary>

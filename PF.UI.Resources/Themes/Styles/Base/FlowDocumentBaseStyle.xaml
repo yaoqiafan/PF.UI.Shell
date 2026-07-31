@@ -51,7 +51,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource SubGeometry}"
                                     Command="NavigationCommands.DecreaseZoom"
                                     IsEnabled="{TemplateBinding CanDecreaseZoom}"
-                                    ToolTip="放大" />
+                                    ToolTip="{DynamicResource Lang.ZoomOut}" />
                                 <Slider
                                     Grid.Column="1"
                                     Width="180"
@@ -74,7 +74,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource AddGeometry}"
                                     Command="NavigationCommands.IncreaseZoom"
                                     IsEnabled="{TemplateBinding CanIncreaseZoom}"
-                                    ToolTip="缩小" />
+                                    ToolTip="{DynamicResource Lang.ZoomIn}" />
                             </Grid>
                         </Grid>
                         <Border
@@ -138,7 +138,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource LeftGeometry}"
                                     Command="NavigationCommands.PreviousPage"
                                     IsEnabled="{TemplateBinding CanGoToPreviousPage}"
-                                    ToolTip="上一页" />
+                                    ToolTip="{DynamicResource Lang.PreviousPage}" />
                                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Run Text=" " />
                                     <InlineUIContainer>
@@ -160,7 +160,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource RightGeometry}"
                                     Command="NavigationCommands.NextPage"
                                     IsEnabled="{TemplateBinding CanGoToNextPage}"
-                                    ToolTip="下一页" />
+                                    ToolTip="{DynamicResource Lang.NextPage}" />
                             </StackPanel>
                             <Grid
                                 Grid.Column="2"
@@ -180,7 +180,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource SubGeometry}"
                                     Command="NavigationCommands.DecreaseZoom"
                                     IsEnabled="{TemplateBinding CanDecreaseZoom}"
-                                    ToolTip="缩小" />
+                                    ToolTip="{DynamicResource Lang.ZoomOut}" />
                                 <Slider
                                     Grid.Column="1"
                                     HorizontalAlignment="Stretch"
@@ -202,7 +202,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource AddGeometry}"
                                     Command="NavigationCommands.IncreaseZoom"
                                     IsEnabled="{TemplateBinding CanIncreaseZoom}"
-                                    ToolTip="放大" />
+                                    ToolTip="{DynamicResource Lang.ZoomIn}" />
                             </Grid>
                         </Grid>
                         <Border
@@ -262,7 +262,7 @@
                                     Padding="5"
                                     pfcontrol:IconElement.Geometry="{StaticResource SearchGeometry}"
                                     Command="ApplicationCommands.Find"
-                                    ToolTip="查找" />
+                                    ToolTip="{DynamicResource Lang.Find}" />
                                 <Border
                                     x:Name="PART_FindToolBarHost"
                                     HorizontalAlignment="Left"
@@ -283,7 +283,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource LeftGeometry}"
                                     Command="NavigationCommands.PreviousPage"
                                     IsEnabled="{TemplateBinding CanGoToPreviousPage}"
-                                    ToolTip="上一页" />
+                                    ToolTip="{DynamicResource Lang.PreviousPage}" />
                                 <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center">
                                     <Run Text=" " />
                                     <InlineUIContainer>
@@ -305,7 +305,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource RightGeometry}"
                                     Command="NavigationCommands.NextPage"
                                     IsEnabled="{TemplateBinding CanGoToNextPage}"
-                                    ToolTip="下一页" />
+                                    ToolTip="{DynamicResource Lang.NextPage}" />
                             </StackPanel>
                             <Grid
                                 Grid.Column="2"
@@ -326,7 +326,7 @@
                                         CommandParameter="Page"
                                         GroupName="ViewingMode"
                                         IsEnabled="{TemplateBinding IsPageViewEnabled}"
-                                        ToolTip="页面模式" />
+                                        ToolTip="{DynamicResource Lang.PageMode}" />
                                     <RadioButton
                                         x:Name="TwoPageViewButton"
                                         Padding="0"
@@ -335,7 +335,7 @@
                                         CommandParameter="TwoPage"
                                         GroupName="ViewingMode"
                                         IsEnabled="{TemplateBinding IsTwoPageViewEnabled}"
-                                        ToolTip="双页模式" />
+                                        ToolTip="{DynamicResource Lang.TwoPageMode}" />
                                     <RadioButton
                                         x:Name="ScrollViewButton"
                                         Padding="0"
@@ -344,7 +344,7 @@
                                         CommandParameter="Scroll"
                                         GroupName="ViewingMode"
                                         IsEnabled="{TemplateBinding IsScrollViewEnabled}"
-                                        ToolTip="滚动模式" />
+                                        ToolTip="{DynamicResource Lang.ScrollMode}" />
                                 </pfcontrol:ButtonGroup>
                                 <RepeatButton
                                     Grid.Column="1"
@@ -356,7 +356,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource SubGeometry}"
                                     Command="NavigationCommands.DecreaseZoom"
                                     IsEnabled="{TemplateBinding CanDecreaseZoom}"
-                                    ToolTip="缩小" />
+                                    ToolTip="{DynamicResource Lang.ZoomOut}" />
                                 <Slider
                                     Grid.Column="2"
                                     HorizontalAlignment="Stretch"
@@ -378,7 +378,7 @@
                                     pfcontrol:IconElement.Geometry="{StaticResource AddGeometry}"
                                     Command="NavigationCommands.IncreaseZoom"
                                     IsEnabled="{TemplateBinding CanIncreaseZoom}"
-                                    ToolTip="放大" />
+                                    ToolTip="{DynamicResource Lang.ZoomIn}" />
                             </Grid>
                         </Grid>
                         <Border

@@ -52,7 +52,7 @@
                                 VerticalAlignment="Center"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Text="开始时间：" />
+                                Text="{DynamicResource Lang.StartTime}" />
 
                             <TextBlock
                                 Grid.Row="1"
@@ -61,7 +61,7 @@
                                 VerticalAlignment="Center"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Text="结束时间：" />
+                                Text="{DynamicResource Lang.EndTime}" />
 
                             <Border
                                 Grid.Column="2"
@@ -123,7 +123,7 @@
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
                                     Background="{TemplateBinding Background}"
-                                    Content="当天"
+                                    Content="{DynamicResource Lang.Today}"
                                     FontSize="{TemplateBinding FontSize}"
                                     Foreground="{TemplateBinding Foreground}"
                                     Tag="DAY" />
@@ -133,7 +133,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Background="{TemplateBinding Background}"
-                                    Content="近一周"
+                                    Content="{DynamicResource Lang.LastWeek}"
                                     FontSize="{TemplateBinding FontSize}"
                                     Foreground="{TemplateBinding Foreground}"
                                     Tag="WEEK" />
@@ -143,7 +143,7 @@
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     Background="{TemplateBinding Background}"
-                                    Content="近一月"
+                                    Content="{DynamicResource Lang.LastMonth}"
                                     FontSize="{TemplateBinding FontSize}"
                                     Foreground="{TemplateBinding Foreground}"
                                     Tag="MONTH" />
@@ -245,7 +245,7 @@
                                 VerticalAlignment="Center"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Text="开始时间：" />
+                                Text="{DynamicResource Lang.StartTime}" />
 
                             <TextBlock
                                 Grid.Row="1"
@@ -254,7 +254,7 @@
                                 VerticalAlignment="Center"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Text="结束时间：" />
+                                Text="{DynamicResource Lang.EndTime}" />
 
                             <Border
                                 Grid.Column="2"
@@ -352,7 +352,7 @@
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSize.H2.Title}"
                                     FontWeight="Black"
-                                    Text="时间筛选：" />
+                                    Text="{DynamicResource Lang.TimeFilter}" />
                                 <pf:ButtonGroup
                                     Grid.Column="2"
                                     HorizontalAlignment="Stretch"
@@ -360,7 +360,7 @@
                                     <RadioButton
                                         x:Name="PART_RadioDay"
                                         Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
-                                        Content="当天"
+                                        Content="{DynamicResource Lang.Today}"
                                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Tag="DAY" />
@@ -368,7 +368,7 @@
                                         x:Name="PART_RadioWeek"
                                         Grid.Column="2"
                                         Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
-                                        Content="近一周"
+                                        Content="{DynamicResource Lang.LastWeek}"
                                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Tag="WEEK" />
@@ -376,7 +376,7 @@
                                         x:Name="PART_RadioMonth"
                                         Grid.Column="4"
                                         Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
-                                        Content="近一月"
+                                        Content="{DynamicResource Lang.LastMonth}"
                                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Tag="MONTH" />
@@ -462,7 +462,7 @@
                                     VerticalAlignment="Center"
                                     FontSize="{DynamicResource FontSize.H2.Title}"
                                     FontWeight="Black"
-                                    Text="时间筛选：" />
+                                    Text="{DynamicResource Lang.TimeFilter}" />
 
                                 <pf:ButtonGroup
                                     Grid.Column="2"
@@ -471,21 +471,21 @@
                                     <RadioButton
                                         x:Name="PART_RadioDay"
                                         Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
-                                        Content="当天"
+                                        Content="{DynamicResource Lang.Today}"
                                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Tag="DAY" />
                                     <RadioButton
                                         x:Name="PART_RadioWeek"
                                         Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
-                                        Content="近一周"
+                                        Content="{DynamicResource Lang.LastWeek}"
                                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Tag="WEEK" />
                                     <RadioButton
                                         x:Name="PART_RadioMonth"
                                         Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
-                                        Content="近一月"
+                                        Content="{DynamicResource Lang.LastMonth}"
                                         FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}"
                                         Tag="MONTH" />
@@ -507,7 +507,7 @@
                                 VerticalAlignment="Center"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Text="开始时间：" />
+                                Text="{DynamicResource Lang.StartTime}" />
 
                             <Border
                                 Grid.Column="1"
@@ -537,7 +537,7 @@
                                 VerticalAlignment="Center"
                                 FontSize="{TemplateBinding FontSize}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Text="结束时间：" />
+                                Text="{DynamicResource Lang.EndTime}" />
 
                             <Border
                                 Grid.Column="3"

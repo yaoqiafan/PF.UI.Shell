@@ -62,7 +62,7 @@
                                 Background="Transparent"
                                 BorderBrush="{StaticResource SecondaryBorderBrush}"
                                 Foreground="{TemplateBinding Foreground}"
-                                Header="时间选择">
+                                Header="{DynamicResource Lang.TimeSelect}">
                                 <ContentPresenter x:Name="PART_ClockPresenter" />
                             </GroupBox>
                         </Grid>

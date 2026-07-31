@@ -6,8 +6,23 @@
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>true</IsPackable>
-    <Version>1.0.2</Version>
+    <Version>1.1.0</Version>
     <PackageReleaseNotes>
+v1.1.0 — 多语言适配 + CalendarWithListClock 区域性修复
+
+[行为变更]
+- CalendarWithListClock 内部 Calendar 不再写死 Language="zh-CN" 与
+  FirstDayOfWeek=Sunday。此前该控件被永久锁定为中文（Calendar 一旦被显式赋过
+  Language 就会忽略 CurrentCulture），且一周起始日与同库 CalendarWithClock 不一致。
+  现改为跟随当前区域性：中文环境下星期行由「日一二三四五六」变为「一二三四五六日」，
+  若需固定周日开头请在使用处显式设置 FirstDayOfWeek。
+
+[多语言]
+- PopupWindow 默认标题、ImageViewer 的保存对话框筛选器与尺寸错误提示改经
+  PF.UI.Shared 的 LanguageManager 取用，与 XAML 共用同一份文案字典。
+  ImageViewer 的筛选器改为每次弹窗前现取，不再在静态构造中固化。
+
+
 v1.0.1 (2026-07-03) — LoadingLine 掉帧修复
 
 [性能修复]
