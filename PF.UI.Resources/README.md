@@ -41,10 +41,9 @@ dotnet add package PF.UI.Resources
 [`PF.UI.Fonts.SourceHan`](../PF.UI.Fonts.SourceHan/README.md) 包并在 `App.xaml` 中追加一条
 `MergedDictionaries` 即可覆盖，具体用法见该包的 README。
 
-`GlobalFontFamily` 已通过内部工具（`tools/FontFamilyInjector`）批量注入到 767 处内置样式中
-（`Themes/**/**/*.xaml` 源文件里能直接搜到 `<Setter Property="FontFamily" .../>`），新增自定义
-样式时建议同样显式设置该 Setter，而不是仅依赖属性继承——继承在跨越独立 `Window` 边界
-（弹窗、悬浮通知等）时不可靠。
+`GlobalFontFamily` 已批量注入到 767 处内置样式中（`Themes/**/**/*.xaml` 源文件里能直接搜到
+`<Setter Property="FontFamily" .../>`），新增自定义样式时建议同样显式设置该 Setter，而不是
+仅依赖属性继承——继承在跨越独立 `Window` 边界（弹窗、悬浮通知等）时不可靠。
 
 ## v2.0.0 破坏性变更
 

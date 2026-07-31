@@ -1,8 +1,32 @@
 <Solution>
-  <Project Path="PF.UI.Controls/PF.UI.Controls.csproj" />
-  <Project Path="PF.UI.Fonts.LXGW/PF.UI.Fonts.LXGW.csproj" />
-  <Project Path="PF.UI.Fonts.SourceHan/PF.UI.Fonts.SourceHan.csproj" />
-  <Project Path="PF.UI.Resources/PF.UI.Resources.csproj" />
-  <Project Path="PF.UI.Shared/PF.UI.Shared.csproj" />
-  <Project Path="PF.UI/PF.UI.csproj" />
+
+  <!-- 解决方案级配置与脚本，挂进来便于在 IDE 中直接编辑（不参与编译） -->
+  <Folder Name="/00 解决方案项/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="Common.Desktop.props" />
+    <File Path=".gitattributes" />
+    <File Path="README.md" />
+    <File Path="publish-only.bat" />
+    <File Path="push-only.bat" />
+  </Folder>
+
+  <!-- 应用入口：Prism 外壳 + 控件演示 -->
+  <Folder Name="/01 应用/">
+    <Project Path="PF.UI/PF.UI.csproj" />
+  </Folder>
+
+  <!-- 核心库（依赖自下而上：Shared ← Controls ← Resources），均发布 NuGet 包 -->
+  <Folder Name="/02 核心库/">
+    <Project Path="PF.UI.Shared/PF.UI.Shared.csproj" />
+    <Project Path="PF.UI.Controls/PF.UI.Controls.csproj" />
+    <Project Path="PF.UI.Resources/PF.UI.Resources.csproj" />
+  </Folder>
+
+  <!-- 可选字体包：各自覆盖 GlobalFontFamily，按需引用其一 -->
+  <Folder Name="/03 字体包/">
+    <Project Path="PF.UI.Fonts.SourceHan/PF.UI.Fonts.SourceHan.csproj" />
+    <Project Path="PF.UI.Fonts.LXGW/PF.UI.Fonts.LXGW.csproj" />
+  </Folder>
+
 </Solution>
