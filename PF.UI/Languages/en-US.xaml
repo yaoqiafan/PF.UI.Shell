@@ -1,0 +1,79 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        本应用的英文包。由 App.OnStartup 里的 LanguageManager.Register("en-US", ...) 注册，
+        Apply("en-US") 时与控件库自带的 en-US 一起叠加在 zh-CN 地板之上。
+
+        键少于地板也没关系：缺的键会回落到 zh-CN，不会空白（见第 6 节的演示）。
+        这里刻意做成完整的，与 ja-JP.xaml 形成对照。
+    -->
+
+    <!-- Page header -->
+    <system:String x:Key="App.I18n.PageTitle">Localization</system:String>
+    <system:String x:Key="App.I18n.PageSub">LanguageManager · DynamicResource · integration guide</system:String>
+    <system:String x:Key="App.I18n.Status.Idle">Switch language and watch each section...</system:String>
+
+    <!-- Table of contents (driven by a ViewModel collection — case ②) -->
+    <system:String x:Key="App.I18n.Toc.Switch">Switching</system:String>
+    <system:String x:Key="App.I18n.Toc.Switch.Sub">Picker · culture sync</system:String>
+    <system:String x:Key="App.I18n.Toc.Xaml">Static XAML text</system:String>
+    <system:String x:Key="App.I18n.Toc.Xaml.Sub">DynamicResource, automatic</system:String>
+    <system:String x:Key="App.I18n.Toc.Vm">ViewModel collections</system:String>
+    <system:String x:Key="App.I18n.Toc.Vm.Sub">Keys · fan-out · unsubscribe</system:String>
+    <system:String x:Key="App.I18n.Toc.Runtime">Runtime messages</system:String>
+    <system:String x:Key="App.I18n.Toc.Runtime.Sub">Resolved at call time</system:String>
+    <system:String x:Key="App.I18n.Toc.Library">Library controls</system:String>
+    <system:String x:Key="App.I18n.Toc.Library.Sub">Zero code required</system:String>
+    <system:String x:Key="App.I18n.Toc.Fallback">Fallback &amp; limits</system:String>
+    <system:String x:Key="App.I18n.Toc.Fallback.Sub">Missing keys · what not to translate</system:String>
+
+    <!-- 1. Switching -->
+    <system:String x:Key="App.I18n.S1.Title">1. Switching</system:String>
+    <system:String x:Key="App.I18n.S1.Desc">The picker is filled from LanguageManager.AvailableLanguages — the base language plus every registered one. The 中 / EN button in the title bar uses the same API.</system:String>
+    <system:String x:Key="App.I18n.S1.Picker">Interface language</system:String>
+    <system:String x:Key="App.I18n.S1.SyncCulture">Sync culture (syncCulture)</system:String>
+    <system:String x:Key="App.I18n.S1.SyncHint">When checked, CultureInfo is switched too, so month and weekday names in date controls follow along — those strings come from .NET, not from our dictionaries. Uncheck it and switch again: the calendar in section 5 stays as it was.</system:String>
+    <system:String x:Key="App.I18n.S1.Current">Current language</system:String>
+
+    <!-- 2. Static XAML text -->
+    <system:String x:Key="App.I18n.S2.Title">2. Static XAML text</system:String>
+    <system:String x:Key="App.I18n.S2.Desc">The easy case: replace the literal with {DynamicResource key} and WPF re-evaluates it on switch, with no supporting code at all. Every heading and paragraph on this page works this way.</system:String>
+    <system:String x:Key="App.I18n.S2.Sample1">This line comes from a resource key and changes with the language.</system:String>
+    <system:String x:Key="App.I18n.S2.Sample2">Buttons, tooltips and watermarks work the same way.</system:String>
+    <system:String x:Key="App.I18n.S2.SampleBtn">Sample button</system:String>
+
+    <!-- 3. ViewModel collections -->
+    <system:String x:Key="App.I18n.S3.Title">3. ViewModel collections (the only hard part)</system:String>
+    <system:String x:Key="App.I18n.S3.Desc">DynamicResource only works in XAML markup. Text bound from C# objects — navigation menus, tables of contents, grid columns — will not update on its own. Store the key on the model, compute the value in the property, then raise a change notification when the language switches. The table of contents on the right does exactly that.</system:String>
+    <system:String x:Key="App.I18n.S3.Warn">Careful: LanguageChanged is a static event. This demo view model is recreated on every navigation, so subscribing without unsubscribing leaks an instance each time — implement Prism's IDestructible and detach in Destroy. For the same reason, never let hundreds of short-lived child items subscribe individually: subscribe once on the long-lived view model and fan out to the children.</system:String>
+    <system:String x:Key="App.I18n.S3.ItemHeader">The items below are driven by a view model collection</system:String>
+    <system:String x:Key="App.I18n.S3.Item1">First item</system:String>
+    <system:String x:Key="App.I18n.S3.Item2">Second item</system:String>
+    <system:String x:Key="App.I18n.S3.Item3">Third item</system:String>
+
+    <!-- 4. Runtime messages -->
+    <system:String x:Key="App.I18n.S4.Title">4. Runtime messages</system:String>
+    <system:String x:Key="App.I18n.S4.Desc">Dialogs and notifications resolve their text at the moment they are raised, so they are always in the current language with no extra machinery. Already-visible notifications are not rewritten retroactively.</system:String>
+    <system:String x:Key="App.I18n.S4.BtnSuccess">Success notice</system:String>
+    <system:String x:Key="App.I18n.S4.BtnWarn">Warning notice</system:String>
+    <system:String x:Key="App.I18n.S4.MsgSuccess">The operation finished.</system:String>
+    <system:String x:Key="App.I18n.S4.MsgWarn">This is a warning, please take note.</system:String>
+
+    <!-- 5. Library controls -->
+    <system:String x:Key="App.I18n.S5.Title">5. Built-in library controls (zero code)</system:String>
+    <system:String x:Key="App.I18n.S5.Desc">The control library ships its own strings, so they switch without the application doing anything. "All", "No data" and the calendar header below all come from PF.UI.Resources.</system:String>
+    <system:String x:Key="App.I18n.S5.Empty">Empty control</system:String>
+    <system:String x:Key="App.I18n.S5.Combo">CheckComboBox</system:String>
+    <system:String x:Key="App.I18n.S5.Calendar">Calendar (watch the month and weekday names)</system:String>
+
+    <!-- 6. Fallback and limits -->
+    <system:String x:Key="App.I18n.S6.Title">6. Missing-key fallback and what not to translate</system:String>
+    <system:String x:Key="App.I18n.S6.Desc">"日本語 (sample: partially translated)" in the language list is deliberately incomplete. Switch to it and you will see translated keys turn Japanese while untranslated ones fall back to Chinese instead of going blank — that is the point of the layered design: a downstream team can translate part of the strings without breaking the interface.</system:String>
+    <system:String x:Key="App.I18n.S6.Translated">This line is translated in the sample language</system:String>
+    <system:String x:Key="App.I18n.S6.Untranslated">This line is deliberately untranslated; it stays as-is under the sample language</system:String>
+    <system:String x:Key="App.I18n.S6.NoTranslate">Two things that should stay untranslated: demo-only fake data (table rows, device names) and the Chinese comments inside code-sample constants — that text is the code being shown to the reader, and translating it would misrepresent it.</system:String>
+
+</ResourceDictionary>

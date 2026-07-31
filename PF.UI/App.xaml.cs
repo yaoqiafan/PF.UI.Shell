@@ -14,6 +14,29 @@ namespace PF.UI
     public partial class App
     {
         /// <summary>
+        ///     注册本应用自己的语言包。
+        /// </summary>
+        /// <remarks>
+        ///     放在 base.OnStartup 之前：Prism 在那之后才开始建主窗体，而 syncCulture 影响的
+        ///     日期控件只在创建时读一次 CurrentCulture，注册晚了首屏就赶不上。
+        ///     <para>
+        ///     控件库自带的 en-US 由 LanguageManager 自己注册；这里注册的是 App.* 那批键。
+        ///     同一语言允许注册多份字典，切换时按注册顺序合并，所以两者会一起生效。
+        ///     </para>
+        /// </remarks>
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            LanguageManager.Register("en-US",
+                new Uri("pack://application:,,,/PF.UI;component/Languages/en-US.xaml"));
+
+            // 刻意只翻译了一部分，用于演示「缺键回落到地板」而不是显示空白
+            LanguageManager.Register("ja-JP",
+                new Uri("pack://application:,,,/PF.UI;component/Languages/ja-JP.xaml"));
+
+            base.OnStartup(e);
+        }
+
+        /// <summary>
         /// 动态切换皮肤资源字典。
         /// </summary>
         internal void UpdateSkin(string str = "Default")
@@ -113,6 +136,9 @@ namespace PF.UI
 
             // 杂项控件
             containerRegistry.RegisterForNavigation<MiscDemoView>();
+
+            // 多语言
+            containerRegistry.RegisterForNavigation<I18nDemoView>();
         }
     }
 }

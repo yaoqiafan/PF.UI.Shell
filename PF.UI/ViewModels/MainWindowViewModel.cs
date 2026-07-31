@@ -433,6 +433,23 @@ namespace PF.UI.ViewModels
                     }
                 }
             });
+
+            // ===== 20. 多语言 =====
+            NavGroups.Add(new NavGroup
+            {
+                Title = "多语言",
+                Icon = PackIconKind.Translate,
+                Children =
+                {
+                    new NavItem
+                    {
+                        Title = "语言切换",
+                        Description = "LanguageManager — 运行时热切换 / 下游接入示例 / 缺键回落",
+                        ViewName = nameof(I18nDemoView),
+                        Icon = PackIconKind.Translate
+                    }
+                }
+            });
         }
     }
 }

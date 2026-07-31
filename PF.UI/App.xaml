@@ -23,6 +23,13 @@
                 -->
                 <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.LXGW;component/Fonts/LXGW.xaml" />
                 <!-- <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.SourceHan;component/Fonts/SourceHan.xaml" /> -->
+
+                <!--
+                    本应用自己的文案「地板」（简体中文）。作用与库把文案烘进 Default.xaml 一致：
+                    保证任何 App.* 键在任何语言下都有兜底，漏翻只显示中文、不会空白。
+                    其他语言由 App.OnStartup 里的 LanguageManager.Register 注册，切换时叠加在其上。
+                -->
+                <ResourceDictionary Source="Languages/zh-CN.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

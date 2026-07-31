@@ -1,0 +1,334 @@
+<UserControl x:Class="PF.UI.Views.Demos.I18nDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             mc:Ignorable="d"
+             d:DesignHeight="800" d:DesignWidth="820"
+             d:DataContext="{d:DesignInstance vm:I18nDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             Background="{DynamicResource BackgroundBrush}">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- 页头：标题也走资源键，切换语言时一起变 -->
+        <Border Grid.Row="0" Padding="24,14,24,12"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1"
+                Background="{DynamicResource RegionBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource App.I18n.PageTitle}" FontSize="20" FontWeight="Bold"
+                               Foreground="{DynamicResource PrimaryTextBrush}" />
+                    <TextBlock Text="{DynamicResource App.I18n.PageSub}"
+                               FontSize="12" Margin="0,4,0,0"
+                               Foreground="{DynamicResource SecondaryTextBrush}" />
+                </StackPanel>
+                <Border Grid.Column="1" MinWidth="200" MaxWidth="340"
+                        CornerRadius="8" Padding="12,8"
+                        Background="{DynamicResource SecondaryRegionBrush}"
+                        VerticalAlignment="Center" Margin="20,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <pf:PackIcon Kind="Console" Width="14" Height="14"
+                                     Foreground="{DynamicResource ThirdlyTextBrush}"
+                                     VerticalAlignment="Center" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding LastResult}" FontSize="11.5"
+                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                   FontFamily="Consolas" TextTrimming="CharacterEllipsis"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="400" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <ScrollViewer Grid.Column="0" x:Name="ContentScroll"
+                          VerticalScrollBarVisibility="Auto"
+                          ScrollChanged="ContentScroll_ScrollChanged">
+                <StackPanel Margin="24,16,16,24" MaxWidth="820">
+
+                    <!-- ═══════════ 1. 切换入口 ═══════════ -->
+                    <Border x:Name="Section_Switch" Padding="0,0,0,4">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource App.I18n.S1.Title}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource App.I18n.S1.Desc}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" />
+
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <TextBlock Text="{DynamicResource App.I18n.S1.Picker}"
+                                                   VerticalAlignment="Center" Margin="0,0,10,0"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                                        <ComboBox Width="240"
+                                                  ItemsSource="{Binding Languages}"
+                                                  SelectedItem="{Binding SelectedLanguage, Mode=TwoWay}"
+                                                  DisplayMemberPath="Display" />
+                                    </StackPanel>
+
+                                    <CheckBox Content="{DynamicResource App.I18n.S1.SyncCulture}"
+                                              IsChecked="{Binding SyncCulture, Mode=TwoWay}"
+                                              Margin="0,0,0,6" />
+                                    <TextBlock Text="{DynamicResource App.I18n.S1.SyncHint}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,12" />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{DynamicResource App.I18n.S1.Current}"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                                        <TextBlock Text=" : " Foreground="{DynamicResource SecondaryTextBrush}" />
+                                        <TextBlock Text="{Binding CurrentLanguageDisplay}" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource PrimaryBrush}" />
+                                    </StackPanel>
+
+                                    <controls:DemoCodeBlock CodeLanguage="C#" Margin="0,14,0,0"
+                                        Code="{x:Static vm:I18nDemoViewModel.XamlRegister}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 2. XAML 静态文案 ═══════════ -->
+                    <Border x:Name="Section_Xaml" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource App.I18n.S2.Title}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource App.I18n.S2.Desc}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" />
+
+                                    <TextBlock Text="{DynamicResource App.I18n.S2.Sample1}"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                    <TextBlock Text="{DynamicResource App.I18n.S2.Sample2}"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" />
+                                    <Button Content="{DynamicResource App.I18n.S2.SampleBtn}"
+                                            HorizontalAlignment="Left"
+                                            Style="{StaticResource ButtonPrimary}" />
+
+                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,14,0,0"
+                                        Code="{x:Static vm:I18nDemoViewModel.XamlStatic}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 3. ViewModel 集合 ═══════════ -->
+                    <Border x:Name="Section_Vm" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource App.I18n.S3.Title}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource App.I18n.S3.Desc}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,12" />
+
+                                    <!-- 泄漏警告单独高亮，这是最容易踩的坑 -->
+                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6"
+                                            Padding="12,10" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource WarningBrush}" BorderThickness="1,1,1,1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <pf:PackIcon Kind="AlertOutline" Width="16" Height="16"
+                                                         Foreground="{DynamicResource WarningBrush}"
+                                                         VerticalAlignment="Top" Margin="0,2,10,0" />
+                                            <TextBlock Text="{DynamicResource App.I18n.S3.Warn}"
+                                                       FontSize="11" TextWrapping="Wrap" MaxWidth="700"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{DynamicResource App.I18n.S3.ItemHeader}"
+                                               FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                    <ItemsControl ItemsSource="{Binding SampleItems}" Margin="0,0,0,4">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type vm:LocalizedTextItem}">
+                                                <Border Background="{DynamicResource SecondaryRegionBrush}"
+                                                        CornerRadius="6" Padding="10,7" Margin="0,0,0,6">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <TextBlock Text="{Binding TextKey}" FontFamily="Consolas"
+                                                                   FontSize="11" VerticalAlignment="Center"
+                                                                   Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                        <TextBlock Text="  →  " VerticalAlignment="Center"
+                                                                   Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                        <TextBlock Text="{Binding Text}" VerticalAlignment="Center"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <controls:DemoCodeBlock CodeLanguage="C#" Margin="0,10,0,0"
+                                        Code="{x:Static vm:I18nDemoViewModel.CsVmCollection}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 4. 运行时消息 ═══════════ -->
+                    <Border x:Name="Section_Runtime" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource App.I18n.S4.Title}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource App.I18n.S4.Desc}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" />
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="{DynamicResource App.I18n.S4.BtnSuccess}"
+                                                Command="{Binding ShowSuccessCommand}"
+                                                Style="{StaticResource ButtonSuccess}" Margin="0,0,10,0" />
+                                        <Button Content="{DynamicResource App.I18n.S4.BtnWarn}"
+                                                Command="{Binding ShowWarningCommand}"
+                                                Style="{StaticResource ButtonWarning}" />
+                                    </StackPanel>
+
+                                    <!-- 通知落地容器：Token 与 VM 里的 GrowlToken 一致 -->
+                                    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                            CornerRadius="6" Background="{DynamicResource SecondaryRegionBrush}"
+                                            MinHeight="60" Padding="4" Margin="0,12,0,0">
+                                        <StackPanel pf:Growl.Token="i18n-growl"
+                                                    pf:Growl.ShowMode="Prepend" />
+                                    </Border>
+
+                                    <controls:DemoCodeBlock CodeLanguage="C#" Margin="0,10,0,0"
+                                        Code="{x:Static vm:I18nDemoViewModel.CsRuntime}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 5. 库内置控件 ═══════════ -->
+                    <Border x:Name="Section_Library" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource App.I18n.S5.Title}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource App.I18n.S5.Desc}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" />
+
+                                    <TextBlock Text="{DynamicResource App.I18n.S5.Calendar}"
+                                               FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                            CornerRadius="8" Padding="4" HorizontalAlignment="Left"
+                                            Margin="0,0,0,14">
+                                        <pf:CalendarWithClock ShowConfirmButton="True" />
+                                    </Border>
+
+                                    <TextBlock Text="{DynamicResource App.I18n.S5.Empty}"
+                                               FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                    <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                            CornerRadius="8" Padding="4" Width="260" Height="120"
+                                            HorizontalAlignment="Left">
+                                        <pf:Empty />
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 6. 回落与边界 ═══════════ -->
+                    <Border x:Name="Section_Fallback" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource App.I18n.S6.Title}" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="{DynamicResource App.I18n.S6.Desc}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" />
+
+                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6"
+                                            Padding="12,10" Margin="0,0,0,6">
+                                        <TextBlock Text="{DynamicResource App.I18n.S6.Translated}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource SuccessBrush}" />
+                                    </Border>
+                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6"
+                                            Padding="12,10" Margin="0,0,0,14">
+                                        <TextBlock Text="{DynamicResource App.I18n.S6.Untranslated}"
+                                                   TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource WarningBrush}" />
+                                    </Border>
+
+                                    <TextBlock Text="{DynamicResource App.I18n.S6.NoTranslate}"
+                                               FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 右侧目录：标题来自 VM 集合，演示 ② 类文案的刷新 -->
+            <Border Grid.Column="1" Width="200"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0,0,0"
+                    Background="{DynamicResource RegionBrush}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12,16,12,16">
+                        <TextBlock Text="📑 目录" FontSize="12" FontWeight="Bold"
+                                   Foreground="{DynamicResource ThirdlyTextBrush}" Margin="4,0,0,4" />
+                        <ItemsControl ItemsSource="{Binding TocItems}" Margin="4,6,4,20">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:LocalizedTocItem}">
+                                    <Border Padding="8,6" CornerRadius="6" Margin="0,0,0,2"
+                                            Background="Transparent" Cursor="Hand"
+                                            MouseLeftButtonDown="TocItem_Click">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" FontSize="12.5"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}" />
+                                            <TextBlock Text="{Binding Sub}" FontSize="10.5" Margin="0,2,0,0"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

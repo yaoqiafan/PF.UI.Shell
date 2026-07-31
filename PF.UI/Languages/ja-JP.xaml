@@ -1,0 +1,26 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        ⚠ 这份字典是【刻意不完整】的，专门用来演示「缺键回落」这一行为，不是漏翻。
+
+        只翻译了少数几个键。切到该语言时：
+          · 翻过的键 → 显示日文
+          · 没翻的键 → 回落到 zh-CN 地板显示中文，而不是空白
+        这正是分层设计要保证的：下游只翻一部分也不会把界面弄坏。
+
+        真实项目里请把键补全，或者干脆不提供该语言。
+    -->
+
+    <system:String x:Key="App.I18n.PageTitle">多言語</system:String>
+    <system:String x:Key="App.I18n.S1.Title">1. 言語の切り替え</system:String>
+    <system:String x:Key="App.I18n.S1.Picker">表示言語</system:String>
+    <system:String x:Key="App.I18n.S1.Current">現在の言語</system:String>
+    <system:String x:Key="App.I18n.S6.Title">6. フォールバックの確認</system:String>
+    <system:String x:Key="App.I18n.S6.Translated">この行はサンプル言語で翻訳済みです</system:String>
+
+    <!-- 其余键刻意留空缺，运行时会回落到 zh-CN -->
+
+</ResourceDictionary>

@@ -39,7 +39,7 @@ public static class LanguageManager
     /// <summary>
     ///     当前挂在 Application.Resources 末尾的覆盖层；基准语言下为 null。
     /// </summary>
-    private static ResourceDictionary _overlay;
+    private static ResourceDictionary? _overlay;
 
     /// <summary>
     ///     加载失败的语言字典及其异常，供排查漏配的 URI；失败项会被跳过而不中断切换。
@@ -71,7 +71,11 @@ public static class LanguageManager
     /// <summary>
     ///     语言切换完成后触发。
     /// </summary>
-    public static event EventHandler LanguageChanged;
+    /// <remarks>
+    ///     静态事件：订阅方若生命周期短于进程（例如每次导航都重建的页面 ViewModel），
+    ///     必须在销毁时退订，否则会被此事件长期持有而无法回收。
+    /// </remarks>
+    public static event EventHandler? LanguageChanged;
 
     /// <summary>
     ///     注册一份语言字典。同一语言可多次注册，按注册顺序合并（后注册者优先）。
@@ -176,7 +180,8 @@ public static class LanguageManager
             SyncCulture(app, language);
         }
 
-        LanguageChanged?.Invoke(null, EventArgs.Empty);
+        // 静态事件没有实例可作 sender，按惯例传 null
+        LanguageChanged?.Invoke(null!, EventArgs.Empty);
     }
 
     /// <summary>
@@ -256,7 +261,7 @@ public static class LanguageManager
     /// </summary>
     /// <param name="key">资源键，如 <c>Lang.Confirm</c>。</param>
     /// <param name="fallback">找不到时的返回值；默认返回键名本身，便于暴露漏翻。</param>
-    public static string GetString(string key, string fallback = null)
+    public static string GetString(string key, string? fallback = null)
     {
         if (string.IsNullOrEmpty(key))
         {

@@ -1,0 +1,83 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:system="clr-namespace:System;assembly=mscorlib">
+
+    <!--
+        本应用自己的文案「地板」（简体中文）。
+
+        这一份由 App.xaml 静态合并、永远在最底层，作用与 PF.UI.Resources 把库文案烘进
+        Themes/Default.xaml 完全一致：保证任何键在任何语言下都有兜底，漏翻只会显示中文，
+        不会变成空白。其他语言（Languages/en-US.xaml 等）由 LanguageManager.Register
+        注册，切换时叠加在本文件之上。
+
+        键名前缀用 App.*，与控件库的 Lang.* 区分开。若下游多个应用/模块共存于同一
+        Application.Resources，建议各自换成产品名前缀（如 AutoOcr.*）以免撞车。
+    -->
+
+    <!-- 页头 -->
+    <system:String x:Key="App.I18n.PageTitle">多语言</system:String>
+    <system:String x:Key="App.I18n.PageSub">LanguageManager · DynamicResource · 下游接入示例</system:String>
+    <system:String x:Key="App.I18n.Status.Idle">切换语言观察各区块变化...</system:String>
+
+    <!-- 目录（由 ViewModel 集合驱动，演示 ② 类文案） -->
+    <system:String x:Key="App.I18n.Toc.Switch">切换入口</system:String>
+    <system:String x:Key="App.I18n.Toc.Switch.Sub">语言选择 · 区域性同步</system:String>
+    <system:String x:Key="App.I18n.Toc.Xaml">XAML 静态文案</system:String>
+    <system:String x:Key="App.I18n.Toc.Xaml.Sub">DynamicResource 自动跟随</system:String>
+    <system:String x:Key="App.I18n.Toc.Vm">ViewModel 集合</system:String>
+    <system:String x:Key="App.I18n.Toc.Vm.Sub">存键 · 扇出刷新 · 退订</system:String>
+    <system:String x:Key="App.I18n.Toc.Runtime">运行时消息</system:String>
+    <system:String x:Key="App.I18n.Toc.Runtime.Sub">调用时取值</system:String>
+    <system:String x:Key="App.I18n.Toc.Library">库控件</system:String>
+    <system:String x:Key="App.I18n.Toc.Library.Sub">零代码自动跟随</system:String>
+    <system:String x:Key="App.I18n.Toc.Fallback">回落与边界</system:String>
+    <system:String x:Key="App.I18n.Toc.Fallback.Sub">缺键回落 · 不该翻译的</system:String>
+
+    <!-- 1. 切换入口 -->
+    <system:String x:Key="App.I18n.S1.Title">1. 切换入口</system:String>
+    <system:String x:Key="App.I18n.S1.Desc">下拉框的候选项来自 LanguageManager.AvailableLanguages，含基准语言与所有已注册语言。标题栏那个「中 / EN」按钮走的是同一套接口。</system:String>
+    <system:String x:Key="App.I18n.S1.Picker">界面语言</system:String>
+    <system:String x:Key="App.I18n.S1.SyncCulture">同步区域性（syncCulture）</system:String>
+    <system:String x:Key="App.I18n.S1.SyncHint">勾选后一并切换 CultureInfo，日期控件的年月与星期名才会跟随——那些文案由 .NET 提供，不在资源字典里。取消勾选再切换，可看到第 5 节的日历保持原样。</system:String>
+    <system:String x:Key="App.I18n.S1.Current">当前语言</system:String>
+
+    <!-- 2. XAML 静态文案 -->
+    <system:String x:Key="App.I18n.S2.Title">2. XAML 静态文案</system:String>
+    <system:String x:Key="App.I18n.S2.Desc">最省事的一类：把字面量换成 {DynamicResource 键}，切换语言时 WPF 自动重新求值，无需任何代码配合。本页所有标题、说明文字都是这么写的。</system:String>
+    <system:String x:Key="App.I18n.S2.Sample1">这行文字来自资源键，切换语言即变。</system:String>
+    <system:String x:Key="App.I18n.S2.Sample2">按钮、提示、水印同理。</system:String>
+    <system:String x:Key="App.I18n.S2.SampleBtn">示例按钮</system:String>
+
+    <!-- 3. ViewModel 集合 -->
+    <system:String x:Key="App.I18n.S3.Title">3. ViewModel 集合（唯一的难点）</system:String>
+    <system:String x:Key="App.I18n.S3.Desc">DynamicResource 只能写在 XAML 标记里。绑定到 C# 对象的文字（导航菜单、目录、表格列表）不会自动更新，须让模型存「键」、属性算「值」，再在语言变更时发出刷新通知。右侧目录就是这么做的。</system:String>
+    <system:String x:Key="App.I18n.S3.Warn">注意：LanguageChanged 是静态事件。演示页 VM 每次导航都会重建，订阅后若不退订就会累积泄漏，所以要实现 Prism 的 IDestructible 并在 Destroy 里退订；同理不要让集合里成百上千的短命子项各自去订阅，只让长命的 VM 订一次、再扇出给子项。</system:String>
+    <system:String x:Key="App.I18n.S3.ItemHeader">下面这组条目由 VM 集合驱动</system:String>
+    <system:String x:Key="App.I18n.S3.Item1">第一项</system:String>
+    <system:String x:Key="App.I18n.S3.Item2">第二项</system:String>
+    <system:String x:Key="App.I18n.S3.Item3">第三项</system:String>
+
+    <!-- 4. 运行时消息 -->
+    <system:String x:Key="App.I18n.S4.Title">4. 运行时消息</system:String>
+    <system:String x:Key="App.I18n.S4.Desc">弹窗、通知这类文案在调用那一刻才取值，所以天然就是当前语言，不需要额外机制。已经弹出去的通知不会追溯改写。</system:String>
+    <system:String x:Key="App.I18n.S4.BtnSuccess">成功通知</system:String>
+    <system:String x:Key="App.I18n.S4.BtnWarn">警告通知</system:String>
+    <system:String x:Key="App.I18n.S4.MsgSuccess">操作已完成。</system:String>
+    <system:String x:Key="App.I18n.S4.MsgWarn">这是一条警告，请留意。</system:String>
+
+    <!-- 5. 库控件 -->
+    <system:String x:Key="App.I18n.S5.Title">5. 库内置控件（零代码）</system:String>
+    <system:String x:Key="App.I18n.S5.Desc">控件库自带文案已随包发布，应用什么都不用做就会跟着切换。下面的「全部」「无数据」以及日历表头都来自 PF.UI.Resources。</system:String>
+    <system:String x:Key="App.I18n.S5.Empty">Empty 控件</system:String>
+    <system:String x:Key="App.I18n.S5.Combo">CheckComboBox</system:String>
+    <system:String x:Key="App.I18n.S5.Calendar">日历（观察年月与星期名）</system:String>
+
+    <!-- 6. 回落与边界 -->
+    <system:String x:Key="App.I18n.S6.Title">6. 缺键回落与不该翻译的</system:String>
+    <system:String x:Key="App.I18n.S6.Desc">语言列表里的「日本語（示例：只翻了一部分）」是刻意做成不完整的。切到它可以看到：翻过的键变成日文，没翻的键回落显示中文，而不是变成空白——这是分层设计的价值，下游只翻一部分也不会把界面弄坏。</system:String>
+    <system:String x:Key="App.I18n.S6.Translated">这一条在示例语言里翻译过</system:String>
+    <system:String x:Key="App.I18n.S6.Untranslated">这一条故意没翻译，切到示例语言时它会保持中文</system:String>
+    <system:String x:Key="App.I18n.S6.NoTranslate">明确不该翻译的两类：演示用的假数据（表格行、设备名），以及代码示例常量里的中文注释——那是展示给读者看的代码内容，翻了反而失真。</system:String>
+
+</ResourceDictionary>
