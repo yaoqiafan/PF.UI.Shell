@@ -19,4 +19,12 @@
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)nuget-icon.png" Pack="True" PackagePath="" Visible="false" Condition="Exists('$(MSBuildThisFileDirectory)nuget-icon.png')" />
   </ItemGroup>
+
+  <!-- ===== 若项目自身目录下存在 README.md，自动随包发布并在 NuGet 包页面展示 ===== -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\README.md')">
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)\README.md')">
+    <None Include="$(MSBuildProjectDirectory)\README.md" Pack="True" PackagePath="" Visible="false" />
+  </ItemGroup>
 </Project>

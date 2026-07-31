@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
     <Style x:Key="FlowDocumentScrollViewerBaseStyle" TargetType="FlowDocumentScrollViewer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -95,6 +96,7 @@
     </Style>
 
     <Style x:Key="FlowDocumentPageViewerBaseStyle" TargetType="FlowDocumentPageViewer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -228,6 +230,7 @@
     </Style>
 
     <Style x:Key="FlowDocumentReaderBaseStyle" TargetType="FlowDocumentReader">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />

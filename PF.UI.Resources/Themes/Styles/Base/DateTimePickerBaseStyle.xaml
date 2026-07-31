@@ -9,6 +9,7 @@
         x:Key="DateTimePickerBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="pfcontrol:DateTimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -305,6 +306,7 @@
         x:Key="DateTimePickerExtendBaseStyle"
         BasedOn="{StaticResource DateTimePickerBaseStyle}"
         TargetType="pfcontrol:DateTimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
@@ -583,6 +585,7 @@
         x:Key="DateTimePickerPlusBaseStyle"
         BasedOn="{StaticResource DateTimePickerExtendBaseStyle}"
         TargetType="pfcontrol:DateTimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource DateTimePickerPlusTopTemplate}" />
         <Style.Triggers>
             <Trigger Property="pfcontrol:InfoElement.TitlePlacement" Value="Left">

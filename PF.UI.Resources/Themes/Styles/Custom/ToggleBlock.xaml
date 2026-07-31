@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource ToggleBlockBaseStyle}" TargetType="pfcontrol:ToggleBlock" />
+    <Style BasedOn="{StaticResource ToggleBlockBaseStyle}" TargetType="pfcontrol:ToggleBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ToggleBlockIcon"
         BasedOn="{StaticResource ToggleBlockBaseStyle}"
         TargetType="pfcontrol:ToggleBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pfcontrol:ToggleBlock">

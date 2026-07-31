@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources">
   
     <!--  默认样式  -->
-    <Style BasedOn="{StaticResource ListBoxBaseStyle}" TargetType="ListBox" />
+    <Style BasedOn="{StaticResource ListBoxBaseStyle}" TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ListBoxItemBaseStyle.Small"
         BasedOn="{StaticResource ListBoxItemBaseStyle}"
         TargetType="ListBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,0" />
         <Setter Property="MinHeight" Value="24" />
     </Style>
@@ -18,10 +21,12 @@
         x:Key="ListBox.Small"
         BasedOn="{StaticResource ListBoxBaseStyle}"
         TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemBaseStyle.Small}" />
     </Style>
 
     <Style x:Key="ListBoxItemCustom" TargetType="ListBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Padding" Value="0" />
@@ -46,6 +51,7 @@
         x:Key="ListBoxCustom"
         BasedOn="{StaticResource ListBoxBaseStyle}"
         TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemCustom}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     </Style>
@@ -54,6 +60,7 @@
         x:Key="WrapPanelHorizontalListBox"
         BasedOn="{StaticResource ListBoxCustom}"
         TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemsPanel" Value="{StaticResource WrapHorizontalItemsPanelTemplate}" />
     </Style>
 
@@ -61,6 +68,7 @@
         x:Key="WrapPanelVerticalListBox"
         BasedOn="{StaticResource ListBoxCustom}"
         TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemsPanel" Value="{StaticResource WrapVerticalItemsPanelTemplate}" />
     </Style>
 
@@ -68,6 +76,7 @@
         x:Key="StackPanelHorizontalListBox"
         BasedOn="{StaticResource ListBoxCustom}"
         TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemsPanel" Value="{StaticResource StackHorizontalItemsPanelTemplate}" />
     </Style>
 
@@ -75,6 +84,7 @@
         x:Key="StackPanelVerticalListBox"
         BasedOn="{StaticResource ListBoxCustom}"
         TargetType="ListBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemsPanel" Value="{StaticResource StackVerticalItemsPanelTemplate}" />
     </Style>
 

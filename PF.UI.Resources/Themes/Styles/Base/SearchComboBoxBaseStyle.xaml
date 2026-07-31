@@ -8,6 +8,7 @@
         x:Key="Tag4SearchComboBoxStyle"
         BasedOn="{StaticResource TagBaseStyle}"
         TargetType="pfcontrol:Tag">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,2,4,2" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template">
@@ -58,6 +59,7 @@
     </Style>
 
     <Style x:Key="SearchComboBoxItemBaseStyle" TargetType="pfcontrol:SearchComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -275,6 +277,7 @@
         x:Key="SearchComboBoxBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="pfcontrol:SearchComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="TagStyle" Value="{StaticResource Tag4SearchComboBoxStyle}" />
         <Setter Property="TagSpacing" Value="4" />
         <Setter Property="SelectionMode" Value="Single" />

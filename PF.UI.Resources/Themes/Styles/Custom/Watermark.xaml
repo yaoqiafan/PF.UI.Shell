@@ -3,6 +3,8 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource WatermarkBaseStyle}" TargetType="pfcontrol:Watermark" />
+    <Style BasedOn="{StaticResource WatermarkBaseStyle}" TargetType="pfcontrol:Watermark">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

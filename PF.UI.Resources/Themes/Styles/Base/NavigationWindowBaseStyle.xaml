@@ -8,6 +8,7 @@
         x:Key="MenuItem4NavigationWindowStyle"
         BasedOn="{StaticResource MenuItemBaseStyle}"
         TargetType="MenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Header" Value="{Binding (JournalEntry.Name)}" />
         <Setter Property="Command" Value="NavigationCommands.NavigateJournal" />
         <Setter Property="CommandTarget" Value="{Binding TemplatedParent, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
@@ -15,6 +16,7 @@
     </Style>
 
     <Style x:Key="NavigationWindowBaseStyle" TargetType="NavigationWindow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="UseLayoutRounding" Value="True" />

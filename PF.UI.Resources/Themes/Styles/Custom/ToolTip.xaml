@@ -3,6 +3,8 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
-    <Style BasedOn="{StaticResource ToolTipBaseStyle}" TargetType="ToolTip" />
+    <Style BasedOn="{StaticResource ToolTipBaseStyle}" TargetType="ToolTip">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

@@ -8,6 +8,7 @@
         x:Key="LoadingCircleBaseStyle"
         BasedOn="{StaticResource LoadingBaseStyle}"
         TargetType="pfcontrol:LoadingCircle">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
         <Setter Property="DotDiameter" Value="5" />

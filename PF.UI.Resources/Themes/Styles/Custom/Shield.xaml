@@ -3,6 +3,8 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource ShieldBaseStyle}" TargetType="pfcontrol:Shield" />
+    <Style BasedOn="{StaticResource ShieldBaseStyle}" TargetType="pfcontrol:Shield">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

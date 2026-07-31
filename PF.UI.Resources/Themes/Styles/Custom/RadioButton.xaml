@@ -7,6 +7,7 @@
 
 
     <Style BasedOn="{StaticResource BaseStyle}" TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style>
@@ -158,6 +159,7 @@
         x:Key="RadioButtonSameAsButtonDefault"
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
@@ -174,6 +176,7 @@
         x:Key="RadioButtonSameAsButtonDefault.Small"
         BasedOn="{StaticResource RadioButtonSameAsButtonDefault}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -183,6 +186,7 @@
         x:Key="RadioButtonSameAsButtonPrimary"
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -192,6 +196,7 @@
         x:Key="RadioButtonSameAsButtonPrimary.Small"
         BasedOn="{StaticResource RadioButtonSameAsButtonPrimary}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -201,6 +206,7 @@
         x:Key="RadioButtonSameAsButtonSuccess"
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -210,6 +216,7 @@
         x:Key="RadioButtonSameAsButtonSuccess.Small"
         BasedOn="{StaticResource RadioButtonSameAsButtonSuccess}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -219,6 +226,7 @@
         x:Key="RadioButtonSameAsButtonInfo"
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -228,6 +236,7 @@
         x:Key="RadioButtonSameAsButtonInfo.Small"
         BasedOn="{StaticResource RadioButtonSameAsButtonInfo}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -237,6 +246,7 @@
         x:Key="RadioButtonSameAsButtonWarning"
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -246,6 +256,7 @@
         x:Key="RadioButtonSameAsButtonWarning.Small"
         BasedOn="{StaticResource RadioButtonSameAsButtonWarning}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -255,6 +266,7 @@
         x:Key="RadioButtonSameAsButtonDanger"
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -264,6 +276,7 @@
         x:Key="RadioButtonSameAsButtonDanger.Small"
         BasedOn="{StaticResource RadioButtonSameAsButtonDanger}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -272,12 +285,15 @@
     <Style
         x:Key="RadioButtonIcon"
         BasedOn="{StaticResource RadioButtonIconBaseStyle}"
-        TargetType="RadioButton" />
+        TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="RadioButtonIcon.Small"
         BasedOn="{StaticResource RadioButtonIcon}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -286,12 +302,15 @@
     <Style
         x:Key="RadioGroupItemDefault"
         BasedOn="{StaticResource RadioGroupItemBaseStyle}"
-        TargetType="RadioButton" />
+        TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="RadioGroupItemHorizontalFirst"
         BasedOn="{StaticResource RadioGroupItemBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -300,6 +319,7 @@
         x:Key="RadioGroupItemHorizontalLast"
         BasedOn="{StaticResource RadioGroupItemBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
@@ -307,6 +327,7 @@
         x:Key="RadioGroupItemSingle"
         BasedOn="{StaticResource RadioGroupItemBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
@@ -314,6 +335,7 @@
         x:Key="RadioGroupItemVerticalFirst"
         BasedOn="{StaticResource RadioGroupItemBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -322,6 +344,7 @@
         x:Key="RadioGroupItemVerticalLast"
         BasedOn="{StaticResource RadioGroupItemBaseStyle}"
         TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 </ResourceDictionary>

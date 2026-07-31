@@ -8,6 +8,7 @@
         x:Key="RunningBlockBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="pfcontrol:RunningBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />

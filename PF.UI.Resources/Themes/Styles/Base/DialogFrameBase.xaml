@@ -3,6 +3,7 @@
                     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="DialogFrameBaseStyle" TargetType="{x:Type pf:DialogFrame}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="IconBackground" Value="{DynamicResource PrimaryBrush}" />

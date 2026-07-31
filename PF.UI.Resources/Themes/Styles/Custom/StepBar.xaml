@@ -3,6 +3,8 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource StepBarBaseStyle}" TargetType="pfcontrol:StepBar" />
+    <Style BasedOn="{StaticResource StepBarBaseStyle}" TargetType="pfcontrol:StepBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

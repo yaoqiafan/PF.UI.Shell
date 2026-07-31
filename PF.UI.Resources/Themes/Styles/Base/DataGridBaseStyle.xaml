@@ -6,6 +6,7 @@
     xmlns:system="clr-namespace:System;assembly=mscorlib">
    
     <Style x:Key="RowHeaderGripperStyle" TargetType="Thumb">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="8" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Cursor" Value="SizeNS" />
@@ -19,6 +20,7 @@
     </Style>
 
     <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style>
@@ -113,6 +115,7 @@
     </Style>
 
     <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="true" />
@@ -229,6 +232,7 @@
     </Style>
 
     <Style x:Key="ColumnHeaderGripperStyle" TargetType="Thumb">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="8" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Cursor" Value="SizeWE" />
@@ -242,6 +246,7 @@
     </Style>
 
     <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Padding" Value="12,0" />
@@ -313,6 +318,7 @@
     </Style>
 
     <Style x:Key="DataGridRowHeaderStyle" TargetType="DataGridRowHeader">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGridRowHeader">
@@ -344,6 +350,7 @@
     </Style>
 
     <Style x:Key="DataGridComboBoxColumnStyle" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
@@ -358,10 +365,12 @@
     </Style>
 
     <Style x:Key="DataGridTextColumnStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
     <Style x:Key="DataGridEditingComboBoxColumnStyle" TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
@@ -390,6 +399,7 @@
     </Style>
 
     <Style x:Key="DataGridEditingTextColumnStyle" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,7,6,0" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheTop" Value="8,0,0,5" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
@@ -452,6 +462,7 @@
         x:Key="DataGridEditingComboBoxColumnStyle.Small"
         BasedOn="{StaticResource DataGridEditingComboBoxColumnStyle}"
         TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItem.Small}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
@@ -483,6 +494,7 @@
         x:Key="DataGridEditingTextColumnStyle.Small"
         BasedOn="{StaticResource DataGridEditingTextColumnStyle}"
         TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />

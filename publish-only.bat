@@ -16,7 +16,7 @@ dotnet restore
 if %ERRORLEVEL% NEQ 0 goto :ERROR_EXIT
 
 echo.
-echo [3/3] Build and pack (Controls / Resources / Shared only)...
+echo [3/3] Build and pack (Controls / Resources / Shared / Fonts.SourceHan)...
 dotnet build -c Release --no-restore
 if %ERRORLEVEL% NEQ 0 goto :ERROR_EXIT
 
@@ -29,11 +29,14 @@ if %ERRORLEVEL% NEQ 0 goto :ERROR_EXIT
 dotnet pack "PF.UI.Shared\PF.UI.Shared.csproj" -c Release --no-build -o "%NUPKG_DIR%"
 if %ERRORLEVEL% NEQ 0 goto :ERROR_EXIT
 
+dotnet pack "PF.UI.Fonts.SourceHan\PF.UI.Fonts.SourceHan.csproj" -c Release --no-build -o "%NUPKG_DIR%"
+if %ERRORLEVEL% NEQ 0 goto :ERROR_EXIT
+
 if not exist "%NUPKG_DIR%\*.nupkg" goto :ERROR_EXIT
 echo [OK] Pack complete. Output: nupkg
 
 color 0B
-echo Done! Controls / Resources / Shared packed.
+echo Done! Controls / Resources / Shared / Fonts.SourceHan packed.
 popd
 pause
 exit /b 0

@@ -14,6 +14,7 @@
     <Style x:Key="DialogWindowStyle"
            BasedOn="{StaticResource WindowWin10}"
            TargetType="{x:Type pf:Window}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <!-- 无边框感：与 DialogFrame 背景融合 -->
         <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
         <Setter Property="BorderThickness" Value="1" />

@@ -6,6 +6,7 @@
     xmlns:system="clr-namespace:System;assembly=mscorlib">
     
     <Style x:Key="DatePickerTextBoxStyle" TargetType="DatePickerTextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=DatePicker}}" />
         <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst" />
         <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
@@ -38,6 +39,7 @@
         x:Key="DatePickerBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="CalendarStyle" Value="{StaticResource CalendarBaseStyle}" />
         <Setter Property="IsTodayHighlighted" Value="True" />
         <Setter Property="SelectedDateFormat" Value="Short" />
@@ -328,6 +330,7 @@
         x:Key="DatePickerExtendBaseStyle"
         BasedOn="{StaticResource DatePickerBaseStyle}"
         TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
@@ -600,6 +603,7 @@
         x:Key="DatePickerPlusBaseStyle"
         BasedOn="{StaticResource DatePickerExtendBaseStyle}"
         TargetType="pfcontrol:DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Template" Value="{StaticResource DatePickerPlusTopTemplate}" />
         <Style.Triggers>

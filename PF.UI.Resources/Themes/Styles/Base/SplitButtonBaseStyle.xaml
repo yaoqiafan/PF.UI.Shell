@@ -8,6 +8,7 @@
         x:Key="SplitButtonBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />

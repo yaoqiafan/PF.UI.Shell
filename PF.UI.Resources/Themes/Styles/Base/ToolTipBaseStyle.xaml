@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style x:Key="ToolTipBaseStyle" TargetType="ToolTip">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="0,6" />
         <Setter Property="Background" Value="White" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />

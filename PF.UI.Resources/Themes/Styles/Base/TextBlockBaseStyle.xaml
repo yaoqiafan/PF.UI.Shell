@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style x:Key="TextBlockBaseStyle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -14,10 +15,12 @@
         x:Key="TextBlockBoldBaseStyle"
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
     <Style x:Key="HighlightTextBlockBaseStyle" TargetType="pfcontrol:HighlightTextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="HighlightBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="HighlightTextBrush" Value="{DynamicResource TextIconBrush}" />
     </Style>

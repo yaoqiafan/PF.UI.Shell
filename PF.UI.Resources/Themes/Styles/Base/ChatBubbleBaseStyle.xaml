@@ -211,6 +211,7 @@
     </ControlTemplate>
 
     <Style x:Key="ChatBubbleBaseStyle" TargetType="pfcontrol:ChatBubble">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />

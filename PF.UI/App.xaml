@@ -16,6 +16,8 @@
                         <ResourceDictionary Source="pack://application:,,,/PF.UI.Resources;component/Themes/Default.xaml" />
                     </ResourceDictionary.MergedDictionaries>
                 </ResourceDictionary>
+                <!-- 字体（可选）：覆盖 GlobalFontFamily 默认值，未引用 PF.UI.Fonts.SourceHan 时不受影响 -->
+                <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.SourceHan;component/Fonts/SourceHan.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>

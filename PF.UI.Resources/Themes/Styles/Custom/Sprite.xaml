@@ -4,6 +4,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style TargetType="pfcontrol:Sprite">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:WindowAttach.IgnoreAltF4" Value="True" />
         <Setter Property="pfcontrol:WindowAttach.ShowInTaskManager" Value="False" />
         <Setter Property="SizeToContent" Value="WidthAndHeight" />

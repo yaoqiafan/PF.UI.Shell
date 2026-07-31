@@ -6,6 +6,7 @@
     
 
     <Style BasedOn="{StaticResource BadgeBaseStyle}" TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     </Style>
 
@@ -13,6 +14,7 @@
         x:Key="BadgePrimary"
         BasedOn="{StaticResource BadgeBaseStyle}"
         TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 
@@ -20,6 +22,7 @@
         x:Key="BadgeSuccess"
         BasedOn="{StaticResource BadgeBaseStyle}"
         TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
@@ -27,6 +30,7 @@
         x:Key="BadgeInfo"
         BasedOn="{StaticResource BadgeBaseStyle}"
         TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
     </Style>
 
@@ -34,6 +38,7 @@
         x:Key="BadgeWarning"
         BasedOn="{StaticResource BadgeBaseStyle}"
         TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
     </Style>
 
@@ -41,6 +46,7 @@
         x:Key="BadgeDanger"
         BasedOn="{StaticResource BadgeBaseStyle}"
         TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
     </Style>
 

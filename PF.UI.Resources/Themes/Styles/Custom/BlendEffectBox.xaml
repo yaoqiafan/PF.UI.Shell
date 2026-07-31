@@ -5,6 +5,7 @@
    
 
     <Style TargetType="pfcontrol:BlendEffectBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pfcontrol:BlendEffectBox">

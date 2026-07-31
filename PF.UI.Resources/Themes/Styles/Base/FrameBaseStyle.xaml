@@ -8,6 +8,7 @@
         x:Key="MenuItem4FrameStyle"
         BasedOn="{StaticResource MenuItemBaseStyle}"
         TargetType="MenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Header" Value="{Binding (JournalEntry.Name)}" />
         <Setter Property="Command" Value="NavigationCommands.NavigateJournal" />
         <Setter Property="CommandTarget" Value="{Binding TemplatedParent, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
@@ -69,6 +70,7 @@
     </ControlTemplate>
 
     <Style x:Key="FrameBaseStyle" TargetType="Frame">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />

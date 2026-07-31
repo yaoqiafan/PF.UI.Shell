@@ -491,6 +491,7 @@
 
     <!--  可编辑下拉框中的输入框  -->
     <Style x:Key="ComboBoxEditableTextBox" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="OverridesDefaultStyle" Value="true" />
         <Setter Property="AllowDrop" Value="true" />
         <Setter Property="MinWidth" Value="0" />
@@ -954,6 +955,7 @@
 
     <!--  下拉项基样式  -->
     <Style x:Key="ComboBoxItemBaseStyle" TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
         <Setter Property="Background" Value="Transparent" />
@@ -1007,6 +1009,7 @@
         x:Key="ComboBoxBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
@@ -1027,6 +1030,7 @@
         x:Key="ComboBoxExtendBaseStyle"
         BasedOn="{StaticResource ComboBoxBaseStyle}"
         TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template" Value="{StaticResource ComboBoxTopTemplate}" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
@@ -2340,6 +2344,7 @@
         x:Key="ComboBoxPlusBaseStyle"
         BasedOn="{StaticResource ComboBoxExtendBaseStyle}"
         TargetType="pfcontrol:ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource ComboBoxPlusTopTemplate}" />
         <Style.Triggers>
             <MultiTrigger>

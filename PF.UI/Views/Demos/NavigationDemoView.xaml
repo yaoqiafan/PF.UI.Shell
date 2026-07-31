@@ -135,7 +135,7 @@
                                                        Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
                                             <pf:SideMenu ExpandMode="ShowOne" MaxHeight="280">
                                                 <pf:SideMenuItem Header="产线管理">
-                                                    <pf:SideMenuItem Header="产线 A" />
+                                                    <pf:SideMenuItem Header="产线 A" Icon="DebugIcon" />
                                                     <pf:SideMenuItem Header="产线 B" />
                                                     <pf:SideMenuItem Header="产线 C" />
                                                 </pf:SideMenuItem>

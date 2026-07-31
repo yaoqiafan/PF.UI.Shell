@@ -87,6 +87,7 @@
     </Style>
 
     <Style x:Key="Window4ScreenshotStyle" TargetType="pfcontrol:ScreenshotWindow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="UseLayoutRounding" Value="True" />
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="WindowState" Value="Maximized" />

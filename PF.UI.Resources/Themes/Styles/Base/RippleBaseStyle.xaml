@@ -3,6 +3,7 @@
                     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="RippleBaseStyle" TargetType="{x:Type pf:Ripple}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="ClipToBounds" Value="{Binding RelativeSource={RelativeSource Self}, Path=(pf:RippleAssist.ClipToBounds)}" />
         <Setter Property="Feedback" Value="{Binding RelativeSource={RelativeSource Self}, Path=(pf:RippleAssist.Feedback)}" />

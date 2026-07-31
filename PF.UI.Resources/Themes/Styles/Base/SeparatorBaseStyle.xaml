@@ -4,6 +4,7 @@
     xmlns:local="clr-namespace:PF.UI.Resources">
     
     <Style x:Key="SeparatorBaseStyle" TargetType="Separator">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
     </Style>
 

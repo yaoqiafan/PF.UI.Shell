@@ -9,6 +9,7 @@
         x:Key="RepeatButtonDefault"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -28,17 +29,21 @@
         x:Key="RepeatButtonDefault.Small"
         BasedOn="{StaticResource RepeatButtonDefault}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
     </Style>
 
-    <Style BasedOn="{StaticResource RepeatButtonDefault}" TargetType="RepeatButton" />
+    <Style BasedOn="{StaticResource RepeatButtonDefault}" TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="RepeatButtonPrimary"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -48,6 +53,7 @@
         x:Key="RepeatButtonPrimary.Small"
         BasedOn="{StaticResource RepeatButtonPrimary}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -57,6 +63,7 @@
         x:Key="RepeatButtonSuccess"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -66,6 +73,7 @@
         x:Key="RepeatButtonSuccess.Small"
         BasedOn="{StaticResource RepeatButtonSuccess}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -75,6 +83,7 @@
         x:Key="RepeatButtonInfo"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -84,6 +93,7 @@
         x:Key="RepeatButtonInfo.Small"
         BasedOn="{StaticResource RepeatButtonInfo}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -93,6 +103,7 @@
         x:Key="RepeatButtonWarning"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -102,6 +113,7 @@
         x:Key="RepeatButtonWarning.Small"
         BasedOn="{StaticResource RepeatButtonWarning}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -111,6 +123,7 @@
         x:Key="RepeatButtonDanger"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -120,6 +133,7 @@
         x:Key="RepeatButtonDanger.Small"
         BasedOn="{StaticResource RepeatButtonDanger}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -133,6 +147,7 @@
         x:Key="RepeatButtonIcon"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -182,6 +197,7 @@
         x:Key="RepeatButtonIcon.Small"
         BasedOn="{StaticResource RepeatButtonIcon}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -191,6 +207,7 @@
         x:Key="RepeatButtonIconCircular"
         BasedOn="{StaticResource RepeatButtonBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0" />
@@ -254,6 +271,7 @@
         x:Key="RepeatButtonIconCircular.Small"
         BasedOn="{StaticResource RepeatButtonIconCircular}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="20" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="1" />
@@ -268,6 +286,7 @@
         x:Key="RepeatButtonDashed"
         BasedOn="{StaticResource RepeatButtonDashedBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -281,6 +300,7 @@
         x:Key="RepeatButtonDashed.Small"
         BasedOn="{StaticResource RepeatButtonDashed}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -290,6 +310,7 @@
         x:Key="RepeatButtonDashedPrimary"
         BasedOn="{StaticResource RepeatButtonDashedBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
     </Style>
@@ -298,6 +319,7 @@
         x:Key="RepeatButtonDashedPrimary.Small"
         BasedOn="{StaticResource RepeatButtonDashedPrimary}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -307,6 +329,7 @@
         x:Key="RepeatButtonDashedSuccess"
         BasedOn="{StaticResource RepeatButtonDashedBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
     </Style>
@@ -315,6 +338,7 @@
         x:Key="RepeatButtonDashedSuccess.Small"
         BasedOn="{StaticResource RepeatButtonDashedSuccess}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -324,6 +348,7 @@
         x:Key="RepeatButtonDashedInfo"
         BasedOn="{StaticResource RepeatButtonDashedBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
     </Style>
@@ -332,6 +357,7 @@
         x:Key="RepeatButtonDashedInfo.Small"
         BasedOn="{StaticResource RepeatButtonDashedInfo}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -341,6 +367,7 @@
         x:Key="RepeatButtonDashedWarning"
         BasedOn="{StaticResource RepeatButtonDashedBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
     </Style>
@@ -349,6 +376,7 @@
         x:Key="RepeatButtonDashedWarning.Small"
         BasedOn="{StaticResource RepeatButtonDashedWarning}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -358,6 +386,7 @@
         x:Key="RepeatButtonDashedDanger"
         BasedOn="{StaticResource RepeatButtonDashedBaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
     </Style>
@@ -366,6 +395,7 @@
         x:Key="RepeatButtonDashedDanger.Small"
         BasedOn="{StaticResource RepeatButtonDashedDanger}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -377,6 +407,7 @@
         x:Key="RepeatButtonCustom"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{x:Null}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />

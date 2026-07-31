@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style x:Key="DataGridBaseStyle" TargetType="DataGrid">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -168,12 +169,15 @@
         </Style.Triggers>
     </Style>
 
-    <Style BasedOn="{StaticResource DataGridBaseStyle}" TargetType="DataGrid" />
+    <Style BasedOn="{StaticResource DataGridBaseStyle}" TargetType="DataGrid">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="DataGridCellStyle.Small"
         BasedOn="{StaticResource DataGridCellStyle}"
         TargetType="DataGridCell">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,0" />
     </Style>
 
@@ -181,6 +185,7 @@
         x:Key="DataGridRowStyle.Small"
         BasedOn="{StaticResource DataGridRowStyle}"
         TargetType="DataGridRow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Margin" Value="0,0,0,2" />
     </Style>
 
@@ -188,6 +193,7 @@
         x:Key="DataGridColumnHeaderStyle.Small"
         BasedOn="{StaticResource DataGridColumnHeaderStyle}"
         TargetType="DataGridColumnHeader">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="8,0" />
     </Style>
 
@@ -195,6 +201,7 @@
         x:Key="DataGrid.Small"
         BasedOn="{StaticResource DataGridBaseStyle}"
         TargetType="DataGrid">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle.Small}" />
         <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle.Small}" />
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridColumnHeaderStyle.Small}" />

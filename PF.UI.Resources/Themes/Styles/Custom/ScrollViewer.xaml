@@ -5,14 +5,19 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <!--  default style  -->
-    <Style BasedOn="{StaticResource ScrollViewerNativeBaseStyle}" TargetType="ScrollViewer" />
+    <Style BasedOn="{StaticResource ScrollViewerNativeBaseStyle}" TargetType="ScrollViewer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource ScrollViewerBaseStyle}" TargetType="pfcontrol:ScrollViewer" />
+    <Style BasedOn="{StaticResource ScrollViewerBaseStyle}" TargetType="pfcontrol:ScrollViewer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ScrollViewerUpDownRepeatButtonStyle"
         BasedOn="{StaticResource RepeatButtonIcon}"
         TargetType="RepeatButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="Height" Value="10" />
         <Setter Property="Padding" Value="0,2" />
@@ -76,6 +81,7 @@
     </ControlTemplate>
 
     <Style x:Key="ScrollViewerUpDown" TargetType="ScrollViewer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template" Value="{StaticResource ScrollViewerUpDownControlTemplate}" />

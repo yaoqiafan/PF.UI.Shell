@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource GroupBoxBaseStyle}" TargetType="GroupBox" />
+    <Style BasedOn="{StaticResource GroupBoxBaseStyle}" TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="GroupBox.Small"
         BasedOn="{StaticResource GroupBoxBaseStyle}"
         TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:TitleElement.MinHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MinWidth" Value="20" />
     </Style>
@@ -17,17 +20,22 @@
     <Style
         x:Key="GroupBoxOriginal"
         BasedOn="{StaticResource GroupBoxOriginalBaseStyle}"
-        TargetType="GroupBox" />
+        TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="GroupBoxTab"
         BasedOn="{StaticResource GroupBoxTabBaseStyle}"
-        TargetType="GroupBox" />
+        TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="GroupBoxTab.Small"
         BasedOn="{StaticResource GroupBoxTab}"
         TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:TitleElement.MinHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MinWidth" Value="20" />
     </Style>

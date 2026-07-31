@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style x:Key="{x:Static ToolBar.SeparatorStyleKey}" TargetType="Separator">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Width" Value="1" />
     </Style>
@@ -18,6 +19,7 @@
         x:Key="{x:Static ToolBar.ButtonStyleKey}"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Style.Triggers>
@@ -33,32 +35,43 @@
     <Style
         x:Key="{x:Static ToolBar.CheckBoxStyleKey}"
         BasedOn="{StaticResource CheckBoxBaseStyle}"
-        TargetType="CheckBox" />
+        TargetType="CheckBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="{x:Static ToolBar.RadioButtonStyleKey}"
         BasedOn="{StaticResource RadioButtonBaseStyle}"
-        TargetType="RadioButton" />
+        TargetType="RadioButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="{x:Static ToolBar.ComboBoxStyleKey}"
         BasedOn="{StaticResource ComboBoxBaseStyle}"
-        TargetType="ComboBox" />
+        TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="{x:Static ToolBar.TextBoxStyleKey}"
         BasedOn="{StaticResource TextBoxBaseStyle}"
-        TargetType="TextBox" />
+        TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="{x:Static ToolBar.MenuStyleKey}"
         BasedOn="{StaticResource MenuBaseStyle}"
-        TargetType="Menu" />
+        TargetType="Menu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="{x:Static ToolBar.ToggleButtonStyleKey}"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -73,6 +86,7 @@
     </Style>
 
     <Style x:Key="ToolBarThumbHorizontalStyle" TargetType="Thumb">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
@@ -98,6 +112,7 @@
     </Style>
 
     <Style x:Key="ToolBarThumbVerticalStyle" TargetType="Thumb">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
@@ -126,6 +141,7 @@
         x:Key="ToolBarOverflowButtonStyle"
         BasedOn="{StaticResource ToggleButtonIcon}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="0" />
@@ -309,6 +325,7 @@
     </ControlTemplate>
 
     <Style x:Key="ToolBarBaseStyle" TargetType="ToolBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Padding" Value="4" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />

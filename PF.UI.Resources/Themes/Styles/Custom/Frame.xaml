@@ -1,5 +1,7 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:local="clr-namespace:PF.UI.Resources">
     
-    <Style BasedOn="{StaticResource FrameBaseStyle}" TargetType="Frame" />
+    <Style BasedOn="{StaticResource FrameBaseStyle}" TargetType="Frame">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

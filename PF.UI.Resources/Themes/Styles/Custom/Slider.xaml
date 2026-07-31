@@ -3,12 +3,20 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
-    <Style BasedOn="{StaticResource CompareSliderBaseStyle}" TargetType="pfcontrol:CompareSlider" />
+    <Style BasedOn="{StaticResource CompareSliderBaseStyle}" TargetType="pfcontrol:CompareSlider">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource PreviewSliderBaseStyle}" TargetType="pfcontrol:PreviewSlider" />
+    <Style BasedOn="{StaticResource PreviewSliderBaseStyle}" TargetType="pfcontrol:PreviewSlider">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource RangeSliderBaseStyle}" TargetType="pfcontrol:RangeSlider" />
+    <Style BasedOn="{StaticResource RangeSliderBaseStyle}" TargetType="pfcontrol:RangeSlider">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource SliderBaseStyle}" TargetType="Slider" />
+    <Style BasedOn="{StaticResource SliderBaseStyle}" TargetType="Slider">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

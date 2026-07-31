@@ -4,6 +4,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style TargetType="pfcontrol:PopupWindow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="WindowStyle" Value="None" />
         <Setter Property="MinHeight" Value="220" />
         <Setter Property="UseLayoutRounding" Value="True" />

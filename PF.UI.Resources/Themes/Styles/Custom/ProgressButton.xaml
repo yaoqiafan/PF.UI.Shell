@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style BasedOn="{StaticResource ProgressButtonBaseStyle}" TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Style.Triggers>
@@ -21,6 +22,7 @@
         x:Key="ProgressButtonPrimary"
         BasedOn="{StaticResource ProgressButtonBaseStyle}"
         TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 
@@ -28,6 +30,7 @@
         x:Key="ProgressButtonSuccess"
         BasedOn="{StaticResource ProgressButtonBaseStyle}"
         TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
@@ -35,6 +38,7 @@
         x:Key="ProgressButtonInfo"
         BasedOn="{StaticResource ProgressButtonBaseStyle}"
         TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
     </Style>
 
@@ -42,6 +46,7 @@
         x:Key="ProgressButtonWarning"
         BasedOn="{StaticResource ProgressButtonBaseStyle}"
         TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
     </Style>
 
@@ -49,6 +54,7 @@
         x:Key="ProgressButtonDanger"
         BasedOn="{StaticResource ProgressButtonBaseStyle}"
         TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
     </Style>
 

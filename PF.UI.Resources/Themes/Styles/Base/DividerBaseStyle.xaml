@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
  
     <Style x:Key="DividerBaseStyle" TargetType="pfcontrol:Divider">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Margin" Value="0,24" />
         <Setter Property="Padding" Value="24,0" />

@@ -8,6 +8,7 @@
 
 
     <Style x:Key="CalendarWithListClockBaseStyle" TargetType="pf:CalendarWithListClock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
@@ -71,6 +72,8 @@
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource CalendarWithListClockBaseStyle}" TargetType="pf:CalendarWithListClock" />
+    <Style BasedOn="{StaticResource CalendarWithListClockBaseStyle}" TargetType="pf:CalendarWithListClock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

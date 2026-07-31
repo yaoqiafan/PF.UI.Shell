@@ -7,6 +7,7 @@
   
     
     <Style x:Key="PoptipBaseStyle" TargetType="pfcontrol:Poptip">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="IsHitTestVisible" Value="False" />
         <Setter Property="HorizontalAlignment" Value="Left" />
         <Setter Property="VerticalAlignment" Value="Top" />

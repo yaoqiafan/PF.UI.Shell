@@ -8,6 +8,7 @@
         x:Key="CardBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="pfcontrol:Card">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />

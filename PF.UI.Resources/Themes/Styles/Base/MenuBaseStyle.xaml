@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="MenuItemBaseStyle" TargetType="MenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="{Binding Path=(pfcontrol:MenuAttach.ItemPadding), RelativeSource={RelativeSource AncestorType=MenuBase}}" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
         <Setter Property="Background" Value="Transparent" />
@@ -422,6 +423,7 @@
     </Style>
 
     <Style x:Key="MenuBaseStyle" TargetType="Menu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:MenuAttach.ItemPadding" Value="{StaticResource DefaultControlPadding}" />
         <Setter Property="pfcontrol:MenuAttach.PopupVerticalOffset" Value="-9" />
         <Setter Property="pfcontrol:MenuAttach.PopupHorizontalOffset" Value="10" />

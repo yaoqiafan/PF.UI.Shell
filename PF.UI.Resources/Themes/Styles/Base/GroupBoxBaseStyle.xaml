@@ -79,6 +79,7 @@
     </ControlTemplate>
 
     <Style x:Key="GroupBoxBaseStyle" TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -170,6 +171,7 @@
         x:Key="GroupBoxOriginalBaseStyle"
         BasedOn="{StaticResource GroupBoxBaseStyle}"
         TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0" />
         <Setter Property="VerticalContentAlignment" Value="Top" />
         <Setter Property="Background" Value="Transparent" />
@@ -259,6 +261,7 @@
         x:Key="GroupBoxTabBaseStyle"
         BasedOn="{StaticResource GroupBoxBaseStyle}"
         TargetType="GroupBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource GroupBoxTabTopTemplate}" />
         <Style.Triggers>
             <Trigger Property="pfcontrol:TitleElement.TitlePlacement" Value="Left">

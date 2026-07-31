@@ -5,12 +5,14 @@
     <!-- 默认样式 -->
     <Style TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,16" />
     </Style>
 
     <!-- 信息样式（蓝色图标） -->
     <Style x:Key="DialogFrameInfo" TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,16" />
         <Setter Property="IconKind" Value="InformationOutline" />
         <Setter Property="IconBackground" Value="{DynamicResource InfoBrush}" />
@@ -19,6 +21,7 @@
     <!-- 成功样式（绿色图标） -->
     <Style x:Key="DialogFrameSuccess" TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,16" />
         <Setter Property="IconKind" Value="CheckCircleOutline" />
         <Setter Property="IconBackground" Value="{DynamicResource SuccessBrush}" />
@@ -27,6 +30,7 @@
     <!-- 警告样式（橙色图标） -->
     <Style x:Key="DialogFrameWarning" TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,16" />
         <Setter Property="IconKind" Value="AlertOutline" />
         <Setter Property="IconBackground" Value="{DynamicResource WarningBrush}" />
@@ -35,6 +39,7 @@
     <!-- 危险/错误样式（红色图标） -->
     <Style x:Key="DialogFrameDanger" TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,16" />
         <Setter Property="IconKind" Value="AlertCircleOutline" />
         <Setter Property="IconBackground" Value="{DynamicResource DangerBrush}" />
@@ -43,6 +48,7 @@
     <!-- 输入样式（无图标，紧凑） -->
     <Style x:Key="DialogFrameInput" TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,16" />
         <Setter Property="ShowIcon" Value="False" />
         <Setter Property="IconKind" Value="PencilOutline" />
@@ -51,6 +57,7 @@
     <!-- 等待样式（无脚部） -->
     <Style x:Key="DialogFrameWait" TargetType="{x:Type pf:DialogFrame}"
            BasedOn="{StaticResource DialogFrameBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="20,24" />
         <Setter Property="ShowFooter" Value="False" />
         <Setter Property="IconKind" Value="TimerSandEmpty" />

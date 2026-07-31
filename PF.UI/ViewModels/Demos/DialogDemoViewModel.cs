@@ -49,7 +49,7 @@ namespace PF.UI.ViewModels.Demos
             var frame = BuildFrame("确认操作", PackIconKind.AlertOutline,
                 new SolidColorBrush(Color.FromRgb(255, 152, 0)),
                 "此操作将重置所有参数至出厂默认值，确认继续？", okOnly: false);
-            var result = await DialogOverlay.Show(frame, Token);
+            var result = await DialogOverlay.Show(frame);
             LastResult = $"确认对话框 → {(result is true ? "确定" : "取消")}";
         });
 

@@ -4,6 +4,7 @@
 
     <!-- 最小模板——只有 ContentPresenter，遮罩和卡片由代码动态添加 -->
     <Style x:Key="DialogOverlayBaseStyle" TargetType="{x:Type pf:DialogOverlay}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <Setter.Value>

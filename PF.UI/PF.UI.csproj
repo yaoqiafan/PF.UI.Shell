@@ -12,5 +12,6 @@
   <ItemGroup>
     <ProjectReference Include="..\PF.UI.Controls\PF.UI.Controls.csproj" />
     <ProjectReference Include="..\PF.UI.Resources\PF.UI.Resources.csproj" />
+    <ProjectReference Include="..\PF.UI.Fonts.SourceHan\PF.UI.Fonts.SourceHan.csproj" />
   </ItemGroup>
 </Project>

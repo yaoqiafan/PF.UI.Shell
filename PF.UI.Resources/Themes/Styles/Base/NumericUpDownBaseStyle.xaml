@@ -9,6 +9,7 @@
         x:Key="NumericUpDownBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="pfcontrol:NumericUpDown">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="KeyboardNavigation.TabNavigation" Value="Once" />
         <Setter Property="IsTabStop" Value="False" />
@@ -331,6 +332,7 @@
         x:Key="NumericUpDownExtendBaseStyle"
         BasedOn="{StaticResource NumericUpDownBaseStyle}"
         TargetType="pfcontrol:NumericUpDown">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
@@ -625,6 +627,7 @@
         x:Key="NumericUpDownPlusBaseStyle"
         BasedOn="{StaticResource NumericUpDownExtendBaseStyle}"
         TargetType="pfcontrol:NumericUpDown">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource NumericUpDownPlusTopTemplate}" />
         <Style.Triggers>
             <Trigger Property="pfcontrol:InfoElement.TitlePlacement" Value="Left">

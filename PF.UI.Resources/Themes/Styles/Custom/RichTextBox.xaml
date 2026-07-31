@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="TextBoxBaseBaseStyle" TargetType="TextBoxBase">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -57,9 +58,12 @@
         x:Key="RichTextBoxBaseStyle"
         BasedOn="{StaticResource TextBoxBaseBaseStyle}"
         TargetType="RichTextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinWidth" Value="10" />
     </Style>
 
-    <Style BasedOn="{StaticResource RichTextBoxBaseStyle}" TargetType="RichTextBox" />
+    <Style BasedOn="{StaticResource RichTextBoxBaseStyle}" TargetType="RichTextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

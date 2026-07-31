@@ -8,6 +8,7 @@
         x:Key="CheckBoxBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="CheckBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style>

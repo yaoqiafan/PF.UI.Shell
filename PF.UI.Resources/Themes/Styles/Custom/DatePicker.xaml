@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource DatePickerBaseStyle}" TargetType="DatePicker" />
+    <Style BasedOn="{StaticResource DatePickerBaseStyle}" TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="DatePicker.Small"
         BasedOn="{StaticResource DatePickerBaseStyle}"
         TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
     </Style>
@@ -17,12 +20,15 @@
     <Style
         x:Key="DatePickerExtend"
         BasedOn="{StaticResource DatePickerExtendBaseStyle}"
-        TargetType="DatePicker" />
+        TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="DatePickerExtend.Small"
         BasedOn="{StaticResource DatePickerExtend}"
         TargetType="DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
@@ -31,12 +37,15 @@
         <Setter Property="MinHeight" Value="20" />
     </Style>
 
-    <Style BasedOn="{StaticResource DatePickerPlusBaseStyle}" TargetType="pfcontrol:DatePicker" />
+    <Style BasedOn="{StaticResource DatePickerPlusBaseStyle}" TargetType="pfcontrol:DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="DatePickerPlus.Small"
         BasedOn="{StaticResource DatePickerPlusBaseStyle}"
         TargetType="pfcontrol:DatePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />

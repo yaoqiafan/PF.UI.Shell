@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="ListViewBaseStyle" TargetType="ListView">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -168,12 +169,15 @@
         </Style.Triggers>
     </Style>
 
-    <Style BasedOn="{StaticResource ListViewBaseStyle}" TargetType="ListView" />
+    <Style BasedOn="{StaticResource ListViewBaseStyle}" TargetType="ListView">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ListViewItemBaseStyle.Small"
         BasedOn="{StaticResource ListViewItemBaseStyle}"
         TargetType="ListViewItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,2" />
         <Setter Property="MinHeight" Value="24" />
         <Setter Property="Margin" Value="0,0,0,2" />
@@ -183,6 +187,7 @@
         x:Key="ListView.Small"
         BasedOn="{StaticResource ListViewBaseStyle}"
         TargetType="ListView">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ListViewItemBaseStyle.Small}" />
         <Setter Property="pfcontrol:GridViewAttach.ColumnHeaderHeight" Value="30" />
     </Style>

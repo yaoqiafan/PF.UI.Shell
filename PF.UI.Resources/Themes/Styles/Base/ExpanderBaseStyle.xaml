@@ -249,6 +249,7 @@
     </ControlTemplate>
 
     <Style x:Key="ExpanderBaseStyle" TargetType="Expander">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />

@@ -9,6 +9,7 @@
         x:Key="TimePickerBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -305,6 +306,7 @@
         x:Key="TimePickerExtendBaseStyle"
         BasedOn="{StaticResource TimePickerBaseStyle}"
         TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
@@ -583,6 +585,7 @@
         x:Key="TimePickerPlusBaseStyle"
         BasedOn="{StaticResource TimePickerExtendBaseStyle}"
         TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource TimePickerPlusTopTemplate}" />
         <Style.Triggers>
             <Trigger Property="pfcontrol:InfoElement.TitlePlacement" Value="Left">

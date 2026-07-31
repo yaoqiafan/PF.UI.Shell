@@ -4,14 +4,19 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource WatermarkTextBoxBaseStyle}" TargetType="pfcontrol:WatermarkTextBox" />
+    <Style BasedOn="{StaticResource WatermarkTextBoxBaseStyle}" TargetType="pfcontrol:WatermarkTextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource TextBoxBaseStyle}" TargetType="TextBox" />
+    <Style BasedOn="{StaticResource TextBoxBaseStyle}" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TextBox.Small"
         BasedOn="{StaticResource TextBoxBaseStyle}"
         TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
     </Style>
@@ -19,12 +24,15 @@
     <Style
         x:Key="TextBoxExtend"
         BasedOn="{StaticResource TextBoxExtendBaseStyle}"
-        TargetType="TextBox" />
+        TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TextBoxExtend.Small"
         BasedOn="{StaticResource TextBoxExtend}"
         TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
@@ -33,12 +41,15 @@
         <Setter Property="MinHeight" Value="20" />
     </Style>
 
-    <Style BasedOn="{StaticResource TextBoxPlusBaseStyle}" TargetType="pfcontrol:TextBox" />
+    <Style BasedOn="{StaticResource TextBoxPlusBaseStyle}" TargetType="pfcontrol:TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TextBoxPlus.Small"
         BasedOn="{StaticResource TextBoxPlusBaseStyle}"
         TargetType="pfcontrol:TextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />

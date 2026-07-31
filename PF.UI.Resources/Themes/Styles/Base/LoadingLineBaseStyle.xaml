@@ -8,6 +8,7 @@
         x:Key="LoadingLineBaseStyle"
         BasedOn="{StaticResource LoadingBaseStyle}"
         TargetType="pfcontrol:LoadingLine">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="DotDiameter" Value="5" />
     </Style>
 

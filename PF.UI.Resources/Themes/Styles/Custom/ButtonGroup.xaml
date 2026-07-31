@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource ButtonGroupBaseStyle}" TargetType="pfcontrol:ButtonGroup" />
+    <Style BasedOn="{StaticResource ButtonGroupBaseStyle}" TargetType="pfcontrol:ButtonGroup">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ButtonGroupSolid"
         BasedOn="{StaticResource ButtonGroupBaseStyle}"
         TargetType="pfcontrol:ButtonGroup">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pfcontrol:VisualElement.HighlightBackground" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pfcontrol:VisualElement.HighlightForeground" Value="{DynamicResource TextIconBrush}" />

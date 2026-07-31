@@ -8,6 +8,7 @@
         x:Key="SplitButtonDefault"
         BasedOn="{StaticResource SplitButtonBaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Style.Triggers>
@@ -24,17 +25,21 @@
         x:Key="SplitButtonDefault.Small"
         BasedOn="{StaticResource SplitButtonDefault}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
     </Style>
 
-    <Style BasedOn="{StaticResource SplitButtonDefault}" TargetType="pfcontrol:SplitButton" />
+    <Style BasedOn="{StaticResource SplitButtonDefault}" TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="SplitButtonPrimary"
         BasedOn="{StaticResource SplitButtonBaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 
@@ -42,6 +47,7 @@
         x:Key="SplitButtonPrimary.Small"
         BasedOn="{StaticResource SplitButtonPrimary}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -51,6 +57,7 @@
         x:Key="SplitButtonSuccess"
         BasedOn="{StaticResource SplitButtonBaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
@@ -58,6 +65,7 @@
         x:Key="SplitButtonSuccess.Small"
         BasedOn="{StaticResource SplitButtonSuccess}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -67,6 +75,7 @@
         x:Key="SplitButtonInfo"
         BasedOn="{StaticResource SplitButtonBaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
     </Style>
 
@@ -74,6 +83,7 @@
         x:Key="SplitButtonInfo.Small"
         BasedOn="{StaticResource SplitButtonInfo}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -83,6 +93,7 @@
         x:Key="SplitButtonWarning"
         BasedOn="{StaticResource SplitButtonBaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
     </Style>
 
@@ -90,6 +101,7 @@
         x:Key="SplitButtonWarning.Small"
         BasedOn="{StaticResource SplitButtonWarning}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -99,6 +111,7 @@
         x:Key="SplitButtonDanger"
         BasedOn="{StaticResource SplitButtonBaseStyle}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
     </Style>
 
@@ -106,6 +119,7 @@
         x:Key="SplitButtonDanger.Small"
         BasedOn="{StaticResource SplitButtonDanger}"
         TargetType="pfcontrol:SplitButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />

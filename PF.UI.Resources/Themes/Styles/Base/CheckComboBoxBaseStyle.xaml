@@ -10,6 +10,7 @@
         x:Key="Tag4CheckComboBoxStyle"
         BasedOn="{StaticResource TagBaseStyle}"
         TargetType="pfcontrol:Tag">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,2,4,2" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template">
@@ -60,6 +61,7 @@
     </Style>
 
     <Style x:Key="CheckComboBoxItemBaseStyle" TargetType="pfcontrol:CheckComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
@@ -233,6 +235,7 @@
         x:Key="CheckComboBoxBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
         TargetType="pfcontrol:CheckComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="TagStyle" Value="{StaticResource Tag4CheckComboBoxStyle}" />
         <Setter Property="TagSpacing" Value="4" />
         <Setter Property="SelectionMode" Value="Multiple" />
@@ -571,6 +574,7 @@
         x:Key="CheckComboBoxExtendBaseStyle"
         BasedOn="{StaticResource CheckComboBoxBaseStyle}"
         TargetType="pfcontrol:CheckComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template" Value="{StaticResource CheckComboBoxExtendTopTemplate}" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
@@ -985,6 +989,7 @@
         x:Key="CheckComboBoxPlusBaseStyle"
         BasedOn="{StaticResource CheckComboBoxExtendBaseStyle}"
         TargetType="pfcontrol:CheckComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource CheckComboBoxPlusTopTemplate}" />
         <Style.Triggers>
             <Trigger Property="pfcontrol:InfoElement.TitlePlacement" Value="Left">

@@ -9,6 +9,7 @@
         x:Key="ToggleButtonBaseStyle"
         BasedOn="{StaticResource ButtonBaseBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="pfcontrol:RippleAssist.IsRippleEnabled" Value="True" />
@@ -97,6 +98,7 @@
         x:Key="ToggleButtonIconBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
         <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
@@ -173,6 +175,7 @@
         x:Key="ToggleButtonSwitchBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style>
@@ -333,6 +336,7 @@
         x:Key="ToggleButtonGroupItemBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />

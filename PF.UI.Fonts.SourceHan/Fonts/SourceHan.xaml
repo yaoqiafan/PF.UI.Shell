@@ -1,0 +1,14 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        覆盖 PF.UI.Resources 中 GlobalFontFamily 的系统字体默认值。
+        字重通过 FontWeight 选取（思源黑体单一族内含 7 个字重），不要为每个字重单独建键。
+        尾部保留系统字体作为逐字符回退，字体覆盖不到的字符（如生僻字）自动落到系统字体，不会显示为方块。
+    -->
+    <FontFamily x:Key="GlobalFontFamily">
+        pack://application:,,,/PF.UI.Fonts.SourceHan;component/Fonts/Font/#Source Han Sans SC, Microsoft YaHei UI
+    </FontFamily>
+
+</ResourceDictionary>

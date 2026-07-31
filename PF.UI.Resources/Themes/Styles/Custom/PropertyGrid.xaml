@@ -5,12 +5,15 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
     xmlns:system="clr-namespace:System;assembly=mscorlib">
    
-    <Style BasedOn="{StaticResource PropertyGridBaseStyle}" TargetType="pfcontrol:PropertyGrid" />
+    <Style BasedOn="{StaticResource PropertyGridBaseStyle}" TargetType="pfcontrol:PropertyGrid">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ComboBoxItemCapsuleBaseStyle"
         BasedOn="{x:Null}"
         TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinWidth" Value="40" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
@@ -64,12 +67,15 @@
     <Style
         x:Key="ComboBoxItemCapsuleDefault"
         BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}"
-        TargetType="ComboBoxItem" />
+        TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ComboBoxItemCapsuleHorizontalFirst"
         BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}"
         TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -78,6 +84,7 @@
         x:Key="ComboBoxItemCapsuleHorizontalLast"
         BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}"
         TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
@@ -85,6 +92,7 @@
         x:Key="ComboBoxItemCapsuleSingle"
         BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}"
         TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
@@ -92,6 +100,7 @@
         x:Key="ComboBoxItemCapsuleVerticalFirst"
         BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}"
         TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -100,6 +109,7 @@
         x:Key="ComboBoxItemCapsuleVerticalLast"
         BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}"
         TargetType="ComboBoxItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 
@@ -109,6 +119,7 @@
         x:Key="ComboBoxCapsule"
         BasedOn="{x:Null}"
         TargetType="ComboBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyleSelector" Value="{StaticResource ComboBoxItemCapsuleStyleSelector}" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />

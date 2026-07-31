@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style x:Key="ElementGroupBaseStyle" TargetType="pfcontrol:ElementGroup">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Layout" Value="Uniform" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />

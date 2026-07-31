@@ -44,6 +44,7 @@
         Text="无数据" />
 
     <Style x:Key="EmptyBaseStyle" TargetType="pfcontrol:Empty">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Logo" Value="{StaticResource LogoRectangle4Empty}" />
         <Setter Property="Description" Value="{StaticResource DescriptionTextBlock4Empty}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />

@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource SearchBarBaseStyle}" TargetType="pfcontrol:SearchBar" />
+    <Style BasedOn="{StaticResource SearchBarBaseStyle}" TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="SearchBar.Small"
         BasedOn="{StaticResource SearchBarBaseStyle}"
         TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
     </Style>
@@ -17,12 +20,15 @@
     <Style
         x:Key="SearchBarExtend"
         BasedOn="{StaticResource SearchBarExtendBaseStyle}"
-        TargetType="pfcontrol:SearchBar" />
+        TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="SearchBarExtend.Small"
         BasedOn="{StaticResource SearchBarExtend}"
         TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
@@ -34,12 +40,15 @@
     <Style
         x:Key="SearchBarPlus"
         BasedOn="{StaticResource SearchBarPlusBaseStyle}"
-        TargetType="pfcontrol:SearchBar" />
+        TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="SearchBarPlus.Small"
         BasedOn="{StaticResource SearchBarPlus}"
         TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />

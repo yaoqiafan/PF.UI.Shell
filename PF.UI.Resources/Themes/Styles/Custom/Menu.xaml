@@ -4,14 +4,19 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource MenuItemBaseStyle}" TargetType="MenuItem" />
+    <Style BasedOn="{StaticResource MenuItemBaseStyle}" TargetType="MenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource MenuBaseStyle}" TargetType="Menu" />
+    <Style BasedOn="{StaticResource MenuBaseStyle}" TargetType="Menu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="Menu.Small"
         BasedOn="{StaticResource MenuBaseStyle}"
         TargetType="Menu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:MenuAttach.ItemPadding" Value="6,0" />
         <Setter Property="pfcontrol:MenuAttach.PopupVerticalOffset" Value="-3" />
         <Setter Property="pfcontrol:MenuAttach.PopupHorizontalOffset" Value="6" />

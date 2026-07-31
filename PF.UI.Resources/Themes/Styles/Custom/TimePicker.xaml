@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource TimePickerBaseStyle}" TargetType="pfcontrol:TimePicker" />
+    <Style BasedOn="{StaticResource TimePickerBaseStyle}" TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TimePicker.Small"
         BasedOn="{StaticResource TimePickerBaseStyle}"
         TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
     </Style>
@@ -17,12 +20,15 @@
     <Style
         x:Key="TimePickerExtend"
         BasedOn="{StaticResource TimePickerExtendBaseStyle}"
-        TargetType="pfcontrol:TimePicker" />
+        TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TimePickerExtend.Small"
         BasedOn="{StaticResource TimePickerExtend}"
         TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
@@ -34,12 +40,15 @@
     <Style
         x:Key="TimePickerPlus"
         BasedOn="{StaticResource TimePickerPlusBaseStyle}"
-        TargetType="pfcontrol:TimePicker" />
+        TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TimePickerPlus.Small"
         BasedOn="{StaticResource TimePickerPlus}"
         TargetType="pfcontrol:TimePicker">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
         <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />

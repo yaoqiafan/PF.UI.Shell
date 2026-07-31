@@ -11,6 +11,7 @@
     </LinearGradientBrush>
 
     <Style TargetType="ResizeGrip">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinWidth" Value="11" />
         <Setter Property="MinHeight" Value="11" />
         <Setter Property="Width" Value="11" />
@@ -51,6 +52,7 @@
         </Setter>
     </Style>
     <Style TargetType="Window">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="UseLayoutRounding" Value="True" />
@@ -447,6 +449,7 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
     <Style x:Key="WindowWin10" TargetType="pfcontrol:Window">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
@@ -473,12 +476,14 @@
         x:Key="WindowBlur"
         BasedOn="{StaticResource WindowWin10}"
         TargetType="pfcontrol:BlurWindow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
     </Style>
     <Style
         x:Key="WindowGlow"
         BasedOn="{StaticResource WindowWin10}"
         TargetType="pfcontrol:GlowWindow">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ActiveGlowColor" Value="#262e2f" />
         <Setter Property="InactiveGlowColor" Value="{DynamicResource BorderColor}" />
         <Setter Property="BorderThickness" Value="0" />

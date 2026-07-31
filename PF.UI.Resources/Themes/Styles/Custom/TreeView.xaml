@@ -4,14 +4,19 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource TreeViewItemBaseStyle}" TargetType="TreeViewItem" />
+    <Style BasedOn="{StaticResource TreeViewItemBaseStyle}" TargetType="TreeViewItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource TreeViewBaseStyle}" TargetType="TreeView" />
+    <Style BasedOn="{StaticResource TreeViewBaseStyle}" TargetType="TreeView">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TreeViewItemBaseStyle.Small"
         BasedOn="{StaticResource TreeViewItemBaseStyle}"
         TargetType="TreeViewItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,0" />
         <Setter Property="MinHeight" Value="24" />
     </Style>
@@ -20,6 +25,7 @@
         x:Key="TreeView.Small"
         BasedOn="{StaticResource TreeViewBaseStyle}"
         TargetType="TreeView">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TreeViewItemBaseStyle.Small}" />
     </Style>
 

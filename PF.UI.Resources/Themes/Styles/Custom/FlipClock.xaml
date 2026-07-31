@@ -17,6 +17,7 @@
     </Style>
 
     <Style TargetType="pfcontrol:FlipClock">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>

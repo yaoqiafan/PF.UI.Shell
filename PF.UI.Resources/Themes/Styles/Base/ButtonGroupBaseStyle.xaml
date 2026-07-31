@@ -23,6 +23,7 @@
     <local:ButtonGroupItemStyleSelector x:Key="ButtonGroupItemStyleSelector" />
 
     <Style x:Key="ButtonGroupBaseStyle" TargetType="pfcontrol:ButtonGroup">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyleSelector" Value="{StaticResource ButtonGroupItemStyleSelector}" />
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Layout" Value="Uniform" />

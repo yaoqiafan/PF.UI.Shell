@@ -1,15 +1,23 @@
 @echo off
+chcp 65001 >nul
 set "_SELF=%~f0"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$m='__PS__';$c=[IO.File]::ReadAllText($env:_SELF);& ([ScriptBlock]::Create($c.Substring($c.LastIndexOf($m)+$m.Length)))"
 exit /b %errorlevel%
 
 __PS__
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+
 $API_KEY    = "PowerFocus20240930"
 $PUSH_URL   = "https://nuget.powerfocus.com.cn/api/v2/package"
+
+# --- nuget.org（公开源，额外新增，PowerFocus 私服推送保持不变）---
+$NUGET_ORG_API_KEY  = "oy2kh62rqfvprkklmpiqlwmajolslmve3n6bnpdi6eussq"
+$NUGET_ORG_PUSH_URL = "https://www.nuget.org/api/v2/package"
+
 $SCRIPT_DIR = Split-Path $env:_SELF
 $NUPKG_DIR  = Join-Path $SCRIPT_DIR "nupkg"
 
-# --- nuget.config auto-create ---
+# --- 缺失时自动生成 nuget.config ---
 $nugetConfig = Join-Path $SCRIPT_DIR "nuget.config"
 if (-not (Test-Path $nugetConfig)) {
     $xml = @'
@@ -26,9 +34,9 @@ if (-not (Test-Path $nugetConfig)) {
 </configuration>
 '@
     [IO.File]::WriteAllText($nugetConfig, $xml, [Text.Encoding]::UTF8)
-    Write-Host "[Config] nuget.config not found - created at: $nugetConfig" -ForegroundColor Yellow
+    Write-Host "[配置] 已自动生成 nuget.config：$nugetConfig" -ForegroundColor Yellow
 } else {
-    Write-Host "[Config] nuget.config OK" -ForegroundColor DarkGray
+    Write-Host "[配置] nuget.config 已存在" -ForegroundColor DarkGray
 }
 
 function Format-Size($b) {
@@ -41,48 +49,63 @@ function Format-Speed($bps) {
 }
 
 Write-Host "========================================================"
-Write-Host "  PF.AutoFramework NuGet Push Tool  (PowerFocus)"
+Write-Host "  PF.AutoFramework NuGet 包推送工具  (PowerFocus + NuGet.org)"
 Write-Host "========================================================"
 Write-Host ""
 
 $vpnOk = [bool](Test-Connection -ComputerName "10.0.0.1" -Count 1 -Quiet -ErrorAction SilentlyContinue)
 $resolveArg = if ($vpnOk) { '--resolve "nuget.powerfocus.com.cn:443:10.0.0.1"' } else { "" }
 if ($vpnOk) {
-    Write-Host "[VPN]    WireGuard connected  - routing via internal tunnel" -ForegroundColor Green
+    Write-Host "[VPN]  WireGuard 已连接 —— 通过内网隧道推送" -ForegroundColor Green
 } else {
-    Write-Host "[Direct] VPN not connected    - routing via public internet" -ForegroundColor Yellow
+    Write-Host "[直连] 未检测到 VPN —— 通过公网线路推送" -ForegroundColor Yellow
 }
 
-$packages = @(Get-ChildItem -Path $NUPKG_DIR -Filter "*.nupkg" -ErrorAction SilentlyContinue)
+$packages = @(Get-ChildItem -Path $NUPKG_DIR -Filter "*.nupkg" -ErrorAction SilentlyContinue | Sort-Object Name)
 if ($packages.Count -eq 0) {
-    Write-Host "[ERROR] No .nupkg files found in: $NUPKG_DIR" -ForegroundColor Red
-    Read-Host "Press Enter to exit"; exit 1
+    Write-Host "[错误] 目录下没有找到任何 .nupkg 包：$NUPKG_DIR" -ForegroundColor Red
+    Write-Host "       请先运行 publish-only.bat 完成编译打包。" -ForegroundColor Red
+    Read-Host "按回车键退出"; exit 1
 }
-Write-Host "Target   : $PUSH_URL"
-Write-Host "Packages : $($packages.Count) file(s)"
-Write-Host "Mode     : $(if ($packages.Count -gt 1) { 'Parallel' } else { 'Single' })"
+
+# --- 推送目标列表：PowerFocus 私服始终启用；nuget.org 仅当 Key 已配置时启用 ---
+$targets = @(
+    [pscustomobject]@{ Name = "PowerFocus"; Url = $PUSH_URL; ApiKey = $API_KEY; ResolveArg = $resolveArg }
+)
+if ([string]::IsNullOrWhiteSpace($NUGET_ORG_API_KEY) -or $NUGET_ORG_API_KEY -eq "PASTE-YOUR-NUGET-ORG-API-KEY-HERE") {
+    Write-Host "[跳过] 未配置 nuget.org API Key —— 跳过 nuget.org 推送（编辑本脚本可启用）" -ForegroundColor Yellow
+} else {
+    $targets += [pscustomobject]@{ Name = "NuGet.org"; Url = $NUGET_ORG_PUSH_URL; ApiKey = $NUGET_ORG_API_KEY; ResolveArg = "" }
+}
+
+Write-Host "推送目标: $($targets.Name -join ', ')"
+Write-Host "待推送包: $($packages.Count) 个"
+Write-Host "模式    : 并行推送（共 $($packages.Count * $targets.Count) 次上传）"
 Write-Host "--------------------------------------------------------"
 
-$totalSize = ($packages | Measure-Object -Property Length -Sum).Sum
+$totalSize = ($packages | Measure-Object -Property Length -Sum).Sum * $targets.Count
 
-$jobs = foreach ($pkg in $packages) {
-    $startTime = [datetime]::UtcNow
+$jobs = foreach ($target in $targets) {
+    foreach ($pkg in $packages) {
+        $startTime = [datetime]::UtcNow
 
-    $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName               = "curl.exe"
-    $psi.Arguments              = "$resolveArg -X PUT `"$PUSH_URL`" -H `"X-NuGet-ApiKey: $API_KEY`" -F `"package=@$($pkg.FullName)`" -w `"\n%{http_code}`""
-    $psi.UseShellExecute        = $false
-    $psi.RedirectStandardOutput = $true
-    $psi.RedirectStandardError  = $true
+        $psi = New-Object System.Diagnostics.ProcessStartInfo
+        $psi.FileName               = "curl.exe"
+        $psi.Arguments              = "$($target.ResolveArg) -s -S -X PUT `"$($target.Url)`" -H `"X-NuGet-ApiKey: $($target.ApiKey)`" -H `"X-NuGet-Client-Version: 4.1.0`" -F `"package=@$($pkg.FullName)`" -w `"\n%{http_code}`""
+        $psi.UseShellExecute        = $false
+        $psi.RedirectStandardOutput = $true
+        $psi.RedirectStandardError  = $true
 
-    Write-Host "[Start] $($pkg.Name)  [$(Format-Size $pkg.Length)]" -ForegroundColor Cyan
-    $proc = [System.Diagnostics.Process]::Start($psi)
+        Write-Host "[开始] [$($target.Name)] $($pkg.Name)  [$(Format-Size $pkg.Length)]" -ForegroundColor Cyan
+        $proc = [System.Diagnostics.Process]::Start($psi)
 
-    [pscustomobject]@{
-        Name      = $pkg.Name
-        Length    = $pkg.Length
-        Process   = $proc
-        StartTime = $startTime
+        [pscustomobject]@{
+            Target    = $target.Name
+            Name      = $pkg.Name
+            Length    = $pkg.Length
+            Process   = $proc
+            StartTime = $startTime
+        }
     }
 }
 
@@ -91,11 +114,11 @@ $i = 0
 while ($jobs | Where-Object { -not $_.Process.HasExited }) {
     $done    = ($jobs | Where-Object { $_.Process.HasExited }).Count
     $running = $jobs.Count - $done
-    Write-Host "`r$($spinner[$i % 4])  Uploading... ($done/$($jobs.Count) done, $running in progress)   " -NoNewline
+    Write-Host "`r$($spinner[$i % 4])  正在上传... (已完成 $done/$($jobs.Count)，进行中 $running)   " -NoNewline
     $i++
     Start-Sleep -Milliseconds 200
 }
-Write-Host "`r  All uploads finished.                                  "
+Write-Host "`r  全部上传完成。                                          "
 Write-Host ""
 
 $successCnt = 0
@@ -106,25 +129,41 @@ foreach ($j in $jobs) {
     $elapsed = ([datetime]::UtcNow - $j.StartTime).TotalSeconds
     $lines   = $stdout.Trim().Split("`n")
     $status  = $lines[-1].Trim()
-    $col     = if ($status -match "^2") { "Green" } elseif ($status -eq "409") { "Yellow" } else { "Red" }
+    $ok      = [bool]($status -match "^2")
+    $col = "Red"
+    $statusDesc = "失败"
+    if ($ok) {
+        $col = "Green"; $statusDesc = "成功"
+    } elseif ($status -eq "409") {
+        $col = "Yellow"; $statusDesc = "版本冲突（服务器上已存在同名同版本包）"
+    } elseif (-not $status) {
+        $statusDesc = "无响应（网络或服务器异常）"
+    }
 
-    Write-Host "  $($j.Name)" -ForegroundColor Cyan
-    Write-Host "    Status : $status" -ForegroundColor $col
-    Write-Host "    Size   : $(Format-Size $j.Length)"
-    Write-Host "    Speed  : $(Format-Speed ($j.Length / [Math]::Max($elapsed, 0.001)))"
-    Write-Host "    Time   : $("{0:F2}" -f $elapsed) s"
+    Write-Host "  [$($j.Target)] $($j.Name)" -ForegroundColor Cyan
+    Write-Host "    状态 : $status $statusDesc" -ForegroundColor $col
+    Write-Host "    大小 : $(Format-Size $j.Length)"
+    Write-Host "    速度 : $(Format-Speed ($j.Length / [Math]::Max($elapsed, 0.001)))"
+    Write-Host "    耗时 : $("{0:F2}" -f $elapsed) 秒"
     Write-Host ""
 
-    if ($status -match "^2") { $successCnt++ }
+    $j | Add-Member -NotePropertyName Success -NotePropertyValue $ok
+    if ($ok) { $successCnt++ }
     $totalTime = [Math]::Max($totalTime, $elapsed)
 }
 
 $wallSpeed = if ($totalTime -gt 0) { $totalSize / $totalTime } else { 0 }
 Write-Host "========================================================"
-Write-Host "  Summary"
-Write-Host ("  Success    : {0} / {1} packages" -f $successCnt, $jobs.Count)
-Write-Host "  Total size : $(Format-Size $totalSize)"
-Write-Host "  Wall time  : $("{0:F2}" -f $totalTime) s"
-Write-Host "  Throughput : $(Format-Speed $wallSpeed)  (all packages combined)"
+Write-Host "  推送结果汇总"
+foreach ($target in $targets) {
+    $tJobs    = @($jobs | Where-Object { $_.Target -eq $target.Name })
+    $tSuccess = @($tJobs | Where-Object { $_.Success }).Count
+    Write-Host ("  [{0,-10}] {1} / {2} 个包成功" -f $target.Name, $tSuccess, $tJobs.Count)
+}
+Write-Host "--------------------------------------------------------"
+Write-Host ("  总计     : {0} / {1} 次上传（包 x 目标）" -f $successCnt, $jobs.Count)
+Write-Host "  总大小   : $(Format-Size $totalSize)"
+Write-Host "  总耗时   : $("{0:F2}" -f $totalTime) 秒"
+Write-Host "  平均速度 : $(Format-Speed $wallSpeed)  （所有上传合计）"
 Write-Host "========================================================"
-Read-Host "Press Enter to exit"
+Read-Host "按回车键退出"

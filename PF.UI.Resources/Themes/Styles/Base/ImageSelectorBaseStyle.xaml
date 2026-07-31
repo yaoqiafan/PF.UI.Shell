@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="ImageSelectorBaseStyle" TargetType="pfcontrol:ImageSelector">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Stretch" Value="UniformToFill" />
         <Setter Property="BorderThickness" Value="1" />

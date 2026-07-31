@@ -4,11 +4,16 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl" />
+    <Style BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource TabControlPlusBaseStyle}" TargetType="pfcontrol:TabControl" />
+    <Style BasedOn="{StaticResource TabControlPlusBaseStyle}" TargetType="pfcontrol:TabControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style x:Key="TabItemSliding" TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Background" Value="Transparent" />
@@ -53,9 +58,12 @@
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource SlidingTabContainerBaseStyle}" TargetType="pfcontrol:SlidingTabContainer" />
+    <Style BasedOn="{StaticResource SlidingTabContainerBaseStyle}" TargetType="pfcontrol:SlidingTabContainer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style x:Key="TabControlSliding" TargetType="TabControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemSliding}" />
@@ -149,6 +157,7 @@
         x:Key="TabItemInLine"
         BasedOn="{StaticResource TabItemStyle}"
         TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinWidth" Value="0" />
     </Style>
 
@@ -156,6 +165,7 @@
         x:Key="TabControlInLine"
         BasedOn="{StaticResource TabControlBaseStyle}"
         TargetType="TabControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemInLine}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -239,12 +249,15 @@
     <Style
         x:Key="TabItemCapsuleDefault"
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
-        TargetType="TabItem" />
+        TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="TabItemCapsuleHorizontalFirst"
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -253,6 +266,7 @@
         x:Key="TabItemCapsuleHorizontalLast"
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
@@ -260,6 +274,7 @@
         x:Key="TabItemCapsuleSingle"
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
@@ -267,6 +282,7 @@
         x:Key="TabItemCapsuleVerticalFirst"
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -275,10 +291,12 @@
         x:Key="TabItemCapsuleVerticalLast"
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 
     <Style x:Key="TabControlCapsule" TargetType="TabControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="pfcontrol:TitleElement.BorderBrush" Value="{DynamicResource PrimaryBrush}" />
@@ -378,6 +396,7 @@
         x:Key="TabControlCapsuleSolid"
         BasedOn="{StaticResource TabControlCapsule}"
         TargetType="TabControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:TitleElement.BorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pfcontrol:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />

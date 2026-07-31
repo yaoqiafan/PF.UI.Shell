@@ -3,8 +3,12 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource TagBaseStyle}" TargetType="pfcontrol:Tag" />
+    <Style BasedOn="{StaticResource TagBaseStyle}" TargetType="pfcontrol:Tag">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
-    <Style BasedOn="{StaticResource TagContainerBaseStyle}" TargetType="pfcontrol:TagContainer" />
+    <Style BasedOn="{StaticResource TagContainerBaseStyle}" TargetType="pfcontrol:TagContainer">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

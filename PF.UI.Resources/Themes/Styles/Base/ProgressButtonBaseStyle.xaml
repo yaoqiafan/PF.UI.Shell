@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="ProgressBarFlat4ProgressButton" TargetType="ProgressBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Foreground" Value="{DynamicResource DarkMaskBrush}" />
@@ -28,6 +29,7 @@
         x:Key="ProgressButtonBaseStyle"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="pfcontrol:ProgressButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ProgressStyle" Value="{StaticResource ProgressBarFlat4ProgressButton}" />
         <Setter Property="Template">

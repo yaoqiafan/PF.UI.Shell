@@ -140,6 +140,7 @@
     </ControlTemplate>
 
     <Style x:Key="BadgeBaseStyle" TargetType="pfcontrol:Badge">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />

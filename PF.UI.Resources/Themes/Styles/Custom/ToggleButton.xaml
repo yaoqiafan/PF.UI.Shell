@@ -9,6 +9,7 @@
         x:Key="ToggleButtonDefault"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
@@ -29,17 +30,21 @@
         x:Key="ToggleButtonDefault.Small"
         BasedOn="{StaticResource ToggleButtonDefault}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
     </Style>
 
-    <Style BasedOn="{StaticResource ToggleButtonDefault}" TargetType="ToggleButton" />
+    <Style BasedOn="{StaticResource ToggleButtonDefault}" TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ToggleButtonPrimary"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -49,6 +54,7 @@
         x:Key="ToggleButtonPrimary.Small"
         BasedOn="{StaticResource ToggleButtonPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -58,6 +64,7 @@
         x:Key="ToggleButtonSuccess"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -67,6 +74,7 @@
         x:Key="ToggleButtonSuccess.Small"
         BasedOn="{StaticResource ToggleButtonSuccess}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -76,6 +84,7 @@
         x:Key="ToggleButtonInfo"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -85,6 +94,7 @@
         x:Key="ToggleButtonInfo.Small"
         BasedOn="{StaticResource ToggleButtonInfo}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -94,6 +104,7 @@
         x:Key="ToggleButtonWarning"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -103,6 +114,7 @@
         x:Key="ToggleButtonWarning.Small"
         BasedOn="{StaticResource ToggleButtonWarning}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -112,6 +124,7 @@
         x:Key="ToggleButtonDanger"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -121,6 +134,7 @@
         x:Key="ToggleButtonDanger.Small"
         BasedOn="{StaticResource ToggleButtonDanger}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -131,6 +145,7 @@
         x:Key="ToggleButtonIcon"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
@@ -151,6 +166,7 @@
         x:Key="ToggleButtonIcon.Small"
         BasedOn="{StaticResource ToggleButtonIcon}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -160,6 +176,7 @@
         x:Key="ToggleButtonIconPrimary"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -169,6 +186,7 @@
         x:Key="ToggleButtonIconPrimary.Small"
         BasedOn="{StaticResource ToggleButtonIconPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -178,6 +196,7 @@
         x:Key="ToggleButtonIconSuccess"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -187,6 +206,7 @@
         x:Key="ToggleButtonIconSuccess.Small"
         BasedOn="{StaticResource ToggleButtonIconSuccess}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -196,6 +216,7 @@
         x:Key="ToggleButtonIconInfo"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -205,6 +226,7 @@
         x:Key="ToggleButtonIconInfo.Small"
         BasedOn="{StaticResource ToggleButtonIconInfo}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -214,6 +236,7 @@
         x:Key="ToggleButtonIconWarning"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -223,6 +246,7 @@
         x:Key="ToggleButtonIconWarning.Small"
         BasedOn="{StaticResource ToggleButtonIconWarning}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -232,6 +256,7 @@
         x:Key="ToggleButtonIconDanger"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -241,6 +266,7 @@
         x:Key="ToggleButtonIconDanger.Small"
         BasedOn="{StaticResource ToggleButtonIconDanger}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -250,6 +276,7 @@
         x:Key="ToggleButtonIconTransparent"
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -287,6 +314,7 @@
         x:Key="ToggleButtonIconTransparent.Small"
         BasedOn="{StaticResource ToggleButtonIconTransparent}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -296,12 +324,15 @@
     <Style
         x:Key="ToggleButtonSwitch"
         BasedOn="{StaticResource ToggleButtonSwitchBaseStyle}"
-        TargetType="ToggleButton" />
+        TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ToggleButtonSwitch.Small"
         BasedOn="{StaticResource ToggleButtonSwitch}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="16" />
     </Style>
 
@@ -310,6 +341,7 @@
         x:Key="ToggleButtonFlip"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -451,6 +483,7 @@
         x:Key="ToggleButtonFlip.Small"
         BasedOn="{StaticResource ToggleButtonFlip}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Width" Value="20" />
     </Style>
@@ -460,6 +493,7 @@
         x:Key="ToggleButtonCustom"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="HorizontalAlignment" Value="Center" />
@@ -527,12 +561,15 @@
     <Style
         x:Key="ToggleButtonGroupItemDefault"
         BasedOn="{StaticResource ToggleButtonGroupItemBaseStyle}"
-        TargetType="ToggleButton" />
+        TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ToggleButtonGroupItemHorizontalFirst"
         BasedOn="{StaticResource ToggleButtonGroupItemBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -541,6 +578,7 @@
         x:Key="ToggleButtonGroupItemHorizontalLast"
         BasedOn="{StaticResource ToggleButtonGroupItemBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
@@ -548,6 +586,7 @@
         x:Key="ToggleButtonGroupItemSingle"
         BasedOn="{StaticResource ToggleButtonGroupItemBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
@@ -555,6 +594,7 @@
         x:Key="ToggleButtonGroupItemVerticalFirst"
         BasedOn="{StaticResource ToggleButtonGroupItemBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -563,6 +603,7 @@
         x:Key="ToggleButtonGroupItemVerticalLast"
         BasedOn="{StaticResource ToggleButtonGroupItemBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 
@@ -571,6 +612,7 @@
         x:Key="ToggleButtonLoadingPrimary"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -643,6 +685,7 @@
         x:Key="ToggleButtonLoading"
         BasedOn="{StaticResource ToggleButtonLoadingPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -660,6 +703,7 @@
         x:Key="ToggleButtonLoadingSuccess"
         BasedOn="{StaticResource ToggleButtonLoadingPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
@@ -667,6 +711,7 @@
         x:Key="ToggleButtonLoadingInfo"
         BasedOn="{StaticResource ToggleButtonLoadingPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
     </Style>
 
@@ -674,6 +719,7 @@
         x:Key="ToggleButtonLoadingWarning"
         BasedOn="{StaticResource ToggleButtonLoadingPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
     </Style>
 
@@ -681,6 +727,7 @@
         x:Key="ToggleButtonLoadingDanger"
         BasedOn="{StaticResource ToggleButtonLoadingPrimary}"
         TargetType="ToggleButton">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
     </Style>
 

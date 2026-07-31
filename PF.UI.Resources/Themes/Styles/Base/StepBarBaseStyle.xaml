@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="StepBarItemBaseStyle" TargetType="pfcontrol:StepBarItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
         <Style.Triggers>
@@ -24,6 +25,7 @@
         x:Key="StepBarItemHorizontalTop"
         BasedOn="{StaticResource StepBarItemBaseStyle}"
         TargetType="pfcontrol:StepBarItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Margin" Value="10,0" />
         <Setter Property="Template">
             <Setter.Value>
@@ -59,6 +61,7 @@
         x:Key="StepBarItemHorizontalBottom"
         BasedOn="{StaticResource StepBarItemBaseStyle}"
         TargetType="pfcontrol:StepBarItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Margin" Value="10,0" />
         <Setter Property="Template">
             <Setter.Value>
@@ -92,6 +95,7 @@
         x:Key="StepBarItemVertical"
         BasedOn="{StaticResource StepBarItemBaseStyle}"
         TargetType="pfcontrol:StepBarItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Margin" Value="0,10" />
         <Setter Property="Template">
             <Setter.Value>
@@ -170,6 +174,7 @@
     </ControlTemplate>
 
     <Style x:Key="StepBarBaseStyle" TargetType="pfcontrol:StepBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource StepBarItemHorizontalTop}" />
         <Setter Property="Template" Value="{StaticResource StepBarHorizontalTopControlTemplate}" />

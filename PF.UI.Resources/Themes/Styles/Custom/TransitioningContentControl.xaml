@@ -129,6 +129,7 @@
     </Storyboard>
 
     <Style TargetType="pfcontrol:TransitioningContentControl">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
     </Style>
 

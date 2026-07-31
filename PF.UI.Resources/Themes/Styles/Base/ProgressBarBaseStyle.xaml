@@ -14,6 +14,7 @@
     </LinearGradientBrush>
 
     <Style x:Key="ProgressBarBaseStyle" TargetType="ProgressBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:VisualElement.Text">
             <Setter.Value>
                 <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
@@ -118,6 +119,7 @@
     </Style>
 
     <Style x:Key="ProgressBarStripeBaseStyle" TargetType="ProgressBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
@@ -317,6 +319,7 @@
     </ControlTemplate>
 
     <Style x:Key="ProgressBarCircleBaseStyle" TargetType="pfcontrol:CircleProgressBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Height" Value="100" />
@@ -332,6 +335,7 @@
     </Style>
 
     <Style x:Key="ProgressBarWaveBaseStyle" TargetType="pfcontrol:WaveProgressBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Width" Value="100" />
         <Setter Property="BorderThickness" Value="1" />

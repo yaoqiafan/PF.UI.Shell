@@ -8,6 +8,7 @@
         x:Key="SideMenuItemBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="pfcontrol:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Role" Value="Item" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -96,6 +97,7 @@
         x:Key="SideMenuItemAccordionBaseStyle"
         BasedOn="{StaticResource SideMenuItemBaseStyle}"
         TargetType="pfcontrol:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pfcontrol:SideMenuItem">
@@ -177,6 +179,7 @@
         x:Key="SideMenuItemHeaderBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="pfcontrol:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
@@ -243,6 +246,7 @@
         x:Key="SideMenuItemHeaderAccordionBaseStyle"
         BasedOn="{StaticResource SideMenuItemHeaderBaseStyle}"
         TargetType="pfcontrol:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemAccordionBaseStyle}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -302,6 +306,7 @@
     </Style>
 
     <Style x:Key="SideMenuBaseStyle" TargetType="pfcontrol:SideMenu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />

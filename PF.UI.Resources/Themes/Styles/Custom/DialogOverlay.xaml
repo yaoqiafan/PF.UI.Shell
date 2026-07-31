@@ -3,6 +3,8 @@
                     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style TargetType="{x:Type pf:DialogOverlay}"
-           BasedOn="{StaticResource DialogOverlayBaseStyle}" />
+           BasedOn="{StaticResource DialogOverlayBaseStyle}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

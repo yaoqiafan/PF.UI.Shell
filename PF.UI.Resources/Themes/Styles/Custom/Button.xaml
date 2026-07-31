@@ -9,6 +9,7 @@
         x:Key="ButtonDefault"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -28,17 +29,21 @@
         x:Key="ButtonDefault.Small"
         BasedOn="{StaticResource ButtonDefault}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
     </Style>
 
-    <Style BasedOn="{StaticResource ButtonDefault}" TargetType="Button" />
+    <Style BasedOn="{StaticResource ButtonDefault}" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ButtonPrimary"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -48,6 +53,7 @@
         x:Key="ButtonPrimary.Small"
         BasedOn="{StaticResource ButtonPrimary}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -57,6 +63,7 @@
         x:Key="ButtonSuccess"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -66,6 +73,7 @@
         x:Key="ButtonSuccess.Small"
         BasedOn="{StaticResource ButtonSuccess}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -75,6 +83,7 @@
         x:Key="ButtonInfo"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -84,6 +93,7 @@
         x:Key="ButtonInfo.Small"
         BasedOn="{StaticResource ButtonInfo}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -93,6 +103,7 @@
         x:Key="ButtonWarning"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -102,6 +113,7 @@
         x:Key="ButtonWarning.Small"
         BasedOn="{StaticResource ButtonWarning}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -111,6 +123,7 @@
         x:Key="ButtonDanger"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
@@ -120,6 +133,7 @@
         x:Key="ButtonDanger.Small"
         BasedOn="{StaticResource ButtonDanger}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -133,6 +147,7 @@
         x:Key="ButtonIcon"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -182,6 +197,7 @@
         x:Key="ButtonIcon.Small"
         BasedOn="{StaticResource ButtonIcon}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -191,6 +207,7 @@
         x:Key="ButtonIconCircular"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0" />
@@ -252,6 +269,7 @@
         x:Key="ButtonIconCircular.Small"
         BasedOn="{StaticResource ButtonIconCircular}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="20" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="1" />
@@ -266,6 +284,7 @@
         x:Key="ButtonDashed"
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -279,6 +298,7 @@
         x:Key="ButtonDashed.Small"
         BasedOn="{StaticResource ButtonDashed}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -288,6 +308,7 @@
         x:Key="ButtonDashedPrimary"
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
     </Style>
@@ -296,6 +317,7 @@
         x:Key="ButtonDashedPrimary.Small"
         BasedOn="{StaticResource ButtonDashedPrimary}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -305,6 +327,7 @@
         x:Key="ButtonDashedSuccess"
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource SuccessBrush}" />
@@ -314,6 +337,7 @@
         x:Key="ButtonDashedSuccess.Small"
         BasedOn="{StaticResource ButtonDashedSuccess}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -323,6 +347,7 @@
         x:Key="ButtonDashedInfo"
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource InfoBrush}" />
@@ -332,6 +357,7 @@
         x:Key="ButtonDashedInfo.Small"
         BasedOn="{StaticResource ButtonDashedInfo}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -341,6 +367,7 @@
         x:Key="ButtonDashedWarning"
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource WarningBrush}" />
@@ -350,6 +377,7 @@
         x:Key="ButtonDashedWarning.Small"
         BasedOn="{StaticResource ButtonDashedWarning}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -359,6 +387,7 @@
         x:Key="ButtonDashedDanger"
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource DangerBrush}" />
@@ -368,6 +397,7 @@
         x:Key="ButtonDashedDanger.Small"
         BasedOn="{StaticResource ButtonDashedDanger}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pfcontrol:IconElement.Height" Value="12" />
@@ -379,6 +409,7 @@
         x:Key="ButtonCustom"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{x:Null}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -424,12 +455,15 @@
     <Style
         x:Key="ButtonGroupItemDefault"
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
-        TargetType="Button" />
+        TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ButtonGroupItemHorizontalFirst"
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -438,6 +472,7 @@
         x:Key="ButtonGroupItemHorizontalLast"
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
@@ -445,6 +480,7 @@
         x:Key="ButtonGroupItemSingle"
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
@@ -452,6 +488,7 @@
         x:Key="ButtonGroupItemVerticalFirst"
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
@@ -460,6 +497,7 @@
         x:Key="ButtonGroupItemVerticalLast"
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 

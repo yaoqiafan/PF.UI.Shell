@@ -73,30 +73,35 @@
 	  <ProjectReference Include="..\PF.UI.Controls\PF.UI.Controls.csproj" />
 	</ItemGroup>
 
-	<!-- 字体文件显式声明为 Resource，确保打包为 NuGet 后嵌入 DLL -->
-	<ItemGroup>
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_Bold.otf" />
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_ExtraLight_ExtraLight.otf" />
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_Heavy_Heavy.otf" />
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_Light_Light.otf" />
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_Medium_Medium.otf" />
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_Normal_Normal.otf" />
-		<None Remove="Fonts\Font\Source_Han_Sans_SC_Regular.otf" />
-	</ItemGroup>
-	<ItemGroup>
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_Bold.otf" />
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_ExtraLight_ExtraLight.otf" />
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_Heavy_Heavy.otf" />
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_Light_Light.otf" />
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_Medium_Medium.otf" />
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_Normal_Normal.otf" />
-		<Resource Include="Fonts\Font\Source_Han_Sans_SC_Regular.otf" />
-	</ItemGroup>
-
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>1.1.1</Version>
+		<Version>2.0.1</Version>
 		<PackageReleaseNotes>
+			v2.0.0 (2026-07-30) — 全局字体机制 + 思源黑体拆分为独立包（破坏性变更）
+
+			[破坏性变更]
+			- 移除 7 个从未真正生效的字体键（原 URI 缺少 #FamilyName，一直静默回退系统字体，
+			全仓库/下游零引用）：Source_Han_Sans_SC_Bold / ExtraLight_ExtraLight / Heavy_Heavy /
+			Light_Light / Medium_Medium / Normal_Normal / Regular。
+			迁移方式：改用新的单一键 GlobalFontFamily 并通过 FontWeight 选字重：
+			  Source_Han_Sans_SC_ExtraLight_ExtraLight → FontWeight="250"
+			  Source_Han_Sans_SC_Light_Light           → FontWeight="Light"      (300)
+			  Source_Han_Sans_SC_Normal_Normal         → FontWeight="350"
+			  Source_Han_Sans_SC_Regular               → FontWeight="Normal"     (400)
+			  Source_Han_Sans_SC_Medium_Medium         → FontWeight="Medium"     (500)
+			  Source_Han_Sans_SC_Bold                  → FontWeight="Bold"      (700)
+			  Source_Han_Sans_SC_Heavy_Heavy            → FontWeight="Black"     (900)
+			  注意：思源黑体的 "Normal" 字重实际是 350，WPF 的 FontWeight="Normal" 对应 400
+			  （即思源的 Regular），需要 350 那一档必须显式写 FontWeight="350"。
+			- 7 个思源黑体 otf 文件（约 111MB）已整体移出本包，拆分为独立可选包
+			PF.UI.Fonts.SourceHan；本包体积大幅下降。不需要思源黑体的消费方无需任何改动。
+
+			[新功能]
+			- 新增全局字体键 GlobalFontFamily，默认回退系统字体（Microsoft YaHei UI /
+			Segoe UI），767 个内置样式已通过工具批量注入 FontFamily Setter，全局统一生效。
+			- 引用 PF.UI.Fonts.SourceHan 包（App.xaml 追加一个 MergedDictionaries 条目）即可
+			将全局字体覆盖为思源黑体 7 字重，不引用则保持系统字体，零配置。
+
 			v1.1.1 (2026-07-03) — Splash 更改边框颜色
 
 
@@ -121,7 +126,7 @@
 
 			v1.0.0 - 初始版本
 		</PackageReleaseNotes>
-		<Description>WPF 主题资源：深色/浅色主题字典、思源黑体字体、图标资源</Description>
+		<Description>WPF 主题资源：深色/浅色主题字典、全局字体机制（GlobalFontFamily）、图标资源</Description>
 		<GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
 	</PropertyGroup>
 

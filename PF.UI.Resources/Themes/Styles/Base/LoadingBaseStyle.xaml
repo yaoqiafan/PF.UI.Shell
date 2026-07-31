@@ -5,6 +5,7 @@
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="LoadingBaseStyle" TargetType="pfcontrol:LoadingBase">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="DotDiameter" Value="10" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />

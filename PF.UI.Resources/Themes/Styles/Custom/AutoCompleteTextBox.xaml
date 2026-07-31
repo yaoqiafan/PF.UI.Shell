@@ -5,6 +5,8 @@
 
     
 
-    <Style BasedOn="{StaticResource AutoCompleteTextBoxBaseStyle}" TargetType="pfcontrol:AutoCompleteTextBox" />
+    <Style BasedOn="{StaticResource AutoCompleteTextBoxBaseStyle}" TargetType="pfcontrol:AutoCompleteTextBox">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

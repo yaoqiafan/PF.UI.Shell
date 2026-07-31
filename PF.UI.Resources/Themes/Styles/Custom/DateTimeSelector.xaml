@@ -4,6 +4,7 @@
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="DateTimeSelectorBaseStyle" TargetType="pf:DateTimeSelector">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -207,6 +208,7 @@
     </Style>
 
     <Style x:Key="DateTimeSelectorCardStyle" TargetType="pf:DateTimeSelector">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -417,6 +419,7 @@
 
 
     <Style x:Key="DateTimeSelectorCardHorizontalStyle" TargetType="pf:DateTimeSelector">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
@@ -614,5 +617,7 @@
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource DateTimeSelectorBaseStyle}" TargetType="pf:DateTimeSelector" />
+    <Style BasedOn="{StaticResource DateTimeSelectorBaseStyle}" TargetType="pf:DateTimeSelector">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 </ResourceDictionary>

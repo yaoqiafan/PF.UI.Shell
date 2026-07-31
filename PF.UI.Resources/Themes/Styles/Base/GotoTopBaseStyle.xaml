@@ -8,6 +8,7 @@
         x:Key="GotoTopBaseStyle"
         BasedOn="{StaticResource ButtonBaseStyle}"
         TargetType="pfcontrol:GotoTop">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="50" />
         <Setter Property="Height" Value="50" />
         <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="25" />

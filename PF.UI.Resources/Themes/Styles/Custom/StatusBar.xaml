@@ -3,6 +3,10 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
-    <Style BasedOn="{StaticResource StatusBarBaseStyle}" TargetType="StatusBar" />
-    <Style BasedOn="{StaticResource StatusBarItemBaseStyle}" TargetType="StatusBarItem" />
+    <Style BasedOn="{StaticResource StatusBarBaseStyle}" TargetType="StatusBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
+    <Style BasedOn="{StaticResource StatusBarItemBaseStyle}" TargetType="StatusBarItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 </ResourceDictionary>

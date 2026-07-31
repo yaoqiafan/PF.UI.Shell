@@ -5,6 +5,8 @@
     
     <Style BasedOn="{StaticResource ToolBarTrayBaseStyle}" TargetType="ToolBarTray" />
 
-    <Style BasedOn="{StaticResource ToolBarBaseStyle}" TargetType="ToolBar" />
+    <Style BasedOn="{StaticResource ToolBarBaseStyle}" TargetType="ToolBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

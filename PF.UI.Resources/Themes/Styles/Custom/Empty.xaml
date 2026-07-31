@@ -3,6 +3,8 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource EmptyBaseStyle}" TargetType="pfcontrol:Empty" />
+    <Style BasedOn="{StaticResource EmptyBaseStyle}" TargetType="pfcontrol:Empty">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

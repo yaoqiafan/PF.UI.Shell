@@ -9,6 +9,7 @@
         x:Key="SearchBarBaseStyle"
         BasedOn="{StaticResource TextBoxBaseStyle}"
         TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pfcontrol:SearchBar">
@@ -239,6 +240,7 @@
         x:Key="SearchBarExtendBaseStyle"
         BasedOn="{StaticResource SearchBarBaseStyle}"
         TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
         <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
@@ -483,6 +485,7 @@
         x:Key="SearchBarPlusBaseStyle"
         BasedOn="{StaticResource SearchBarExtendBaseStyle}"
         TargetType="pfcontrol:SearchBar">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource SearchBarPlusTopTemplate}" />
         <Style.Triggers>
             <Trigger Property="pfcontrol:InfoElement.TitlePlacement" Value="Left">

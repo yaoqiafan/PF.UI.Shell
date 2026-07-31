@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource ContextMenuBaseStyle}" TargetType="ContextMenu" />
+    <Style BasedOn="{StaticResource ContextMenuBaseStyle}" TargetType="ContextMenu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="ContextMenu.Small"
         BasedOn="{StaticResource ContextMenuBaseStyle}"
         TargetType="ContextMenu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pfcontrol:MenuAttach.ItemPadding" Value="6,0" />
         <Setter Property="pfcontrol:MenuAttach.PopupVerticalOffset" Value="-3" />
         <Setter Property="pfcontrol:MenuAttach.PopupHorizontalOffset" Value="6" />

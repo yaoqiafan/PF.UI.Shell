@@ -4,12 +4,15 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource SideMenuBaseStyle}" TargetType="pfcontrol:SideMenu" />
+    <Style BasedOn="{StaticResource SideMenuBaseStyle}" TargetType="pfcontrol:SideMenu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
     <Style
         x:Key="SideMenuAccordion"
         BasedOn="{StaticResource SideMenuBaseStyle}"
         TargetType="pfcontrol:SideMenu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ExpandMode" Value="Accordion" />
         <Setter Property="PanelAreaLength" Value="200" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderAccordionBaseStyle}" />

@@ -3,6 +3,8 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource DividerBaseStyle}" TargetType="pfcontrol:Divider" />
+    <Style BasedOn="{StaticResource DividerBaseStyle}" TargetType="pfcontrol:Divider">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
 
 </ResourceDictionary>

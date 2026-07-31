@@ -4,6 +4,7 @@
 
     <!-- 透明 RepeatButton（色调 Slider 轨道用） -->
     <Style x:Key="ColorPickerRepeatButton" TargetType="{x:Type RepeatButton}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Focusable" Value="False" />
@@ -141,6 +142,7 @@
 
     <!-- 色调 Slider 样式 -->
     <Style x:Key="ColorPickerHueSlider" TargetType="{x:Type Slider}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Maximum" Value="360" />
@@ -244,6 +246,7 @@
 
     <!-- ColorPicker 基础样式 -->
     <Style x:Key="ColorPickerBaseStyle" TargetType="{x:Type pf:ColorPicker}">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource ColorPickerHorizontalTemplate}" />
         <Style.Triggers>
             <Trigger Property="HueSliderPosition" Value="Top">
