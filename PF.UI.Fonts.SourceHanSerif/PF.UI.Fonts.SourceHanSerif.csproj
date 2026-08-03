@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<Import Project="..\Common.Desktop.props" Condition="Exists('..\Common.Desktop.props')" />
+
+	<ItemGroup>
+		<None Remove="Fonts\Font\SourceHanSerifSC-ExtraLight.otf" />
+		<None Remove="Fonts\Font\SourceHanSerifSC-Light.otf" />
+		<None Remove="Fonts\Font\SourceHanSerifSC-Regular.otf" />
+		<None Remove="Fonts\Font\SourceHanSerifSC-Medium.otf" />
+		<None Remove="Fonts\Font\SourceHanSerifSC-SemiBold.otf" />
+		<None Remove="Fonts\Font\SourceHanSerifSC-Bold.otf" />
+		<None Remove="Fonts\Font\SourceHanSerifSC-Heavy.otf" />
+	</ItemGroup>
+	<ItemGroup>
+		<Resource Include="Fonts\Font\SourceHanSerifSC-ExtraLight.otf" />
+		<Resource Include="Fonts\Font\SourceHanSerifSC-Light.otf" />
+		<Resource Include="Fonts\Font\SourceHanSerifSC-Regular.otf" />
+		<Resource Include="Fonts\Font\SourceHanSerifSC-Medium.otf" />
+		<Resource Include="Fonts\Font\SourceHanSerifSC-SemiBold.otf" />
+		<Resource Include="Fonts\Font\SourceHanSerifSC-Bold.otf" />
+		<Resource Include="Fonts\Font\SourceHanSerifSC-Heavy.otf" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Include="LICENSE-OFL.txt" Pack="True" PackagePath="" />
+	</ItemGroup>
+
+	<PropertyGroup>
+		<IsPackable>true</IsPackable>
+		<Version>1.0.0</Version>
+		<PackageReleaseNotes>v1.0.0 - 初始版本：思源宋体 SC 7 字重（Source Han Serif SC：ExtraLight/Light/Regular/Medium/SemiBold/Bold/Heavy，SIL OFL 1.1），随包附带 LICENSE-OFL.txt</PackageReleaseNotes>
+		<Description>可选字体包：思源宋体 SC 7 字重（衬线/宋体），覆盖 PF.UI.Resources 的 GlobalFontFamily 键实现全局换字体</Description>
+		<!-- 本包主体内容为思源宋体字体文件，许可为 SIL OFL 1.1，覆盖 Directory.Build.props 中为代码设置的 MIT 声明 -->
+		<PackageLicenseExpression></PackageLicenseExpression>
+		<PackageLicenseFile>LICENSE-OFL.txt</PackageLicenseFile>
+		<GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
+	</PropertyGroup>
+
+</Project>

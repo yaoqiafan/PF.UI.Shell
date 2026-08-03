@@ -26,6 +26,7 @@
   <!-- 可选字体包：各自覆盖 GlobalFontFamily，按需引用其一 -->
   <Folder Name="/03 字体包/">
     <Project Path="PF.UI.Fonts.SourceHan/PF.UI.Fonts.SourceHan.csproj" />
+    <Project Path="PF.UI.Fonts.SourceHanSerif/PF.UI.Fonts.SourceHanSerif.csproj" />
     <Project Path="PF.UI.Fonts.LXGW/PF.UI.Fonts.LXGW.csproj" />
   </Folder>
 
