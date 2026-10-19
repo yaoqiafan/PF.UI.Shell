@@ -75,8 +75,23 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>2.1.0</Version>
+		<Version>2.2.0</Version>
 		<PackageReleaseNotes>
+			v2.2.0 — ImageViewer 新模板 + 多尺寸程序图标
+
+			[必须与 PF.UI.Controls 1.2.0 一起升级]
+			- ImageViewerBaseStyle：图片外包 Canvas（不再绑定 ImageWidth/ImageHeight/ImageMargin，
+			缩放平移由控件的矩阵变换完成），新增大图模式解码中的 LoadingCircle，导航小窗高质量缩放。
+			新控件配旧模板、旧控件配新模板都会显示异常。
+
+			[修复]
+			- Images/ICO/-pfico.ico（启动屏与主窗口图标）：原为单张 174x168 非正方形帧，任务栏只能硬缩放，
+			偶发模糊、变形或退回默认图标；改为 16~256 共 10 个方形尺寸。
+
+			[新增文案]
+			- Lang.ImageFileFilter（"{0} 图像|*{1}"，英文包同步）：ImageViewer 大图模式保存原图时的筛选器。
+
+
 			v2.1.0 — 全局语言机制 + 图标按钮文字压图标修复
 
 			[新增：多语言]
