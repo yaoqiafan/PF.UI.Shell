@@ -27,6 +27,7 @@ namespace PF.UI.Views.Demos
                 ["NoToolBar"] = Section_NoToolBar,
                 ["MiniMap"]   = Section_MiniMap,
                 ["Tip"]       = Section_Tip,
+                ["Large"]     = Section_Large,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
             if (DataContext is ImageViewerDemoViewModel vm)

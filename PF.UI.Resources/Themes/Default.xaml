@@ -735,6 +735,7 @@ Themes\Styles\Custom\Window.xaml
   <system:String x:Key="Lang.Tip">提示</system:String>
   <system:String x:Key="Lang.PngImageFilter">PNG 图像|*.png</system:String>
   <system:String x:Key="Lang.InvalidImageSize">图片尺寸无效</system:String>
+  <system:String x:Key="Lang.ImageFileFilter">{0} 图像|*{1}</system:String>
   <system:String x:Key="Lang.TimeSelect">时间选择</system:String>
   <system:String x:Key="Lang.StartTime">开始时间：</system:String>
   <system:String x:Key="Lang.EndTime">结束时间：</system:String>
@@ -14378,9 +14379,13 @@ Themes\Styles\Custom\Window.xaml
               </Grid.RowDefinitions>
               <!-- Main image canvas -->
               <pf:SimplePanel x:Name="PART_PanelMain" ClipToBounds="True" Grid.RowSpan="2">
-                <Border HorizontalAlignment="Left" VerticalAlignment="Top" Height="{TemplateBinding ImageHeight}" Width="{TemplateBinding ImageWidth}" Margin="{TemplateBinding ImageMargin}">
-                  <Image Name="PART_ImageMain" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5" Source="{TemplateBinding ImageSource}" />
-                </Border>
+                <!-- 图片按原图像素尺寸摆在左上角；缩放/平移/旋转由控件代码里的视图矩阵（RenderTransform）完成，交互不触发布局 -->
+                <!-- 外包 Canvas：图片元素可能有上万像素宽，Canvas 不向外报告期望尺寸，控件不会被原图尺寸撑大 -->
+                <Canvas>
+                  <Image Name="PART_ImageMain" Stretch="Fill" RenderOptions.BitmapScalingMode="HighQuality" Source="{TemplateBinding ImageSource}" />
+                </Canvas>
+                <!-- 大图模式后台解码中 -->
+                <pf:LoadingCircle HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" IsRunning="{TemplateBinding IsDecoding}" Visibility="{TemplateBinding IsDecoding, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <!-- Tip content overlay -->
                 <Border x:Name="PART_TipOverlay" Visibility="{Binding Path=(pfcontrol:TipElement.Visibility), RelativeSource={RelativeSource TemplatedParent}}" Background="{DynamicResource DarkOpacityBrush}" BorderBrush="{DynamicResource BorderBrush}" CornerRadius="4" Padding="8,5" Margin="8" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsHitTestVisible="False" MaxWidth="320">
                   <ContentPresenter Content="{Binding Path=(pfcontrol:TipElement.Content), RelativeSource={RelativeSource TemplatedParent}}" TextElement.Foreground="{DynamicResource TextIconBrush}" TextElement.FontSize="12" />
@@ -14394,7 +14399,7 @@ Themes\Styles\Custom\Window.xaml
                     <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="ShowImgMap" />
                   </MultiBinding>
                 </Border.Visibility>
-                <Canvas ClipToBounds="True" Name="PART_CanvasSmallImg" MaxWidth="250" MaxHeight="160">
+                <Canvas ClipToBounds="True" Name="PART_CanvasSmallImg" MaxWidth="250" MaxHeight="160" RenderOptions.BitmapScalingMode="HighQuality">
                   <Border UseLayoutRounding="True" Name="PART_BorderMove" Background="Transparent" Width="50" Height="70" BorderThickness="1" BorderBrush="Black">
                     <Border BorderThickness="1" BorderBrush="White" />
                   </Border>

@@ -38,6 +38,7 @@
     <system:String x:Key="Lang.Tip">Notice</system:String>
     <system:String x:Key="Lang.PngImageFilter">PNG image|*.png</system:String>
     <system:String x:Key="Lang.InvalidImageSize">Invalid image size</system:String>
+    <system:String x:Key="Lang.ImageFileFilter">{0} image|*{1}</system:String>
 
     <!-- 时间选择 -->
     <system:String x:Key="Lang.TimeSelect">Select time</system:String>

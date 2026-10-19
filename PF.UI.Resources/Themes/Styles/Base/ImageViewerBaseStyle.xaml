@@ -22,15 +22,20 @@
 
                             <!-- Main image canvas -->
                             <pfcontrol:SimplePanel x:Name="PART_PanelMain" ClipToBounds="True" Grid.RowSpan="2">
-                                <Border HorizontalAlignment="Left" VerticalAlignment="Top"
-                                        Height="{TemplateBinding ImageHeight}"
-                                        Width="{TemplateBinding ImageWidth}"
-                                        Margin="{TemplateBinding ImageMargin}">
+                                <!-- 图片按原图像素尺寸摆在左上角；缩放/平移/旋转由控件代码里的视图矩阵（RenderTransform）完成，交互不触发布局 -->
+                                <!-- 外包 Canvas：图片元素可能有上万像素宽，Canvas 不向外报告期望尺寸，控件不会被原图尺寸撑大 -->
+                                <Canvas>
                                     <Image Name="PART_ImageMain"
+                                           Stretch="Fill"
                                            RenderOptions.BitmapScalingMode="HighQuality"
-                                           RenderTransformOrigin="0.5,0.5"
                                            Source="{TemplateBinding ImageSource}" />
-                                </Border>
+                                </Canvas>
+
+                                <!-- 大图模式后台解码中 -->
+                                <pfcontrol:LoadingCircle HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                         IsHitTestVisible="False"
+                                                         IsRunning="{TemplateBinding IsDecoding}"
+                                                         Visibility="{TemplateBinding IsDecoding, Converter={StaticResource Boolean2VisibilityConverter}}" />
 
                                 <!-- Tip content overlay -->
                                 <Border x:Name="PART_TipOverlay"
@@ -60,7 +65,8 @@
                                         <Binding RelativeSource="{RelativeSource TemplatedParent}" Path="ShowImgMap" />
                                     </MultiBinding>
                                 </Border.Visibility>
-                                <Canvas ClipToBounds="True" Name="PART_CanvasSmallImg" MaxWidth="250" MaxHeight="160">
+                                <Canvas ClipToBounds="True" Name="PART_CanvasSmallImg" MaxWidth="250" MaxHeight="160"
+                                        RenderOptions.BitmapScalingMode="HighQuality">
                                     <Border UseLayoutRounding="True" Name="PART_BorderMove"
                                             Background="Transparent"
                                             Width="50" Height="70"

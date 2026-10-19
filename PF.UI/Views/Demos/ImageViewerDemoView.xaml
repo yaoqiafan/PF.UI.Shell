@@ -197,6 +197,46 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- ═══════════ 5. 大图模式 ═══════════ -->
+                    <Border x:Name="Section_Large" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="5. 大图模式 — DecodeMaxSide" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                               Margin="0,0,0,12" TextWrapping="Wrap"
+                                               Text="上万像素的图（线扫图等）按原分辨率解码会卡住界面、超出显卡纹理上限后缩放拖动也卡。设 DecodeMaxSide 后在后台按长边上限降采样解码，解码中显示加载动画，最近看过的图缓存在内存。缩放比例与 1:1 仍按原图像素计；「保存」复制原图文件。下拉选 0 可对比旧行为（同步解码，界面会卡住数秒）。" />
+
+                                    <WrapPanel Margin="0,0,0,10">
+                                        <Button Content="生成测试大图（16384×16384）" Command="{Binding GenerateLargeCommand}"
+                                                IsEnabled="{Binding IsGenerating, Converter={StaticResource Boolean2BooleanReConverter}}"
+                                                Style="{StaticResource ButtonPrimary}" Padding="14,6" Margin="0,0,8,0" />
+                                        <Button Content="选择大图..." Command="{Binding BrowseLargeCommand}"
+                                                Padding="14,6" Margin="0,0,16,0" />
+                                        <TextBlock Text="DecodeMaxSide：" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                        <ComboBox ItemsSource="{Binding DecodeMaxSideOptions}"
+                                                  SelectedItem="{Binding SelectedDecodeMaxSide}" Width="100" />
+                                    </WrapPanel>
+                                    <TextBlock Text="{Binding LargeStatus}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" />
+
+                                    <pf:ImageViewer Uri="{Binding LargeImageUri}"
+                                                    DecodeMaxSide="{Binding SelectedDecodeMaxSide}"
+                                                    Height="480"
+                                                    ShowImgMap="True"
+                                                    ShowToolBar="True"
+                                                    Margin="0,0,0,14" />
+
+                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
+                                        Code="{x:Static vm:ImageViewerDemoViewModel.XamlLarge}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
 
