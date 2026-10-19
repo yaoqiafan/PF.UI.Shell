@@ -216,6 +216,51 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- ═══════════ 4. 任务栏图标 ═══════════ -->
+                    <Border x:Name="Section_Icon" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="4. 任务栏图标" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                               TextWrapping="Wrap" Margin="0,0,0,12"
+                                               Text="启动屏与主窗口的任务栏图标取自 -pfico.ico。Windows 按当前 DPI 和任务栏大小取 16/20/24/32/40/48 等正方形尺寸帧；图标里缺这些尺寸（或只有一张非正方形图）时只能硬缩放，会出现模糊、变形，甚至退回默认图标。下面按实际像素陈列图标里的每一帧，再打开启动屏观察任务栏。" />
+
+                                    <ItemsControl ItemsSource="{Binding IconFrames}" Margin="0,0,0,14">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type vm:IconFrameItem}">
+                                                <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
+                                                    <Image Source="{Binding Image}" Width="{Binding Width}" Height="{Binding Height}"
+                                                           Stretch="None" HorizontalAlignment="Center"
+                                                           RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <WrapPanel>
+                                        <Button Content="打开启动屏（10 秒，观察任务栏图标）"
+                                                Command="{Binding OpenIconSplashCommand}"
+                                                Style="{StaticResource ButtonPrimary}" Padding="18,8" Margin="0,0,10,0" />
+                                        <Button Content="模拟启动时 UI 线程繁忙"
+                                                Command="{Binding OpenIconSplashBusyCommand}"
+                                                Padding="18,8" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
                 </StackPanel>
             </ScrollViewer>
 

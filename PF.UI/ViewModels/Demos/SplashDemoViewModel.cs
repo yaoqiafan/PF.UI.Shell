@@ -2,12 +2,16 @@
 using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media.Imaging;
 using Prism.Commands;
 using Prism.Mvvm;
 using PF.UI.Shared.Data;
 
 namespace PF.UI.ViewModels.Demos
 {
+    /// <summary>图标的一个尺寸帧（演示页陈列用）。</summary>
+    public sealed record IconFrameItem(string Label, BitmapSource? Image, int Width, int Height);
+
     public class SplashDemoViewModel : DemoViewModelBase
     {
         public ObservableCollection<DemoTocItem> TocItems { get; } = new()
@@ -15,7 +19,68 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Basic",     Title = "基础用法",    Sub = "LoadingAction 回调，2.5 秒后自动关闭" },
             new DemoTocItem { Anchor = "Steps",     Title = "分步初始化",  Sub = "UpdateMessage 逐步更新状态文字与颜色" },
             new DemoTocItem { Anchor = "Integrate", Title = "集成说明",    Sub = "在 App.xaml.cs 中替换启动流程" },
+            new DemoTocItem { Anchor = "Icon",      Title = "任务栏图标",  Sub = "图标各尺寸帧 + 启动屏任务栏显示测试" },
         };
+
+        /// <summary>启动屏/主窗口图标（-pfico.ico）里的各尺寸帧，按实际像素大小陈列，供目视检查。</summary>
+        public ObservableCollection<IconFrameItem> IconFrames { get; } = LoadIconFrames();
+
+        private static ObservableCollection<IconFrameItem> LoadIconFrames()
+        {
+            var list = new ObservableCollection<IconFrameItem>();
+            try
+            {
+                var uri = new Uri("pack://application:,,,/PF.UI.Resources;component/Images/ICO/-pfico.ico");
+                var info = Application.GetResourceStream(uri);
+                if (info == null) return list;
+                using var stream = info.Stream;
+                var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                foreach (var frame in decoder.Frames)
+                    list.Add(new IconFrameItem($"{frame.PixelWidth}×{frame.PixelHeight}", frame, frame.PixelWidth, frame.PixelHeight));
+            }
+            catch (Exception ex)
+            {
+                list.Add(new IconFrameItem($"读取失败：{ex.Message}", null, 0, 0));
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// 启动屏停留 10 秒，期间观察任务栏按钮图标（不同 DPI/任务栏大小取不同尺寸帧）。
+        /// <paramref name="busyUiThread"/> 为 true 时模拟真实启动：UI 线程被同步初始化反复占住，验证图标与界面在这种情况下的表现。
+        /// </summary>
+        private void OpenIconSplash(bool busyUiThread)
+        {
+            PF.UI.Resources.Splash? splash = null;
+            splash = new PF.UI.Resources.Splash
+            {
+                WelcomeText       = "任务栏图标测试",
+                VersionNumber     = "v2.5.0",
+                WelcomeText_small = busyUiThread ? "模拟启动时 UI 线程被同步初始化占用" : "请观察任务栏上的程序图标",
+                LoadingAction     = async () =>
+                {
+                    for (int i = 10; i > 0; i--)
+                    {
+                        splash!.UpdateMessage($"请观察任务栏图标是否清晰、是否为本程序图标……{i}s", MsgType.Info);
+                        if (busyUiThread)
+                        {
+                            System.Threading.Thread.Sleep(700);   // 故意在 UI 线程上阻塞
+                            await Task.Delay(300);
+                        }
+                        else
+                        {
+                            await Task.Delay(1000);
+                        }
+                    }
+                    return true;
+                }
+            };
+            splash.ShowDialog();
+            LastResult = $"任务栏图标测试结束  ({DateTime.Now:HH:mm:ss})";
+        }
+
+        public DelegateCommand OpenIconSplashCommand => new(() => OpenIconSplash(false));
+        public DelegateCommand OpenIconSplashBusyCommand => new(() => OpenIconSplash(true));
 
         private string _lastResult = "点击按钮打开启动屏...";
         public string LastResult
