@@ -4,6 +4,8 @@ using System.Windows.Media;
 using Microsoft.Win32;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools.Helper;
+// .NET 9 起 WPF 自带 System.Windows.ThemeMode，与本库同名，net10 目标下需显式指定
+using ThemeMode = PF.UI.Shared.Data.ThemeMode;
 
 namespace PF.UI.Shared.Tools;
 

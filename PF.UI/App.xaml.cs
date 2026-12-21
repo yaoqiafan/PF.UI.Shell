@@ -44,9 +44,10 @@ namespace PF.UI
             // theme.txt 是外部文件，内容可能被改坏：无法识别时退回浅色主题，而不是什么都不做
             var mode = str switch
             {
-                "Dark" => ThemeMode.Dark,
-                "System" => ThemeMode.System,
-                _ => ThemeMode.Light
+                // .NET 9 起 Application 自带 ThemeMode 属性，类内必须写全名
+                "Dark" => PF.UI.Shared.Data.ThemeMode.Dark,
+                "System" => PF.UI.Shared.Data.ThemeMode.System,
+                _ => PF.UI.Shared.Data.ThemeMode.Light
             };
 
             ThemeManager.ApplyTheme(mode);
