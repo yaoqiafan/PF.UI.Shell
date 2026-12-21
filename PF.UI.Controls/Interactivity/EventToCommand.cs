@@ -139,11 +139,13 @@ public class EventToCommand : TriggerAction<DependencyObject>
     {
         if (element == null)
             return;
+        // 用弱事件订阅：长寿命的 ViewModel 命令（如 Prism DelegateCommand）强引用处理程序，
+        // 直接 += 会让已离开的视图整棵树无法回收
         if (e.OldValue != null)
-            ((ICommand) e.OldValue).CanExecuteChanged -= element.OnCommandCanExecuteChanged;
+            CanExecuteChangedEventManager.RemoveHandler((ICommand) e.OldValue, element.OnCommandCanExecuteChanged);
         var newValue = (ICommand) e.NewValue;
         if (newValue != null)
-            newValue.CanExecuteChanged += element.OnCommandCanExecuteChanged;
+            CanExecuteChangedEventManager.AddHandler(newValue, element.OnCommandCanExecuteChanged);
         element.EnableDisableElement();
     }
 

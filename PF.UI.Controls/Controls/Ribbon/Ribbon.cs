@@ -276,6 +276,11 @@ namespace PF.UI.Controls
             if (_window != null)
             {
                 _window.Deactivated -= Window_Deactivated;
+                _window.PreviewMouseLeftButtonDown -= Window_PreviewMouseLeftButtonDown;
+                _window.PreviewMouseLeftButtonUp -= Window_PreviewMouseLeftButtonUp;
+                _window.PreviewMouseRightButtonDown -= Window_PreviewMouseRightButtonDown;
+                _window.PreviewMouseRightButtonUp -= Window_PreviewMouseRightButtonUp;
+                _window = null;
             }
         }
 

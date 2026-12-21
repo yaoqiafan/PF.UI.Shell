@@ -41,7 +41,15 @@ namespace PF.UI
         /// </summary>
         internal void UpdateSkin(string str = "Default")
         {
-            if (Enum.TryParse<SkinType>(str, out SkinType skin))
+            // theme.txt 是外部文件，内容可能被改坏：Enum.TryParse 对 "Violet"（没有对应配色文件）
+            // 和任意数字（如 "5"）都会返回 true，随后加载不存在的 .xaml，在主窗口构造期间抛异常导致启动崩溃。
+            // 无法识别时退回浅色主题，而不是什么都不做
+            if (!Enum.TryParse<SkinType>(str, out SkinType skin) ||
+                (skin != SkinType.Default && skin != SkinType.Dark))
+            {
+                skin = SkinType.Default;
+            }
+
             {
                 var skins0 = Resources.MergedDictionaries[0];
                 skins0.MergedDictionaries.Clear();

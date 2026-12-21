@@ -286,6 +286,9 @@ public class Drawer : FrameworkElement
             CreateContainer();
         }
 
+        // 每次开合都重新组装动画；不清空的话子动画会越积越多，每次 Begin 都重放全部历史动画。
+        _storyboard.Children.Clear();
+
         switch (ShowMode)
         {
             case DrawerShowMode.Push:

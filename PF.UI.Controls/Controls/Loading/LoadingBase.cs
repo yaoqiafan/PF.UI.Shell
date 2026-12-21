@@ -17,15 +17,7 @@ public abstract class LoadingBase : ContentControl
         nameof(IsRunning), typeof(bool), typeof(LoadingBase), new PropertyMetadata(ValueBoxes.TrueBox, (o, args) =>
         {
             var ctl = (LoadingBase) o;
-            var v = (bool) args.NewValue;
-            if (v)
-            {
-                ctl.Storyboard?.Resume();
-            }
-            else
-            {
-                ctl.Storyboard?.Pause();
-            }
+            ctl.UpdateRunState();
         }));
 
     public bool IsRunning
@@ -70,6 +62,23 @@ public abstract class LoadingBase : ContentControl
     protected LoadingBase()
     {
         Content = PrivateCanvas;
+        // 隐藏/折叠时暂停无限循环动画，避免看不见的加载控件让 WPF 一直以 60 帧重绘
+        IsVisibleChanged += (_, _) => UpdateRunState();
+    }
+
+    /// <summary>
+    ///     只在 IsRunning 且可见时运行动画，否则暂停。
+    /// </summary>
+    protected void UpdateRunState()
+    {
+        if (IsRunning && IsVisible)
+        {
+            Storyboard?.Resume();
+        }
+        else
+        {
+            Storyboard?.Pause();
+        }
     }
 
     public int DotCount
@@ -119,7 +128,11 @@ public abstract class LoadingBase : ContentControl
     protected override void OnRender(DrawingContext drawingContext)
     {
         base.OnRender(drawingContext);
+        // 每次重绘都会重建动画；先停掉旧的 Forever 动画，否则旧时钟会一直累积运行
+        Storyboard?.Stop();
+        Storyboard = null;
         UpdateDots();
+        UpdateRunState();
     }
 
     protected virtual Ellipse CreateEllipse(int index)

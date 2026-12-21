@@ -44,8 +44,9 @@ public class InteropMethods
     public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
 
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true, CharSet = CharSet.Auto)]
-    public static extern bool AttachThreadInput(in uint currentForegroundWindowThreadId,
-        in uint thisWindowThreadId, bool isAttach);
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool AttachThreadInput(uint currentForegroundWindowThreadId,
+        uint thisWindowThreadId, [MarshalAs(UnmanagedType.Bool)] bool isAttach);
 
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true, CharSet = CharSet.Auto)]
     public static extern IntPtr GetForegroundWindow();
@@ -302,12 +303,12 @@ public class InteropMethods
 
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool GetWindowPlacement(IntPtr hwnd, InteropValues.WINDOWPLACEMENT lpwndpl);
+    private static extern bool GetWindowPlacement(IntPtr hwnd, ref InteropValues.WINDOWPLACEMENT lpwndpl);
 
     public static InteropValues.WINDOWPLACEMENT GetWindowPlacement(IntPtr hwnd)
     {
         InteropValues.WINDOWPLACEMENT wINDOWPLACEMENT = InteropValues.WINDOWPLACEMENT.Default;
-        if (GetWindowPlacement(hwnd, wINDOWPLACEMENT))
+        if (GetWindowPlacement(hwnd, ref wINDOWPLACEMENT))
         {
             return wINDOWPLACEMENT;
         }

@@ -79,6 +79,8 @@ public class Growl : Control
     /// </summary>
     private DispatcherTimer _timerClose;
 
+    private bool _isClosing;
+
     /// <summary>
     ///     消息容器
     /// </summary>
@@ -836,10 +838,18 @@ public class Growl : Control
     /// </summary>
     private void Close(bool invokeParam)
     {
+        // 已在关闭中就不再处理：双击确认或"点击 + 计时器"同时触发时，回调只能执行一次
+        if (_isClosing)
+        {
+            return;
+        }
+
         if (ActionBeforeClose?.Invoke(invokeParam) == false)
         {
             return;
         }
+
+        _isClosing = true;
 
         _timerClose?.Stop();
         var transform = new TranslateTransform();

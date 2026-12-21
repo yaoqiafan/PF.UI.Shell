@@ -290,14 +290,21 @@ namespace PF.UI.Controls
         }
 
         // 优化：重写 OnClosing 并在其中移除 HwndSourceHook，避免在关闭后获取 Handle 报错
+        // 先让 Closing 事件处理完：若有处理程序设置了 e.Cancel（如"确认退出？"），窗口继续存在，
+        // 此时不能移除消息钩子，否则最大化会盖住任务栏、Padding 不再更新。
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
         {
+            base.OnClosing(e);
+            if (e.Cancel)
+            {
+                return;
+            }
+
             var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
             if (hwnd != IntPtr.Zero)
             {
                 System.Windows.Interop.HwndSource.FromHwnd(hwnd)?.RemoveHook(HwndSourceHook);
             }
-            base.OnClosing(e);
         }
 
         protected override void OnStateChanged(EventArgs e)

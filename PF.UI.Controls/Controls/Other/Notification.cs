@@ -90,6 +90,9 @@ public sealed class Notification : System.Windows.Window
         {
             return;
         }
+
+        // 开始关闭后计时器不能再触发 Close()，否则会打断关闭动画
+        StopTimer();
         var desktopWorkingArea = SystemParameters.WorkArea;
 
         switch (ShowAnimation)
@@ -131,8 +134,21 @@ public sealed class Notification : System.Windows.Window
     /// <summary>
     ///     开始计时器
     /// </summary>
+    private void StopTimer()
+    {
+        _timerClose?.Stop();
+    }
+
+    protected override void OnClosed(EventArgs e)
+    {
+        // 运行中的 DispatcherTimer 会被 Dispatcher 持有，不停掉的话已关闭的窗口永远无法回收
+        StopTimer();
+        base.OnClosed(e);
+    }
+
     private void StartTimer()
     {
+        StopTimer();
         _timerClose = new DispatcherTimer
         {
             Interval = TimeSpan.FromSeconds(1)

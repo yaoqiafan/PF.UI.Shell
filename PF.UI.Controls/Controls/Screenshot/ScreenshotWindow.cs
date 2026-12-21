@@ -33,7 +33,6 @@ public class ScreenshotWindow : System.Windows.Window
 
     private BitmapSource _imageSource;
 
-    private static readonly Guid BmpGuid = new("{b96b3cab-0728-11d3-9d7b-0000f81ef32e}");
 
     #region const
 
@@ -565,56 +564,20 @@ public class ScreenshotWindow : System.Windows.Window
         InteropMethods.DeleteDC(hdcDest);
         InteropMethods.ReleaseDC(_desktopWindowHandle, hdcSrc);
 
-        var status = InteropMethods.Gdip.GdipCreateBitmapFromHBITMAP(new HandleRef(null, hbitmap), new HandleRef(null, IntPtr.Zero), out var bitmap);
-        if (status != InteropMethods.Gdip.Ok) throw InteropMethods.Gdip.StatusException(status);
-
-        using var ms = new MemoryStream();
-        status = InteropMethods.Gdip.GdipGetImageEncodersSize(out var numEncoders, out var size);
-        if (status != InteropMethods.Gdip.Ok) throw InteropMethods.Gdip.StatusException(status);
-
-        var memory = Marshal.AllocHGlobal(size);
+        // 直接从 HBITMAP 生成 BitmapSource，并在 finally 中释放 HBITMAP。
+        // 旧写法经 GDI+ 编码成 BMP 再解码，既慢，又从不释放 HBITMAP 和 GDI+ 位图，
+        // 每截一次图泄漏一整屏的非托管内存（4K 屏约 33 MB）和一个 GDI 句柄。
         try
         {
-            status = InteropMethods.Gdip.GdipGetImageEncoders(numEncoders, size, memory);
-            if (status != InteropMethods.Gdip.Ok) throw InteropMethods.Gdip.StatusException(status);
-
-            var codecInfo = ImageCodecInfo.ConvertFromMemory(memory, numEncoders).FirstOrDefault(item => item.FormatID.Equals(BmpGuid));
-            if (codecInfo == null) throw new Exception("ImageCodecInfo is null");
-
-            var encoderParamsMemory = IntPtr.Zero;
-
-            try
-            {
-                var g = codecInfo.Clsid;
-                status = InteropMethods.Gdip.GdipSaveImageToStream(new HandleRef(this, bitmap),
-                    new InteropValues.ComStreamFromDataStream(ms), ref g,
-                    new HandleRef(null, encoderParamsMemory));
-            }
-            finally
-            {
-                if (encoderParamsMemory != IntPtr.Zero)
-                {
-                    Marshal.FreeHGlobal(encoderParamsMemory);
-                }
-            }
-
-            if (status != InteropMethods.Gdip.Ok)
-            {
-                throw InteropMethods.Gdip.StatusException(status);
-            }
+            var source = System.Windows.Interop.Imaging.CreateBitmapSourceFromHBitmap(
+                hbitmap, IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+            source.Freeze();
+            return source;
         }
         finally
         {
-            Marshal.FreeHGlobal(memory);
+            InteropMethods.DeleteObject(hbitmap);
         }
-
-        var bitmapImage = new BitmapImage();
-        bitmapImage.BeginInit();
-        bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
-        bitmapImage.StreamSource = ms;
-        bitmapImage.EndInit();
-        bitmapImage.Freeze();
-        return bitmapImage;
     }
 
     private void MoveElement(InteropValues.POINT point)

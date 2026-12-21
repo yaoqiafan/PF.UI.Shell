@@ -4099,7 +4099,7 @@ Themes\Styles\Custom\Window.xaml
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PrimaryBrush}" />
-              <Setter Property="Foreground" Value="{DynamicResource TextIconElementBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

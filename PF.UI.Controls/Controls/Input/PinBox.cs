@@ -46,9 +46,8 @@ public class PinBox : Control
     {
         RemoveHandler(System.Windows.Controls.PasswordBox.PasswordChangedEvent, _passwordBoxsPasswordChangedEventHandler);
         RemoveHandler(GotFocusEvent, _passwordBoxsGotFocusEventHandler);
-
-        Loaded -= PinBox_Loaded;
-        Unloaded -= PinBox_Unloaded;
+        // 不要在这里退订 Loaded/Unloaded：控件在 TabControl 切换或区域导航后会重新加载，
+        // 退订后再加载时 PasswordChanged/GotFocus 不再被挂回，PinBox 就失效了。
     }
 
     private void PinBox_Loaded(object sender, RoutedEventArgs e)
