@@ -34,6 +34,8 @@
         <Setter Property="pf:DataGridAttach.EditingCheckBoxColumnStyle" Value="{StaticResource CheckBoxBaseStyle}" />
         <Setter Property="pf:DataGridAttach.ApplyDefaultStyle" Value="True" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <!--  写给单元格样式用的可继承状态（本表显式写 FullRow，避免嵌套表格继承外层的值）  -->
+        <Setter Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGrid">
@@ -159,6 +161,12 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <Trigger Property="SelectionUnit" Value="Cell">
+                <Setter Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
+            </Trigger>
+            <Trigger Property="SelectionUnit" Value="CellOrRowHeader">
+                <Setter Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
+            </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsGrouping" Value="true" />

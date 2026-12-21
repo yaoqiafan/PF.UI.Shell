@@ -124,4 +124,15 @@ public class PropertyItem : ListBoxItem
         EditorElement = Editor.CreateElement(this);
         Editor.CreateBinding(this, EditorElement);
     }
+
+    public override void OnApplyTemplate()
+    {
+        base.OnApplyTemplate();
+
+        // 延迟到第一次显示时才创建编辑器控件（PropertyGrid 不再预先为全部属性创建）
+        if (EditorElement == null)
+        {
+            InitElement();
+        }
+    }
 }

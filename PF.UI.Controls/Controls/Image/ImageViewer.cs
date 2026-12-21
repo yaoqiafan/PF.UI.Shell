@@ -107,6 +107,34 @@ public class ImageViewer : Control
 
     #endregion
 
+    #region 大图模式解码缓存（进程内共享）
+
+    /// <summary>
+    ///     大图模式解码缓存的上限（字节，按解码后像素算），所有 ImageViewer 共用，默认 384 MB。
+    ///     工控机内存紧张时可在启动时调小；设为 0 表示不缓存。调小时立即清掉超出的部分。
+    /// </summary>
+    public static long DecodeCacheBudgetBytes
+    {
+        get => ImageDecodeService.CacheBudgetBytes;
+        set => ImageDecodeService.CacheBudgetBytes = value;
+    }
+
+    /// <summary>当前解码缓存占用（字节）。</summary>
+    public static long DecodeCacheBytes => ImageDecodeService.CachedBytes;
+
+    /// <summary>
+    ///     清掉最久没用的解码缓存，直到占用不超过 <paramref name="targetBytes"/>。
+    ///     适合在内存紧张时调用；正在显示的图片不受影响（控件自己持有位图）。
+    /// </summary>
+    public static void TrimDecodeCache(long targetBytes) => ImageDecodeService.Trim(Math.Max(0, targetBytes));
+
+    /// <summary>
+    ///     清空解码缓存。适合在关闭看图窗口、离开看图页面时调用；之后再打开同一张图会重新解码。
+    /// </summary>
+    public static void ClearDecodeCache() => ImageDecodeService.Clear();
+
+    #endregion
+
     #region Dependency Properties
 
     public static readonly DependencyProperty ShowImgMapProperty = DependencyProperty.Register(

@@ -401,4 +401,49 @@ public class DataGridAttach
 
     public static bool GetIsTristateSortingEnabled(DependencyObject element)
         => (bool) element.GetValue(IsTristateSortingEnabledProperty);
+
+    #region 性能：供单元格/行样式用的可继承状态（替代逐单元格的祖先查找绑定）
+
+    /// <summary>
+    ///     DataGrid 的 SelectionUnit，由 DataGrid 样式写入，沿可视树继承给行和单元格。
+    ///     单元格样式用普通属性触发器读取它，不必每个单元格都向上查找 DataGrid。
+    /// </summary>
+    public static readonly DependencyProperty SelectionUnitProperty = DependencyProperty.RegisterAttached(
+        "SelectionUnit", typeof(DataGridSelectionUnit), typeof(DataGridAttach),
+        new FrameworkPropertyMetadata(DataGridSelectionUnit.FullRow, FrameworkPropertyMetadataOptions.Inherits));
+
+    public static void SetSelectionUnit(DependencyObject element, DataGridSelectionUnit value)
+        => element.SetValue(SelectionUnitProperty, value);
+
+    public static DataGridSelectionUnit GetSelectionUnit(DependencyObject element)
+        => (DataGridSelectionUnit) element.GetValue(SelectionUnitProperty);
+
+    /// <summary>
+    ///     所在行是否选中，由行样式写入，沿可视树继承给该行的单元格。
+    /// </summary>
+    public static readonly DependencyProperty IsRowSelectedProperty = DependencyProperty.RegisterAttached(
+        "IsRowSelected", typeof(bool), typeof(DataGridAttach),
+        new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits));
+
+    public static void SetIsRowSelected(DependencyObject element, bool value)
+        => element.SetValue(IsRowSelectedProperty, ValueBoxes.BooleanBox(value));
+
+    public static bool GetIsRowSelected(DependencyObject element)
+        => (bool) element.GetValue(IsRowSelectedProperty);
+
+    /// <summary>
+    ///     是否启用行点击涟漪。默认关闭：每行省掉一个 Ripple（约 6 个元素和一套动画对象）。
+    ///     设在 DataGrid 上即对整个表格生效（可继承）。
+    /// </summary>
+    public static readonly DependencyProperty IsRowRippleEnabledProperty = DependencyProperty.RegisterAttached(
+        "IsRowRippleEnabled", typeof(bool), typeof(DataGridAttach),
+        new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits));
+
+    public static void SetIsRowRippleEnabled(DependencyObject element, bool value)
+        => element.SetValue(IsRowRippleEnabledProperty, ValueBoxes.BooleanBox(value));
+
+    public static bool GetIsRowRippleEnabled(DependencyObject element)
+        => (bool) element.GetValue(IsRowRippleEnabledProperty);
+
+    #endregion
 }

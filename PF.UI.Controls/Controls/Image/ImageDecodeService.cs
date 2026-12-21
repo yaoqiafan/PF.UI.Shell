@@ -14,8 +14,46 @@ namespace PF.UI.Controls;
 /// </summary>
 internal static class ImageDecodeService
 {
-    /// <summary>内存缓存上限（字节，按解码后像素算）。</summary>
-    private const long CacheBudgetBytes = 384L * 1024 * 1024;
+    /// <summary>默认内存缓存上限（字节，按解码后像素算）。</summary>
+    internal const long DefaultCacheBudgetBytes = 384L * 1024 * 1024;
+
+    private static long _cacheBudgetBytes = DefaultCacheBudgetBytes;
+
+    /// <summary>内存缓存上限（字节）。调小时立即按新上限清掉最久没用的；0 表示不缓存。</summary>
+    internal static long CacheBudgetBytes
+    {
+        get => Interlocked.Read(ref _cacheBudgetBytes);
+        set
+        {
+            Interlocked.Exchange(ref _cacheBudgetBytes, Math.Max(0, value));
+            Trim(Math.Max(0, value));
+        }
+    }
+
+    /// <summary>当前缓存占用（字节）。</summary>
+    internal static long CachedBytes
+    {
+        get
+        {
+            lock (CacheLock) return _cacheBytes;
+        }
+    }
+
+    /// <summary>清掉最久没用的缓存，直到占用不超过 <paramref name="targetBytes"/>（0 即全部清空）。</summary>
+    internal static void Trim(long targetBytes)
+    {
+        lock (CacheLock)
+        {
+            while (_cacheBytes > targetBytes && Cache.Count > 0)
+            {
+                _cacheBytes -= Cache.Last!.Value.Bytes;
+                Cache.RemoveLast();
+            }
+        }
+    }
+
+    /// <summary>清空全部缓存。</summary>
+    internal static void Clear() => Trim(0);
 
     /// <summary>同时解码的张数：大 PNG 解一张就吃满一个核，几张一起解反而谁都慢。</summary>
     private static readonly SemaphoreSlim DecodeGate = new(2, 2);
@@ -122,9 +160,12 @@ internal static class ImageDecodeService
             for (var node = Cache.First; node != null; node = node.Next)
                 if (node.Value.Key == key) return;
 
+            var budget = CacheBudgetBytes;
+            if (budget <= 0) return;
+
             Cache.AddFirst((key, item, bytes));
             _cacheBytes += bytes;
-            while (_cacheBytes > CacheBudgetBytes && Cache.Count > 1)
+            while (_cacheBytes > budget && Cache.Count > 1)
             {
                 _cacheBytes -= Cache.Last!.Value.Bytes;
                 Cache.RemoveLast();

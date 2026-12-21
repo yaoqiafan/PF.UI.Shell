@@ -81,7 +81,8 @@ public class DateTimePicker : Control
 
     public DateTimePicker()
     {
-        InitCalendarWithClock();
+        // 日历和表盘时钟不在构造时创建，第一次打开下拉时才创建（见 EnsureCalendarWithClock）。
+        // 表单里放很多个 DateTimePicker 时，页面创建不再为每个都建一套日历 + 时钟
         CommandBindings.Add(new CommandBinding(ControlCommands.Clear, (s, e) =>
         {
             SetCurrentValue(SelectedDateTimeProperty, null);
@@ -116,6 +117,8 @@ public class DateTimePicker : Control
     private static object CoerceDisplayDateTime(DependencyObject d, object value)
     {
         var dp = (DateTimePicker) d;
+        if (dp._calendarWithClock == null) return value;
+
         dp._calendarWithClock.DisplayDateTime = (DateTime) value;
 
         return dp._calendarWithClock.DisplayDateTime;
@@ -143,6 +146,11 @@ public class DateTimePicker : Control
         var dp = d as DateTimePicker;
 
         var newValue = (bool) e.NewValue;
+        if (newValue && dp?._popup != null)
+        {
+            dp.EnsureCalendarWithClock();
+        }
+
         if (dp?._popup != null && dp._popup.IsOpen != newValue)
         {
             dp._popup.IsOpen = newValue;
@@ -152,7 +160,7 @@ public class DateTimePicker : Control
 
                 dp.Dispatcher.BeginInvoke(DispatcherPriority.Input, (Action) delegate
                 {
-                    dp._calendarWithClock.Focus();
+                    dp._calendarWithClock?.Focus();
                 });
             }
         }
@@ -170,6 +178,8 @@ public class DateTimePicker : Control
     private static object CoerceSelectedDateTime(DependencyObject d, object value)
     {
         var dp = (DateTimePicker) d;
+        if (dp._calendarWithClock == null) return value;
+
         dp._calendarWithClock.SelectedDateTime = (DateTime?) value;
         return dp._calendarWithClock.SelectedDateTime;
     }
@@ -390,6 +400,25 @@ public class DateTimePicker : Control
             throw new Exception();
     }
 
+    /// <summary>
+    ///     第一次需要时才创建日历 + 时钟，并同步当前的显示时间和选中时间
+    /// </summary>
+    private CalendarWithClock EnsureCalendarWithClock()
+    {
+        if (_calendarWithClock != null) return _calendarWithClock;
+
+        InitCalendarWithClock();
+        _calendarWithClock.DisplayDateTime = DisplayDateTime;
+        _calendarWithClock.SelectedDateTime = SelectedDateTime;
+
+        if (_popup != null)
+        {
+            _popup.Child = _calendarWithClock;
+        }
+
+        return _calendarWithClock;
+    }
+
     private void InitCalendarWithClock()
     {
         _calendarWithClock = new CalendarWithClock
@@ -506,7 +535,7 @@ public class DateTimePicker : Control
             SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.TrueBox);
         }
 
-        _calendarWithClock?.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+        EnsureCalendarWithClock().MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
 
         OnPickerOpened(new RoutedEventArgs());
     }
@@ -518,7 +547,7 @@ public class DateTimePicker : Control
             SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.FalseBox);
         }
 
-        if (_calendarWithClock.IsKeyboardFocusWithin)
+        if (_calendarWithClock is { IsKeyboardFocusWithin: true })
         {
             MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
         }

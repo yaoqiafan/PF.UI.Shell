@@ -11,6 +11,7 @@
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="IsTabStop" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <!--  设了背景或边框时用带 Border 的完整模板，保持原有外观  -->
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type pf:PackIcon}">
@@ -18,15 +19,38 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}">
                         <Viewbox FlowDirection="{TemplateBinding FlowDirection}">
-                            <Canvas Width="24" Height="24">
-                                <Path Data="{Binding Data, RelativeSource={RelativeSource TemplatedParent}}"
-                                      Fill="{TemplateBinding Foreground}" />
-                            </Canvas>
+                            <Path Width="24" Height="24"
+                                  Data="{TemplateBinding Geometry}"
+                                  Fill="{TemplateBinding Foreground}" />
                         </Viewbox>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <!--
+                常见情况（没设背景和边框）用精简模板：只有 Viewbox + Path 两层。
+                Path 固定 24x24，与原先 Canvas 24x24 的坐标空间一致，图标大小和留白不变；
+                Data 绑定按种类共享的冻结几何，不再每个实例解析一次路径字符串。
+            -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="Background" Value="{x:Null}" />
+                    <Condition Property="BorderThickness" Value="0" />
+                </MultiTrigger.Conditions>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type pf:PackIcon}">
+                            <Viewbox FlowDirection="{TemplateBinding FlowDirection}">
+                                <Path Width="24" Height="24"
+                                      Data="{TemplateBinding Geometry}"
+                                      Fill="{TemplateBinding Foreground}" />
+                            </Viewbox>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </MultiTrigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>

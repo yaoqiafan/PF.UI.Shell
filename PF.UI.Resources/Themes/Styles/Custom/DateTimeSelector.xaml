@@ -155,12 +155,11 @@
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_TextBlockStart}"
                                 StaysOpen="False">
-                                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                                    <pf:CalendarWithListClock
-                                        x:Name="StartCalendar"
-                                        Background="{StaticResource BorderBrush}"
-                                        Foreground="{TemplateBinding Foreground}" />
-                                </Border>
+                                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                                <Border
+                                    x:Name="PART_StartCalendarHost"
+                                    Background="{StaticResource SecondaryBorderBrush}"
+                                    CornerRadius="10" />
                             </Popup>
 
                             <Popup
@@ -169,12 +168,11 @@
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_TextBlockEnd}"
                                 StaysOpen="False">
-                                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                                    <pf:CalendarWithListClock
-                                        x:Name="EndCalendar"
-                                        Background="{StaticResource BorderBrush}"
-                                        Foreground="{TemplateBinding Foreground}" />
-                                </Border>
+                                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                                <Border
+                                    x:Name="PART_EndCalendarHost"
+                                    Background="{StaticResource SecondaryBorderBrush}"
+                                    CornerRadius="10" />
                             </Popup>
                         </Grid>
                     </Border>
@@ -304,12 +302,11 @@
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_TextBlockStart}"
                                 StaysOpen="False">
-                                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                                    <pf:CalendarWithListClock
-                                        x:Name="StartCalendar"
-                                        Background="{StaticResource BorderBrush}"
-                                        Foreground="{TemplateBinding Foreground}" />
-                                </Border>
+                                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                                <Border
+                                    x:Name="PART_StartCalendarHost"
+                                    Background="{StaticResource SecondaryBorderBrush}"
+                                    CornerRadius="10" />
                             </Popup>
 
                             <Popup
@@ -318,12 +315,11 @@
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_TextBlockEnd}"
                                 StaysOpen="False">
-                                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                                    <pf:CalendarWithListClock
-                                        x:Name="EndCalendar"
-                                        Background="{StaticResource BorderBrush}"
-                                        Foreground="{TemplateBinding Foreground}" />
-                                </Border>
+                                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                                <Border
+                                    x:Name="PART_EndCalendarHost"
+                                    Background="{StaticResource SecondaryBorderBrush}"
+                                    CornerRadius="10" />
                             </Popup>
                         </Grid>
                         <pf:Card.Header>
@@ -566,12 +562,11 @@
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_TextBlockStart}"
                                 StaysOpen="False">
-                                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                                    <pf:CalendarWithListClock
-                                        x:Name="StartCalendar"
-                                        Background="{StaticResource BorderBrush}"
-                                        Foreground="{TemplateBinding Foreground}" />
-                                </Border>
+                                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                                <Border
+                                    x:Name="PART_StartCalendarHost"
+                                    Background="{StaticResource SecondaryBorderBrush}"
+                                    CornerRadius="10" />
                             </Popup>
 
                             <Popup
@@ -580,12 +575,11 @@
                                 Placement="Bottom"
                                 PlacementTarget="{Binding ElementName=PART_TextBlockEnd}"
                                 StaysOpen="False">
-                                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                                    <pf:CalendarWithListClock
-                                        x:Name="EndCalendar"
-                                        Background="{StaticResource BorderBrush}"
-                                        Foreground="{TemplateBinding Foreground}" />
-                                </Border>
+                                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                                <Border
+                                    x:Name="PART_EndCalendarHost"
+                                    Background="{StaticResource SecondaryBorderBrush}"
+                                    CornerRadius="10" />
                             </Popup>
                         </Grid>
                     </pf:Card>

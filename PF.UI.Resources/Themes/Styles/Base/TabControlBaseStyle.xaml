@@ -268,7 +268,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                 <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrush}">
                     <pf:TabPanel MinHeight="{TemplateBinding TabItemHeight}" TabItemHeight="{TemplateBinding TabItemHeight}" TabItemWidth="{TemplateBinding TabItemWidth}" IsTabFillEnabled="{TemplateBinding IsTabFillEnabled}" Margin="0,0,-1,-1" x:Name="PART_HeaderPanel" HorizontalAlignment="Left" Background="{DynamicResource SecondaryRegionBrush}" IsItemsHost="true">
                         <pf:Interaction.Behaviors>
-                            <pf:FluidMoveBehavior AppliesTo="Children" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
+                            <!--  只在开启 IsAnimationEnabled 时启用：关闭动画时移动时长本就是 0，原先仍每次布局都遍历标签  -->
+                            <pf:FluidMoveBehavior AppliesTo="Children" IsActive="{Binding TemplatedParent.IsAnimationEnabled, ElementName=PART_HeaderPanel}" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
                                 <pf:FluidMoveBehavior.EaseX>
                                     <CubicEase EasingMode="EaseOut" />
                                 </pf:FluidMoveBehavior.EaseX>
@@ -308,7 +309,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                     <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrush}" Name="PART_HeaderBorder">
                         <pf:TabPanel MinHeight="{TemplateBinding TabItemHeight}" TabItemHeight="{TemplateBinding TabItemHeight}" TabItemWidth="{TemplateBinding TabItemWidth}" IsTabFillEnabled="{TemplateBinding IsTabFillEnabled}" Margin="0,0,-1,-1" x:Name="PART_HeaderPanel" HorizontalAlignment="Left" Background="{DynamicResource SecondaryRegionBrush}" IsItemsHost="true">
                             <pf:Interaction.Behaviors>
-                                <pf:FluidMoveBehavior AppliesTo="Children" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
+                                <!--  只在开启 IsAnimationEnabled 时启用：关闭动画时移动时长本就是 0，原先仍每次布局都遍历标签  -->
+                                <pf:FluidMoveBehavior AppliesTo="Children" IsActive="{Binding TemplatedParent.IsAnimationEnabled, ElementName=PART_HeaderPanel}" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
                                     <pf:FluidMoveBehavior.EaseX>
                                         <CubicEase EasingMode="EaseOut" />
                                     </pf:FluidMoveBehavior.EaseX>

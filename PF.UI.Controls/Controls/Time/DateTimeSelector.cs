@@ -33,6 +33,10 @@ namespace PF.UI.Controls
 
         private const string ElementPopEnd = "PART_PopEnd";
 
+        private const string ElementStartCalendarHost = "PART_StartCalendarHost";
+
+        private const string ElementEndCalendarHost = "PART_EndCalendarHost";
+
 
         protected virtual void OnTimeRangeChanged(TimeRangeChangedEventArgs e)
         {
@@ -57,6 +61,10 @@ namespace PF.UI.Controls
         private CalendarWithListClock _StartCalendar;
 
         private CalendarWithListClock _EndCalendar;
+
+        private Decorator _StartCalendarHost;
+
+        private Decorator _EndCalendarHost;
 
         private RadioButton _RadioButton1;
         private RadioButton _RadioButton2;
@@ -140,6 +148,11 @@ namespace PF.UI.Controls
             {
                 _EndCalendar.DisplayDateTimeChanged -= _EndCalendar_DisplayDateTimeChanged;
             }
+            // 换模板时丢掉旧日历，新模板里再按需创建
+            if (_StartCalendarHost != null) _StartCalendarHost.Child = null;
+            if (_EndCalendarHost != null) _EndCalendarHost.Child = null;
+            _StartCalendar = null;
+            _EndCalendar = null;
             if (_RadioButton1 != null)
             {
                 _RadioButton1.Checked -= _RadioButton_Checked;
@@ -179,6 +192,7 @@ namespace PF.UI.Controls
                 _PopEnd.PreviewKeyDown += _PopStart_PreviewKeyDown; ;
             }
 
+            // 兼容旧模板：模板里直接放了 StartCalendar / EndCalendar 时照旧使用
             _StartCalendar = GetTemplateChild("StartCalendar") as CalendarWithListClock;
             if (_StartCalendar != null)
             {
@@ -189,6 +203,20 @@ namespace PF.UI.Controls
             if (_EndCalendar != null)
             {
                 _EndCalendar.DisplayDateTimeChanged += _EndCalendar_DisplayDateTimeChanged;
+            }
+
+            // 新模板只放宿主，日历在第一次打开弹层时才创建（见 EnsureStartCalendar / EnsureEndCalendar）
+            _StartCalendarHost = GetTemplateChild(ElementStartCalendarHost) as Decorator;
+            _EndCalendarHost = GetTemplateChild(ElementEndCalendarHost) as Decorator;
+            if (_PopStart != null)
+            {
+                _PopStart.Opened -= PopStart_Opened;
+                _PopStart.Opened += PopStart_Opened;
+            }
+            if (_PopEnd != null)
+            {
+                _PopEnd.Opened -= PopEnd_Opened;
+                _PopEnd.Opened += PopEnd_Opened;
             }
 
 
@@ -247,8 +275,9 @@ namespace PF.UI.Controls
                         break;
                 }
 
-                _StartCalendar.UPadtaSelectedDate(StartTime);
-                _EndCalendar.UPadtaSelectedDate(EndTime);
+                // 日历还没创建时不用同步，创建时会按当前 StartTime / EndTime 初始化
+                _StartCalendar?.UPadtaSelectedDate(StartTime);
+                _EndCalendar?.UPadtaSelectedDate(EndTime);
 
             }
         }
@@ -263,10 +292,44 @@ namespace PF.UI.Controls
             StartTime = _StartCalendar.DisplayDateTime;
         }
 
+        private void PopStart_Opened(object sender, EventArgs e) => EnsureStartCalendar();
+
+        private void PopEnd_Opened(object sender, EventArgs e) => EnsureEndCalendar();
+
+        private void EnsureStartCalendar()
+        {
+            if (_StartCalendar != null || _StartCalendarHost == null) return;
+            _StartCalendar = CreateCalendar(StartTime);
+            _StartCalendar.DisplayDateTimeChanged += _StartCalendar_DisplayDateTimeChanged;
+            _StartCalendarHost.Child = _StartCalendar;
+        }
+
+        private void EnsureEndCalendar()
+        {
+            if (_EndCalendar != null || _EndCalendarHost == null) return;
+            _EndCalendar = CreateCalendar(EndTime);
+            _EndCalendar.DisplayDateTimeChanged += _EndCalendar_DisplayDateTimeChanged;
+            _EndCalendarHost.Child = _EndCalendar;
+        }
+
+        /// <summary>
+        ///     创建弹层里的日历 + 列表时钟，外观与原模板一致（背景 BorderBrush、前景跟随本控件），
+        ///     并定位到当前时间（在挂事件之前设置，不会反写 StartTime / EndTime）
+        /// </summary>
+        private CalendarWithListClock CreateCalendar(DateTime value)
+        {
+            var calendar = new CalendarWithListClock();
+            calendar.SetResourceReference(BackgroundProperty, "BorderBrush");
+            calendar.SetBinding(ForegroundProperty, new System.Windows.Data.Binding(nameof(Foreground)) { Source = this });
+            calendar.UPadtaSelectedDate(value);
+            return calendar;
+        }
+
         private void PopStartOpen_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             if (_PopStart != null && _PopEnd != null)
             {
+                EnsureStartCalendar();
                 _PopStart.IsOpen = true;
                 _PopEnd.IsOpen = false;
             }
@@ -277,6 +340,7 @@ namespace PF.UI.Controls
         {
             if (_PopStart != null && _PopEnd != null)
             {
+                EnsureEndCalendar();
                 _PopStart.IsOpen = false;
                 _PopEnd.IsOpen = true;
             }

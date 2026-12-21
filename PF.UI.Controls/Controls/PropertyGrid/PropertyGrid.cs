@@ -126,9 +126,10 @@ public class PropertyGrid : Control
     {
         if (obj == null || _itemsControl == null) return;
 
+        // 编辑器控件不再在这里一次性全部创建：PropertyItem 首次应用模板（即滚动到可见）时才创建，
+        // 配合列表虚拟化，属性很多的对象切换时只建看得见的那几行
         _dataView = CollectionViewSource.GetDefaultView(TypeDescriptor.GetProperties(obj.GetType()).OfType<PropertyDescriptor>()
-            .Where(item => PropertyResolver.ResolveIsBrowsable(item)).Select(CreatePropertyItem)
-            .Do(item => item.InitElement()));
+            .Where(item => PropertyResolver.ResolveIsBrowsable(item)).Select(CreatePropertyItem).ToList());
 
         SortByCategory(null, null);
         _itemsControl.ItemsSource = _dataView;

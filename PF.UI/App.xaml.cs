@@ -72,7 +72,7 @@ namespace PF.UI
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
-            Task.Run(PF.UI.Controls.PackIcon.Prewarm);
+            // 不再在启动时预热全部图标数据：图标在第一次使用时载入（PackIcon.Prewarm 仍保留给确有需要的程序）
             // Prism 对话框：IDialogWindow 实现 + 具体对话框
             containerRegistry.RegisterDialogWindow<PFDialogWindow>();
             containerRegistry.RegisterDialog<ConfirmDialogView, ConfirmDialogViewModel>("ConfirmDialog");

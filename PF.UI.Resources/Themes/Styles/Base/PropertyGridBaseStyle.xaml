@@ -79,6 +79,12 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource PropertyItemBaseStyle}" />
         <Setter Property="Focusable" Value="False" />
+        <!--
+            始终开启虚拟化：原先只在不分组时 CanContentScroll=True，而默认按分类排序就是分组状态，
+            导致属性列表从不虚拟化。PropertyItemsControl 已设置 IsVirtualizingWhenGrouping 与按像素滚动。
+        -->
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:PropertyItemsControl">
@@ -88,11 +94,6 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <Style.Triggers>
-            <Trigger Property="IsGrouping" Value="False">
-                <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
-            </Trigger>
-        </Style.Triggers>
     </Style>
 
     <Style x:Key="PropertyGroupItemBaseStyle" TargetType="GroupItem">

@@ -62,6 +62,15 @@ public class Growl : Control
     private static GrowlWindow GrowlWindow;
     private static readonly Dictionary<string, Panel> PanelDic = new();
 
+    /// <summary>
+    ///     已挂上 Closed 事件的窗口。窗口关闭时把它里面登记的面板从 <see cref="PanelDic"/> 移除，
+    ///     避免静态字典一直持有已关闭的窗口，后面的提示也不会再显示到看不见的面板上。
+    /// </summary>
+    private static readonly HashSet<System.Windows.Window> TrackedWindows = new();
+
+    /// <summary>还没加载、等 Loaded 后再找所属窗口的面板。</summary>
+    private static readonly HashSet<Panel> PanelsWaitingForWindow = new();
+
     private Panel _panelMore;
     private Grid _gridMain;
     private Button _buttonClose;
@@ -148,6 +157,59 @@ public class Growl : Control
         if (string.IsNullOrEmpty(token) || panel == null) return;
         PanelDic[token] = panel;
         InitGrowlPanel(panel);
+        TrackOwnerWindow(panel);
+    }
+
+    private static void TrackOwnerWindow(Panel panel)
+    {
+        if (Window.GetWindow(panel) is { } window)
+        {
+            TrackWindow(window);
+            return;
+        }
+
+        if (!PanelsWaitingForWindow.Add(panel)) return;
+
+        void OnLoaded(object sender, RoutedEventArgs e)
+        {
+            panel.Loaded -= OnLoaded;
+            PanelsWaitingForWindow.Remove(panel);
+            if (Window.GetWindow(panel) is { } w)
+            {
+                TrackWindow(w);
+            }
+        }
+
+        panel.Loaded += OnLoaded;
+    }
+
+    private static void TrackWindow(System.Windows.Window window)
+    {
+        if (TrackedWindows.Add(window))
+        {
+            window.Closed += OwnerWindow_Closed;
+        }
+    }
+
+    private static void OwnerWindow_Closed(object sender, EventArgs e)
+    {
+        if (sender is not System.Windows.Window window) return;
+
+        window.Closed -= OwnerWindow_Closed;
+        TrackedWindows.Remove(window);
+
+        foreach (var item in PanelDic.Where(item => ReferenceEquals(Window.GetWindow(item.Value), window)).ToList())
+        {
+            item.Value.Children.Clear();
+            Unregister(item.Key, item.Value);
+        }
+
+        // 自动创建的默认面板也在这个窗口上：丢掉它，下次提示在当时的活动窗口上重新创建
+        if (GrowlPanel != null && ReferenceEquals(Window.GetWindow(GrowlPanel), window))
+        {
+            GrowlPanel.Children.Clear();
+            GrowlPanel = null;
+        }
     }
 
     public static void Unregister(string token, Panel panel)
@@ -429,6 +491,12 @@ public class Growl : Control
                     }
                     else
                     {
+                        // 默认面板所在窗口已关闭（没有走 Closed 事件的情况）时重新创建
+                        if (GrowlPanel != null && GetIsCreatedAutomatically(GrowlPanel) && PresentationSource.FromVisual(GrowlPanel) == null)
+                        {
+                            GrowlPanel = null;
+                        }
+
                         // GrowlPanel is null, we create it automatically
                         GrowlPanel ??= CreateDefaultPanel();
                         ShowInternal(GrowlPanel, ctl);
@@ -442,7 +510,13 @@ public class Growl : Control
 
     private static Panel CreateDefaultPanel()
     {
-        FrameworkElement element = WindowHelper.GetActiveWindow();
+        var window = WindowHelper.GetActiveWindow();
+        FrameworkElement element = window;
+        if (window != null)
+        {
+            TrackWindow(window);
+        }
+
         var decorator = VisualHelper.GetChild<AdornerDecorator>(element);
 
         if (decorator != null)
@@ -483,18 +557,11 @@ public class Growl : Control
 
     private static void RemoveDefaultPanel(Panel panel)
     {
-        FrameworkElement element = WindowHelper.GetActiveWindow();
-        var decorator = VisualHelper.GetChild<AdornerDecorator>(element);
-
-        if (decorator != null)
+        // 从面板自己所在的 AdornerLayer 移除，而不是当前活动窗口的（两者可能不是同一个窗口）
+        var adorner = VisualHelper.GetParent<Adorner>(panel);
+        if (adorner != null && VisualTreeHelper.GetParent(adorner) is AdornerLayer layer)
         {
-            var layer = decorator.AdornerLayer;
-            var adorner = VisualHelper.GetParent<Adorner>(panel);
-
-            if (adorner != null)
-            {
-                layer?.Remove(adorner);
-            }
+            layer.Remove(adorner);
         }
     }
 
@@ -861,17 +928,17 @@ public class Growl : Control
             {
                 panel.Children.Remove(this);
 
-                if (GrowlWindow != null)
+                if (GrowlWindow != null && ReferenceEquals(panel, GrowlWindow.GrowlPanel))
                 {
-                    if (GrowlWindow.GrowlPanel != null && GrowlWindow.GrowlPanel.Children.Count == 0)
+                    if (GrowlWindow.GrowlPanel.Children.Count == 0)
                     {
                         GrowlWindow.Close();
                         GrowlWindow = null;
                     }
                 }
-                else
+                else if (ReferenceEquals(panel, GrowlPanel))
                 {
-                    if (GrowlPanel != null && GrowlPanel.Children.Count == 0 && GetIsCreatedAutomatically(GrowlPanel))
+                    if (GrowlPanel.Children.Count == 0 && GetIsCreatedAutomatically(GrowlPanel))
                     {
                         // If the count of children is zero, we need to remove the panel, provided that the panel was created automatically  
                         RemoveDefaultPanel(GrowlPanel);

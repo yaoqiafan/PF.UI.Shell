@@ -55,6 +55,19 @@ namespace PF.UI.ViewModels.Demos
             new("第一批", "工程", "统一 XAML 命名空间", "本页用 https://powerfocus.com.cn/pf/ui 写法引用控件，能正常显示", "本页"),
             new("第一批", "工程", "net8 / net10 双目标", "分别以 net8.0-windows 和 net10.0-windows 启动演示程序，逐项走一遍本清单", "全部"),
             new("第一批", "主题", "深浅主题切换", "深浅主题各切一次，本清单涉及的页面无报错、无颜色穿帮", "全部"),
+
+            // ── 第二批：性能 ──
+            new("第二批", "图标", "PackIcon 显示", "图标页、侧边栏、按钮里的图标与改动前一致；设了背景或边框的 PackIcon 仍显示背景和边框", "图标"),
+            new("第二批", "图标", "启动不再预热图标", "启动后任务管理器里 CPU 不再有几秒的高峰，首次打开图标页可能稍慢", "启动 / 图标"),
+            new("第二批", "数据", "DataGrid 选中样式", "整行、单元格、单元格或行头三种选择方式下，选中颜色与改动前一致", "数据展示"),
+            new("第二批", "数据", "DataGrid 行涟漪默认关闭", "点击表格行不再有水波纹；设 pf:DataGridAttach.IsRowRippleEnabled=True 后恢复", "数据展示"),
+            new("第二批", "数据", "大表格滚动", "上千行的表格上下拖动滚动条不卡顿", "数据展示"),
+            new("第二批", "数据", "PropertyGrid 虚拟化", "分组和不分组两种模式下滚动正常、编辑器显示正确、改值能写回对象", "数据展示"),
+            new("第二批", "日期", "DateTimePicker 延迟创建", "首次打开下拉日历正常，选中日期与时间能回填，再打开显示上次的值", "日期时间"),
+            new("第二批", "日期", "DateTimeSelector 延迟创建", "开始、结束两个日历首次打开都正常，快捷选项（今天、本周等）能正确回填", "日期时间"),
+            new("第二批", "导航", "TabControl 拖动动画", "Plus 风格 Tab 默认没有表头移动动画；设 IsAnimationEnabled=True 后有，拖动排序正常", "导航"),
+            new("第二批", "图片", "ImageViewer 解码缓存", "大图模式反复切换几张大图，内存不持续上涨；调用 ImageViewer.ClearDecodeCache() 后内存回落", "图片"),
+            new("第二批", "反馈", "Growl 窗口关闭", "在子窗口里弹一条常驻 Growl 后关闭子窗口，再在主窗口弹 Growl 能正常显示", "消息通知"),
         };
 
         public ObservableCollection<string> SharedCities { get; } = new();

@@ -19,7 +19,8 @@ public abstract class FluidMoveBehaviorBase : Behavior<FrameworkElement>
             new PropertyMetadata(null));
 
     public static readonly DependencyProperty IsActiveProperty = DependencyProperty.Register("IsActive",
-        typeof(bool), typeof(FluidMoveBehaviorBase), new PropertyMetadata(ValueBoxes.TrueBox));
+        typeof(bool), typeof(FluidMoveBehaviorBase), new PropertyMetadata(ValueBoxes.TrueBox,
+            (d, e) => ((FluidMoveBehaviorBase) d).UpdateLayoutSubscription()));
 
     private static DateTime LastPurgeTick = DateTime.MinValue;
 
@@ -122,16 +123,55 @@ public abstract class FluidMoveBehaviorBase : Behavior<FrameworkElement>
         }
     }
 
+    // LayoutUpdated 是全局事件：界面任何地方一布局就会触发。只在“启用且已加载”时订阅，
+    // 不启用（IsActive=False）或控件已卸载时不再每次布局都遍历子元素、做坐标变换
+    private bool _isLayoutSubscribed;
+
+    private bool _isUnloaded;
+
     protected override void OnAttached()
     {
         base.OnAttached();
-        AssociatedObject.LayoutUpdated += AssociatedObject_LayoutUpdated;
+        AssociatedObject.Loaded += AssociatedObject_LoadedChanged;
+        AssociatedObject.Unloaded += AssociatedObject_LoadedChanged;
+        UpdateLayoutSubscription();
     }
 
     protected override void OnDetaching()
     {
         base.OnDetaching();
-        AssociatedObject.LayoutUpdated -= AssociatedObject_LayoutUpdated;
+        AssociatedObject.Loaded -= AssociatedObject_LoadedChanged;
+        AssociatedObject.Unloaded -= AssociatedObject_LoadedChanged;
+        if (_isLayoutSubscribed)
+        {
+            AssociatedObject.LayoutUpdated -= AssociatedObject_LayoutUpdated;
+            _isLayoutSubscribed = false;
+        }
+    }
+
+    private void AssociatedObject_LoadedChanged(object sender, RoutedEventArgs e)
+    {
+        _isUnloaded = e.RoutedEvent == FrameworkElement.UnloadedEvent;
+        UpdateLayoutSubscription();
+    }
+
+    private void UpdateLayoutSubscription()
+    {
+        var target = AssociatedObject;
+        if (target == null) return;
+
+        // 尚未加载时也先订阅（与原行为一致，首次布局要记录位置），卸载后才退订，重新加载再订阅
+        var shouldSubscribe = IsActive && !_isUnloaded;
+        if (shouldSubscribe && !_isLayoutSubscribed)
+        {
+            target.LayoutUpdated += AssociatedObject_LayoutUpdated;
+            _isLayoutSubscribed = true;
+        }
+        else if (!shouldSubscribe && _isLayoutSubscribed)
+        {
+            target.LayoutUpdated -= AssociatedObject_LayoutUpdated;
+            _isLayoutSubscribed = false;
+        }
     }
 
     protected static void SetIdentityTag(DependencyObject obj, object value)

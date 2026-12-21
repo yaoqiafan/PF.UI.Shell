@@ -787,6 +787,26 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
+  <ControlTemplate x:Key="DataGridRowRippleTemplate" TargetType="DataGridRow">
+    <SelectiveScrollingGrid>
+      <SelectiveScrollingGrid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </SelectiveScrollingGrid.ColumnDefinitions>
+      <SelectiveScrollingGrid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </SelectiveScrollingGrid.RowDefinitions>
+      <!--  背景层：跨两列撑满整行（原先选中时的 380 ms 延迟遮罩已删除，选中立即显示）  -->
+      <Border x:Name="DGR_Border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True" ClipToBounds="True" />
+      <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
+      <pf:Ripple Grid.Row="0" Grid.Column="1" CornerRadius="4">
+        <DataGridCellsPresenter MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+      </pf:Ripple>
+      <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" Visibility="{TemplateBinding DetailsVisibility}" />
+      <DataGridRowHeader Grid.Row="0" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+    </SelectiveScrollingGrid>
+  </ControlTemplate>
   <ControlTemplate x:Key="GroupBoxBaseTopTemplate" TargetType="GroupBox">
     <Grid>
       <Grid.RowDefinitions>
@@ -2191,7 +2211,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="DataGridCell">
           <Border Background="Transparent">
-            <Border Margin="0,0,4,0" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True">
+            <Border Margin="0,0,4,0" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="True">
               <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </Border>
           </Border>
@@ -2199,38 +2219,43 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
     <Style.Triggers>
-      <MultiDataTrigger>
-        <MultiDataTrigger.Conditions>
-          <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-          <Condition Binding="{Binding SelectionUnit, RelativeSource={RelativeSource FindAncestor, AncestorType=DataGrid}}" Value="Cell" />
-        </MultiDataTrigger.Conditions>
+      <!--
+                选中态判断改用普通属性触发器：SelectionUnit 与所在行的选中状态由 DataGrid 样式和行样式
+                写入可继承附加属性（DataGridAttach.SelectionUnit / IsRowSelected），
+                不再每个单元格挂 6 个向上查找 DataGrid / DataGridRow 的绑定。
+            -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
+        </MultiTrigger.Conditions>
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-      </MultiDataTrigger>
-      <MultiDataTrigger>
-        <MultiDataTrigger.Conditions>
-          <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-          <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="False" />
-          <Condition Binding="{Binding SelectionUnit, RelativeSource={RelativeSource FindAncestor, AncestorType=DataGrid}}" Value="CellOrRowHeader" />
-        </MultiDataTrigger.Conditions>
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.IsRowSelected" Value="False" />
+          <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
+        </MultiTrigger.Conditions>
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-      </MultiDataTrigger>
-      <MultiDataTrigger>
-        <MultiDataTrigger.Conditions>
-          <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-          <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=DataGridRow}}" Value="True" />
-          <Condition Binding="{Binding SelectionUnit, RelativeSource={RelativeSource FindAncestor, AncestorType=DataGrid}}" Value="CellOrRowHeader" />
-        </MultiDataTrigger.Conditions>
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.IsRowSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
+        </MultiTrigger.Conditions>
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-      </MultiDataTrigger>
-      <MultiDataTrigger>
-        <MultiDataTrigger.Conditions>
-          <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-          <Condition Binding="{Binding SelectionUnit, RelativeSource={RelativeSource FindAncestor, AncestorType=DataGrid}}" Value="FullRow" />
-        </MultiDataTrigger.Conditions>
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
+        </MultiTrigger.Conditions>
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-      </MultiDataTrigger>
+      </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
           <Condition Property="IsSelected" Value="true" />
@@ -2249,8 +2274,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Margin" Value="0,0,0,4" />
     <Setter Property="Padding" Value="0,6" />
     <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
-    <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="pf:DataGridAttach.IsRowSelected" Value="False" />
     <Setter Property="ValidationErrorTemplate">
       <Setter.Value>
         <ControlTemplate>
@@ -2258,6 +2282,7 @@ Themes\Styles\Custom\Window.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+    <!--  默认模板不带行点击涟漪；DataGridAttach.IsRowRippleEnabled=True 时换成带涟漪的模板  -->
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="DataGridRow">
@@ -2272,10 +2297,7 @@ Themes\Styles\Custom\Window.xaml
             </SelectiveScrollingGrid.RowDefinitions>
             <!--  背景层：跨两列撑满整行（原先选中时的 380 ms 延迟遮罩已删除，选中立即显示）  -->
             <Border x:Name="DGR_Border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True" ClipToBounds="True" />
-            <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
-            <pf:Ripple Grid.Row="0" Grid.Column="1" CornerRadius="4">
-              <DataGridCellsPresenter MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-            </pf:Ripple>
+            <DataGridCellsPresenter Grid.Row="0" Grid.Column="1" MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" Visibility="{TemplateBinding DetailsVisibility}" />
             <DataGridRowHeader Grid.Row="0" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
           </SelectiveScrollingGrid>
@@ -2289,6 +2311,12 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsSelected" Value="True">
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:DataGridAttach.IsRowSelected" Value="True" />
+      </Trigger>
+      <Trigger Property="pf:DataGridAttach.IsRowRippleEnabled" Value="True">
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Template" Value="{StaticResource DataGridRowRippleTemplate}" />
       </Trigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -5728,19 +5756,40 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="IsTabStop" Value="False" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <!--  设了背景或边框时用带 Border 的完整模板，保持原有外观  -->
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="{x:Type pf:PackIcon}">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
             <Viewbox FlowDirection="{TemplateBinding FlowDirection}">
-              <Canvas Width="24" Height="24">
-                <Path Data="{Binding Data, RelativeSource={RelativeSource TemplatedParent}}" Fill="{TemplateBinding Foreground}" />
-              </Canvas>
+              <Path Width="24" Height="24" Data="{TemplateBinding Geometry}" Fill="{TemplateBinding Foreground}" />
             </Viewbox>
           </Border>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+    <Style.Triggers>
+      <!--
+                常见情况（没设背景和边框）用精简模板：只有 Viewbox + Path 两层。
+                Path 固定 24x24，与原先 Canvas 24x24 的坐标空间一致，图标大小和留白不变；
+                Data 绑定按种类共享的冻结几何，不再每个实例解析一次路径字符串。
+            -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="Background" Value="{x:Null}" />
+          <Condition Property="BorderThickness" Value="0" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type pf:PackIcon}">
+              <Viewbox FlowDirection="{TemplateBinding FlowDirection}">
+                <Path Width="24" Height="24" Data="{TemplateBinding Geometry}" Fill="{TemplateBinding Foreground}" />
+              </Viewbox>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </MultiTrigger>
+    </Style.Triggers>
   </Style>
   <Style BasedOn="{StaticResource PasswordBoxBaseStyle}" TargetType="PasswordBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -7969,6 +8018,12 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource PropertyItemBaseStyle}" />
     <Setter Property="Focusable" Value="False" />
+    <!--
+            始终开启虚拟化：原先只在不分组时 CanContentScroll=True，而默认按分类排序就是分组状态，
+            导致属性列表从不虚拟化。PropertyItemsControl 已设置 IsVirtualizingWhenGrouping 与按像素滚动。
+        -->
+    <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+    <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:PropertyItemsControl">
@@ -7978,11 +8033,6 @@ Themes\Styles\Custom\Window.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
-    <Style.Triggers>
-      <Trigger Property="IsGrouping" Value="False">
-        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
-      </Trigger>
-    </Style.Triggers>
   </Style>
   <Style x:Key="RadioButtonBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="RadioButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -10591,14 +10641,12 @@ Themes\Styles\Custom\Window.xaml
                 <RadioButton x:Name="PART_RadioMonth" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastMonth}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="MONTH" />
               </Grid>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
-                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                  <pf:CalendarWithListClock x:Name="StartCalendar" Background="{StaticResource BorderBrush}" Foreground="{TemplateBinding Foreground}" />
-                </Border>
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_StartCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
               <Popup x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
-                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                  <pf:CalendarWithListClock x:Name="EndCalendar" Background="{StaticResource BorderBrush}" Foreground="{TemplateBinding Foreground}" />
-                </Border>
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_EndCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
             </Grid>
           </Border>
@@ -10659,14 +10707,12 @@ Themes\Styles\Custom\Window.xaml
                 <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
-                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                  <pf:CalendarWithListClock x:Name="StartCalendar" Background="{StaticResource BorderBrush}" Foreground="{TemplateBinding Foreground}" />
-                </Border>
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_StartCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
               <Popup x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
-                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                  <pf:CalendarWithListClock x:Name="EndCalendar" Background="{StaticResource BorderBrush}" Foreground="{TemplateBinding Foreground}" />
-                </Border>
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_EndCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
             </Grid>
             <pf:Card.Header>
@@ -10756,14 +10802,12 @@ Themes\Styles\Custom\Window.xaml
                 <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
-                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                  <pf:CalendarWithListClock x:Name="StartCalendar" Background="{StaticResource BorderBrush}" Foreground="{TemplateBinding Foreground}" />
-                </Border>
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_StartCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
               <Popup x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
-                <Border Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10">
-                  <pf:CalendarWithListClock x:Name="EndCalendar" Background="{StaticResource BorderBrush}" Foreground="{TemplateBinding Foreground}" />
-                </Border>
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_EndCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
             </Grid>
           </pf:Card>
@@ -15619,7 +15663,8 @@ Themes\Styles\Custom\Window.xaml
         <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrush}">
           <pf:TabPanel MinHeight="{TemplateBinding TabItemHeight}" TabItemHeight="{TemplateBinding TabItemHeight}" TabItemWidth="{TemplateBinding TabItemWidth}" IsTabFillEnabled="{TemplateBinding IsTabFillEnabled}" Margin="0,0,-1,-1" x:Name="PART_HeaderPanel" HorizontalAlignment="Left" Background="{DynamicResource SecondaryRegionBrush}" IsItemsHost="true">
             <pf:Interaction.Behaviors>
-              <pf:FluidMoveBehavior AppliesTo="Children" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
+              <!--  只在开启 IsAnimationEnabled 时启用：关闭动画时移动时长本就是 0，原先仍每次布局都遍历标签  -->
+              <pf:FluidMoveBehavior AppliesTo="Children" IsActive="{Binding TemplatedParent.IsAnimationEnabled, ElementName=PART_HeaderPanel}" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
                 <pf:FluidMoveBehavior.EaseX>
                   <CubicEase EasingMode="EaseOut" />
                 </pf:FluidMoveBehavior.EaseX>
@@ -15658,7 +15703,8 @@ Themes\Styles\Custom\Window.xaml
           <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrush}" Name="PART_HeaderBorder">
             <pf:TabPanel MinHeight="{TemplateBinding TabItemHeight}" TabItemHeight="{TemplateBinding TabItemHeight}" TabItemWidth="{TemplateBinding TabItemWidth}" IsTabFillEnabled="{TemplateBinding IsTabFillEnabled}" Margin="0,0,-1,-1" x:Name="PART_HeaderPanel" HorizontalAlignment="Left" Background="{DynamicResource SecondaryRegionBrush}" IsItemsHost="true">
               <pf:Interaction.Behaviors>
-                <pf:FluidMoveBehavior AppliesTo="Children" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
+                <!--  只在开启 IsAnimationEnabled 时启用：关闭动画时移动时长本就是 0，原先仍每次布局都遍历标签  -->
+                <pf:FluidMoveBehavior AppliesTo="Children" IsActive="{Binding TemplatedParent.IsAnimationEnabled, ElementName=PART_HeaderPanel}" Duration="{Binding FluidMoveDuration,ElementName=PART_HeaderPanel}">
                   <pf:FluidMoveBehavior.EaseX>
                     <CubicEase EasingMode="EaseOut" />
                   </pf:FluidMoveBehavior.EaseX>
@@ -16425,6 +16471,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:DataGridAttach.EditingCheckBoxColumnStyle" Value="{StaticResource CheckBoxBaseStyle}" />
     <Setter Property="pf:DataGridAttach.ApplyDefaultStyle" Value="True" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+    <!--  写给单元格样式用的可继承状态（本表显式写 FullRow，避免嵌套表格继承外层的值）  -->
+    <Setter Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="DataGrid">
@@ -16495,6 +16543,12 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
     <Style.Triggers>
+      <Trigger Property="SelectionUnit" Value="Cell">
+        <Setter Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
+      </Trigger>
+      <Trigger Property="SelectionUnit" Value="CellOrRowHeader">
+        <Setter Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
+      </Trigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
           <Condition Property="IsGrouping" Value="true" />

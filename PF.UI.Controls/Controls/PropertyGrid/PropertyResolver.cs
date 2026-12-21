@@ -66,12 +66,24 @@ public class PropertyResolver
         return defaultValueAttribute?.Value;
     }
 
+    // 默认编辑器按属性类型复用：库自带的编辑器只是创建控件的工厂、不保存单个属性的状态，
+    // 同类型属性共用一个实例即可，不必每个属性、每次切换对象都 new 一个
+    private readonly Dictionary<Type, PropertyEditorBase> _defaultEditorCache = new();
+
     public PropertyEditorBase ResolveEditor(PropertyDescriptor propertyDescriptor)
     {
         var editorAttribute = propertyDescriptor.Attributes.OfType<EditorAttribute>().FirstOrDefault();
-        var editor = editorAttribute == null || string.IsNullOrEmpty(editorAttribute.EditorTypeName)
-            ? CreateDefaultEditor(propertyDescriptor.PropertyType)
-            : CreateEditor(Type.GetType(editorAttribute.EditorTypeName));
+        if (editorAttribute != null && !string.IsNullOrEmpty(editorAttribute.EditorTypeName))
+        {
+            return CreateEditor(Type.GetType(editorAttribute.EditorTypeName));
+        }
+
+        var type = propertyDescriptor.PropertyType;
+        if (!_defaultEditorCache.TryGetValue(type, out var editor))
+        {
+            editor = CreateDefaultEditor(type);
+            _defaultEditorCache[type] = editor;
+        }
 
         return editor;
     }
