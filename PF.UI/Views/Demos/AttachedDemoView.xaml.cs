@@ -28,6 +28,7 @@ namespace PF.UI.Views.Demos
                 ["Window"]    = Section_Window,
                 ["Scroll"]    = Section_Scroll,
                 ["Reference"] = Section_Reference,
+                ["Live"]      = Section_Live,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
             if (DataContext is AttachedDemoViewModel vm)

@@ -81,6 +81,12 @@ namespace PF.UI.ViewModels.Demos
         public ICommand BrowseLargeCommand { get; }
 
         /// <summary>
+        ///     清空大图模式的解码缓存（ImageViewer.ClearDecodeCache），并在状态栏显示清空前占用。
+        ///     缓存上限可用 ImageViewer.DecodeCacheBudgetBytes 调整，内存紧张时也可用 TrimDecodeCache 只清一部分。
+        /// </summary>
+        public ICommand ClearDecodeCacheCommand { get; }
+
+        /// <summary>
         /// 生成（已生成过就直接用）一张 16384×16384 的 8 位灰度测试图：圆形晶圆 + 128px 网格芯片，芯片内 8px 棋盘格——
         /// 降采样显示时棋盘格会糊，1:1 原图下清晰，便于对比清晰度；带像素噪声，文件约 170 MB（与线扫图同量级），存在系统临时目录。
         /// </summary>
@@ -159,6 +165,12 @@ namespace PF.UI.ViewModels.Demos
                     ImageUri = new Uri(OpenFileDialog.FileName);
             });
             GenerateLargeCommand = new DelegateCommand(GenerateLarge);
+            ClearDecodeCacheCommand = new DelegateCommand(() =>
+            {
+                var before = PF.UI.Controls.ImageViewer.DecodeCacheBytes;
+                PF.UI.Controls.ImageViewer.ClearDecodeCache();
+                LargeStatus = $"解码缓存已清空：释放约 {before / 1024 / 1024} MB（上限 {PF.UI.Controls.ImageViewer.DecodeCacheBudgetBytes / 1024 / 1024} MB）";
+            });
             BrowseLargeCommand = new DelegateCommand(() =>
             {
                 if (OpenFileDialog.ShowDialog() == true)

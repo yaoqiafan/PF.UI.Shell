@@ -272,7 +272,21 @@ public DateTime CreateTime { get; set; }
      bool         → CheckBox / ToggleButton
      Enum         → ComboBox（自动枚举所有值）
      Color        → ColorPicker
-     DateTime     → DateTimePicker -->";
+     DateTime     → DateTimePicker -->
+
+// 自定义编辑器：继承 PropertyEditorBase，在属性上用 [Editor] 指定
+public class SliderPropertyEditor : PropertyEditorBase
+{
+    public override FrameworkElement CreateElement(PropertyItem item) =>
+        new Slider { Minimum = 0, Maximum = 100, IsEnabled = !item.IsReadOnly };
+
+    public override DependencyProperty GetDependencyProperty() => RangeBase.ValueProperty;
+}
+
+[Category(""显示设置"")]
+[DisplayName(""屏幕亮度"")]
+[Editor(typeof(SliderPropertyEditor), typeof(PropertyEditorBase))]
+public double Brightness { get; set; } = 70;";
 
         // PropertyGrid 演示对象（公开属性供绑定）
         public DemoPropertyObject DemoObject { get; } = new();
@@ -365,6 +379,13 @@ public DateTime CreateTime { get; set; }
         [System.ComponentModel.Category("显示设置")]
         [System.ComponentModel.DisplayName("描述文字")]
         public string Description { get; set; } = "一楼生产线左侧温度传感器";
+
+        // 自定义编辑器：[Editor] 指定 PropertyEditorBase 的子类，这一项用滑块编辑
+        [System.ComponentModel.Category("显示设置")]
+        [System.ComponentModel.DisplayName("屏幕亮度（自定义编辑器）")]
+        [System.ComponentModel.Description("用 [Editor(typeof(SliderPropertyEditor), typeof(PropertyEditorBase))] 替换默认的数字框")]
+        [System.ComponentModel.Editor(typeof(PF.UI.Views.Controls.SliderPropertyEditor), typeof(PF.UI.Controls.PropertyEditorBase))]
+        public double Brightness { get; set; } = 70;
 
         // ─── 只读/隐藏 ──────────────────────────────────────────────
         [System.ComponentModel.Category("只读信息")]

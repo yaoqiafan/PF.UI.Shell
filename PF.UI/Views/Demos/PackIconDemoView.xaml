@@ -42,7 +42,49 @@
                     Margin="0,4,0,0"
                     FontSize="12"
                     Foreground="{DynamicResource SecondaryTextBrush}"
-                    Text="700+ Material Design 图标，支持任意颜色和尺寸" />
+                    Text="7400+ Material Design 图标，支持任意颜色和尺寸；同一图标的几何只解析一次并共享" />
+                <!--  三种用法：控件、标记扩展、只取几何（Geometry 属性）  -->
+                <WrapPanel Margin="0,10,0,0">
+                    <pf:PackIcon
+                        Width="20"
+                        Height="20"
+                        Margin="0,0,8,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource PrimaryBrush}"
+                        Kind="Factory" />
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="11"
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="&lt;pf:PackIcon Kind=&quot;Factory&quot; /&gt;" />
+                    <Button
+                        Margin="0,0,8,0"
+                        Padding="8,4"
+                        Content="{pf:PackIcon Kind=ContentSave, Size=16}" />
+                    <TextBlock
+                        Margin="0,0,20,0"
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="11"
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="Content=&quot;{pf:PackIcon Kind=ContentSave, Size=16}&quot;（标记扩展）" />
+                    <Path
+                        Width="20"
+                        Height="20"
+                        Margin="0,0,8,0"
+                        Data="{Binding Geometry, ElementName=GeometrySource}"
+                        Fill="{DynamicResource SuccessBrush}"
+                        Stretch="Uniform" />
+                    <pf:PackIcon x:Name="GeometrySource" Kind="CheckCircleOutline" Visibility="Collapsed" />
+                    <TextBlock
+                        VerticalAlignment="Center"
+                        FontFamily="Consolas"
+                        FontSize="11"
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="PackIcon.GetGeometry(kind) / Geometry 属性：只要几何时用（共享、已冻结）" />
+                </WrapPanel>
             </StackPanel>
         </Border>
 

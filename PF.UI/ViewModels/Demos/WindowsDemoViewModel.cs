@@ -1,5 +1,6 @@
 ﻿using PF.UI.Controls;
 using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 using Prism.Commands;
 using Prism.Mvvm;
 using Prism.Navigation;
@@ -62,6 +63,76 @@ namespace PF.UI.ViewModels.Demos
             };
             win.Show();
             LastResult = $"pf:Window 已打开  ({DateTime.Now:HH:mm:ss})";
+        });
+
+        // ─── Win11 窗口属性（3.0）──────────────────────────────────────────
+
+        public DelegateCommand<string> OpenWin11WindowCommand => new(mode =>
+        {
+            var win = new PF.UI.Controls.Window
+            {
+                Width = 520, Height = 320,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen
+            };
+
+            switch (mode)
+            {
+                case "Square":
+                    win.Title = "CornerPreference = DoNotRound";
+                    win.CornerPreference = WindowCornerPreference.DoNotRound;
+                    win.Content = BuildContent("直角窗口", "· Win11 默认系统圆角；CornerPreference=DoNotRound 改回直角\n· Win10 上没有圆角，这个属性不起作用");
+                    break;
+                case "Mica":
+                    win.Title = "BackdropType = Mica";
+                    win.BackdropType = WindowBackdropType.Mica;
+                    win.Content = BuildContent("Mica 材质", "· 需要 Win11 22H2 起；开启后窗口背景改透明，桌面颜色会透过来\n· 页面里的实底控件会挡住材质，外层容器要用透明或半透明背景\n· 默认 None（实底）");
+                    break;
+                default:
+                    win.Title = "IsSnapLayoutEnabled = True";
+                    win.IsSnapLayoutEnabled = true;
+                    win.Content = BuildContent("Snap Layout", "· 鼠标停在最大化按钮上会弹出 Win11 的贴靠布局\n· 开启后最大化按钮的点击和悬停改由窗口消息处理，默认关闭\n· 请在 Win11 上确认点击、悬停色、最大化/还原都正常");
+                    break;
+            }
+
+            win.Show();
+            LastResult = $"{win.Title} 已打开  ({DateTime.Now:HH:mm:ss})";
+        });
+
+        public DelegateCommand FollowSystemThemeCommand => new(() =>
+        {
+            ThemeManager.ApplyTheme(PF.UI.Shared.Data.ThemeMode.System);
+            LastResult = $"主题已改为跟随 Windows 设置（当前{(ThemeManager.IsDark ? "深色" : "浅色")}）；右上角按钮可切回手动  ({DateTime.Now:HH:mm:ss})";
+        });
+
+        // ─── Sprite ───────────────────────────────────────────────────────
+
+        private PF.UI.Controls.Sprite _sprite;
+
+        /// <summary>Sprite.Show(content) 在屏幕工作区右上角弹出无边框浮窗，返回窗口实例，自己负责 Close。</summary>
+        public DelegateCommand ShowSpriteCommand => new(() =>
+        {
+            _sprite?.Close();
+            _sprite = PF.UI.Controls.Sprite.Show(new System.Windows.Controls.Border
+            {
+                Padding = new System.Windows.Thickness(16, 10, 16, 10),
+                CornerRadius = new System.Windows.CornerRadius(6),
+                Background = (System.Windows.Media.Brush)System.Windows.Application.Current.FindResource("RegionBrush"),
+                BorderBrush = (System.Windows.Media.Brush)System.Windows.Application.Current.FindResource("BorderBrush"),
+                BorderThickness = new System.Windows.Thickness(1),
+                Child = new System.Windows.Controls.TextBlock
+                {
+                    Text = $"Sprite 浮窗  {DateTime.Now:HH:mm:ss}",
+                    Foreground = (System.Windows.Media.Brush)System.Windows.Application.Current.FindResource("PrimaryTextBrush")
+                }
+            });
+            LastResult = $"Sprite 已显示在屏幕右上角  ({DateTime.Now:HH:mm:ss})";
+        });
+
+        public DelegateCommand CloseSpriteCommand => new(() =>
+        {
+            _sprite?.Close();
+            _sprite = null;
+            LastResult = $"Sprite 已关闭  ({DateTime.Now:HH:mm:ss})";
         });
 
         // ─── BlurWindow ───────────────────────────────────────────────────

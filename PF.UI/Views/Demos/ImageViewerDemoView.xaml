@@ -215,6 +215,9 @@
                                                 IsEnabled="{Binding IsGenerating, Converter={StaticResource Boolean2BooleanReConverter}}"
                                                 Style="{StaticResource ButtonPrimary}" Padding="14,6" Margin="0,0,8,0" />
                                         <Button Content="选择大图..." Command="{Binding BrowseLargeCommand}"
+                                                Padding="14,6" Margin="0,0,8,0" />
+                                        <!--  3.0：大图解码缓存（所有 ImageViewer 共用）可查询和清空  -->
+                                        <Button Content="清空解码缓存" Command="{Binding ClearDecodeCacheCommand}"
                                                 Padding="14,6" Margin="0,0,16,0" />
                                         <TextBlock Text="DecodeMaxSide：" VerticalAlignment="Center"
                                                    Foreground="{DynamicResource PrimaryTextBrush}" />

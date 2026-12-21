@@ -396,7 +396,7 @@
                     <!-- ═══════════ 5. 速查参考 ═══════════ -->
                     <Border x:Name="Section_Reference" Padding="0,4,0,4">
                         <StackPanel>
-                            <TextBlock Text="5. 其余附加属性速查" FontSize="16" FontWeight="Bold"
+                            <TextBlock Text="5. 其余附加属性速查（第 6 节有实际效果）" FontSize="16" FontWeight="Bold"
                                        Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
                             <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
                                     Padding="16,14" Margin="0,0,0,14"
@@ -446,86 +446,86 @@
                                             <TextBlock Grid.Row="1" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="DataGridAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="1" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="ApplyDefaultStyle" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="ApplyDefaultStyle / IsRowRippleEnabled" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="1" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="DataGrid 列自动应用 PF 主题样式" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="列自动套用主题样式；行点击水波纹（默认关闭）" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="2" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="TextBlockAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="2" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="LineHeight / Leading" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="AutoTooltip" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="2" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="TextBlock 行高与首行缩进控制" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="文字被截断时自动用提示显示全文" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="3" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="PasswordBoxAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="3" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="Password / IsMonitoring" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="Attach / Password / IsMonitoring" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="3" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="密码双向绑定 + 显示切换" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="密码可双向绑定；监听长度控制占位符" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="4" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="ToggleButtonAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="4" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IsCheckedBackground" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="ShowLabel" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="4" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="ToggleButton 选中态背景定制" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="开关样式上显示“开 / 关”文字" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="5" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="ComboBoxAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="5" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IsMonitoring" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="IsMouseWheelEnabled" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="5" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="ComboBox 内容变更监听" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="是否允许鼠标滚轮切换选项" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="6" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="ListBoxAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="6" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IsVirtualizing" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="SelectedItems" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="6" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="ListBox 虚拟化与自动滚动" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="多选结果双向绑定到集合" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="7" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="GridAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="7" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="Row / Column / Span" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="Name / RowName / ColumnName" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="7" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="声明式 Grid 布局附加属性" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="按名字把元素放到 Grid 的行列" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="8" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="GridViewAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="8" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IsShowSortArrow" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="ColumnHeaderHeight" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="8" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="ListView GridView 排序箭头控制" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="ListView（GridView）表头高度" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="9" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="MenuAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="9" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="BackgroundColor" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="ItemPadding / PopupVerticalOffset" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="9" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="Menu 背景/分隔线颜色" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="菜单项内边距、子菜单弹出偏移" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="10" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="MenuItemAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="10" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IconWidth / IconHeight" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="GroupName" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="10" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="MenuItem 图标区尺寸控制" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="同组可勾选菜单项互斥（单选）" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="11" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="RectangleAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="11" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="RadiusX / RadiusY" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="Circular" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="11" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="Rectangle 圆角绑定辅助" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="矩形圆角自动取高度的一半（胶囊形）" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="12" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="ImageAttach" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="12" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="PressedSource / HoverSource" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="SourceFailed" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="12" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="Button 内 Image 多态图源切换" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="图片加载失败时显示的替代图" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="13" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="TipElement" Foreground="{DynamicResource PrimaryBrush}" />
@@ -537,39 +537,207 @@
                                             <TextBlock Grid.Row="14" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="PanelElement" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="14" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="FluidMoveDuration" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="FluidMoveBehavior" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="14" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="Panel 子元素布局动画时长" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="面板子元素位置变化时的移动动画" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="15" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="EdgeElement" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="15" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="Status / Position" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="LeftContent / ShowEdgeContent" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="15" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="控件边缘状态色条" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="在列表项等控件边缘放额外内容" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="16" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="DropDownElement" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="16" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="ConsistencyPlacement" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="ConsistentWidth / AutoWidth" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="16" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="下拉框弹出方向一致性" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="下拉层与控件同宽或按内容自适应" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="17" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="VisualElement" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="17" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="HighlightBackground" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="Text / HighlightBackground" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="17" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="控件高亮/焦点视觉状态颜色" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="附加文字（如进度条）与高亮态颜色" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="18" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="BackgroundSwitch" Foreground="{DynamicResource PrimaryBrush}" />
+                                                       Text="BackgroundSwitchElement" Foreground="{DynamicResource PrimaryBrush}" />
                                             <TextBlock Grid.Row="18" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="MouseOverBackground" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                       Text="MouseHoverBackground / MouseDownBackground" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="18" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="悬停/按下/选中态背景色注入" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="ButtonCustom 等的悬停、按下背景色" Foreground="{DynamicResource ThirdlyTextBrush}" />
                                         </Grid>
                                     </Border>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 6. 其余附加属性的实际效果 ═══════════ -->
+                    <Border x:Name="Section_Live" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="6. 其余附加属性的实际效果" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <StackPanel.Resources>
+                                        <Style x:Key="LiveTitle" TargetType="TextBlock">
+                                            <Setter Property="FontFamily" Value="Consolas" />
+                                            <Setter Property="FontSize" Value="12" />
+                                            <Setter Property="Margin" Value="0,12,0,6" />
+                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+                                        </Style>
+                                    </StackPanel.Resources>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="ComboBoxAttach.IsMouseWheelEnabled" Margin="0,0,0,6" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <ComboBox Width="160" Margin="0,0,12,0" SelectedIndex="0" pf:InfoElement.Placeholder="滚轮可切换">
+                                            <ComboBoxItem Content="工位 1" /><ComboBoxItem Content="工位 2" /><ComboBoxItem Content="工位 3" />
+                                        </ComboBox>
+                                        <ComboBox Width="160" SelectedIndex="0" pf:ComboBoxAttach.IsMouseWheelEnabled="False">
+                                            <ComboBoxItem Content="滚轮不切换" /><ComboBoxItem Content="工位 2" /><ComboBoxItem Content="工位 3" />
+                                        </ComboBox>
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="DropDownElement.ConsistentWidth" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <pf:CheckComboBox Width="120" Margin="0,0,12,0" pf:DropDownElement.ConsistentWidth="True" pf:InfoElement.Placeholder="与控件同宽">
+                                            <ComboBoxItem Content="一号线体自动上料工位" /><ComboBoxItem Content="二号线体" />
+                                        </pf:CheckComboBox>
+                                        <pf:CheckComboBox Width="120" pf:DropDownElement.ConsistentWidth="False" pf:InfoElement.Placeholder="按内容加宽">
+                                            <ComboBoxItem Content="一号线体自动上料工位" /><ComboBoxItem Content="二号线体" />
+                                        </pf:CheckComboBox>
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="EdgeElement.LeftContent（列表项左侧内容）" />
+                                    <ListBox Width="260" HorizontalAlignment="Left">
+                                        <ListBoxItem Content="运行中" pf:EdgeElement.ShowEdgeContent="True">
+                                            <pf:EdgeElement.LeftContent>
+                                                <pf:PackIcon Kind="PlayCircleOutline" Width="16" Height="16" Foreground="{DynamicResource SuccessBrush}" />
+                                            </pf:EdgeElement.LeftContent>
+                                        </ListBoxItem>
+                                        <ListBoxItem Content="报警" pf:EdgeElement.ShowEdgeContent="True">
+                                            <pf:EdgeElement.LeftContent>
+                                                <pf:PackIcon Kind="AlertCircleOutline" Width="16" Height="16" Foreground="{DynamicResource DangerBrush}" />
+                                            </pf:EdgeElement.LeftContent>
+                                        </ListBoxItem>
+                                    </ListBox>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="GridAttach.RowName / ColumnName" />
+                                    <Grid Width="320" HorizontalAlignment="Left" Background="{DynamicResource SecondaryRegionBrush}">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition pf:GridAttach.Name="Header" Height="Auto" />
+                                            <RowDefinition pf:GridAttach.Name="Body" Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition pf:GridAttach.Name="Label" Width="100" />
+                                            <ColumnDefinition pf:GridAttach.Name="Value" Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Margin="8,4" Text="参数" FontWeight="SemiBold" pf:GridAttach.RowName="Header" pf:GridAttach.ColumnName="Label" />
+                                        <TextBlock Margin="8,4" Text="数值" FontWeight="SemiBold" pf:GridAttach.RowName="Header" pf:GridAttach.ColumnName="Value" />
+                                        <TextBlock Margin="8,4" Text="转速" pf:GridAttach.RowName="Body" pf:GridAttach.ColumnName="Label" />
+                                        <TextBlock Margin="8,4" Text="1200 rpm" pf:GridAttach.RowName="Body" pf:GridAttach.ColumnName="Value" />
+                                    </Grid>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="GridViewAttach.ColumnHeaderHeight" />
+                                    <ListView Width="320" Height="110" HorizontalAlignment="Left" pf:GridViewAttach.ColumnHeaderHeight="24"
+                                              ItemsSource="{Binding Stations}">
+                                        <ListView.View>
+                                            <GridView>
+                                                <GridViewColumn Width="200" Header="工位（表头高 24）" DisplayMemberBinding="{Binding}" />
+                                            </GridView>
+                                        </ListView.View>
+                                    </ListView>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="ImageAttach.SourceFailed" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Width="48" Height="48" Source="https://invalid.invalid/missing.png"
+                                               pf:ImageAttach.SourceFailed="pack://application:,,,/PF.UI.Resources;component/Images/PNG/聚力LOGOico.png" />
+                                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" FontSize="11"
+                                                   Foreground="{DynamicResource ThirdlyTextBrush}" Text="原图地址无法访问，加载失败后显示 SourceFailed 指定的替代图" />
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="ListBoxAttach.SelectedItems" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <ListBox Width="200" Height="110" SelectionMode="Extended" ItemsSource="{Binding Stations}"
+                                                 pf:ListBoxAttach.SelectedItems="{Binding SelectedStations}" />
+                                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   Text="{Binding SelectedStations.Count, StringFormat=已选 {0} 项（按住 Ctrl 多选）}" />
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="MenuAttach.ItemPadding · MenuItemAttach.GroupName" />
+                                    <Menu HorizontalAlignment="Left" pf:MenuAttach.ItemPadding="16,6">
+                                        <MenuItem Header="视图">
+                                            <MenuItem Header="网格视图" IsCheckable="True" IsChecked="True" pf:MenuItemAttach.GroupName="ViewMode" />
+                                            <MenuItem Header="列表视图" IsCheckable="True" pf:MenuItemAttach.GroupName="ViewMode" />
+                                            <MenuItem Header="详细视图" IsCheckable="True" pf:MenuItemAttach.GroupName="ViewMode" />
+                                        </MenuItem>
+                                    </Menu>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="PanelElement.FluidMoveBehavior" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                        <Button Content="加一个" Margin="0,0,8,0" Command="{Binding AddChipCommand}" />
+                                        <Button Content="移除第一个" Command="{Binding RemoveChipCommand}" />
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding FluidItems}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel pf:PanelElement.FluidMoveBehavior="{StaticResource BehaviorXY400}" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Label Margin="0,0,6,6" Content="{Binding}" Style="{StaticResource StatusCapsule.Standby}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="PasswordBoxAttach.Attach / Password" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <PasswordBox Width="180" pf:PasswordBoxAttach.Attach="True"
+                                                     pf:PasswordBoxAttach.Password="{Binding DemoPassword, Mode=TwoWay}" />
+                                        <TextBlock Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                   Text="{Binding DemoPassword.Length, StringFormat=绑定到的密码长度：{0}}" />
+                                    </StackPanel>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="RectangleAttach.Circular" />
+                                    <Rectangle Width="140" Height="36" HorizontalAlignment="Left" Fill="{DynamicResource PrimaryBrush}" pf:RectangleAttach.Circular="True" />
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="TextBlockAttach.AutoTooltip" />
+                                    <TextBlock Width="160" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" pf:TextBlockAttach.AutoTooltip="True"
+                                               Foreground="{DynamicResource PrimaryTextBrush}"
+                                               Text="一号线体自动上料工位的完整名称很长（鼠标悬停看全文）" />
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="ToggleButtonAttach.ShowLabel" />
+                                    <ToggleButton HorizontalAlignment="Left" IsChecked="True" Style="{StaticResource ToggleButtonSwitch}" pf:ToggleButtonAttach.ShowLabel="True" />
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="VisualElement.Text（进度条上的文字）" />
+                                    <ProgressBar Width="260" Height="20" HorizontalAlignment="Left" Value="65" pf:VisualElement.Text="已完成 65%" />
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="BackgroundSwitchElement（ButtonCustom 的悬停 / 按下背景）" />
+                                    <Button Width="140" Height="32" HorizontalAlignment="Left" Style="{StaticResource ButtonCustom}"
+                                            Background="{DynamicResource SecondaryRegionBrush}"
+                                            pf:BackgroundSwitchElement.MouseHoverBackground="{DynamicResource LightPrimaryBrush}"
+                                            pf:BackgroundSwitchElement.MouseDownBackground="{DynamicResource PrimaryBrush}">
+                                        <TextBlock Text="悬停 / 按下试试" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                    </Button>
+
+                                    <TextBlock Style="{StaticResource LiveTitle}" Text="StatusSwitchElement.CheckedElement（ToggleButtonCustom）" />
+                                    <ToggleButton HorizontalAlignment="Left" Style="{StaticResource ToggleButtonCustom}" pf:StatusSwitchElement.HideUncheckedElement="True">
+                                        <pf:StatusSwitchElement.CheckedElement>
+                                            <Border Padding="12,6" CornerRadius="4" Background="{DynamicResource SuccessBrush}">
+                                                <TextBlock Text="已启动（再点停止）" Foreground="White" />
+                                            </Border>
+                                        </pf:StatusSwitchElement.CheckedElement>
+                                        <Border Padding="12,6" CornerRadius="4" Background="{DynamicResource SecondaryRegionBrush}">
+                                            <TextBlock Text="已停止（点击启动）" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                        </Border>
+                                    </ToggleButton>
                                 </StackPanel>
                             </Border>
                         </StackPanel>

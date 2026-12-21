@@ -81,6 +81,8 @@
                                                Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
                                     <TextBlock Text="CanUserSortColumns=True 点击列头排序；GridLinesVisibility 控制网格线"
                                                FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                    <CheckBox x:Name="RowRippleToggle" Margin="0,0,0,10"
+                                              Content="行点击水波纹（pf:DataGridAttach.IsRowRippleEnabled，默认关闭）" />
 
                                     <DataGrid ItemsSource="{Binding Products}"
                                               AutoGenerateColumns="False"
@@ -90,6 +92,7 @@
                                               SelectionMode="Single"
                                               MaxHeight="260"
                                               SelectionChanged="DataGrid_SelectionChanged"
+                                              pf:DataGridAttach.IsRowRippleEnabled="{Binding IsChecked, ElementName=RowRippleToggle}"
                                               Margin="0,0,0,4">
                                         <DataGrid.Columns>
                                             <DataGridTextColumn Header="ID"   Binding="{Binding Id}"       Width="50" />
@@ -421,7 +424,7 @@
                                                 <StackPanel>
                                                     <TextBlock FontFamily="Consolas" FontSize="11" LineHeight="22"
                                                                Foreground="{DynamicResource SecondaryTextBrush}"
-                                                               Text="string  → TextBox&#x0a;bool    → CheckBox&#x0a;int     → NumericUpDown&#x0a;double  → NumericUpDown&#x0a;Enum    → ComboBox&#x0a;&#x0a;[ReadOnly(true)] → 只读&#x0a;[Browsable(false)] → 隐藏&#x0a;[Category(&quot;...&quot;)] → 分组&#x0a;[DisplayName] → 显示名" />
+                                                               Text="string  → TextBox&#x0a;bool    → CheckBox&#x0a;int     → NumericUpDown&#x0a;double  → NumericUpDown&#x0a;Enum    → ComboBox&#x0a;&#x0a;[ReadOnly(true)] → 只读&#x0a;[Browsable(false)] → 隐藏&#x0a;[Category(&quot;...&quot;)] → 分组&#x0a;[DisplayName] → 显示名&#x0a;[Editor(typeof(...))] → 自定义编辑器" />
                                                 </StackPanel>
                                             </Border>
                                             <TextBlock Text="ShowSortButton=True" FontSize="11" FontFamily="Consolas"

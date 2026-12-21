@@ -13,6 +13,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Card",     Title = "Card",     Sub = "Header / Content / Footer" },
             new DemoTocItem { Anchor = "Divider",  Title = "Divider",  Sub = "线 / 文字 / 垂直 / 虚线" },
             new DemoTocItem { Anchor = "Empty",    Title = "Empty",    Sub = "空状态占位" },
+            new DemoTocItem { Anchor = "Capsule",  Title = "状态胶囊", Sub = "运行 / 报警 / OK / NG" },
         };
 
         private string _lastResult = "";
@@ -88,6 +89,17 @@ namespace PF.UI.ViewModels.Demos
 
 <!-- 虚线 -->
 <pf:Divider Content=""虚线"" LineStrokeDashArray=""4,2"" />";
+
+        public const string XamlCapsule = @"<!-- 工控状态胶囊：给 Label 套样式，颜色随主题 -->
+<Label Content=""运行"" Style=""{StaticResource StatusCapsule.Run}"" />
+<Label Content=""待机"" Style=""{StaticResource StatusCapsule.Standby}"" />
+<Label Content=""暂停"" Style=""{StaticResource StatusCapsule.Pause}"" />
+<Label Content=""报警"" Style=""{StaticResource StatusCapsule.Alarm}"" />
+<Label Content=""OK""   Style=""{StaticResource StatusCapsule.OK}"" />
+<Label Content=""NG""   Style=""{StaticResource StatusCapsule.NG}"" />
+<Label Content=""离线"" Style=""{StaticResource StatusCapsule.Offline}"" />
+
+<!-- 绑定设备状态时可用 DataTrigger 切换 Style，或在 ViewModel 里给出状态名 -->";
 
         public const string XamlEmpty = @"<!-- Empty — 空状态 -->
 <pf:Empty Description=""暂无数据"">

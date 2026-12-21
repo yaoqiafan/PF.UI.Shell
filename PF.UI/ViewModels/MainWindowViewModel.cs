@@ -243,7 +243,7 @@ namespace PF.UI.ViewModels
                     new NavItem
                     {
                         Title = "过渡动画",
-                        Description = "TransitioningContentControl / Sprite / RunningBlock ...",
+                        Description = "TransitioningContentControl / RunningBlock ...",
                         ViewName = nameof(AnimationDemoView),
                         Icon = PackIconKind.Transition
                     },
@@ -386,7 +386,7 @@ namespace PF.UI.ViewModels
                     new NavItem
                     {
                         Title = "窗口演示",
-                        Description = "BlurWindow / GlowWindow / Screenshot ...",
+                        Description = "BlurWindow / GlowWindow / Screenshot / Sprite ...",
                         ViewName = nameof(WindowsDemoView),
                         Icon = PackIconKind.ApplicationOutline
                     },

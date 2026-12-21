@@ -112,6 +112,10 @@ namespace PF.UI.ViewModels.Demos
 <!-- 不需要确认步骤时关掉按钮，选中即生效 -->
 <pf:CalendarWithClock ShowConfirmButton=""False"" />
 
+<!-- 3.0 起 ClockMode 选时钟样式：Dial（表盘，默认）/ List（三列列表）。
+     日历和时钟在第一次显示时才创建；CalendarWithListClock 等同于 ClockMode=""List"" -->
+<pf:CalendarWithClock ClockMode=""List"" ShowConfirmButton=""True"" />
+
 <!-- 表头的年月与星期名取自当前区域性，切换语言时会一起变；
      控件内部不写死 Language / FirstDayOfWeek，交由 CultureInfo 决定 -->";
 

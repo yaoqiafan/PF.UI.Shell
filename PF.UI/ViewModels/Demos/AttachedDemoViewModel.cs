@@ -1,4 +1,5 @@
-﻿using Prism.Mvvm;
+﻿using Prism.Commands;
+using Prism.Mvvm;
 using System.Collections.ObjectModel;
 
 namespace PF.UI.ViewModels.Demos
@@ -12,7 +13,43 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Window",    Title = "WindowAttach",     Sub = "窗口行为附加属性" },
             new DemoTocItem { Anchor = "Scroll",    Title = "ScrollViewerAttach", Sub = "滚动条行为" },
             new DemoTocItem { Anchor = "Reference", Title = "速查参考",         Sub = "其余 19 个附加属性" },
+            new DemoTocItem { Anchor = "Live",      Title = "实际效果",         Sub = "其余附加属性的现场样例" },
         };
+
+        // ─── 第 6 节“实际效果”用的数据 ─────────────────────────────────────
+
+        public ObservableCollection<string> Stations { get; } = new()
+        {
+            "装配站 01", "检测站 02", "分拣站 03", "包装站 04", "标签站 05", "出料站 06"
+        };
+
+        private System.Collections.IList _selectedStations = System.Array.Empty<object>();
+        /// <summary>ListBoxAttach.SelectedItems 的绑定目标：选中变化时附加属性会写回一个新的数组</summary>
+        public System.Collections.IList SelectedStations
+        {
+            get => _selectedStations;
+            set => SetProperty(ref _selectedStations, value ?? System.Array.Empty<object>());
+        }
+
+        /// <summary>PanelElement.FluidMoveBehavior 样例的条目</summary>
+        public ObservableCollection<string> FluidItems { get; } = new() { "运行", "待机", "暂停", "报警" };
+
+        private int _fluidCounter;
+
+        public DelegateCommand AddChipCommand => new(() => FluidItems.Insert(0, $"新增 {++_fluidCounter}"));
+
+        public DelegateCommand RemoveChipCommand => new(() =>
+        {
+            if (FluidItems.Count > 0) FluidItems.RemoveAt(0);
+        });
+
+        private string _demoPassword = string.Empty;
+        /// <summary>PasswordBoxAttach.Password 的绑定目标（只演示长度，不显示内容）</summary>
+        public string DemoPassword
+        {
+            get => _demoPassword;
+            set => SetProperty(ref _demoPassword, value ?? string.Empty);
+        }
 
         private string _lastResult = "与下方控件交互查看效果...";
         public string LastResult

@@ -127,6 +127,30 @@
                                             Command="{Binding OpenPfWindowCommand}"
                                             Style="{StaticResource ButtonPrimary}" Margin="0,0,0,14" />
 
+                                    <!--  3.0 新增的 Win11 窗口属性（Win10 上自动无效）  -->
+                                    <TextBlock Text="Win11 窗口属性（3.0 新增，Win10 上自动无效）" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                    <WrapPanel Margin="0,0,0,14">
+                                        <Button Content="直角窗口" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding OpenWin11WindowCommand}" CommandParameter="Square" />
+                                        <Button Content="Mica 材质" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding OpenWin11WindowCommand}" CommandParameter="Mica" />
+                                        <Button Content="Snap Layout（悬停最大化按钮）" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding OpenWin11WindowCommand}" CommandParameter="Snap" />
+                                        <Button Content="主题跟随 Windows 设置" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding FollowSystemThemeCommand}" />
+                                    </WrapPanel>
+
+                                    <!--  Sprite：屏幕右上角的无边框小浮窗，适合常驻的提示或状态  -->
+                                    <TextBlock Text="Sprite 屏幕右上角浮窗" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                    <WrapPanel Margin="0,0,0,14">
+                                        <Button Content="显示 Sprite" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding ShowSpriteCommand}" />
+                                        <Button Content="关闭 Sprite" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding CloseSpriteCommand}" />
+                                    </WrapPanel>
+
                                     <controls:DemoCodeBlock CodeLanguage="XAML"
                                         Code="{x:Static vm:WindowsDemoViewModel.XamlPfWindow}" />
                                 </StackPanel>

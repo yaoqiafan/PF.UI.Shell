@@ -27,6 +27,7 @@ namespace PF.UI.Views.Demos
                 ["Card"]    = Section_Card,
                 ["Divider"] = Section_Divider,
                 ["Empty"]   = Section_Empty,
+                ["Capsule"] = Section_Capsule,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
             if (DataContext is StatusIndicatorViewModel vm)
