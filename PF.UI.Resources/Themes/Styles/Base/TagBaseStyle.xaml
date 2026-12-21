@@ -2,9 +2,9 @@
 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 xmlns:local="clr-namespace:PF.UI.Resources"
-xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
-    <Style x:Key="TagBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="pfcontrol:Tag">
+    <Style x:Key="TagBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="pf:Tag">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}"/>
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
@@ -14,8 +14,8 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
         <Setter Property="HorizontalAlignment" Value="Center"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Height" Value="{StaticResource DefaultControlHeight}"/>
-        <Setter Property="pfcontrol:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}"/>
-        <Setter Property="ShowCloseButton" Value="{Binding Path=(pfcontrol:TagContainer.ShowCloseButton), RelativeSource={RelativeSource Self}}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}"/>
+        <Setter Property="ShowCloseButton" Value="{Binding Path=(pf:TagContainer.ShowCloseButton), RelativeSource={RelativeSource Self}}" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style>
@@ -31,7 +31,7 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
         </Setter>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Tag">
+                <ControlTemplate TargetType="pf:Tag">
                     <Border Style="{StaticResource BorderCircular}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -39,17 +39,17 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
                                 <ColumnDefinition/>
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
-                            <Border Visibility="{Binding HasHeader,RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" Width="{Binding ActualHeight,RelativeSource={RelativeSource Self}}" Style="{StaticResource BorderCircularClip}" BorderBrush="{Binding Path=(pfcontrol:TitleElement.BorderBrush),RelativeSource={RelativeSource TemplatedParent}}" Background="{Binding Path=(pfcontrol:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}">
-                                <ContentPresenter TextElement.Foreground="{Binding Path=(pfcontrol:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" ContentStringFormat="{TemplateBinding HeaderStringFormat}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                            <Border Visibility="{Binding HasHeader,RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" Width="{Binding ActualHeight,RelativeSource={RelativeSource Self}}" Style="{StaticResource BorderCircularClip}" BorderBrush="{Binding Path=(pf:TitleElement.BorderBrush),RelativeSource={RelativeSource TemplatedParent}}" Background="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}">
+                                <ContentPresenter TextElement.Foreground="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" ContentSource="Header" ContentTemplate="{TemplateBinding HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" ContentStringFormat="{TemplateBinding HeaderStringFormat}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                             </Border>
                             <ContentPresenter Margin="{TemplateBinding Padding}" Grid.Column="1" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
-                            <Button Focusable="False" Name="ButtonClose" Padding="0" BorderThickness="0" pfcontrol:IconElement.Width="8" Visibility="{TemplateBinding ShowCloseButton,Converter={StaticResource Boolean2VisibilityConverter}}" Command="pfcontrol:ControlCommands.Close" Margin="0,0,6,0" Width="16" Grid.Column="2" Style="{StaticResource ButtonIcon}" pfcontrol:IconElement.Geometry="{StaticResource DeleteGeometry}" Foreground="{TemplateBinding Foreground}"/>
+                            <Button Focusable="False" Name="ButtonClose" Padding="0" BorderThickness="0" pf:IconElement.Width="8" Visibility="{TemplateBinding ShowCloseButton,Converter={StaticResource Boolean2VisibilityConverter}}" Command="pf:ControlCommands.Close" Margin="0,0,6,0" Width="16" Grid.Column="2" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource DeleteGeometry}" Foreground="{TemplateBinding Foreground}"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True" SourceName="ButtonClose">
-                            <Setter Property="pfcontrol:IconElement.Geometry" Value="{StaticResource DeleteFillCircleGeometry}" TargetName="ButtonClose"/>
-                            <Setter Property="pfcontrol:IconElement.Width" Value="14" TargetName="ButtonClose"/>
+                            <Setter Property="pf:IconElement.Geometry" Value="{StaticResource DeleteFillCircleGeometry}" TargetName="ButtonClose"/>
+                            <Setter Property="pf:IconElement.Width" Value="14" TargetName="ButtonClose"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -69,26 +69,26 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="TagContainerBaseStyle" TargetType="pfcontrol:TagContainer" BasedOn="{StaticResource BaseStyle}">
+    <Style x:Key="TagContainerBaseStyle" TargetType="pf:TagContainer" BasedOn="{StaticResource BaseStyle}">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}"/>
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}"/>
         <Setter Property="ItemContainerStyle" Value="{StaticResource TagBaseStyle}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
         <Setter Property="ItemsPanel">
             <Setter.Value>
                 <ItemsPanelTemplate>
-                    <WrapPanel pfcontrol:PanelElement.FluidMoveBehavior="{StaticResource BehaviorXY200}"/>
+                    <WrapPanel pf:PanelElement.FluidMoveBehavior="{StaticResource BehaviorXY200}"/>
                 </ItemsPanelTemplate>
             </Setter.Value>
         </Setter>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:TagContainer">
-                    <Border CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-                        <pfcontrol:ScrollViewer Focusable="false">
+                <ControlTemplate TargetType="pf:TagContainer">
+                    <Border CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+                        <pf:ScrollViewer Focusable="false">
                             <ItemsPresenter Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
-                        </pfcontrol:ScrollViewer>
+                        </pf:ScrollViewer>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

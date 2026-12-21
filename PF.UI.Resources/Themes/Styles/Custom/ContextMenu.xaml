@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style BasedOn="{StaticResource ContextMenuBaseStyle}" TargetType="ContextMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -13,9 +13,9 @@
         BasedOn="{StaticResource ContextMenuBaseStyle}"
         TargetType="ContextMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:MenuAttach.ItemPadding" Value="6,0" />
-        <Setter Property="pfcontrol:MenuAttach.PopupVerticalOffset" Value="-3" />
-        <Setter Property="pfcontrol:MenuAttach.PopupHorizontalOffset" Value="6" />
+        <Setter Property="pf:MenuAttach.ItemPadding" Value="6,0" />
+        <Setter Property="pf:MenuAttach.PopupVerticalOffset" Value="-3" />
+        <Setter Property="pf:MenuAttach.PopupHorizontalOffset" Value="6" />
     </Style>
 
 </ResourceDictionary>

@@ -104,7 +104,25 @@ public class AnimationPath : Shape
             OnPropertiesChanged));
     }
 
-    public AnimationPath() => Loaded += (s, e) => UpdatePath();
+    public AnimationPath()
+    {
+        Loaded += (s, e) => UpdatePath();
+
+        // 默认 RepeatBehavior=Forever：看不见时暂停，重新可见再恢复，避免后台空转
+        IsVisibleChanged += (s, e) =>
+        {
+            if (_storyboard == null) return;
+
+            if (IsVisible && IsPlaying)
+            {
+                _storyboard.Resume();
+            }
+            else
+            {
+                _storyboard.Pause();
+            }
+        };
+    }
 
     public static readonly RoutedEvent CompletedEvent =
         EventManager.RegisterRoutedEvent("Completed", RoutingStrategy.Bubble,
@@ -164,6 +182,11 @@ public class AnimationPath : Shape
         _storyboard.Children.Add(frames);
 
         _storyboard.Begin();
+
+        if (!IsVisible)
+        {
+            _storyboard.Pause();
+        }
     }
 
     private void Storyboard_Completed(object sender, EventArgs e) => RaiseEvent(new RoutedEventArgs(CompletedEvent));

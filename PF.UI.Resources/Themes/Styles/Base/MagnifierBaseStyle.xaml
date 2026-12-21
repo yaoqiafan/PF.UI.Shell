@@ -2,9 +2,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style x:Key="MagnifierBaseStyle" TargetType="pfcontrol:Magnifier">
+    <Style x:Key="MagnifierBaseStyle" TargetType="pf:Magnifier">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="IsHitTestVisible" Value="False" />
         <Setter Property="HorizontalAlignment" Value="Left" />
@@ -16,7 +16,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Magnifier">
+                <ControlTemplate TargetType="pf:Magnifier">
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"

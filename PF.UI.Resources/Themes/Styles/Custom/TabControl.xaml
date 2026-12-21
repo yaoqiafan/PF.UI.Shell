@@ -2,13 +2,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
-    <Style BasedOn="{StaticResource TabControlPlusBaseStyle}" TargetType="pfcontrol:TabControl">
+    <Style BasedOn="{StaticResource TabControlPlusBaseStyle}" TargetType="pf:TabControl">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
@@ -30,7 +30,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                         <ContentPresenter
                             x:Name="contentPresenter"
                             Margin="{TemplateBinding Padding}"
@@ -47,7 +47,7 @@
                             <Setter Property="Opacity" Value=".9" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="true">
-                            <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pfcontrol:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="contentPresenter" Property="Opacity" Value="0.4" />
@@ -58,7 +58,7 @@
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource SlidingTabContainerBaseStyle}" TargetType="pfcontrol:SlidingTabContainer">
+    <Style BasedOn="{StaticResource SlidingTabContainerBaseStyle}" TargetType="pf:SlidingTabContainer">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
@@ -67,9 +67,9 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemSliding}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-        <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabControl">
@@ -85,7 +85,7 @@
                             <RowDefinition x:Name="RowDefinition0" Height="Auto" />
                             <RowDefinition x:Name="RowDefinition1" Height="*" />
                         </Grid.RowDefinitions>
-                        <pfcontrol:SlidingTabContainer
+                        <pf:SlidingTabContainer
                             x:Name="TabContainer"
                             Grid.Row="0"
                             Grid.Column="0"
@@ -98,7 +98,7 @@
                                 KeyboardNavigation.DirectionalNavigation="Cycle"
                                 KeyboardNavigation.TabNavigation="Once"
                                 Orientation="Horizontal" />
-                        </pfcontrol:SlidingTabContainer>
+                        </pf:SlidingTabContainer>
                         <Border
                             x:Name="contentPanel"
                             Grid.Row="1"
@@ -258,7 +258,7 @@
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
 
@@ -267,7 +267,7 @@
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
     <Style
@@ -275,7 +275,7 @@
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
     <Style
@@ -283,7 +283,7 @@
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
 
@@ -292,16 +292,16 @@
         BasedOn="{StaticResource TabItemCapsuleBaseStyle}"
         TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 
     <Style x:Key="TabControlCapsule" TargetType="TabControl">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="pfcontrol:TitleElement.BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:TitleElement.BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="ItemContainerStyleSelector">
             <Setter.Value>
                 <local:TabItemCapsuleStyleSelector />
@@ -397,9 +397,9 @@
         BasedOn="{StaticResource TabControlCapsule}"
         TargetType="TabControl">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:TitleElement.BorderBrush" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:TitleElement.BorderBrush" Value="{DynamicResource TitleBrush}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
     </Style>
 
 </ResourceDictionary>

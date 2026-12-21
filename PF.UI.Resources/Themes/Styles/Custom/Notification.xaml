@@ -1,12 +1,12 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
-    <Style TargetType="pfcontrol:Notification">
+    <Style TargetType="pf:Notification">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:WindowAttach.IgnoreAltF4" Value="True" />
-        <Setter Property="pfcontrol:WindowAttach.ShowInTaskManager" Value="False" />
+        <Setter Property="pf:WindowAttach.IgnoreAltF4" Value="True" />
+        <Setter Property="pf:WindowAttach.ShowInTaskManager" Value="False" />
         <Setter Property="SizeToContent" Value="WidthAndHeight" />
         <Setter Property="ResizeMode" Value="NoResize" />
         <Setter Property="Background" Value="Transparent" />
@@ -15,7 +15,7 @@
         <Setter Property="Topmost" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Notification">
+                <ControlTemplate TargetType="pf:Notification">
                     <ContentPresenter
                         Margin="{TemplateBinding Padding}"
                         HorizontalAlignment="Center"

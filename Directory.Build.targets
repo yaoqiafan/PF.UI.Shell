@@ -1,0 +1,7 @@
+<Project>
+  <!-- PFDotNet 取值校验：只接受 all / 8 / 10，写错时尽早报出，而不是落到一个意外的目标框架 -->
+  <Target Name="PFValidateDotNet" BeforeTargets="Restore;_CheckForInvalidConfigurationAndPlatform;CollectPackageReferences">
+    <Error Condition="'$(PFDotNet)' != 'all' And '$(PFDotNet)' != '8' And '$(PFDotNet)' != '10'"
+           Text="PFDotNet 只能是 all、8 或 10，当前为 '$(PFDotNet)'。" />
+  </Target>
+</Project>

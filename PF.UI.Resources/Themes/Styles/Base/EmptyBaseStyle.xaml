@@ -3,7 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:o="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <DrawingBrush x:Key="EmptySimpleLogo" o:Freeze="True">
         <DrawingBrush.Drawing>
@@ -43,30 +43,30 @@
         Foreground="{DynamicResource ThirdlyTextBrush}"
         Text="{DynamicResource Lang.NoData}" />
 
-    <Style x:Key="EmptyBaseStyle" TargetType="pfcontrol:Empty">
+    <Style x:Key="EmptyBaseStyle" TargetType="pf:Empty">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Logo" Value="{StaticResource LogoRectangle4Empty}" />
         <Setter Property="Description" Value="{StaticResource DescriptionTextBlock4Empty}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Visibility" Value="{Binding Path=(pfcontrol:Empty.ShowEmpty), RelativeSource={RelativeSource Self}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <Setter Property="Visibility" Value="{Binding Path=(pf:Empty.ShowEmpty), RelativeSource={RelativeSource Self}, Converter={StaticResource Boolean2VisibilityConverter}}" />
         <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Empty">
+                <ControlTemplate TargetType="pf:Empty">
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                        <pfcontrol:SimpleStackPanel
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:SimpleStackPanel
                             Margin="{TemplateBinding Padding}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                             <ContentPresenter ContentSource="Logo" />
                             <ContentPresenter ContentSource="Description" />
                             <ContentPresenter HorizontalAlignment="Center" />
-                        </pfcontrol:SimpleStackPanel>
+                        </pf:SimpleStackPanel>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

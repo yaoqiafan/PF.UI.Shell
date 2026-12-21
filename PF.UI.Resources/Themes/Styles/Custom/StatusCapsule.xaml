@@ -1,0 +1,114 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+
+    <!--
+        工控状态胶囊：圆点 + 文字，用于设备/工站/检测结果状态显示。纯新增样式，按需使用：
+        <Label Style="{StaticResource StatusCapsule.Run}" Content="运行" />
+        圆点和描边取状态色（BorderBrush），文字用主文字色，深浅主题下都清晰可读。
+        可选键：StatusCapsule.Run / Standby / Pause / Alarm / OK / NG / Offline
+    -->
+    <Style x:Key="StatusCapsuleBaseStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Padding" Value="8,0,10,0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Label">
+                    <Border
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="12"
+                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                        <StackPanel VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                            <Ellipse
+                                Width="8"
+                                Height="8"
+                                Margin="0,0,6,0"
+                                VerticalAlignment="Center"
+                                Fill="{TemplateBinding BorderBrush}" />
+                            <ContentPresenter
+                                VerticalAlignment="Center"
+                                RecognizesAccessKey="True"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  运行  -->
+    <Style
+        x:Key="StatusCapsule.Run"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+
+    <!--  待机  -->
+    <Style
+        x:Key="StatusCapsule.Standby"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
+    </Style>
+
+    <!--  暂停  -->
+    <Style
+        x:Key="StatusCapsule.Pause"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+    </Style>
+
+    <!--  报警  -->
+    <Style
+        x:Key="StatusCapsule.Alarm"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+    </Style>
+
+    <!--  OK  -->
+    <Style
+        x:Key="StatusCapsule.OK"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <!--  NG  -->
+    <Style
+        x:Key="StatusCapsule.NG"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+
+    <!--  离线  -->
+    <Style
+        x:Key="StatusCapsule.Offline"
+        BasedOn="{StaticResource StatusCapsuleBaseStyle}"
+        TargetType="Label">
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+    </Style>
+
+</ResourceDictionary>

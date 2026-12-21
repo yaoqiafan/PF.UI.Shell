@@ -1,5 +1,5 @@
 <UserControl
-    x:Class="PF.UI.Controls.DemoCodeBlock"
+    x:Class="PF.UI.Views.Controls.DemoCodeBlock"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"

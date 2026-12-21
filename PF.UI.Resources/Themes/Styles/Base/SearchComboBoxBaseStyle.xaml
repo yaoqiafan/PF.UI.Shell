@@ -1,25 +1,25 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
     xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <Style
         x:Key="Tag4SearchComboBoxStyle"
         BasedOn="{StaticResource TagBaseStyle}"
-        TargetType="pfcontrol:Tag">
+        TargetType="pf:Tag">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="6,2,4,2" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Tag">
+                <ControlTemplate TargetType="pf:Tag">
                     <Border
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         SnapsToDevicePixels="true">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -38,8 +38,8 @@
                                 Height="16"
                                 Margin="10,0,0,0"
                                 Padding="0,4"
-                                pfcontrol:IconElement.Geometry="{StaticResource CloseGeometry}"
-                                Command="pfcontrol:ControlCommands.Close"
+                                pf:IconElement.Geometry="{StaticResource CloseGeometry}"
+                                Command="pf:ControlCommands.Close"
                                 Focusable="False"
                                 Foreground="{TemplateBinding Foreground}"
                                 Style="{StaticResource ButtonIcon}"
@@ -49,7 +49,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger SourceName="ButtonClose" Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ButtonClose" Property="pfcontrol:IconElement.Geometry" Value="{StaticResource DeleteFillCircleGeometry}" />
+                            <Setter TargetName="ButtonClose" Property="pf:IconElement.Geometry" Value="{StaticResource DeleteFillCircleGeometry}" />
                             <Setter TargetName="ButtonClose" Property="Padding" Value="0" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -58,7 +58,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="SearchComboBoxItemBaseStyle" TargetType="pfcontrol:SearchComboBoxItem">
+    <Style x:Key="SearchComboBoxItemBaseStyle" TargetType="pf:SearchComboBoxItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -71,14 +71,14 @@
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SearchComboBoxItem">
+                <ControlTemplate TargetType="pf:SearchComboBoxItem">
                     <Border
                         x:Name="Bd"
                         Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='1,0,1,0'}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         SnapsToDevicePixels="true">
                         <ContentPresenter
                             MinHeight="{TemplateBinding MinHeight}"
@@ -100,7 +100,7 @@
         </Setter>
     </Style>
 
-    <ControlTemplate x:Key="SearchComboBoxTemplate" TargetType="pfcontrol:SearchComboBox">
+    <ControlTemplate x:Key="SearchComboBoxTemplate" TargetType="pf:SearchComboBox">
         <Grid
             x:Name="templateRoot"
             Focusable="True"
@@ -115,7 +115,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                 Focusable="True" />
             <ToggleButton
                 Grid.Column="1"
@@ -125,9 +125,9 @@
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
                 HorizontalContentAlignment="Left"
-                pfcontrol:IconElement.Width="14"
-                pfcontrol:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
-                pfcontrol:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
+                pf:IconElement.Width="14"
+                pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
+                pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                 BorderThickness="0"
                 ClickMode="Release"
                 Focusable="False"
@@ -148,7 +148,7 @@
                 ClickMode="Release"
                 Focusable="False"
                 IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
-            <pfcontrol:UniformSpacingPanel
+            <pf:UniformSpacingPanel
                 x:Name="PART_Panel"
                 Margin="1"
                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -176,7 +176,7 @@
                         Background="{DynamicResource RegionBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,1,0,0"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         Effect="{StaticResource EffectShadow2}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -188,12 +188,12 @@
                                 Padding="6,6,6,4"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,0,0,1">
-                                <pfcontrol:SimplePanel>
+                                <pf:SimplePanel>
                                     <Border
                                         Background="{DynamicResource SecondaryRegionBrush}"
                                         BorderBrush="{DynamicResource BorderBrush}"
                                         BorderThickness="1"
-                                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                                     <Grid>
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
@@ -215,25 +215,25 @@
                                             BorderThickness="0"
                                             FocusVisualStyle="{x:Null}" />
                                     </Grid>
-                                </pfcontrol:SimplePanel>
+                                </pf:SimplePanel>
                             </Border>
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 Grid.Row="1"
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Center"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer x:Name="DropDownScrollViewer" Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Grid>
                     </Border>
                 </Decorator>
@@ -243,7 +243,7 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=PART_Border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=PART_Border}" />
             </Trigger>
@@ -276,7 +276,7 @@
     <Style
         x:Key="SearchComboBoxBaseStyle"
         BasedOn="{StaticResource InputElementBaseStyle}"
-        TargetType="pfcontrol:SearchComboBox">
+        TargetType="pf:SearchComboBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="TagStyle" Value="{StaticResource Tag4SearchComboBoxStyle}" />
         <Setter Property="TagSpacing" Value="4" />

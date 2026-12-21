@@ -2,13 +2,13 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
     xmlns:system="clr-namespace:System;assembly=mscorlib">
     
     <Geometry x:Key="NailGeometry">M956.553 366.486L657.514 67.447c-7.888-7.888-18.204-11.772-28.52-11.772s-20.632 3.884-28.52 11.772L404.958 263.085c-14.806-1.7-29.734-2.428-44.662-2.428-88.837 0-177.675 29.249-250.614 87.746-18.69 14.927-20.268 42.962-3.277 59.953l220.516 220.517L65.506 890.046c-3.156 3.155-5.219 7.403-5.583 11.893l-4.126 45.147c-1.093 11.408 8.01 21.117 19.296 21.117 0.607 0 1.214 0 1.82-0.121l45.148-4.126c4.49-0.364 8.738-2.428 11.893-5.583L395.37 696.957l220.517 220.517c7.888 7.888 18.204 11.772 28.52 11.772 11.772 0 23.423-5.097 31.433-15.05 68.327-85.317 96.726-192.117 85.197-295.397l195.516-195.515c15.655-15.535 15.655-41.021 0-56.798zM699.142 557.268l-29.734 29.734 4.612 41.75c4.49 40.898 1.213 81.555-9.952 120.998-6.554 23.059-15.535 45.026-26.943 65.779L208.593 386.753c15.655-8.616 31.918-15.898 48.909-21.724 33.01-11.408 67.599-17.112 102.794-17.112 11.651 0 23.423 0.607 35.074 1.942l41.75 4.612 29.733-29.734 162.262-162.262 232.41 232.41-162.383 162.383z</Geometry>
     <Geometry x:Key="DialogBoxLauncherGeometry">M0,0 8,0 8,1 1,1 1,8 0,8 M 3.7,3 8,7.3 8,4 9,4 9,9 4,9 4,8 7.3,8 3,3.7</Geometry>
 
-    <Style TargetType="pfcontrol:RibbonGroup">
+    <Style TargetType="pf:RibbonGroup">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Height" Value="90" />
@@ -23,7 +23,7 @@
         </Setter>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:RibbonGroup">
+                <ControlTemplate TargetType="pf:RibbonGroup">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition />
@@ -52,9 +52,9 @@
                             Height="16"
                             Margin="0,0,2,0"
                             HorizontalAlignment="Right"
-                            pfcontrol:BackgroundSwitchElement.MouseHoverBackground="{DynamicResource SecondaryRegionBrush}"
-                            pfcontrol:Poptip.Instance="{TemplateBinding LauncherPoptip}"
-                            Command="pfcontrol:ControlCommands.More"
+                            pf:BackgroundSwitchElement.MouseHoverBackground="{DynamicResource SecondaryRegionBrush}"
+                            pf:Poptip.Instance="{TemplateBinding LauncherPoptip}"
+                            Command="pf:ControlCommands.More"
                             Style="{StaticResource ButtonCustom}"
                             Visibility="{Binding ShowLauncherButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}">
                             <Path
@@ -83,7 +83,7 @@
         </Setter>
     </Style>
 
-    <Style TargetType="pfcontrol:RibbonTabHeader">
+    <Style TargetType="pf:RibbonTabHeader">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
@@ -96,9 +96,9 @@
         <Setter Property="VerticalContentAlignment" Value="Stretch" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:RibbonTabHeader">
+                <ControlTemplate TargetType="pf:RibbonTabHeader">
                     <Border Background="{TemplateBinding Background}">
-                        <pfcontrol:SimplePanel x:Name="templateRoot" SnapsToDevicePixels="true">
+                        <pf:SimplePanel x:Name="templateRoot" SnapsToDevicePixels="true">
                             <Border
                                 x:Name="BorderBottom"
                                 Margin="12,0,12,2"
@@ -113,7 +113,7 @@
                                 Focusable="False"
                                 RecognizesAccessKey="True"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                        </pfcontrol:SimplePanel>
+                        </pf:SimplePanel>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -125,7 +125,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style TargetType="pfcontrol:RibbonTab">
+    <Style TargetType="pf:RibbonTab">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -138,8 +138,8 @@
         </Setter>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:RibbonTab">
-                    <pfcontrol:SimplePanel x:Name="PART_RootContainer" Visibility="Collapsed">
+                <ControlTemplate TargetType="pf:RibbonTab">
+                    <pf:SimplePanel x:Name="PART_RootContainer" Visibility="Collapsed">
                         <Border
                             x:Name="mainBorder"
                             Margin="0"
@@ -147,18 +147,18 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="0,0,0,3" />
                         <ScrollViewer
-                            pfcontrol:ScrollViewerAttach.Orientation="Horizontal"
+                            pf:ScrollViewerAttach.Orientation="Horizontal"
                             HorizontalScrollBarVisibility="Hidden"
                             VerticalScrollBarVisibility="Disabled">
                             <ItemsPresenter />
                         </ScrollViewer>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style TargetType="pfcontrol:Ribbon">
+    <Style TargetType="pf:Ribbon">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Panel.ZIndex" Value="{x:Static system:Int32.MaxValue}" />
@@ -167,19 +167,19 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Padding" Value="10,0" />
         <Setter Property="ItemsPanel">
             <Setter.Value>
                 <ItemsPanelTemplate>
-                    <pfcontrol:SimplePanel />
+                    <pf:SimplePanel />
                 </ItemsPanelTemplate>
             </Setter.Value>
         </Setter>
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Ribbon">
-                    <pfcontrol:ClipGrid x:Name="PART_RootPanel" IsClipEnabled="False">
+                <ControlTemplate TargetType="pf:Ribbon">
+                    <pf:ClipGrid x:Name="PART_RootPanel" IsClipEnabled="False">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
@@ -205,7 +205,7 @@
                                 Background="{DynamicResource RegionBrush}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                                 <Border.Effect>
                                     <DropShadowEffect
                                         BlurRadius="8"
@@ -230,9 +230,9 @@
                                 Padding="2,0"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
-                                pfcontrol:IconElement.Geometry="{StaticResource UpGeometry}"
-                                pfcontrol:IconSwitchElement.GeometrySelected="{StaticResource NailGeometry}"
-                                Command="pfcontrol:ControlCommands.Switch"
+                                pf:IconElement.Geometry="{StaticResource UpGeometry}"
+                                pf:IconSwitchElement.GeometrySelected="{StaticResource NailGeometry}"
+                                Command="pf:ControlCommands.Switch"
                                 IsChecked="{Binding IsMinimized, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
                                 Style="{StaticResource ToggleButtonIconTransparent}" />
                         </Grid>
@@ -240,7 +240,7 @@
                             Grid.Row="0"
                             Grid.Column="0"
                             ContentSource="PrefixContent" />
-                        <pfcontrol:RibbonTabHeaderItemsControl
+                        <pf:RibbonTabHeaderItemsControl
                             x:Name="PART_TabHeaderItemsControl"
                             Grid.Row="0"
                             Grid.Column="1"
@@ -249,15 +249,15 @@
                             Focusable="False">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
-                                    <StackPanel Margin="{Binding Padding, RelativeSource={RelativeSource AncestorType=pfcontrol:Ribbon}}" Orientation="Horizontal" />
+                                    <StackPanel Margin="{Binding Padding, RelativeSource={RelativeSource AncestorType=pf:Ribbon}}" Orientation="Horizontal" />
                                 </ItemsPanelTemplate>
                             </ItemsControl.ItemsPanel>
-                        </pfcontrol:RibbonTabHeaderItemsControl>
+                        </pf:RibbonTabHeaderItemsControl>
                         <ContentPresenter
                             Grid.Row="0"
                             Grid.Column="2"
                             ContentSource="PostfixContent" />
-                    </pfcontrol:ClipGrid>
+                    </pf:ClipGrid>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

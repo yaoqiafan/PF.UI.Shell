@@ -2,10 +2,10 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
     <Style x:Key="RectangleCircular" TargetType="Rectangle">
-        <Setter Property="pfcontrol:RectangleAttach.Circular" Value="True" />
+        <Setter Property="pf:RectangleAttach.Circular" Value="True" />
     </Style>
 
     <Style x:Key="RectangleFocusVisual" TargetType="Rectangle">
@@ -21,7 +21,7 @@
         x:Key="RectangleFocusVisualCircular"
         BasedOn="{StaticResource RectangleFocusVisual}"
         TargetType="Rectangle">
-        <Setter Property="pfcontrol:RectangleAttach.Circular" Value="True" />
+        <Setter Property="pf:RectangleAttach.Circular" Value="True" />
     </Style>
 
 </ResourceDictionary>

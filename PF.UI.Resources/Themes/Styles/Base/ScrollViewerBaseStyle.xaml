@@ -2,7 +2,7 @@
 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 xmlns:local="clr-namespace:PF.UI.Resources"
-xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="ScrollBarBaseRepeatButton" TargetType="RepeatButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -162,7 +162,7 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ScrollBar">
-                    <pfcontrol:SimplePanel x:Name="Bg" SnapsToDevicePixels="true">
+                    <pf:SimplePanel x:Name="Bg" SnapsToDevicePixels="true">
                         <Border Background="{TemplateBinding Background}" />
                         <Track x:Name="PART_Track" IsDirectionReversed="true" IsEnabled="{TemplateBinding IsMouseOver}">
                             <Track.DecreaseRepeatButton>
@@ -175,7 +175,7 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
                                 <Thumb Background="{TemplateBinding Foreground}" Style="{StaticResource ScrollBarBaseThumbVertical}"/>
                             </Track.Thumb>
                         </Track>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -189,7 +189,7 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ScrollBar">
-                            <pfcontrol:SimplePanel x:Name="Bg" SnapsToDevicePixels="true">
+                            <pf:SimplePanel x:Name="Bg" SnapsToDevicePixels="true">
                                 <Border Background="{TemplateBinding Background}" />
                                 <Track x:Name="PART_Track" IsEnabled="{TemplateBinding IsMouseOver}">
                                     <Track.DecreaseRepeatButton>
@@ -202,7 +202,7 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
                                         <Thumb Background="{TemplateBinding Foreground}" Style="{StaticResource ScrollBarBaseThumbHorizontal}"/>
                                     </Track.Thumb>
                                 </Track>
-                            </pfcontrol:SimplePanel>
+                            </pf:SimplePanel>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -301,17 +301,17 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="ScrollViewerNativeBaseStyle" TargetType="ScrollViewer">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pfcontrol:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pf:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}"/>
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Template" Value="{StaticResource ScrollViewerNativeAutoHideBaseControlTemplate}"/>
         <Style.Triggers>
-            <Trigger Property="pfcontrol:ScrollViewerAttach.AutoHide" Value="False">
+            <Trigger Property="pf:ScrollViewerAttach.AutoHide" Value="False">
                 <Setter Property="Template" Value="{StaticResource ScrollViewerNativeBaseControlTemplate}"/>
             </Trigger>
         </Style.Triggers>
     </Style>
 
-    <ControlTemplate x:Key="ScrollViewerBaseControlTemplate" TargetType="pfcontrol:ScrollViewer">
+    <ControlTemplate x:Key="ScrollViewerBaseControlTemplate" TargetType="pf:ScrollViewer">
         <ControlTemplate.Resources>
             <Storyboard x:Key="StoryboardMouseOver">
                 <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity" Storyboard.TargetName="PART_VerticalScrollBar">
@@ -355,7 +355,7 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <ControlTemplate x:Key="ScrollViewerAutoHideBaseControlTemplate" TargetType="pfcontrol:ScrollViewer">
+    <ControlTemplate x:Key="ScrollViewerAutoHideBaseControlTemplate" TargetType="pf:ScrollViewer">
         <ControlTemplate.Resources>
             <Storyboard x:Key="StoryboardMouseOver">
                 <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity" Storyboard.TargetName="PART_VerticalScrollBar">
@@ -399,13 +399,13 @@ xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <Style x:Key="ScrollViewerBaseStyle" TargetType="pfcontrol:ScrollViewer">
+    <Style x:Key="ScrollViewerBaseStyle" TargetType="pf:ScrollViewer">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pfcontrol:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pf:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Template" Value="{StaticResource ScrollViewerAutoHideBaseControlTemplate}"/>
         <Style.Triggers>
-            <Trigger Property="pfcontrol:ScrollViewerAttach.AutoHide" Value="False">
+            <Trigger Property="pf:ScrollViewerAttach.AutoHide" Value="False">
                 <Setter Property="Template" Value="{StaticResource ScrollViewerBaseControlTemplate}"/>
             </Trigger>
         </Style.Triggers>

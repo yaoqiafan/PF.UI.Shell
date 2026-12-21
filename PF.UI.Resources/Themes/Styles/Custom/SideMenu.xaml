@@ -2,23 +2,23 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource SideMenuBaseStyle}" TargetType="pfcontrol:SideMenu">
+    <Style BasedOn="{StaticResource SideMenuBaseStyle}" TargetType="pf:SideMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
     <Style
         x:Key="SideMenuAccordion"
         BasedOn="{StaticResource SideMenuBaseStyle}"
-        TargetType="pfcontrol:SideMenu">
+        TargetType="pf:SideMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ExpandMode" Value="Accordion" />
         <Setter Property="PanelAreaLength" Value="200" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderAccordionBaseStyle}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SideMenu">
+                <ControlTemplate TargetType="pf:SideMenu">
                     <Border
                         Name="BorderRoot"
                         Background="{TemplateBinding Background}"

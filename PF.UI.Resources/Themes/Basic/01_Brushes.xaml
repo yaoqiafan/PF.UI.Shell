@@ -166,52 +166,7 @@
         x:Key="DarkOpacityBrush"
         o:Freeze="True"
         Color="{DynamicResource DarkOpacityColor}" />
-    <Color x:Key="EffectShadowColor">#88000000</Color>
-    <DropShadowEffect
-        x:Key="EffectShadow1"
-        o:Freeze="True"
-        BlurRadius="5"
-        Direction="270"
-        Opacity=".2"
-        RenderingBias="Performance"
-        ShadowDepth="1"
-        Color="{StaticResource EffectShadowColor}" />
-    <DropShadowEffect
-        x:Key="EffectShadow2"
-        o:Freeze="True"
-        BlurRadius="8"
-        Direction="270"
-        Opacity=".2"
-        RenderingBias="Performance"
-        ShadowDepth="1.5"
-        Color="{StaticResource EffectShadowColor}" />
-    <DropShadowEffect
-        x:Key="EffectShadow3"
-        o:Freeze="True"
-        BlurRadius="14"
-        Direction="270"
-        Opacity=".2"
-        RenderingBias="Performance"
-        ShadowDepth="4.5"
-        Color="{StaticResource EffectShadowColor}" />
-    <DropShadowEffect
-        x:Key="EffectShadow4"
-        o:Freeze="True"
-        BlurRadius="25"
-        Direction="270"
-        Opacity=".2"
-        RenderingBias="Performance"
-        ShadowDepth="8"
-        Color="{StaticResource EffectShadowColor}" />
-    <DropShadowEffect
-        x:Key="EffectShadow5"
-        o:Freeze="True"
-        BlurRadius="35"
-        Direction="270"
-        Opacity=".2"
-        RenderingBias="Performance"
-        ShadowDepth="13"
-        Color="{StaticResource EffectShadowColor}" />
+    <!--  EffectShadowColor 与 EffectShadow1~5 统一定义在 03_Effects.xaml，此处原有一份完全相同的重复定义已删除  -->
 
     <!--#endregion-->
 </ResourceDictionary>

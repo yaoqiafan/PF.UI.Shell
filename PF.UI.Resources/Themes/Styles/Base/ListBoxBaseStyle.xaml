@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <!--  默认ListBoxItem样式  -->
     <Style
@@ -20,8 +20,8 @@
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Margin" Value="0,0,0,2" />
-        <Setter Property="pfcontrol:RippleAssist.IsRippleEnabled" Value="True" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
@@ -30,7 +30,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         SnapsToDevicePixels="true"
                         ClipToBounds="True">
                         <Grid>
@@ -40,14 +40,14 @@
                                 Background="{DynamicResource RegionBrush}"
                                 IsHitTestVisible="False"
                                 Opacity="0" />
-                            <pfcontrol:Ripple
-                                CornerRadius="{Binding (pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            <pf:Ripple
+                                CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                                 <ContentPresenter
                                     Margin="{TemplateBinding Padding}"
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </pfcontrol:Ripple>
+                            </pf:Ripple>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -97,7 +97,7 @@
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />
             </Trigger>
-            <Trigger Property="pfcontrol:EdgeElement.ShowEdgeContent" Value="true">
+            <Trigger Property="pf:EdgeElement.ShowEdgeContent" Value="true">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
@@ -114,19 +114,19 @@
                                         Background="{DynamicResource RegionBrush}"
                                         IsHitTestVisible="False"
                                         Opacity="0" />
-                                    <pfcontrol:Ripple>
+                                    <pf:Ripple>
                                         <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
                                             <ContentControl
                                                 Width="16"
                                                 Height="16"
-                                                Content="{Binding Path=(pfcontrol:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
+                                                Content="{Binding Path=(pf:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
                                             <ContentPresenter
                                                 Margin="6,0,0,0"
                                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                         </StackPanel>
-                                    </pfcontrol:Ripple>
+                                    </pf:Ripple>
                                 </Grid>
                             </Border>
                             <ControlTemplate.Triggers>
@@ -166,14 +166,14 @@
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="pfcontrol:ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
-        <Setter Property="pfcontrol:ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-        <Setter Property="pfcontrol:ScrollViewer.CanContentScroll" Value="true" />
-        <Setter Property="pfcontrol:ScrollViewer.PanningMode" Value="Both" />
+        <Setter Property="pf:ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="pf:ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="pf:ScrollViewer.CanContentScroll" Value="true" />
+        <Setter Property="pf:ScrollViewer.PanningMode" Value="Both" />
         <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Padding" Value="2,2,2,0" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemBaseStyle}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -183,27 +183,27 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         SnapsToDevicePixels="true">
-                        <pfcontrol:ToggleBlock
+                        <pf:ToggleBlock
                             HorizontalContentAlignment="Stretch"
                             VerticalContentAlignment="Stretch"
                             IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                            <pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ScrollViewer
+                            <pf:ToggleBlock.CheckedContent>
+                                <pf:ScrollViewer
                                     Padding="{TemplateBinding Padding}"
                                     Focusable="false"
                                     HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                    IsInertiaEnabled="{Binding Path=(pfcontrol:ScrollViewer.IsInertiaEnabled), RelativeSource={RelativeSource TemplatedParent}}"
+                                    IsInertiaEnabled="{Binding Path=(pf:ScrollViewer.IsInertiaEnabled), RelativeSource={RelativeSource TemplatedParent}}"
                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                     VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
                                     <ItemsPresenter />
-                                </pfcontrol:ScrollViewer>
-                            </pfcontrol:ToggleBlock.CheckedContent>
-                            <pfcontrol:ToggleBlock.UnCheckedContent>
-                                <pfcontrol:Empty />
-                            </pfcontrol:ToggleBlock.UnCheckedContent>
-                        </pfcontrol:ToggleBlock>
+                                </pf:ScrollViewer>
+                            </pf:ToggleBlock.CheckedContent>
+                            <pf:ToggleBlock.UnCheckedContent>
+                                <pf:Empty />
+                            </pf:ToggleBlock.UnCheckedContent>
+                        </pf:ToggleBlock>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

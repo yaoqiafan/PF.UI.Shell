@@ -18,6 +18,11 @@
     <Thickness x:Key="DefaultControlPadding">10,5</Thickness>
     <Thickness x:Key="DefaultInputPadding">8,0</Thickness>
     <CornerRadius x:Key="DefaultCornerRadius">4</CornerRadius>
+
+    <!--  圆角三档：Small 用于按钮/输入框/标签，Medium 用于卡片/下拉层/对话框，Large 用于抽屉/大面板。DefaultCornerRadius 保持 4 不变  -->
+    <CornerRadius x:Key="CornerRadius.Small">4</CornerRadius>
+    <CornerRadius x:Key="CornerRadius.Medium">8</CornerRadius>
+    <CornerRadius x:Key="CornerRadius.Large">10</CornerRadius>
     <system:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">30</system:Double>
 
 </ResourceDictionary>

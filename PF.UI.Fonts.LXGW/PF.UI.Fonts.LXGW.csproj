@@ -19,8 +19,9 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>1.0.0</Version>
-		<PackageReleaseNotes>v1.0.0 - 初始版本：霞鹜文楷 3 字重（LXGW WenKai：Light/Regular/Medium，SIL OFL 1.1，基于 Fontworks Klee One），随包附带 LICENSE-OFL.txt</PackageReleaseNotes>
+		<Version>1.0.1</Version>
+		<PackageReleaseNotes>v1.0.1 - 同时提供 net8.0-windows 与 net10.0-windows 两套程序集，字体内容不变。
+v1.0.0 - 初始版本：霞鹜文楷 3 字重（LXGW WenKai：Light/Regular/Medium，SIL OFL 1.1，基于 Fontworks Klee One），随包附带 LICENSE-OFL.txt</PackageReleaseNotes>
 		<Description>可选字体包：霞鹜文楷 3 字重（LXGW WenKai，楷体/手写风格），覆盖 PF.UI.Resources 的 GlobalFontFamily 键实现全局换字体</Description>
 		<!-- 本包主体内容为霞鹜文楷字体文件，许可为 SIL OFL 1.1，覆盖 Directory.Build.props 中为代码设置的 MIT 声明 -->
 		<PackageLicenseExpression></PackageLicenseExpression>

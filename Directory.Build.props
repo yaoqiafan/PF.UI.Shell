@@ -16,6 +16,22 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 
+  <!--
+    ===== 目标框架选择（与主框架 PF.AutoFramework 的 PFDotNet 约定一致） =====
+    PFDotNet：all（默认，同时编 net8 与 net10，nupkg 带两套 lib）/ 8 / 10
+    命令行示例：dotnet build -p:PFDotNet=8   （只装了 .NET 8 SDK 的机器用这个）
+               运行演示程序时用 -f net8.0-windows 或 -f net10.0-windows 选择目标
+    取值校验在 Directory.Build.targets；Common.Desktop.props 按 PFDesktopTargetFrameworks 设目标框架。
+  -->
+  <PropertyGroup>
+    <PFDotNet Condition="'$(PFDotNet)' == ''">all</PFDotNet>
+    <PFDesktopTargetFrameworks Condition="'$(PFDotNet)' == '8'">net8.0-windows</PFDesktopTargetFrameworks>
+    <PFDesktopTargetFrameworks Condition="'$(PFDotNet)' == '10'">net10.0-windows</PFDesktopTargetFrameworks>
+    <PFDesktopTargetFrameworks Condition="'$(PFDotNet)' == 'all'">net8.0-windows;net10.0-windows</PFDesktopTargetFrameworks>
+    <!-- 取值写错时先给一个能求值的目标，让 Directory.Build.targets 里的校验报出明确的错误 -->
+    <PFDesktopTargetFrameworks Condition="'$(PFDesktopTargetFrameworks)' == ''">net8.0-windows</PFDesktopTargetFrameworks>
+  </PropertyGroup>
+
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)nuget-icon.png" Pack="True" PackagePath="" Visible="false" Condition="Exists('$(MSBuildThisFileDirectory)nuget-icon.png')" />
   </ItemGroup>

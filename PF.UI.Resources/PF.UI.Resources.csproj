@@ -75,8 +75,29 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>2.2.1</Version>
+		<Version>2.2.2</Version>
 		<PackageReleaseNotes>
+			v2.2.2 — 修复与小清理（补丁版），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
+
+			[须与 PF.UI.Controls 1.2.2、PF.UI.Shared 1.1.1 一起升级]
+			[性能]
+			- 看不见时不再空转的动画：Badge 的 Processing 状态（ShowBadge=False 或控件不可见时停止）、
+			ProgressBar 不确定状态与条纹样式、CircleProgressBar 不确定状态、WaveProgressBar。
+			- DataGrid 选中行：删除 380 ms 的延迟遮罩，选中立即高亮。
+			[修复]
+			- PropertyGrid 排序按钮图标改为矢量图标并跟随按钮前景色（原先写死颜色，深色主题下出戏）。
+			- pf:TabControl 的 Plus 模板表头背景误用文字画刷 SecondaryTextBrush，改为 SecondaryRegionBrush；
+			删除 TabControlBaseStyle 中不生效的 Foreground=White。
+			- SearchComboBox 选中项引用了不存在的画刷（来自 review/perf-bugfix）。
+			[清理]
+			- 01_Brushes.xaml 与 03_Effects.xaml 重复定义的 EffectShadowColor、EffectShadow1~5 只保留 03_Effects.xaml 一份。
+			- 资源字典内部的 pfcontrol / interactivity 前缀统一为 pf（只影响本库内部，下游不受影响）。
+			[新增]
+			- 圆角三档键：CornerRadius.Small（4）/ CornerRadius.Medium（8）/ CornerRadius.Large（10），DefaultCornerRadius 仍为 4。
+			- 工控状态胶囊样式：StatusCapsule.Run / Standby / Pause / Alarm / OK / NG / Offline（用于 Label）。
+			- 样式选择器加入统一 XAML 命名空间 https://powerfocus.com.cn/pf/ui。
+
+
 			v2.2.1 — 重新发布，内容与 2.2.0 相同
 
 			- 与 PF.UI.Controls 1.2.1 配套，两包仍须一起升级。

@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="MaskRect4ScreenshotStyle" TargetType="Rectangle">
         <Setter Property="IsHitTestVisible" Value="False" />
@@ -19,42 +19,42 @@
         <Setter Property="VerticalAlignment" Value="Top" />
         <Setter Property="Visibility" Value="Collapsed" />
         <Style.Triggers>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="LeftTop">
+            <Trigger Property="pf:TipElement.Placement" Value="LeftTop">
                 <Setter Property="Margin" Value="-3,-3,0,0" />
                 <Setter Property="HorizontalAlignment" Value="Left" />
                 <Setter Property="VerticalAlignment" Value="Top" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="Top">
+            <Trigger Property="pf:TipElement.Placement" Value="Top">
                 <Setter Property="Margin" Value="0,-3,0,0" />
                 <Setter Property="HorizontalAlignment" Value="Center" />
                 <Setter Property="VerticalAlignment" Value="Top" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="RightTop">
+            <Trigger Property="pf:TipElement.Placement" Value="RightTop">
                 <Setter Property="Margin" Value="0,-3,-3,0" />
                 <Setter Property="HorizontalAlignment" Value="Right" />
                 <Setter Property="VerticalAlignment" Value="Top" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="Right">
+            <Trigger Property="pf:TipElement.Placement" Value="Right">
                 <Setter Property="Margin" Value="0,0,-3,0" />
                 <Setter Property="HorizontalAlignment" Value="Right" />
                 <Setter Property="VerticalAlignment" Value="Center" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="RightBottom">
+            <Trigger Property="pf:TipElement.Placement" Value="RightBottom">
                 <Setter Property="Margin" Value="0,0,-3,-3" />
                 <Setter Property="HorizontalAlignment" Value="Right" />
                 <Setter Property="VerticalAlignment" Value="Bottom" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="Bottom">
+            <Trigger Property="pf:TipElement.Placement" Value="Bottom">
                 <Setter Property="Margin" Value="0,0,0,-3" />
                 <Setter Property="HorizontalAlignment" Value="Center" />
                 <Setter Property="VerticalAlignment" Value="Bottom" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="LeftBottom">
+            <Trigger Property="pf:TipElement.Placement" Value="LeftBottom">
                 <Setter Property="Margin" Value="-3,0,0,-3" />
                 <Setter Property="HorizontalAlignment" Value="Left" />
                 <Setter Property="VerticalAlignment" Value="Bottom" />
             </Trigger>
-            <Trigger Property="pfcontrol:TipElement.Placement" Value="Left">
+            <Trigger Property="pf:TipElement.Placement" Value="Left">
                 <Setter Property="Margin" Value="-3,0,0,0" />
                 <Setter Property="HorizontalAlignment" Value="Left" />
                 <Setter Property="VerticalAlignment" Value="Center" />
@@ -86,7 +86,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="Window4ScreenshotStyle" TargetType="pfcontrol:ScreenshotWindow">
+    <Style x:Key="Window4ScreenshotStyle" TargetType="pf:ScreenshotWindow">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="UseLayoutRounding" Value="True" />
         <Setter Property="WindowStyle" Value="None" />
@@ -94,13 +94,13 @@
         <Setter Property="Topmost" Value="True" />
         <Setter Property="ResizeMode" Value="NoResize" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="pfcontrol:WindowAttach.IgnoreAltF4" Value="True" />
-        <Setter Property="pfcontrol:WindowAttach.ShowInTaskManager" Value="False" />
+        <Setter Property="pf:WindowAttach.IgnoreAltF4" Value="True" />
+        <Setter Property="pf:WindowAttach.ShowInTaskManager" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:ScreenshotWindow">
+                <ControlTemplate TargetType="pf:ScreenshotWindow">
                     <AdornerDecorator>
-                        <pfcontrol:SimplePanel>
+                        <pf:SimplePanel>
                             <InkCanvas
                                 Name="PART_Canvas"
                                 Background="Transparent"
@@ -110,15 +110,15 @@
                             <Rectangle Name="PART_MaskAreaRight" Style="{StaticResource MaskRect4ScreenshotStyle}" />
                             <Rectangle Name="PART_MaskAreaBottom" Style="{StaticResource MaskRect4ScreenshotStyle}" />
                             <Border Name="PART_TargetArea" Style="{StaticResource TargetArea4ScreenshotStyle}">
-                                <pfcontrol:SimplePanel>
-                                    <Rectangle pfcontrol:TipElement.Placement="LeftTop" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="Top" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="RightTop" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="Right" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="RightBottom" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="Bottom" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="LeftBottom" Style="{StaticResource SnapRect4ScreenshotStyle}" />
-                                    <Rectangle pfcontrol:TipElement.Placement="Left" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                <pf:SimplePanel>
+                                    <Rectangle pf:TipElement.Placement="LeftTop" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="Top" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="RightTop" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="Right" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="RightBottom" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="Bottom" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="LeftBottom" Style="{StaticResource SnapRect4ScreenshotStyle}" />
+                                    <Rectangle pf:TipElement.Placement="Left" Style="{StaticResource SnapRect4ScreenshotStyle}" />
                                     <TextBlock
                                         Padding="8,2"
                                         HorizontalAlignment="Left"
@@ -126,7 +126,7 @@
                                         Background="#CC212121"
                                         Foreground="White"
                                         Text="{TemplateBinding SizeStr}" />
-                                </pfcontrol:SimplePanel>
+                                </pf:SimplePanel>
                             </Border>
                             <Border
                                 x:Name="PART_Magnifier"
@@ -147,15 +147,15 @@
                                         RenderingBias="Performance"
                                         ShadowDepth="3" />
                                 </Border.Effect>
-                                <pfcontrol:SimplePanel>
+                                <pf:SimplePanel>
                                     <Border
                                         Margin="0,0,0,32"
                                         Background="{TemplateBinding PreviewBrush}"
                                         BorderBrush="White"
                                         BorderThickness="2">
-                                        <pfcontrol:SimplePanel>
+                                        <pf:SimplePanel>
                                             <Path Data="M56,0 L60,0 60,40 116,40 116,44 60,44 60,84 56,84 56,44 0,44 0,40 56,40 z" Fill="#CC4CC6FF" />
-                                        </pfcontrol:SimplePanel>
+                                        </pf:SimplePanel>
                                     </Border>
                                     <Border
                                         Height="32"
@@ -165,9 +165,9 @@
                                             <TextBlock Foreground="White" Text="{TemplateBinding SizeStr}" />
                                         </StackPanel>
                                     </Border>
-                                </pfcontrol:SimplePanel>
+                                </pf:SimplePanel>
                             </Border>
-                        </pfcontrol:SimplePanel>
+                        </pf:SimplePanel>
                     </AdornerDecorator>
                 </ControlTemplate>
             </Setter.Value>

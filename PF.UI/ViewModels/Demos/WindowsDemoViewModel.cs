@@ -2,6 +2,7 @@
 using PF.UI.Shared.Data;
 using Prism.Commands;
 using Prism.Mvvm;
+using Prism.Navigation;
 using System;
 using System.Collections.ObjectModel;
 using System.Windows;
@@ -11,13 +12,20 @@ using System.Windows.Media.Imaging;
 
 namespace PF.UI.ViewModels.Demos
 {
-    public class WindowsDemoViewModel : DemoViewModelBase
+    public class WindowsDemoViewModel : DemoViewModelBase, IDestructible
     {
         private readonly Screenshot _screenshot = new();
 
         public WindowsDemoViewModel()
         {
-            Screenshot.Snapped += OnSnapped;
+            // 用实例事件：订阅与 _screenshot 同生命周期，不会像静态 Screenshot.Snapped 那样每次导航泄漏一个 VM
+            _screenshot.Captured += OnSnapped;
+        }
+
+        /// <summary>Prism 在移除本 VM 时调用。</summary>
+        public void Destroy()
+        {
+            _screenshot.Captured -= OnSnapped;
         }
 
         public ObservableCollection<DemoTocItem> TocItems { get; } = new()
@@ -264,8 +272,9 @@ popup.Show(ownerWindow, new Point(100, 200));
 
 <!-- Screenshot：框选截图 -->
 // 启动截图（打开全屏透明 ScreenshotWindow，框选后触发 Snapped 事件）
+// 推荐用实例事件 Captured；静态事件 Screenshot.Snapped 仍可用，但页面级订阅必须在销毁时退订
 var ss = new Screenshot();
-Screenshot.Snapped += (s, e) =>
+ss.Captured += (s, e) =>
 {
     // e.Info 是 ImageSource（BitmapSource），可保存或展示
     var bmp = e.Info as BitmapSource;

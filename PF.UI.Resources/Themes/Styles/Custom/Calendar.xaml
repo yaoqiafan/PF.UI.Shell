@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="CalendarButtonStyle" TargetType="CalendarButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -17,7 +17,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarButton">
-                    <pfcontrol:SimplePanel>
+                    <pf:SimplePanel>
                         <Rectangle
                             x:Name="SelectedBackground"
                             Fill="{DynamicResource DangerBrush}"
@@ -82,7 +82,7 @@
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsFocused" Value="True">
                             <Setter TargetName="CalendarButtonFocusVisual" Property="Visibility" Value="Visible" />
@@ -120,7 +120,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CalendarDayButton">
-                    <pfcontrol:SimplePanel>
+                    <pf:SimplePanel>
                         <Rectangle
                             x:Name="TodayBackground"
                             Fill="{DynamicResource DangerBrush}"
@@ -213,7 +213,7 @@
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -237,7 +237,7 @@
                                 Text="{Binding}" />
                         </DataTemplate>
                     </ControlTemplate.Resources>
-                    <pfcontrol:SimplePanel x:Name="PART_Root">
+                    <pf:SimplePanel x:Name="PART_Root">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -251,8 +251,8 @@
                             <Border
                                 Grid.ColumnSpan="3"
                                 Margin="4"
-                                Background="{Binding Path=(pfcontrol:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}"
-                                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                                Background="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}"
+                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Button
                                 x:Name="PART_PreviousButton"
                                 Grid.Row="0"
@@ -261,9 +261,9 @@
                                 Height="50"
                                 Padding="16"
                                 HorizontalAlignment="Left"
-                                pfcontrol:IconElement.Geometry="{StaticResource LeftGeometry}"
+                                pf:IconElement.Geometry="{StaticResource LeftGeometry}"
                                 Focusable="False"
-                                Foreground="{Binding Path=(pfcontrol:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
+                                Foreground="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
                                 Style="{StaticResource ButtonIcon}" />
                             <Button
                                 x:Name="PART_HeaderButton"
@@ -272,7 +272,7 @@
                                 HorizontalAlignment="Center"
                                 Focusable="False"
                                 FontSize="20"
-                                Foreground="{Binding Path=(pfcontrol:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
+                                Foreground="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
                                 Style="{StaticResource ButtonCustom}" />
                             <Button
                                 x:Name="PART_NextButton"
@@ -282,9 +282,9 @@
                                 Height="50"
                                 Padding="16"
                                 HorizontalAlignment="Right"
-                                pfcontrol:IconElement.Geometry="{StaticResource RightGeometry}"
+                                pf:IconElement.Geometry="{StaticResource RightGeometry}"
                                 Focusable="False"
-                                Foreground="{Binding Path=(pfcontrol:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
+                                Foreground="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
                                 Style="{StaticResource ButtonIcon}" />
                             <Grid
                                 x:Name="PART_MonthView"
@@ -355,7 +355,7 @@
                                 </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding DisplayMode, RelativeSource={RelativeSource AncestorType=Calendar}}" Value="Year">
                             <Setter TargetName="PART_MonthView" Property="Visibility" Value="Hidden" />
@@ -380,13 +380,13 @@
         <Setter Property="Margin" Value="8,0" />
         <Setter Property="CalendarDayButtonStyle" Value="{StaticResource CalendarDayButtonStyle}" />
         <Setter Property="CalendarButtonStyle" Value="{StaticResource CalendarButtonStyle}" />
-        <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Calendar">
-                    <pfcontrol:SimplePanel
+                    <pf:SimplePanel
                         Margin="0,4,0,8"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
@@ -394,10 +394,10 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}" />
                         <CalendarItem x:Name="PART_CalendarItem" Margin="{TemplateBinding BorderThickness}" />
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

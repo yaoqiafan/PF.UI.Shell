@@ -1,5 +1,6 @@
 using PF.UI.Shared.Data;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
@@ -26,6 +27,21 @@ public class SearchComboBox : ListBox
 
     private bool _isInternalAction;
     private bool _isPopupClosing;
+
+    // 过滤只作用于本控件私有的视图，不改 ItemsSource 的共享默认视图
+    // （同一集合绑在别的列表上时，那边不会被一起过滤）
+    private IEnumerable _userItemsSource;
+    private ICollectionView _privateView;
+    private bool _isSwappingItemsSource;
+
+    // 输入防抖：停止输入 300 ms 后才过滤
+    private DispatcherTimer _filterTimer;
+    private const int FilterDelayMilliseconds = 300;
+
+    // DisplayMemberPath 反射结果缓存
+    private Type _displayPropertyOwner;
+    private string _displayPropertyPath;
+    private PropertyInfo _displayProperty;
 
     public static readonly DependencyProperty MaxDropDownHeightProperty =
         System.Windows.Controls.ComboBox.MaxDropDownHeightProperty.AddOwner(typeof(SearchComboBox),
@@ -62,6 +78,17 @@ public class SearchComboBox : ListBox
             ctl._isInternalAction = true;
             ctl.SetCurrentValue(SearchTextProperty, string.Empty);
             ctl._isInternalAction = false;
+
+            // 关闭下拉时一并清空搜索框和过滤，避免防抖计时器在关闭后才触发
+            ctl._filterTimer?.Stop();
+            if (ctl._searchBox != null && !string.IsNullOrEmpty(ctl._searchBox.Text))
+            {
+                ctl._searchBox.Text = string.Empty;
+            }
+            else
+            {
+                ctl.RefreshFilter();
+            }
         }
         else
         {
@@ -206,8 +233,81 @@ public class SearchComboBox : ListBox
         _isInternalAction = true;
         SetCurrentValue(SearchTextProperty, text);
         _isInternalAction = false;
-        RefreshFilter();
         e.Handled = true;
+
+        if (string.IsNullOrEmpty(text))
+        {
+            // 清空时立即恢复全部项
+            _filterTimer?.Stop();
+            RefreshFilter();
+            return;
+        }
+
+        if (_filterTimer == null)
+        {
+            _filterTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher)
+            {
+                Interval = TimeSpan.FromMilliseconds(FilterDelayMilliseconds)
+            };
+            _filterTimer.Tick += FilterTimer_Tick;
+        }
+
+        _filterTimer.Stop();
+        _filterTimer.Start();
+    }
+
+    private void FilterTimer_Tick(object sender, EventArgs e)
+    {
+        _filterTimer.Stop();
+        RefreshFilter();
+    }
+
+    protected override void OnItemsSourceChanged(IEnumerable oldValue, IEnumerable newValue)
+    {
+        if (_isSwappingItemsSource || (newValue != null && ReferenceEquals(newValue, _privateView)))
+        {
+            base.OnItemsSourceChanged(oldValue, newValue);
+            return;
+        }
+
+        _userItemsSource = newValue;
+        _privateView = CreatePrivateView(newValue);
+        base.OnItemsSourceChanged(oldValue, newValue);
+
+        if (_privateView != null)
+        {
+            // 用 SetCurrentValue 保留外部对 ItemsSource 的绑定；绑定源更新时会再次走到这里重新包装
+            _isSwappingItemsSource = true;
+            try
+            {
+                SetCurrentValue(ItemsSourceProperty, _privateView);
+            }
+            finally
+            {
+                _isSwappingItemsSource = false;
+            }
+
+            if (!string.IsNullOrEmpty(SearchText))
+            {
+                RefreshFilter();
+            }
+        }
+    }
+
+    private static ICollectionView CreatePrivateView(IEnumerable source)
+    {
+        switch (source)
+        {
+            case null:
+                return null;
+            case ICollectionView:
+                // 调用方自己传入的视图，视为调用方有意共享，直接使用
+                return null;
+            case IList list:
+                return new ListCollectionView(list);
+            default:
+                return new CollectionView(source);
+        }
     }
 
     private void RefreshFilter()
@@ -218,45 +318,82 @@ public class SearchComboBox : ListBox
 
         if (!string.IsNullOrEmpty(searchText))
         {
-            filter = item =>
+            if (SearchFunc != null)
             {
-                if (SearchFunc != null)
+                // SearchFunc 每次过滤只调用一次，结果放进 HashSet 做 O(1) 判断
+                var matched = new HashSet<object>(SearchFunc(GetAllItemsForSearch(), searchText) ?? Array.Empty<object>());
+                filter = item => item != null && matched.Contains(item);
+            }
+            else
+            {
+                filter = item =>
                 {
-                    var allItems = new List<object>();
-                    foreach (var i in Items) allItems.Add(i);
-                    foreach (var matched in SearchFunc(allItems, searchText))
-                    {
-                        if (ReferenceEquals(matched, item) || Equals(matched, item))
-                            return true;
-                    }
-                    return false;
-                }
-
-                var displayText = GetItemDisplayText(item);
-                return displayText != null &&
-                       displayText.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0;
-            };
+                    var displayText = GetItemDisplayText(item);
+                    return displayText != null &&
+                           displayText.IndexOf(searchText, StringComparison.OrdinalIgnoreCase) >= 0;
+                };
+            }
         }
 
-        if (ItemsSource != null)
+        if (ItemsSource is ICollectionView view)
         {
-            var view = CollectionViewSource.GetDefaultView(ItemsSource);
             view.Filter = filter;
         }
-        else
+        else if (ItemsSource == null)
         {
             Items.Filter = filter;
         }
+    }
+
+    /// <summary>
+    ///     取未过滤的全部项（不能遍历已过滤的视图，否则 SearchFunc 只能看到上一次的结果）
+    /// </summary>
+    private List<object> GetAllItemsForSearch()
+    {
+        var all = new List<object>();
+
+        if (_userItemsSource != null)
+        {
+            var source = _userItemsSource is ICollectionView userView ? userView.SourceCollection : _userItemsSource;
+            foreach (var item in source)
+            {
+                all.Add(item);
+            }
+
+            return all;
+        }
+
+        if (ItemsSource == null)
+        {
+            var oldFilter = Items.Filter;
+            Items.Filter = null;
+            foreach (var item in Items)
+            {
+                all.Add(item);
+            }
+
+            Items.Filter = oldFilter;
+        }
+
+        return all;
     }
 
     private string GetItemDisplayText(object item)
     {
         if (item == null) return null;
 
-        if (!string.IsNullOrEmpty(DisplayMemberPath))
+        var path = DisplayMemberPath;
+        if (!string.IsNullOrEmpty(path))
         {
-            var prop = item.GetType().GetProperty(DisplayMemberPath);
-            return prop?.GetValue(item)?.ToString();
+            var type = item.GetType();
+            if (!ReferenceEquals(type, _displayPropertyOwner) || !string.Equals(path, _displayPropertyPath, StringComparison.Ordinal))
+            {
+                _displayPropertyOwner = type;
+                _displayPropertyPath = path;
+                _displayProperty = type.GetProperty(path);
+            }
+
+            return _displayProperty?.GetValue(item)?.ToString();
         }
 
         return item is SearchComboBoxItem scbItem ? scbItem.Content?.ToString() : item.ToString();

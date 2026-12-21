@@ -2,14 +2,14 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style x:Key="RateRateItemBaseStyle" TargetType="pfcontrol:RateItem">
+    <Style x:Key="RateRateItemBaseStyle" TargetType="pf:RateItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:RateItem">
+                <ControlTemplate TargetType="pf:RateItem">
                     <ControlTemplate.Resources>
                         <Storyboard x:Key="OnMouseEnter">
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CanvasRoot" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(ScaleTransform.ScaleX)">
@@ -63,7 +63,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="RateBaseStyle" TargetType="pfcontrol:Rate">
+    <Style x:Key="RateBaseStyle" TargetType="pf:Rate">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="ItemMargin" Value="5,0" />
@@ -76,7 +76,7 @@
         <Setter Property="Text" Value="{Binding Value, RelativeSource={RelativeSource Self}, StringFormat={}{0:0.0}}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Rate">
+                <ControlTemplate TargetType="pf:Rate">
                     <StackPanel Background="Transparent" Orientation="Horizontal">
                         <UniformGrid
                             x:Name="PART_Panel"

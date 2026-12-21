@@ -1,6 +1,6 @@
 # PF.UI
 
-企业级 WPF UI 组件库，面向 .NET 8 (net8.0-windows)。提供 90+ 自定义控件、完整深色/浅色主题、700+ Material Design 图标、思源黑体七字重嵌入字体，以及配套的值转换器、附加属性、交互行为工具集。
+企业级 WPF UI 组件库，同时面向 .NET 8 与 .NET 10（net8.0-windows / net10.0-windows）。提供 90+ 自定义控件、完整深色/浅色主题、7400+ Material Design 图标、思源黑体七字重嵌入字体，以及配套的值转换器、附加属性、交互行为工具集。
 
 ## 项目结构
 
@@ -27,7 +27,7 @@ PF.UI
 
 | 依赖 | 版本 |
 |------|------|
-| .NET | 8.0 (net8.0-windows) |
+| .NET | 8.0 / 10.0（net8.0-windows、net10.0-windows 双目标，由 `PFDotNet` 选择）|
 | WPF | 内置 |
 | Prism.DryIoc | 9.0.537 |
 | DryIoc | 6.x |
@@ -62,8 +62,10 @@ dotnet add package PF.UI.Shared
 
 ### 使用控件
 
+推荐用统一命名空间，一个 `pf` 前缀即可引用控件、转换器和样式选择器（原 `clr-namespace` 写法照常可用）：
+
 ```xml
-<Window xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+<Window xmlns:pf="https://powerfocus.com.cn/pf/ui">
     <StackPanel>
         <pf:PackIcon Kind="Heart" Width="32" Height="32"
                      Foreground="{DynamicResource PrimaryBrush}" />
@@ -80,8 +82,13 @@ dotnet add package PF.UI.Shared
 ```powershell
 cd source\repos\PF.UI
 dotnet restore
-dotnet run --project PF.UI
+dotnet run --project PF.UI -f net8.0-windows    # 或 -f net10.0-windows
 ```
+
+目标框架由 `Directory.Build.props` 里的 `PFDotNet` 决定：`all`（默认，net8 与 net10 都编）、`8`、`10`。
+只装了 .NET 8 SDK 的机器用 `dotnet build -p:PFDotNet=8`。
+
+发版前打开演示程序的「回归点检」页逐项点检（net8、net10 和深浅两套主题各走一遍）。
 
 演示应用包含 **26 个页面**，覆盖全部控件、附加属性、转换器和交互行为。
 
@@ -142,6 +149,10 @@ Button、ToggleButton、RepeatButton、CheckBox、RadioButton、TextBox、Passwo
 | `FluidMoveBehavior` | Panel 子元素位移时平滑动画（独立 X/Y 缓动函数）|
 | `ControlCommands` | 30+ 预置 RoutedCommand + 5 个全局 ICommand（CloseWindow / ShutdownApp / OpenLink 等）|
 
+> **该用哪套 `Interaction.Triggers`**：本库自带一套 Interactivity（`pf:Interaction`，库内样式在用，不依赖 Prism）。
+> 用 Prism 的程序还会通过 Prism.Wpf 间接引用 Microsoft.Xaml.Behaviors.Wpf（`http://schemas.microsoft.com/xaml/behaviors`）。
+> 两套互相独立、互不识别，同一个元素上建议只用其中一套，避免维护时混淆。配合本库控件使用时优先用 `pf:` 这套。
+
 ## 主题系统
 
 ```
@@ -193,6 +204,9 @@ dotnet build -c Release
 # PF.UI.Resources/bin/Release/*.nupkg
 # PF.UI.Shared/bin/Release/*.nupkg
 ```
+
+默认 `PFDotNet=all`，每个 nupkg 同时带 `lib\net8.0-windows` 与 `lib\net10.0-windows`。
+PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定，三包请一起升级。
 
 ## 演示页面列表
 

@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
 
     <Style
@@ -18,7 +18,7 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsPressed" Value="True" />
-                    <Condition Property="pfcontrol:RippleAssist.IsRippleEnabled" Value="False" />
+                    <Condition Property="pf:RippleAssist.IsRippleEnabled" Value="False" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
             </MultiTrigger>
@@ -32,7 +32,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style BasedOn="{StaticResource ButtonDefault}" TargetType="Button">
@@ -46,7 +46,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
     <Style
@@ -56,7 +56,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -66,7 +66,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
     <Style
@@ -76,7 +76,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -86,7 +86,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
     <Style
@@ -96,7 +96,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -106,7 +106,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
     <Style
@@ -116,7 +116,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -126,7 +126,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="White" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
     <Style
@@ -136,7 +136,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <!--  endregion  -->
@@ -151,8 +151,8 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0" />
-        <Setter Property="pfcontrol:RippleAssist.IsCentered" Value="True" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
+        <Setter Property="pf:RippleAssist.IsCentered" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -160,17 +160,17 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         ClipToBounds="True">
-                        <pfcontrol:Ripple
-                            CornerRadius="{Binding (pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:Ripple
+                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                             <Grid Margin="{TemplateBinding Padding}"
                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                                 <Path x:Name="PathIcon"
-                                      Width="{TemplateBinding pfcontrol:IconElement.Width}"
-                                      Height="{TemplateBinding pfcontrol:IconElement.Height}"
-                                      Data="{TemplateBinding pfcontrol:IconElement.Geometry}"
+                                      Width="{TemplateBinding pf:IconElement.Width}"
+                                      Height="{TemplateBinding pf:IconElement.Height}"
+                                      Data="{TemplateBinding pf:IconElement.Geometry}"
                                       Fill="{TemplateBinding Foreground}"
                                       SnapsToDevicePixels="True"
                                       Stretch="Uniform" />
@@ -186,11 +186,11 @@
                                                   RecognizesAccessKey="True"
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </Grid>
-                        </pfcontrol:Ripple>
+                        </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
                         <!-- 没有图标时才把 Content 显示出来 -->
-                        <Trigger Property="pfcontrol:IconElement.Geometry" Value="{x:Null}">
+                        <Trigger Property="pf:IconElement.Geometry" Value="{x:Null}">
                             <Setter TargetName="PathIcon" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
                         </Trigger>
@@ -211,7 +211,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -221,9 +221,9 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
         <Setter Property="Padding" Value="6" />
-        <Setter Property="pfcontrol:RippleAssist.IsCentered" Value="True" />
+        <Setter Property="pf:RippleAssist.IsCentered" Value="True" />
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style>
@@ -246,14 +246,14 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         Style="{StaticResource BorderCircular}"
                         ClipToBounds="True">
-                        <pfcontrol:Ripple>
+                        <pf:Ripple>
                             <Grid Margin="{TemplateBinding Padding}"
                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                                 <Path x:Name="PathIcon"
-                                      Width="{TemplateBinding pfcontrol:IconElement.Width}"
-                                      Height="{TemplateBinding pfcontrol:IconElement.Height}"
-                                      Data="{TemplateBinding pfcontrol:IconElement.Geometry}"
+                                      Width="{TemplateBinding pf:IconElement.Width}"
+                                      Height="{TemplateBinding pf:IconElement.Height}"
+                                      Data="{TemplateBinding pf:IconElement.Geometry}"
                                       Fill="{TemplateBinding Foreground}"
                                       SnapsToDevicePixels="True"
                                       Stretch="Uniform" />
@@ -269,11 +269,11 @@
                                                   RecognizesAccessKey="True"
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </Grid>
-                        </pfcontrol:Ripple>
+                        </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
                         <!-- 没有图标时才把 Content 显示出来 -->
-                        <Trigger Property="pfcontrol:IconElement.Geometry" Value="{x:Null}">
+                        <Trigger Property="pf:IconElement.Geometry" Value="{x:Null}">
                             <Setter TargetName="PathIcon" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="ContentHost" Property="Visibility" Value="Visible" />
                         </Trigger>
@@ -295,7 +295,7 @@
         <Setter Property="Width" Value="20" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <!--  endregion  -->
@@ -323,7 +323,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -342,7 +342,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -352,7 +352,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource SuccessBrush}" />
     </Style>
 
     <Style
@@ -362,7 +362,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -372,7 +372,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource InfoBrush}" />
     </Style>
 
     <Style
@@ -382,7 +382,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -392,7 +392,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource WarningBrush}" />
     </Style>
 
     <Style
@@ -402,7 +402,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <Style
@@ -412,7 +412,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource DangerBrush}" />
     </Style>
 
     <Style
@@ -422,7 +422,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="6,1" />
-        <Setter Property="pfcontrol:IconElement.Height" Value="12" />
+        <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
 
     <!--  endregion  -->
@@ -445,7 +445,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         SnapsToDevicePixels="true">
                         <ContentPresenter
                             Margin="{TemplateBinding Padding}"
@@ -457,11 +457,11 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value=".9" />
-                            <Setter TargetName="Chrome" Property="Background" Value="{Binding Path=(pfcontrol:BackgroundSwitchElement.MouseHoverBackground), RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="Chrome" Property="Background" Value="{Binding Path=(pf:BackgroundSwitchElement.MouseHoverBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter Property="Opacity" Value=".6" />
-                            <Setter TargetName="Chrome" Property="Background" Value="{Binding Path=(pfcontrol:BackgroundSwitchElement.MouseDownBackground), RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="Chrome" Property="Background" Value="{Binding Path=(pf:BackgroundSwitchElement.MouseDownBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.4" />
@@ -486,7 +486,7 @@
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,0,0,4" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="4,0,0,4" />
         <Setter Property="Margin" Value="0" />
     </Style>
 
@@ -495,7 +495,7 @@
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,4,4,0" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="0,4,4,0" />
     </Style>
 
     <Style
@@ -503,7 +503,7 @@
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     </Style>
 
     <Style
@@ -511,7 +511,7 @@
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="4,4,0,0" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="4,4,0,0" />
         <Setter Property="Margin" Value="0" />
     </Style>
 
@@ -520,7 +520,7 @@
         BasedOn="{StaticResource ButtonGroupItemBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="0,0,4,4" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
     </Style>
 
     <!--  endregion  -->

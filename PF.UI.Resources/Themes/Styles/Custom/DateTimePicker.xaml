@@ -2,16 +2,16 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource DateTimePickerBaseStyle}" TargetType="pfcontrol:DateTimePicker">
+    <Style BasedOn="{StaticResource DateTimePickerBaseStyle}" TargetType="pf:DateTimePicker">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
     <Style
         x:Key="DateTimePicker.Small"
         BasedOn="{StaticResource DateTimePickerBaseStyle}"
-        TargetType="pfcontrol:DateTimePicker">
+        TargetType="pf:DateTimePicker">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
         <Setter Property="Padding" Value="6,0" />
@@ -20,19 +20,19 @@
     <Style
         x:Key="DateTimePickerExtend"
         BasedOn="{StaticResource DateTimePickerExtendBaseStyle}"
-        TargetType="pfcontrol:DateTimePicker">
+        TargetType="pf:DateTimePicker">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
     <Style
         x:Key="DateTimePickerExtend.Small"
         BasedOn="{StaticResource DateTimePickerExtend}"
-        TargetType="pfcontrol:DateTimePicker">
+        TargetType="pf:DateTimePicker">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
-        <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
-        <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
-        <Setter Property="pfcontrol:TitleElement.MarginOnTheTop" Value="6,0,0,1" />
+        <Setter Property="pf:InfoElement.MinContentHeight" Value="20" />
+        <Setter Property="pf:InfoElement.ContentHeight" Value="20" />
+        <Setter Property="pf:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
+        <Setter Property="pf:TitleElement.MarginOnTheTop" Value="6,0,0,1" />
         <Setter Property="Padding" Value="6,0" />
         <Setter Property="MinHeight" Value="20" />
     </Style>
@@ -40,19 +40,19 @@
     <Style
         x:Key="DateTimePickerPlus"
         BasedOn="{StaticResource DateTimePickerPlusBaseStyle}"
-        TargetType="pfcontrol:DateTimePicker">
+        TargetType="pf:DateTimePicker">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
     <Style
         x:Key="DateTimePickerPlus.Small"
         BasedOn="{StaticResource DateTimePickerPlus}"
-        TargetType="pfcontrol:DateTimePicker">
+        TargetType="pf:DateTimePicker">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="20" />
-        <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="20" />
-        <Setter Property="pfcontrol:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
-        <Setter Property="pfcontrol:TitleElement.MarginOnTheTop" Value="6,0,0,1" />
+        <Setter Property="pf:InfoElement.MinContentHeight" Value="20" />
+        <Setter Property="pf:InfoElement.ContentHeight" Value="20" />
+        <Setter Property="pf:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
+        <Setter Property="pf:TitleElement.MarginOnTheTop" Value="6,0,0,1" />
         <Setter Property="Padding" Value="6,0" />
         <Setter Property="MinHeight" Value="20" />
     </Style>

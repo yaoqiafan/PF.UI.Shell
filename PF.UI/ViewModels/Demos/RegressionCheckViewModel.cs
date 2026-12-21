@@ -1,0 +1,110 @@
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Linq;
+using Prism.Mvvm;
+
+namespace PF.UI.ViewModels.Demos
+{
+    /// <summary>
+    ///     发版前回归点检页：逐项打开对应演示页人工确认，代替单独的测试项目。
+    ///     每批改动把新的点检项追加到 <see cref="Items" />，并写明改动批次。
+    /// </summary>
+    public class RegressionCheckViewModel : DemoViewModelBase
+    {
+        public RegressionCheckViewModel()
+        {
+            foreach (var item in Items)
+                item.PropertyChanged += Item_PropertyChanged;
+
+            // 本页样例：同一个集合同时绑给 SearchComboBox 和右侧 ListBox，
+            // 搜索时 ListBox 不应被一起过滤
+            foreach (var city in new[] { "北京", "上海", "广州", "深圳", "杭州", "成都", "武汉", "西安", "苏州", "南京", "重庆", "天津" })
+                SharedCities.Add(city);
+        }
+
+        public ObservableCollection<RegressionCheckItem> Items { get; } = new()
+        {
+            // ── review/perf-bugfix 分支带入的修复 ──
+            new("修复分支", "窗口", "全屏切换", "进入再退出全屏，窗口恢复原位置且不消失", "窗口演示"),
+            new("修复分支", "窗口", "托盘恢复置前", "最小化到托盘后从托盘恢复，窗口能到最前面", "窗口演示"),
+            new("修复分支", "窗口", "关闭确认取消", "主窗口关闭时取消确认，之后最大化不盖住任务栏", "主窗口"),
+            new("修复分支", "输入", "PinBox 二次加载", "离开文本输入页再回来，PinBox 仍能输入", "文本输入"),
+            new("修复分支", "反馈", "Growl 确认只执行一次", "快速双击 Growl 的确认按钮，回调只执行一次", "消息通知"),
+            new("修复分支", "启动", "主题文件损坏", "把 theme.txt 改成无效内容后启动，回退浅色主题不崩溃", "启动"),
+            new("修复分支", "选择", "SearchComboBox 选中项颜色", "选中项在主色背景上文字清晰", "选择器"),
+            new("修复分支", "进度", "加载动画隐藏后停止", "折叠 LoadingCircle / LoadingLine 后 CPU 回落", "进度加载"),
+            new("修复分支", "窗口", "截图内存", "连续截图 5 次，进程内存不持续上涨", "窗口演示"),
+            new("修复分支", "反馈", "Notification 回收", "弹出并关闭多条 Notification，关闭后不再闪动", "消息通知"),
+            new("修复分支", "导航", "Drawer 反复开合", "反复开合抽屉 20 次，动画不变慢", "导航"),
+            new("修复分支", "导航", "Ribbon 切换页面", "多次进出导航页后 Ribbon 交互正常", "导航"),
+            new("修复分支", "交互", "EventToCommand", "交互页命令按钮的可用状态随 CanExecute 变化", "行为与命令"),
+
+            // ── 第一批 ──
+            new("第一批", "选择", "SearchComboBox 搜索不影响其他列表", "在本页样例里搜索，右侧列表保持全部 12 项", "本页"),
+            new("第一批", "选择", "SearchComboBox 防抖", "连续输入时不卡顿，停顿约 0.3 秒后才过滤", "本页 / 选择器"),
+            new("第一批", "选择", "SearchComboBox 关闭清空", "关闭下拉后再打开，搜索框为空、显示全部项", "本页 / 选择器"),
+            new("第一批", "窗口", "截图事件不重复", "多次进出窗口演示页后截一次图，结果只提示一次", "窗口演示"),
+            new("第一批", "动画", "无限动画不可见时停止", "取消勾选本页“显示动画样例”，任务管理器里 CPU 回落", "本页"),
+            new("第一批", "状态", "Badge Processing", "ShowBadge 切换为 False 再 True，扩散动画能恢复", "状态标记"),
+            new("第一批", "导航", "侧边栏命令", "侧边栏菜单项可用状态正常，切换页面不报错", "主窗口"),
+            new("第一批", "主题", "阴影显示", "下拉框、菜单、提示的阴影与改动前一致", "选择器"),
+            new("第一批", "数据", "DataGrid 选中无延迟", "点击表格行立即高亮，不再先闪底色", "数据展示"),
+            new("第一批", "数据", "PropertyGrid 排序图标", "深浅主题下排序按钮图标都清晰，选中时颜色跟随按钮", "数据展示"),
+            new("第一批", "导航", "TabControl 表头背景", "Plus 风格 Tab 的表头空白处不再是深色条", "导航"),
+            new("第一批", "状态", "工控状态胶囊", "本页 7 种状态胶囊在深浅主题下都清晰", "本页"),
+            new("第一批", "工程", "统一 XAML 命名空间", "本页用 https://powerfocus.com.cn/pf/ui 写法引用控件，能正常显示", "本页"),
+            new("第一批", "工程", "net8 / net10 双目标", "分别以 net8.0-windows 和 net10.0-windows 启动演示程序，逐项走一遍本清单", "全部"),
+            new("第一批", "主题", "深浅主题切换", "深浅主题各切一次，本清单涉及的页面无报错、无颜色穿帮", "全部"),
+        };
+
+        public ObservableCollection<string> SharedCities { get; } = new();
+
+        private bool _showAnimations = true;
+        /// <summary>控制本页动画样例是否可见，用于确认不可见时动画停止</summary>
+        public bool ShowAnimations
+        {
+            get => _showAnimations;
+            set => SetProperty(ref _showAnimations, value);
+        }
+
+        public string Summary => $"已点检 {Items.Count(i => i.IsChecked)} / {Items.Count}";
+
+        private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(RegressionCheckItem.IsChecked))
+                RaisePropertyChanged(nameof(Summary));
+        }
+    }
+
+    public class RegressionCheckItem : BindableBase
+    {
+        public RegressionCheckItem(string batch, string area, string title, string howTo, string page)
+        {
+            Batch = batch;
+            Area = area;
+            Title = title;
+            HowTo = howTo;
+            Page = page;
+        }
+
+        /// <summary>改动来自哪一批</summary>
+        public string Batch { get; }
+
+        public string Area { get; }
+
+        public string Title { get; }
+
+        /// <summary>怎么点检、看到什么算通过</summary>
+        public string HowTo { get; }
+
+        /// <summary>在哪个演示页点检</summary>
+        public string Page { get; }
+
+        private bool _isChecked;
+        public bool IsChecked
+        {
+            get => _isChecked;
+            set => SetProperty(ref _isChecked, value);
+        }
+    }
+}

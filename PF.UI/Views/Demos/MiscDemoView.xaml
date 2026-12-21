@@ -5,7 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:prism="http://prismlibrary.com/"
              xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
-             xmlns:controls="clr-namespace:PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
              xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
              mc:Ignorable="d"
              d:DesignHeight="1600" d:DesignWidth="820"

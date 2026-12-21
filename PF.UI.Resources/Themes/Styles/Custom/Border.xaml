@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <!--  用于包裹一个区域  -->
     <Style x:Key="BorderRegion" TargetType="Border">
@@ -72,7 +72,7 @@
     </Style>
 
     <Style x:Key="BorderCircular" TargetType="Border">
-        <Setter Property="pfcontrol:BorderElement.Circular" Value="True" />
+        <Setter Property="pf:BorderElement.Circular" Value="True" />
     </Style>
 
     <Style x:Key="BorderClip" TargetType="Border">

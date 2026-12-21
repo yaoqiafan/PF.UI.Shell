@@ -2,9 +2,9 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style x:Key="ClockRadioButtonStyle" TargetType="pfcontrol:ClockRadioButton">
+    <Style x:Key="ClockRadioButtonStyle" TargetType="pf:ClockRadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -16,7 +16,7 @@
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:ClockRadioButton">
+                <ControlTemplate TargetType="pf:ClockRadioButton">
                     <ControlTemplate.Resources>
                         <Storyboard x:Key="Storyboard1">
                             <DoubleAnimationUsingKeyFrames Storyboard.TargetName="optionMark" Storyboard.TargetProperty="Opacity">
@@ -29,7 +29,7 @@
                             </DoubleAnimationUsingKeyFrames>
                         </Storyboard>
                     </ControlTemplate.Resources>
-                    <pfcontrol:SimplePanel
+                    <pf:SimplePanel
                         x:Name="templateRoot"
                         Background="Transparent"
                         SnapsToDevicePixels="True">
@@ -47,7 +47,7 @@
                             Focusable="False"
                             RecognizesAccessKey="True"
                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="true">
                             <Trigger.EnterActions>
@@ -68,7 +68,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="ClockBaseStyle" TargetType="pfcontrol:Clock">
+    <Style x:Key="ClockBaseStyle" TargetType="pf:Clock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Margin" Value="8,0" />
@@ -76,12 +76,12 @@
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ClockRadioButtonStyle" Value="{StaticResource ClockRadioButtonStyle}" />
-        <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:Clock">
-                    <pfcontrol:SimplePanel
+                <ControlTemplate TargetType="pf:Clock">
+                    <pf:SimplePanel
                         Margin="0,4,0,8"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
@@ -89,7 +89,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}" />
                         <Grid>
                             <Grid.RowDefinitions>
@@ -105,8 +105,8 @@
                                 Name="PART_BorderTitle"
                                 Grid.ColumnSpan="3"
                                 Margin="4"
-                                Background="{Binding Path=(pfcontrol:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}"
-                                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                                Background="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}"
+                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                                 <TextBlock
                                     x:Name="PART_TimeStr"
                                     HorizontalAlignment="Center"
@@ -128,7 +128,7 @@
                                     Height="178"
                                     Background="{DynamicResource SecondaryRegionBrush}"
                                     CornerRadius="89" />
-                                <pfcontrol:CirclePanel
+                                <pf:CirclePanel
                                     x:Name="PART_PanelNum"
                                     Margin="24,24,0,0"
                                     Diameter="130"
@@ -152,7 +152,7 @@
                                     Stroke="{DynamicResource PrimaryBrush}"
                                     StrokeThickness="2" />
                             </Canvas>
-                            <pfcontrol:ClockRadioButton
+                            <pf:ClockRadioButton
                                 x:Name="PART_ButtonAm"
                                 Grid.Row="1"
                                 Grid.Column="0"
@@ -165,7 +165,7 @@
                                 Content="AM"
                                 IsChecked="True"
                                 Style="{StaticResource ClockRadioButtonStyle}" />
-                            <pfcontrol:ClockRadioButton
+                            <pf:ClockRadioButton
                                 x:Name="PART_ButtonPm"
                                 Grid.Row="1"
                                 Grid.Column="2"
@@ -193,13 +193,13 @@
                                 Visibility="{TemplateBinding ShowConfirmButton,
                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
                         </Grid>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource ClockBaseStyle}" TargetType="pfcontrol:Clock">
+    <Style BasedOn="{StaticResource ClockBaseStyle}" TargetType="pf:Clock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
@@ -219,7 +219,7 @@
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />
             </Trigger>
-            <Trigger Property="pfcontrol:EdgeElement.ShowEdgeContent" Value="true">
+            <Trigger Property="pf:EdgeElement.ShowEdgeContent" Value="true">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
@@ -234,7 +234,7 @@
                                     <ContentControl
                                         Width="16"
                                         Height="16"
-                                        Content="{Binding Path=(pfcontrol:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
+                                        Content="{Binding Path=(pf:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
                                     <ContentPresenter
                                         Margin="6,0,0,0"
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -261,19 +261,19 @@
         <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
 
-    <Style x:Key="ListClockBaseStyle" TargetType="pfcontrol:ListClock">
+    <Style x:Key="ListClockBaseStyle" TargetType="pf:ListClock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Margin" Value="8,0" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="pfcontrol:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:ListClock">
-                    <pfcontrol:SimplePanel
+                <ControlTemplate TargetType="pf:ListClock">
+                    <pf:SimplePanel
                         Margin="0,4,0,8"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center">
@@ -281,7 +281,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}" />
                         <Grid Width="210" Margin="0,4">
                             <Grid.ColumnDefinitions>
@@ -296,14 +296,14 @@
                             <ListBox
                                 x:Name="PART_HourList"
                                 Padding="0"
-                                pfcontrol:BorderElement.CornerRadius="0"
+                                pf:BorderElement.CornerRadius="0"
                                 Style="{StaticResource ClockListBoxStyle}" />
                             <ListBox
                                 x:Name="PART_MinuteList"
                                 Grid.Row="0"
                                 Grid.Column="1"
                                 Padding="0"
-                                pfcontrol:BorderElement.CornerRadius="0"
+                                pf:BorderElement.CornerRadius="0"
                                 BorderThickness="1,0"
                                 Style="{StaticResource ClockListBoxStyle}" />
                             <ListBox
@@ -311,7 +311,7 @@
                                 Grid.Row="0"
                                 Grid.Column="2"
                                 Padding="0"
-                                pfcontrol:BorderElement.CornerRadius="0"
+                                pf:BorderElement.CornerRadius="0"
                                 Style="{StaticResource ClockListBoxStyle}" />
                             <Border
                                 Grid.Row="0"
@@ -335,13 +335,13 @@
                                 Visibility="{TemplateBinding ShowConfirmButton,
                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
                         </Grid>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
     </Style>
 
-    <Style BasedOn="{StaticResource ListClockBaseStyle}" TargetType="pfcontrol:ListClock">
+    <Style BasedOn="{StaticResource ListClockBaseStyle}" TargetType="pf:ListClock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 

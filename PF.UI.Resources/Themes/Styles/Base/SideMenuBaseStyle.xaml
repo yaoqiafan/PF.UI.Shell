@@ -2,23 +2,23 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style
         x:Key="SideMenuItemBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
-        TargetType="pfcontrol:SideMenuItem">
+        TargetType="pf:SideMenuItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Role" Value="Item" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="MinHeight" Value="40" />
-        <Setter Property="pfcontrol:RippleAssist.IsRippleEnabled" Value="True" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SideMenuItem">
+                <ControlTemplate TargetType="pf:SideMenuItem">
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}" ClipToBounds="True">
                         <Grid>
                             <Border
@@ -26,8 +26,8 @@
                                 Background="{DynamicResource RegionBrush}"
                                 IsHitTestVisible="False"
                                 Opacity="0" />
-                            <pfcontrol:Ripple>
-                                <pfcontrol:SimplePanel>
+                            <pf:Ripple>
+                                <pf:SimplePanel>
                                     <Rectangle
                                         Width="4"
                                         HorizontalAlignment="Left"
@@ -48,15 +48,15 @@
                                                 ContentSource="Header" />
                                         </DockPanel>
                                     </ContentControl>
-                                </pfcontrol:SimplePanel>
-                            </pfcontrol:Ripple>
+                                </pf:SimplePanel>
+                            </pf:Ripple>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=pfcontrol:SideMenuItem}}" Value="True">
+                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=pf:SideMenuItem}}" Value="True">
                             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
                         </DataTrigger>
                         <Trigger Property="IsSelected" Value="True">
@@ -96,11 +96,11 @@
     <Style
         x:Key="SideMenuItemAccordionBaseStyle"
         BasedOn="{StaticResource SideMenuItemBaseStyle}"
-        TargetType="pfcontrol:SideMenuItem">
+        TargetType="pf:SideMenuItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SideMenuItem">
+                <ControlTemplate TargetType="pf:SideMenuItem">
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}" ClipToBounds="True">
                         <Grid>
                             <Border
@@ -108,8 +108,8 @@
                                 Background="{DynamicResource RegionBrush}"
                                 IsHitTestVisible="False"
                                 Opacity="0" />
-                            <pfcontrol:Ripple>
-                                <pfcontrol:SimplePanel>
+                            <pf:Ripple>
+                                <pf:SimplePanel>
                                     <Rectangle
                                         Width="4"
                                         HorizontalAlignment="Left"
@@ -130,15 +130,15 @@
                                                 ContentSource="Header" />
                                         </DockPanel>
                                     </ContentControl>
-                                </pfcontrol:SimplePanel>
-                            </pfcontrol:Ripple>
+                                </pf:SimplePanel>
+                            </pf:Ripple>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=pfcontrol:SideMenuItem}}" Value="True">
+                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=pf:SideMenuItem}}" Value="True">
                             <Setter Property="BorderBrush" Value="Transparent" />
                         </DataTrigger>
                         <Trigger Property="IsSelected" Value="True">
@@ -178,17 +178,17 @@
     <Style
         x:Key="SideMenuItemHeaderBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
-        TargetType="pfcontrol:SideMenuItem">
+        TargetType="pf:SideMenuItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemBaseStyle}" />
-        <Setter Property="pfcontrol:RippleAssist.IsRippleEnabled" Value="True" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SideMenuItem">
+                <ControlTemplate TargetType="pf:SideMenuItem">
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -197,7 +197,7 @@
                             </Grid.RowDefinitions>
                             <Border Name="BorderBack" Background="{TemplateBinding Background}" />
                             <Border Grid.Row="0" ClipToBounds="True">
-                                <pfcontrol:Ripple Margin="4,0,0,0">
+                                <pf:Ripple Margin="4,0,0,0">
                                     <DockPanel
                                         Name="PanelHeader"
                                         Margin="{TemplateBinding Padding}"
@@ -215,12 +215,12 @@
                                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                             ContentSource="Header" />
                                     </DockPanel>
-                                </pfcontrol:Ripple>
+                                </pf:Ripple>
                             </Border>
                             <StackPanel
                                 x:Name="PART_Panel"
                                 Grid.Row="1"
-                                Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pfcontrol:SideMenu}}"
+                                Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pf:SideMenu}}"
                                 Visibility="Collapsed" />
                         </Grid>
                     </Border>
@@ -245,12 +245,12 @@
     <Style
         x:Key="SideMenuItemHeaderAccordionBaseStyle"
         BasedOn="{StaticResource SideMenuItemHeaderBaseStyle}"
-        TargetType="pfcontrol:SideMenuItem">
+        TargetType="pf:SideMenuItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemAccordionBaseStyle}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SideMenuItem">
+                <ControlTemplate TargetType="pf:SideMenuItem">
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -259,7 +259,7 @@
                             </Grid.RowDefinitions>
                             <Border Name="BorderBack" Background="{TemplateBinding Background}" />
                             <Border Grid.Row="0" ClipToBounds="True">
-                                <pfcontrol:Ripple Margin="4,0,0,0">
+                                <pf:Ripple Margin="4,0,0,0">
                                     <DockPanel
                                         Name="PanelHeader"
                                         Margin="{TemplateBinding Padding}"
@@ -277,11 +277,11 @@
                                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                             ContentSource="Header" />
                                     </DockPanel>
-                                </pfcontrol:Ripple>
+                                </pf:Ripple>
                             </Border>
                             <ScrollViewer
                                 Grid.Row="1"
-                                Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pfcontrol:SideMenu}}"
+                                Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pf:SideMenu}}"
                                 Visibility="{Binding Visibility, ElementName=PART_Panel}">
                                 <StackPanel x:Name="PART_Panel" Visibility="Collapsed" />
                             </ScrollViewer>
@@ -305,7 +305,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="SideMenuBaseStyle" TargetType="pfcontrol:SideMenu">
+    <Style x:Key="SideMenuBaseStyle" TargetType="pf:SideMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Focusable" Value="False" />
@@ -314,7 +314,7 @@
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderBaseStyle}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:SideMenu">
+                <ControlTemplate TargetType="pf:SideMenu">
                     <Border
                         Name="BorderRoot"
                         Background="{TemplateBinding Background}"

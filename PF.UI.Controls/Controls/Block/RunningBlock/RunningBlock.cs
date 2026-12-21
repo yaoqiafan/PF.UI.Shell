@@ -18,6 +18,29 @@ public class RunningBlock : ContentControl
 
     protected Storyboard _storyboard;
 
+    public RunningBlock()
+    {
+        // 看不见时暂停跑马灯，重新可见再恢复，避免无限动画在后台空转
+        IsVisibleChanged += (s, e) => UpdateRunState();
+    }
+
+    /// <summary>
+    ///     只有 IsRunning 为 true 且控件可见时动画才运行
+    /// </summary>
+    private void UpdateRunState()
+    {
+        if (_storyboard == null) return;
+
+        if (IsRunning && IsVisible)
+        {
+            _storyboard.Resume();
+        }
+        else
+        {
+            _storyboard.Pause();
+        }
+    }
+
     private FrameworkElement _elementContent;
 
     private FrameworkElement _elementPanel;
@@ -99,15 +122,7 @@ public class RunningBlock : ContentControl
         nameof(IsRunning), typeof(bool), typeof(RunningBlock), new PropertyMetadata(ValueBoxes.TrueBox, (o, args) =>
         {
             var ctl = (RunningBlock) o;
-            var v = (bool) args.NewValue;
-            if (v)
-            {
-                ctl._storyboard?.Resume();
-            }
-            else
-            {
-                ctl._storyboard?.Pause();
-            }
+            ctl.UpdateRunState();
         }));
 
     public bool IsRunning
@@ -204,5 +219,8 @@ public class RunningBlock : ContentControl
         _storyboard = new Storyboard();
         _storyboard.Children.Add(animation);
         _storyboard.Begin();
+
+        // 重建后按当前状态决定是否运行（原先 IsRunning=false 时尺寸一变动画又会自己跑起来）
+        UpdateRunState();
     }
 }

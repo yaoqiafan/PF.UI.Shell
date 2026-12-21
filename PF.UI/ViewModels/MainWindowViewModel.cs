@@ -61,6 +61,13 @@ namespace PF.UI.ViewModels
                         Description = "PF.UI 简介与安装",
                         ViewName = nameof(OverviewDemoView),
                         Icon = PackIconKind.InformationOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "回归点检",
+                        Description = "发版前逐项点检清单 + 本批改动的现场样例",
+                        ViewName = nameof(RegressionCheckView),
+                        Icon = PackIconKind.ClipboardCheckOutline
                     }
                 }
             });

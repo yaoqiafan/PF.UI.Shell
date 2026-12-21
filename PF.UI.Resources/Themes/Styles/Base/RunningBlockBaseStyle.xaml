@@ -2,28 +2,28 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
     <Style
         x:Key="RunningBlockBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
-        TargetType="pfcontrol:RunningBlock">
+        TargetType="pf:RunningBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="0,10" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:RunningBlock">
-                    <pfcontrol:RunningBorder
+                <ControlTemplate TargetType="pf:RunningBlock">
+                    <pf:RunningBorder
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                        <pfcontrol:SimplePanel ClipToBounds="True">
-                            <pfcontrol:SimplePanel x:Name="PART_Panel" HorizontalAlignment="Left">
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:SimplePanel ClipToBounds="True">
+                            <pf:SimplePanel x:Name="PART_Panel" HorizontalAlignment="Left">
                                 <ContentPresenter
                                     x:Name="PART_ContentElement"
                                     HorizontalAlignment="Left"
@@ -34,9 +34,9 @@
                                         </TransformGroup>
                                     </ContentPresenter.RenderTransform>
                                 </ContentPresenter>
-                            </pfcontrol:SimplePanel>
-                        </pfcontrol:SimplePanel>
-                    </pfcontrol:RunningBorder>
+                            </pf:SimplePanel>
+                        </pf:SimplePanel>
+                    </pf:RunningBorder>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

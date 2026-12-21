@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
     xmlns:system="clr-namespace:System;assembly=mscorlib">
 
   
@@ -49,11 +49,11 @@
         </Setter>
     </Style>
 
-    <Style x:Key="AutoCompleteTextBoxBaseStyle" TargetType="pfcontrol:AutoCompleteTextBox">
+    <Style x:Key="AutoCompleteTextBoxBaseStyle" TargetType="pf:AutoCompleteTextBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -69,17 +69,17 @@
         <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource AutoCompleteTextBoxItemBaseStyle}" />
         <Setter Property="IsTabStop" Value="false" />
-        <Setter Property="pfcontrol:Empty.ShowEmpty" Value="True" />
+        <Setter Property="pf:Empty.ShowEmpty" Value="True" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:AutoCompleteTextBox">
-                    <pfcontrol:SimplePanel>
+                <ControlTemplate TargetType="pf:AutoCompleteTextBox">
+                    <pf:SimplePanel>
                         <Border
                             x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             SnapsToDevicePixels="true">
                             <TextBox
                                 x:Name="PART_SearchTextBox"
@@ -105,36 +105,36 @@
                                 Background="{DynamicResource RegionBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="0,1,0,0"
-                                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                                 Effect="{StaticResource EffectShadow2}">
-                                <pfcontrol:ToggleBlock
+                                <pf:ToggleBlock
                                     HorizontalContentAlignment="Stretch"
                                     VerticalContentAlignment="Stretch"
                                     IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                    <pfcontrol:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.CheckedContent>
                                         <ScrollViewer Margin="0,4">
                                             <ItemsPresenter
                                                 x:Name="ItemsPresenter"
                                                 KeyboardNavigation.DirectionalNavigation="Contained"
                                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                         </ScrollViewer>
-                                    </pfcontrol:ToggleBlock.CheckedContent>
-                                    <pfcontrol:ToggleBlock.UnCheckedContent>
-                                        <pfcontrol:Empty />
-                                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                                </pfcontrol:ToggleBlock>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
                             </Border>
                         </Popup>
-                    </pfcontrol:SimplePanel>
+                    </pf:SimplePanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="HasItems" Value="false">
                             <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
                         </Trigger>
-                        <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+                        <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                             <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=PART_SearchTextBox}" />
                             <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=PART_SearchTextBox}" />
                         </Trigger>
-                        <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+                        <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                             <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                             <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=PART_SearchTextBox}" />
                         </Trigger>

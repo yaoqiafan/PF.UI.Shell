@@ -1,8 +1,8 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style BasedOn="{StaticResource DrawerBaseStyle}" TargetType="pfcontrol:Drawer" />
+    <Style BasedOn="{StaticResource DrawerBaseStyle}" TargetType="pf:Drawer" />
 
 </ResourceDictionary>

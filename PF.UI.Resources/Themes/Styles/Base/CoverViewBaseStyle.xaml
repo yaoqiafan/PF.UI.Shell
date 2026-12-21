@@ -2,14 +2,14 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
-    <Style x:Key="CoverViewItemBaseStyle" TargetType="pfcontrol:CoverViewItem">
+    <Style x:Key="CoverViewItemBaseStyle" TargetType="pf:CoverViewItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:CoverViewItem">
+                <ControlTemplate TargetType="pf:CoverViewItem">
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -24,7 +24,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="CoverViewContentBaseStyle" TargetType="pfcontrol:CoverViewContent">
+    <Style x:Key="CoverViewContentBaseStyle" TargetType="pf:CoverViewContent">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
@@ -33,7 +33,7 @@
         <Setter Property="Margin" Value="0,0,0,8" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:CoverViewContent">
+                <ControlTemplate TargetType="pf:CoverViewContent">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="16" />
@@ -91,7 +91,7 @@
         </Setter>
     </Style>
 
-    <Style x:Key="CoverViewBaseStyle" TargetType="pfcontrol:CoverView">
+    <Style x:Key="CoverViewBaseStyle" TargetType="pf:CoverView">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource CoverViewItemBaseStyle}" />
@@ -99,7 +99,7 @@
         <Setter Property="ItemMargin" Value="8" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:CoverView">
+                <ControlTemplate TargetType="pf:CoverView">
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"

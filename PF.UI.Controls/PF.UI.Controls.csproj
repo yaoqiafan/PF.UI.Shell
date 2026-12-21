@@ -1,13 +1,29 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- 目标框架、Nullable、UseWPF、ImplicitUsings 统一由 Common.Desktop.props 提供（与其他项目一致） -->
+  <Import Project="..\Common.Desktop.props" Condition="Exists('..\Common.Desktop.props')" />
+
   <PropertyGroup>
-    <TargetFramework>net8.0-windows</TargetFramework>
-    <Nullable>enable</Nullable>
-    <UseWPF>true</UseWPF>
-    <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>true</IsPackable>
-    <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
     <PackageReleaseNotes>
+v1.2.2 — 修复与小清理（补丁版），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
+[须与 PF.UI.Resources 2.2.2、PF.UI.Shared 1.1.1 一起升级]
+[合并 review/perf-bugfix]
+- 截图每次泄漏一整屏非托管内存与 GDI 句柄；GetWindowPlacement / AttachThreadInput 封送错误
+  （退出全屏后窗口消失、从托盘恢复无法置前）；LoadingCircle/LoadingLine 动画累积且隐藏不停；
+  Drawer 动画越积越多；Notification 计时器不停；Ribbon 事件重复挂；EventToCommand 改弱事件；
+  PinBox 二次加载失效；Window 关闭被取消后钩子丢失；Growl 关闭重入。
+[性能]
+- SearchComboBox：过滤改用控件私有视图，不再改 ItemsSource 的共享默认视图（同一集合绑在别的
+  列表上不会被一起过滤）；SearchFunc 每次过滤只调用一次；缓存 DisplayMemberPath 反射；
+  输入 300 ms 防抖；关闭下拉时清空搜索。注意：绑定集合后 ItemsSource 读回的是控件内部的视图。
+- RunningBlock、AnimationPath：不可见时暂停，重新可见再恢复；RunningBlock 在 IsRunning=false
+  时尺寸变化不再自己跑起来。
+- SearchBar、SideMenuItem：命令 CanExecuteChanged 改弱事件，离开的视图可回收。
+[新增]
+- Screenshot.Captured 实例事件；静态事件 Snapped 保留兼容（页面级订阅须在销毁时退订）。
+- XAML 统一命名空间：xmlns:pf="https://powerfocus.com.cn/pf/ui"，原 clr-namespace 写法照常可用。
 v1.2.1 — 重新发布，代码与 1.2.0 相同
 
 - 与 PF.UI.Resources 2.2.1 配套，两包仍须一起升级。

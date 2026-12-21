@@ -2,12 +2,12 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
     <Style x:Key="ProgressBarFlat4ProgressButton" TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="pfcontrol:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Foreground" Value="{DynamicResource DarkMaskBrush}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -17,7 +17,7 @@
                             <Border
                                 x:Name="Indicator"
                                 Background="{TemplateBinding Foreground}"
-                                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Decorator>
                     </Border>
                 </ControlTemplate>
@@ -28,20 +28,20 @@
     <Style
         x:Key="ProgressButtonBaseStyle"
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
-        TargetType="pfcontrol:ProgressButton">
+        TargetType="pf:ProgressButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ProgressStyle" Value="{StaticResource ProgressBarFlat4ProgressButton}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:ProgressButton">
+                <ControlTemplate TargetType="pf:ProgressButton">
                     <Border
                         x:Name="Chrome"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                        <pfcontrol:SimplePanel>
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:SimplePanel>
                             <ProgressBar
                                 x:Name="ProgressBar"
                                 Height="Auto"
@@ -61,11 +61,11 @@
                                 Margin="{TemplateBinding Padding}"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Content="{Binding Path=(pfcontrol:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}"
+                                Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}"
                                 RecognizesAccessKey="True"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
                                 Visibility="Collapsed" />
-                        </pfcontrol:SimplePanel>
+                        </pf:SimplePanel>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -80,7 +80,7 @@
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
-                                <Condition Property="pfcontrol:StatusSwitchElement.HideUncheckedElement" Value="True" />
+                                <Condition Property="pf:StatusSwitchElement.HideUncheckedElement" Value="True" />
                                 <Condition Property="IsChecked" Value="True" />
                             </MultiTrigger.Conditions>
                             <Setter TargetName="UnCheckedElement" Property="Visibility" Value="Collapsed" />

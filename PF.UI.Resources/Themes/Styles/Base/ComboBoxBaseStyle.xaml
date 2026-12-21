@@ -2,7 +2,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
     xmlns:system="clr-namespace:System;assembly=mscorlib">
    
     <!--  默认下拉框模板  -->
@@ -18,15 +18,15 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-            <pfcontrol:ToggleBlock
+                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+            <pf:ToggleBlock
                 Grid.Column="1"
                 Padding="1,0"
                 HorizontalContentAlignment="Stretch"
                 VerticalContentAlignment="Stretch"
                 Background="Transparent"
                 IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
-                <pfcontrol:ToggleBlock.UnCheckedContent>
+                <pf:ToggleBlock.UnCheckedContent>
                     <Path
                         Width="14"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -35,8 +35,8 @@
                         Data="{StaticResource DownGeometry}"
                         Fill="{TemplateBinding BorderBrush}"
                         Stretch="Uniform" />
-                </pfcontrol:ToggleBlock.UnCheckedContent>
-                <pfcontrol:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock.UnCheckedContent>
+                <pf:ToggleBlock.CheckedContent>
                     <Path
                         Width="14"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -45,9 +45,9 @@
                         Data="{StaticResource UpGeometry}"
                         Fill="{TemplateBinding BorderBrush}"
                         Stretch="Uniform" />
-                </pfcontrol:ToggleBlock.CheckedContent>
-            </pfcontrol:ToggleBlock>
-            <pfcontrol:ToggleBlock
+                </pf:ToggleBlock.CheckedContent>
+            </pf:ToggleBlock>
+            <pf:ToggleBlock
                 Grid.Column="0"
                 Grid.ColumnSpan="2"
                 HorizontalContentAlignment="Stretch"
@@ -84,24 +84,24 @@
                         Background="{DynamicResource RegionBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,1,0,0"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         Effect="{StaticResource EffectShadow2}">
-                        <pfcontrol:ToggleBlock
+                        <pf:ToggleBlock
                             HorizontalContentAlignment="Stretch"
                             VerticalContentAlignment="Stretch"
                             IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                            <pfcontrol:ToggleBlock.CheckedContent>
+                            <pf:ToggleBlock.CheckedContent>
                                 <ScrollViewer Margin="2">
                                     <ItemsPresenter
                                         x:Name="ItemsPresenter"
                                         KeyboardNavigation.DirectionalNavigation="Contained"
                                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                 </ScrollViewer>
-                            </pfcontrol:ToggleBlock.CheckedContent>
-                            <pfcontrol:ToggleBlock.UnCheckedContent>
-                                <pfcontrol:Empty />
-                            </pfcontrol:ToggleBlock.UnCheckedContent>
-                        </pfcontrol:ToggleBlock>
+                            </pf:ToggleBlock.CheckedContent>
+                            <pf:ToggleBlock.UnCheckedContent>
+                                <pf:Empty />
+                            </pf:ToggleBlock.UnCheckedContent>
+                        </pf:ToggleBlock>
                     </Border>
                 </Decorator>
             </Popup>
@@ -110,11 +110,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -149,22 +149,22 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
+                <RowDefinition Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
             </Grid.RowDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -179,17 +179,17 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
-                <pfcontrol:ToggleBlock
+                <pf:ToggleBlock
                     Grid.Column="1"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -197,7 +197,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -206,8 +206,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -216,9 +216,9 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
-                <pfcontrol:ToggleBlock
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
+                <pf:ToggleBlock
                     Grid.Column="0"
                     Grid.ColumnSpan="2"
                     HorizontalContentAlignment="Stretch"
@@ -255,24 +255,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -282,11 +282,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -318,26 +318,26 @@
 
     <!--  标题在左侧的下拉框模板  -->
     <ControlTemplate x:Key="ComboBoxLeftTemplate" TargetType="ComboBox">
-        <Grid Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
+        <Grid Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=(pfcontrol:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
+                <ColumnDefinition Width="{Binding Path=(pf:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
-                VerticalAlignment="{Binding Path=(pfcontrol:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                VerticalAlignment="{Binding Path=(pf:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -352,17 +352,17 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
-                <pfcontrol:ToggleBlock
+                <pf:ToggleBlock
                     Grid.Column="1"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -370,7 +370,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -379,8 +379,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -389,9 +389,9 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
-                <pfcontrol:ToggleBlock
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
+                <pf:ToggleBlock
                     Grid.Column="0"
                     Grid.ColumnSpan="2"
                     HorizontalContentAlignment="Stretch"
@@ -428,24 +428,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -455,11 +455,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -529,8 +529,8 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-            <pfcontrol:ToggleBlock
+                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+            <pf:ToggleBlock
                 Grid.Column="1"
                 Padding="1,0"
                 HorizontalContentAlignment="Stretch"
@@ -538,7 +538,7 @@
                 Background="Transparent"
                 IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                 ToggleGesture="LeftClick">
-                <pfcontrol:ToggleBlock.UnCheckedContent>
+                <pf:ToggleBlock.UnCheckedContent>
                     <Path
                         Width="14"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -547,8 +547,8 @@
                         Data="{StaticResource DownGeometry}"
                         Fill="{TemplateBinding BorderBrush}"
                         Stretch="Uniform" />
-                </pfcontrol:ToggleBlock.UnCheckedContent>
-                <pfcontrol:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock.UnCheckedContent>
+                <pf:ToggleBlock.CheckedContent>
                     <Path
                         Width="14"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -557,8 +557,8 @@
                         Data="{StaticResource UpGeometry}"
                         Fill="{TemplateBinding BorderBrush}"
                         Stretch="Uniform" />
-                </pfcontrol:ToggleBlock.CheckedContent>
-            </pfcontrol:ToggleBlock>
+                </pf:ToggleBlock.CheckedContent>
+            </pf:ToggleBlock>
             <TextBox
                 x:Name="PART_EditableTextBox"
                 Grid.Column="0"
@@ -585,24 +585,24 @@
                         Background="{DynamicResource RegionBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,1,0,0"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         Effect="{StaticResource EffectShadow2}">
-                        <pfcontrol:ToggleBlock
+                        <pf:ToggleBlock
                             HorizontalContentAlignment="Stretch"
                             VerticalContentAlignment="Stretch"
                             IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                            <pfcontrol:ToggleBlock.CheckedContent>
+                            <pf:ToggleBlock.CheckedContent>
                                 <ScrollViewer Margin="2">
                                     <ItemsPresenter
                                         x:Name="ItemsPresenter"
                                         KeyboardNavigation.DirectionalNavigation="Contained"
                                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                 </ScrollViewer>
-                            </pfcontrol:ToggleBlock.CheckedContent>
-                            <pfcontrol:ToggleBlock.UnCheckedContent>
-                                <pfcontrol:Empty />
-                            </pfcontrol:ToggleBlock.UnCheckedContent>
-                        </pfcontrol:ToggleBlock>
+                            </pf:ToggleBlock.CheckedContent>
+                            <pf:ToggleBlock.UnCheckedContent>
+                                <pf:Empty />
+                            </pf:ToggleBlock.UnCheckedContent>
+                        </pf:ToggleBlock>
                     </Border>
                 </Decorator>
             </Popup>
@@ -611,11 +611,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -647,22 +647,22 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
+                <RowDefinition Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
             </Grid.RowDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -677,8 +677,8 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <pfcontrol:ToggleBlock
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <pf:ToggleBlock
                     Grid.Column="1"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -686,7 +686,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -695,8 +695,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -705,14 +705,14 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
                 <TextBox
@@ -739,24 +739,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -766,11 +766,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -799,26 +799,26 @@
 
     <!--  标题在左侧的可编辑下拉框模板  -->
     <ControlTemplate x:Key="ComboBoxEditableLeftTemplate" TargetType="ComboBox">
-        <Grid Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
+        <Grid Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=(pfcontrol:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
+                <ColumnDefinition Width="{Binding Path=(pf:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
-                VerticalAlignment="{Binding Path=(pfcontrol:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                VerticalAlignment="{Binding Path=(pf:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -833,8 +833,8 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <pfcontrol:ToggleBlock
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <pf:ToggleBlock
                     Grid.Column="1"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -842,7 +842,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -851,8 +851,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -861,14 +861,14 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
                 <TextBox
@@ -895,24 +895,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -922,11 +922,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -963,8 +963,8 @@
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-        <Setter Property="pfcontrol:RippleAssist.IsRippleEnabled" Value="True" />
-        <Setter Property="pfcontrol:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
@@ -974,14 +974,14 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         ClipToBounds="True"
-                        CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                        <pfcontrol:Ripple>
+                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:Ripple>
                             <ContentPresenter
                                 Margin="{TemplateBinding Padding}"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                        </pfcontrol:Ripple>
+                        </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
                         <MultiTrigger>
@@ -1033,28 +1033,28 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template" Value="{StaticResource ComboBoxTopTemplate}" />
-        <Setter Property="pfcontrol:InfoElement.Symbol" Value="●" />
-        <Setter Property="pfcontrol:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-        <Setter Property="pfcontrol:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="pf:InfoElement.Symbol" Value="●" />
+        <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
+        <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
         <Style.Triggers>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="False" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Left" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Left" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxLeftTemplate}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="True" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Top" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Top" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxEditableTopTemplate}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="True" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Left" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Left" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxEditableLeftTemplate}" />
             </MultiTrigger>
@@ -1062,26 +1062,26 @@
     </Style>
 
     <!--  标题在顶部的Handy式下拉框模板  -->
-    <ControlTemplate x:Key="ComboBoxPlusTopTemplate" TargetType="pfcontrol:ComboBox">
+    <ControlTemplate x:Key="ComboBoxPlusTopTemplate" TargetType="pf:ComboBox">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
+                <RowDefinition Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
             </Grid.RowDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -1097,17 +1097,17 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
-                <pfcontrol:ToggleBlock
+                <pf:ToggleBlock
                     Grid.Column="2"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -1115,7 +1115,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1124,8 +1124,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1134,9 +1134,9 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
-                <pfcontrol:ToggleBlock
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
+                <pf:ToggleBlock
                     Grid.Column="0"
                     Grid.ColumnSpan="3"
                     HorizontalContentAlignment="Stretch"
@@ -1165,9 +1165,9 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pfcontrol:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pfcontrol:IconElement.Width="14"
-                    Command="pfcontrol:ControlCommands.Clear"
+                    pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
+                    pf:IconElement.Width="14"
+                    Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{Binding BorderBrush, ElementName=border}"
                     Style="{StaticResource ButtonIcon}"
@@ -1189,24 +1189,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -1216,11 +1216,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -1248,14 +1248,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="contentPanel" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="ButtonClear" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
@@ -1272,27 +1272,27 @@
     </ControlTemplate>
 
     <!--  标题在左侧的Handy式下拉框模板  -->
-    <ControlTemplate x:Key="ComboBoxPlusLeftTemplate" TargetType="pfcontrol:ComboBox">
-        <Grid Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
+    <ControlTemplate x:Key="ComboBoxPlusLeftTemplate" TargetType="pf:ComboBox">
+        <Grid Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=(pfcontrol:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
+                <ColumnDefinition Width="{Binding Path=(pf:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
-                VerticalAlignment="{Binding Path=(pfcontrol:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                VerticalAlignment="{Binding Path=(pf:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -1308,17 +1308,17 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
-                <pfcontrol:ToggleBlock
+                <pf:ToggleBlock
                     Grid.Column="2"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -1326,7 +1326,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1335,8 +1335,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1345,9 +1345,9 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
-                <pfcontrol:ToggleBlock
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
+                <pf:ToggleBlock
                     Grid.Column="0"
                     Grid.ColumnSpan="3"
                     HorizontalContentAlignment="Stretch"
@@ -1376,9 +1376,9 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pfcontrol:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pfcontrol:IconElement.Width="14"
-                    Command="pfcontrol:ControlCommands.Clear"
+                    pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
+                    pf:IconElement.Width="14"
+                    Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{Binding BorderBrush, ElementName=border}"
                     Style="{StaticResource ButtonIcon}"
@@ -1400,24 +1400,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -1427,11 +1427,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -1459,14 +1459,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="contentPanel" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="ButtonClear" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
@@ -1483,27 +1483,27 @@
     </ControlTemplate>
 
     <!--  标题在顶部的Handy式可编辑下拉框模板  -->
-    <ControlTemplate x:Key="ComboBoxPlusEditableTopTemplate" TargetType="pfcontrol:ComboBox">
+    <ControlTemplate x:Key="ComboBoxPlusEditableTopTemplate" TargetType="pf:ComboBox">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
+                <RowDefinition Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
             </Grid.RowDefinitions>
             <DockPanel
                 Grid.ColumnSpan="2"
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -1519,8 +1519,8 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <pfcontrol:ToggleBlock
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <pf:ToggleBlock
                     Grid.Column="2"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -1528,7 +1528,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1537,8 +1537,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1547,14 +1547,14 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
                 <TextBox
@@ -1574,9 +1574,9 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pfcontrol:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pfcontrol:IconElement.Width="14"
-                    Command="pfcontrol:ControlCommands.Clear"
+                    pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
+                    pf:IconElement.Width="14"
+                    Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{Binding BorderBrush, ElementName=border}"
                     Style="{StaticResource ButtonIcon}"
@@ -1597,24 +1597,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -1624,11 +1624,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -1656,14 +1656,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="contentPanel" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="ButtonClear" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
@@ -1676,27 +1676,27 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <ControlTemplate x:Key="ComboBoxPlusEditableTopAutoCompleteTemplate" TargetType="pfcontrol:ComboBox">
+    <ControlTemplate x:Key="ComboBoxPlusEditableTopAutoCompleteTemplate" TargetType="pf:ComboBox">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
-                <RowDefinition Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
+                <RowDefinition Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Double2GridLengthConverter}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}" />
             </Grid.RowDefinitions>
             <DockPanel
                 Grid.ColumnSpan="2"
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheTop), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -1712,8 +1712,8 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <pfcontrol:ToggleBlock
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <pf:ToggleBlock
                     Grid.Column="2"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -1721,7 +1721,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1730,8 +1730,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1740,14 +1740,14 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
                 <TextBox
@@ -1767,9 +1767,9 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pfcontrol:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pfcontrol:IconElement.Width="14"
-                    Command="pfcontrol:ControlCommands.Clear"
+                    pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
+                    pf:IconElement.Width="14"
+                    Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{Binding BorderBrush, ElementName=border}"
                     Style="{StaticResource ButtonIcon}"
@@ -1790,24 +1790,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -1827,24 +1827,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <StackPanel
                                             Name="PART_AutoCompletePanel"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -1855,13 +1855,13 @@
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
@@ -1891,14 +1891,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="contentPanel" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="ButtonClear" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
@@ -1912,27 +1912,27 @@
     </ControlTemplate>
 
     <!--  标题在左侧的Handy式可编辑下拉框模板  -->
-    <ControlTemplate x:Key="ComboBoxPlusEditableLeftTemplate" TargetType="pfcontrol:ComboBox">
-        <Grid Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
+    <ControlTemplate x:Key="ComboBoxPlusEditableLeftTemplate" TargetType="pf:ComboBox">
+        <Grid Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=(pfcontrol:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
+                <ColumnDefinition Width="{Binding Path=(pf:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
-                VerticalAlignment="{Binding Path=(pfcontrol:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                VerticalAlignment="{Binding Path=(pf:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -1948,8 +1948,8 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <pfcontrol:ToggleBlock
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <pf:ToggleBlock
                     Grid.Column="2"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -1957,7 +1957,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1966,8 +1966,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -1976,14 +1976,14 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
                 <TextBox
@@ -2003,9 +2003,9 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pfcontrol:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pfcontrol:IconElement.Width="14"
-                    Command="pfcontrol:ControlCommands.Clear"
+                    pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
+                    pf:IconElement.Width="14"
+                    Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{Binding BorderBrush, ElementName=border}"
                     Style="{StaticResource ButtonIcon}"
@@ -2026,24 +2026,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -2053,11 +2053,11 @@
             <Trigger Property="HasItems" Value="false">
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
             </Trigger>
@@ -2085,14 +2085,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="contentPanel" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="ButtonClear" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
@@ -2105,27 +2105,27 @@
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
-    <ControlTemplate x:Key="ComboBoxPlusEditableLeftAutoCompleteTemplate" TargetType="pfcontrol:ComboBox">
-        <Grid Height="{Binding Path=(pfcontrol:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pfcontrol:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
+    <ControlTemplate x:Key="ComboBoxPlusEditableLeftAutoCompleteTemplate" TargetType="pf:ComboBox">
+        <Grid Height="{Binding Path=(pf:InfoElement.ContentHeight), RelativeSource={RelativeSource TemplatedParent}}" MinHeight="{Binding Path=(pf:InfoElement.MinContentHeight), RelativeSource={RelativeSource TemplatedParent}}">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="{Binding Path=(pfcontrol:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
+                <ColumnDefinition Width="{Binding Path=(pf:InfoElement.TitleWidth), RelativeSource={RelativeSource TemplatedParent}}" />
                 <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <DockPanel
-                Margin="{Binding Path=(pfcontrol:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
-                HorizontalAlignment="{Binding Path=(pfcontrol:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
-                VerticalAlignment="{Binding Path=(pfcontrol:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                Margin="{Binding Path=(pf:TitleElement.MarginOnTheLeft), RelativeSource={RelativeSource TemplatedParent}}"
+                HorizontalAlignment="{Binding Path=(pf:TitleElement.HorizontalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
+                VerticalAlignment="{Binding Path=(pf:TitleElement.VerticalAlignment), RelativeSource={RelativeSource TemplatedParent}}"
                 LastChildFill="True"
-                Visibility="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
+                Visibility="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource String2VisibilityConverter}}">
                 <ContentPresenter
                     Margin="4,0,0,0"
-                    Content="{Binding Path=(pfcontrol:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
+                    Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
                     TextElement.Foreground="{DynamicResource DangerBrush}"
-                    Visibility="{Binding Path=(pfcontrol:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+                    Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
-                    pfcontrol:TextBlockAttach.AutoTooltip="True"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
+                    pf:TextBlockAttach.AutoTooltip="True"
+                    Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}"
                     TextTrimming="CharacterEllipsis"
                     TextWrapping="NoWrap" />
             </DockPanel>
@@ -2141,8 +2141,8 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <pfcontrol:ToggleBlock
+                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <pf:ToggleBlock
                     Grid.Column="2"
                     Padding="1,0"
                     HorizontalContentAlignment="Stretch"
@@ -2150,7 +2150,7 @@
                     Background="Transparent"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     ToggleGesture="LeftClick">
-                    <pfcontrol:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.UnCheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -2159,8 +2159,8 @@
                             Data="{StaticResource DownGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.UnCheckedContent>
-                    <pfcontrol:ToggleBlock.CheckedContent>
+                    </pf:ToggleBlock.UnCheckedContent>
+                    <pf:ToggleBlock.CheckedContent>
                         <Path
                             Width="14"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
@@ -2169,14 +2169,14 @@
                             Data="{StaticResource UpGeometry}"
                             Fill="{TemplateBinding BorderBrush}"
                             Stretch="Uniform" />
-                    </pfcontrol:ToggleBlock.CheckedContent>
-                </pfcontrol:ToggleBlock>
+                    </pf:ToggleBlock.CheckedContent>
+                </pf:ToggleBlock>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                     Style="{StaticResource TextBlockDefaultThiLight}"
-                    Text="{Binding Path=(pfcontrol:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                    Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
                     Visibility="{TemplateBinding Text,
                                                  Converter={StaticResource String2VisibilityReConverter}}" />
                 <TextBox
@@ -2196,9 +2196,9 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pfcontrol:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pfcontrol:IconElement.Width="14"
-                    Command="pfcontrol:ControlCommands.Clear"
+                    pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
+                    pf:IconElement.Width="14"
+                    Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{Binding BorderBrush, ElementName=border}"
                     Style="{StaticResource ButtonIcon}"
@@ -2219,24 +2219,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <ItemsPresenter
                                             x:Name="ItemsPresenter"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -2255,24 +2255,24 @@
                             Background="{DynamicResource RegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pfcontrol:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}">
-                            <pfcontrol:ToggleBlock
+                            <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
                                 VerticalContentAlignment="Stretch"
                                 IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pfcontrol:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.CheckedContent>
                                     <ScrollViewer Margin="2">
                                         <StackPanel
                                             Name="PART_AutoCompletePanel"
                                             KeyboardNavigation.DirectionalNavigation="Contained"
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </ScrollViewer>
-                                </pfcontrol:ToggleBlock.CheckedContent>
-                                <pfcontrol:ToggleBlock.UnCheckedContent>
-                                    <pfcontrol:Empty />
-                                </pfcontrol:ToggleBlock.UnCheckedContent>
-                            </pfcontrol:ToggleBlock>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
                         </Border>
                     </Decorator>
                 </Popup>
@@ -2283,13 +2283,13 @@
                 <Setter TargetName="dropDownBorder" Property="Height" Value="95" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="Height" Value="95" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.ConsistentWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.ConsistentWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="MaxWidth" Value="{Binding ActualWidth, ElementName=border}" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="MinWidth" Value="{Binding ActualWidth, ElementName=border}" />
             </Trigger>
-            <Trigger Property="pfcontrol:DropDownElement.AutoWidth" Value="True">
+            <Trigger Property="pf:DropDownElement.AutoWidth" Value="True">
                 <Setter TargetName="dropDownBorder" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
                 <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=border}" />
                 <Setter TargetName="dropDownBorder_AutoComplete" Property="MaxWidth" Value="{x:Static system:Double.MaxValue}" />
@@ -2319,14 +2319,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="contentPanel" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition SourceName="ButtonClear" Property="IsMouseOver" Value="true" />
-                    <Condition Property="pfcontrol:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
@@ -2343,28 +2343,28 @@
     <Style
         x:Key="ComboBoxPlusBaseStyle"
         BasedOn="{StaticResource ComboBoxExtendBaseStyle}"
-        TargetType="pfcontrol:ComboBox">
+        TargetType="pf:ComboBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template" Value="{StaticResource ComboBoxPlusTopTemplate}" />
         <Style.Triggers>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="False" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Left" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Left" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxPlusLeftTemplate}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="True" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Top" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Top" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxPlusEditableTopTemplate}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="True" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Top" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Top" />
                     <Condition Property="AutoComplete" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxPlusEditableTopAutoCompleteTemplate}" />
@@ -2372,14 +2372,14 @@
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="True" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Left" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Left" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxPlusEditableLeftTemplate}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsEditable" Value="True" />
-                    <Condition Property="pfcontrol:InfoElement.TitlePlacement" Value="Left" />
+                    <Condition Property="pf:InfoElement.TitlePlacement" Value="Left" />
                     <Condition Property="AutoComplete" Value="True" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Template" Value="{StaticResource ComboBoxPlusEditableLeftAutoCompleteTemplate}" />

@@ -2,35 +2,35 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
     
-    <Style BasedOn="{StaticResource ToggleBlockBaseStyle}" TargetType="pfcontrol:ToggleBlock">
+    <Style BasedOn="{StaticResource ToggleBlockBaseStyle}" TargetType="pf:ToggleBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
     <Style
         x:Key="ToggleBlockIcon"
         BasedOn="{StaticResource ToggleBlockBaseStyle}"
-        TargetType="pfcontrol:ToggleBlock">
+        TargetType="pf:ToggleBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:ToggleBlock">
+                <ControlTemplate TargetType="pf:ToggleBlock">
                     <ContentControl Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
                         <Path
                             x:Name="PathIcon"
-                            Width="{TemplateBinding pfcontrol:IconElement.Width}"
-                            Height="{TemplateBinding pfcontrol:IconElement.Height}"
+                            Width="{TemplateBinding pf:IconElement.Width}"
+                            Height="{TemplateBinding pf:IconElement.Height}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            Data="{TemplateBinding pfcontrol:IconSwitchElement.Geometry}"
+                            Data="{TemplateBinding pf:IconSwitchElement.Geometry}"
                             Fill="{TemplateBinding Foreground}"
                             SnapsToDevicePixels="True"
                             Stretch="Uniform" />
                     </ContentControl>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pfcontrol:IconSwitchElement.GeometrySelected)}" />
+                            <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.GeometrySelected)}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

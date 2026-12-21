@@ -5,8 +5,13 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Threading;
+using PF.UI.Controls;
+// 移出 PF.UI.Controls 命名空间前，TextBox / ScrollViewer 解析为控件库的同名类型，这里用别名保持原行为
+using TextBox = PF.UI.Controls.TextBox;
+using ScrollViewer = PF.UI.Controls.ScrollViewer;
 
-namespace PF.UI.Controls
+// 演示项目自己的控件放在 PF.UI.Views.Controls，避免与控件库的 PF.UI.Controls 命名空间混在一起
+namespace PF.UI.Views.Controls
 {
     public partial class DemoCodeBlock : UserControl
     {

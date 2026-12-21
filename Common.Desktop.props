@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
 	<PropertyGroup>
-		<TargetFramework>net8.0-windows</TargetFramework>
+		<!-- 目标框架由 Directory.Build.props 的 PFDotNet / PFDesktopTargetFrameworks 决定。
+		     多个目标写 TargetFrameworks；只有一个时写 TargetFramework，避免 NETSDK1129 -->
+		<TargetFrameworks Condition="$(PFDesktopTargetFrameworks.Contains(';'))">$(PFDesktopTargetFrameworks)</TargetFrameworks>
+		<TargetFramework Condition="!$(PFDesktopTargetFrameworks.Contains(';'))">$(PFDesktopTargetFrameworks)</TargetFramework>
 		<Nullable>enable</Nullable>
 		<UseWPF>true</UseWPF>
 		<ImplicitUsings>enable</ImplicitUsings>

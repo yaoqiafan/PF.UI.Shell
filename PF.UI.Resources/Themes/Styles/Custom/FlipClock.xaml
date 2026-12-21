@@ -1,9 +1,9 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pfcontrol="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
-    <Style TargetType="pfcontrol:FlipNumber">
+    <Style TargetType="pf:FlipNumber">
         <Setter Property="FontSize" Value="70" />
         <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
         <Setter Property="Background" Value="{DynamicResource TitleBrush}" />
@@ -16,19 +16,19 @@
         </Setter>
     </Style>
 
-    <Style TargetType="pfcontrol:FlipClock">
+    <Style TargetType="pf:FlipClock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="pfcontrol:FlipClock">
+                <ControlTemplate TargetType="pf:FlipClock">
                     <StackPanel Orientation="Horizontal">
-                        <pfcontrol:FlipNumber Margin="-20" Number="{Binding NumberList[0], RelativeSource={RelativeSource TemplatedParent}}" />
-                        <pfcontrol:FlipNumber Margin="-20" Number="{Binding NumberList[1], RelativeSource={RelativeSource TemplatedParent}}" />
-                        <pfcontrol:FlipNumber Margin="0,-20,-20,-20" Number="{Binding NumberList[2], RelativeSource={RelativeSource TemplatedParent}}" />
-                        <pfcontrol:FlipNumber Margin="-20" Number="{Binding NumberList[3], RelativeSource={RelativeSource TemplatedParent}}" />
-                        <pfcontrol:FlipNumber Margin="0,-20,-20,-20" Number="{Binding NumberList[4], RelativeSource={RelativeSource TemplatedParent}}" />
-                        <pfcontrol:FlipNumber Margin="-20" Number="{Binding NumberList[5], RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:FlipNumber Margin="-20" Number="{Binding NumberList[0], RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:FlipNumber Margin="-20" Number="{Binding NumberList[1], RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:FlipNumber Margin="0,-20,-20,-20" Number="{Binding NumberList[2], RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:FlipNumber Margin="-20" Number="{Binding NumberList[3], RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:FlipNumber Margin="0,-20,-20,-20" Number="{Binding NumberList[4], RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:FlipNumber Margin="-20" Number="{Binding NumberList[5], RelativeSource={RelativeSource TemplatedParent}}" />
                     </StackPanel>
                 </ControlTemplate>
             </Setter.Value>

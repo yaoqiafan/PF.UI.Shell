@@ -85,13 +85,14 @@ public class SearchBar : TextBox, ICommandSource
     private static void OnCommandChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var ctl = (SearchBar) d;
+        // 用弱事件订阅：长寿命的 ViewModel 命令强引用处理程序时，直接 += 会让已离开的视图无法回收
         if (e.OldValue is ICommand oldCommand)
         {
-            oldCommand.CanExecuteChanged -= ctl.CanExecuteChanged;
+            CanExecuteChangedEventManager.RemoveHandler(oldCommand, ctl.CanExecuteChanged);
         }
         if (e.NewValue is ICommand newCommand)
         {
-            newCommand.CanExecuteChanged += ctl.CanExecuteChanged;
+            CanExecuteChangedEventManager.AddHandler(newCommand, ctl.CanExecuteChanged);
         }
     }
 
