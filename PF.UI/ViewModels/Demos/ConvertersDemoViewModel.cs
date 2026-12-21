@@ -24,7 +24,6 @@ xmlns:conv=""clr-namespace:PF.UI.Shared.Tools.Converter;assembly=PF.UI.Shared""
 <conv:Boolean2VisibilityReConverter x:Key=""BoolVisRe"" />
 <conv:BooleanArr2BooleanConverter   x:Key=""BoolArr2Bool"" />
 <conv:BooleanArr2VisibilityConverter x:Key=""BoolArr2Vis"" />
-<conv:NullableToVisibilityConverter x:Key=""Nullable2Vis"" />
 
 <!-- PF.UI.Resources 已在 Default.xaml 中预注册上述所有转换器，
      引入主题后可直接使用无需再次声明 -->";
@@ -60,12 +59,7 @@ xmlns:conv=""clr-namespace:PF.UI.Shared.Tools.Converter;assembly=PF.UI.Shared""
         <Binding Path=""HasWarning"" />
         <Binding Path=""HasError"" />
     </MultiBinding.Bindings>
-</Border>
-
-<!-- NullableToVisibilityConverter：HasValue=true → Visible -->
-<TextBlock Text=""{Binding SelectedItem.Name}""
-           Visibility=""{Binding SelectedItem,
-               Converter={StaticResource Nullable2Vis}}"" />";
+</Border>";
 
         // ─── Object / String 系列 ──────────────────────────────────────────
 
@@ -151,8 +145,7 @@ xmlns:conv=""clr-namespace:PF.UI.Shared.Tools.Converter;assembly=PF.UI.Shared""
         public const string XamlColorDecl = @"<conv:Color2HexStringConverter    x:Key=""Color2Hex"" />
 <conv:Color2ChannelAConverter     x:Key=""Color2A"" />
 <conv:HsbToColorConverter         x:Key=""Hsb2Color"" />
-<conv:HsbLinearGradientConverter  x:Key=""Hsb2Grad"" />
-<conv:BrushRoundConverter         x:Key=""BrushRound"" />";
+<conv:HsbLinearGradientConverter  x:Key=""Hsb2Grad"" />";
 
         public const string XamlColorUsage = @"<!-- Color2HexStringConverter：Color → ""#AARRGGBB"" 十六进制字符串 -->
 <TextBlock Text=""{Binding PickedColor, Converter={StaticResource Color2Hex}}"" />
@@ -179,10 +172,6 @@ xmlns:conv=""clr-namespace:PF.UI.Shared.Tools.Converter;assembly=PF.UI.Shared""
 
 <!-- HsbLinearGradientConverter：Hue → 包含完整饱和度渐变的 LinearGradientBrush -->
 <!-- 用于 ColorPicker 的饱和度/亮度选择面板背景 -->
-<Rectangle Fill=""{Binding Hue, Converter={StaticResource Hsb2Grad}}"" />
-
-<!-- BrushRoundConverter：像素对齐修正，消除亚像素渲染时的模糊边缘 -->
-<Border BorderBrush=""{Binding ThemeBrush,
-        Converter={StaticResource BrushRound}}"" />";
+<Rectangle Fill=""{Binding Hue, Converter={StaticResource Hsb2Grad}}"" />";
     }
 }

@@ -33,10 +33,10 @@ dotnet add package PF.UI.Resources   # 提供样式，二者需搭配使用
 | `Slider/` | RangeSlider、CompareSlider |
 | `StepBar/` | 步骤条 |
 | `TabControl/` | 增强 TabControl |
-| `Tag/` | 标签/徽章类控件（Chip、Tag、Badge） |
+| `Tag/` | 标签/徽章类控件（Tag、Badge） |
 | `Text/` | 文本效果、高亮文本块 |
 | `Time/` | Clock、FlipClock、TimeBar 等时间类控件 |
-| `Window/` | GlowWindow、BlurWindow、自定义 `Window` 基类、PopupWindow |
+| `Window/` | GlowWindow、BlurWindow、自定义 `Window` 基类 |
 
 `Interactivity/` 目录额外提供移植自 Expression.Interactions / Windows.Interactivity 的行为
 （`EventToCommand` 及内置命令：`CloseWindowCommand`、`ShutdownAppCommand` 等）。

@@ -1,5 +1,5 @@
 ﻿using PF.UI.Shared.Data.ColorManipulation;
-using PF.UI.Shared.Data.MaterialColors;
+using PF.UI.Models.MaterialColors;
 using Prism.Mvvm;
 using System.Collections.ObjectModel;
 using System.Windows.Controls;
@@ -264,7 +264,7 @@ Hsb roundTrip = color.ToHsb();
     <Binding Path=""Brightness"" />
 </MultiBinding>";
 
-        public const string XamlPalette = @"using PF.UI.Shared.Data.MaterialColors;
+        public const string XamlPalette = @"using PF.UI.Models.MaterialColors;
 
 // 直接查色（MaterialDesignColor 枚举包含全部 266 个色值 Key）
 Color red500   = SwatchHelper.Lookup[MaterialDesignColor.Red];

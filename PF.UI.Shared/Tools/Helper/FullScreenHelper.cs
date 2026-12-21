@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Interop;
 using PF.UI.Shared.Tools.Interop;
 
-namespace PF.Controls;
+namespace PF.UI.Shared.Tools.Helper;
 
 /// <summary>
 /// 用来使窗口变得全屏的辅助类

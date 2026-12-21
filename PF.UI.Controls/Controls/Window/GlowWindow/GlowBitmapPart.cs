@@ -1,4 +1,4 @@
-﻿namespace PF.UI.Shared.Data;
+﻿namespace PF.UI.Controls;
 
 public enum GlowBitmapPart
 {

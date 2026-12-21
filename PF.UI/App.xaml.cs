@@ -68,7 +68,6 @@ namespace PF.UI
             // 已有演示
             containerRegistry.RegisterForNavigation<PackIconDemoView>();
             containerRegistry.RegisterForNavigation<RippleDemoView>();
-            containerRegistry.RegisterForNavigation<ChipDemoView>();
             containerRegistry.RegisterForNavigation<DialogDemoView>();
 
             // 颜色系统（合并页）

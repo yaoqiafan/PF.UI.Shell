@@ -3,10 +3,10 @@ using System.Runtime.InteropServices;
 using System.Windows.Controls;
 using System.Windows.Interop;
 using System.Windows.Media;
-using PF.UI.Controls;
 using PF.UI.Shared.Tools.Interop;
 
-namespace PF.UI.Shared.Data;
+using PF.UI.Shared.Data;
+namespace PF.UI.Controls;
 
 public class GlowEdge : HwndWrapper
 {

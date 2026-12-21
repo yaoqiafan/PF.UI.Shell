@@ -6,7 +6,6 @@ using System.Runtime.InteropServices;
 using System.Security;
 using System.Windows;
 using System.Windows.Interop;
-using PF.Controls;
 using PF.UI.Shared.Tools.Extension;
 using PF.UI.Shared.Tools.Helper;
 using PF.UI.Shared.Tools.Interop;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -8,6 +8,21 @@ using PF.UI.Shared.Data;
 
 namespace PF.UI.Controls;
 
+/// <summary>日历时钟里时间部分的样式。</summary>
+public enum CalendarClockMode
+{
+    /// <summary>表盘时钟（Clock）。</summary>
+    Dial,
+
+    /// <summary>时 / 分 / 秒三列列表（ListClock）。</summary>
+    List
+}
+
+/// <summary>
+///     日历 + 时钟。3.0 起与 CalendarWithListClock 合并为一个类：用 <see cref="ClockMode"/> 选表盘或列表；
+///     CalendarWithListClock 保留为薄壳（ClockMode 默认 List、使用原来的列表样式），旧代码不用改。
+///     日历和时钟在第一次用到时才创建。
+/// </summary>
 [TemplatePart(Name = ElementButtonConfirm, Type = typeof(Button))]
 [TemplatePart(Name = ElementClockPresenter, Type = typeof(ContentPresenter))]
 [TemplatePart(Name = ElementCalendarPresenter, Type = typeof(ContentPresenter))]
@@ -29,7 +44,7 @@ public class CalendarWithClock : Control
 
     private ContentPresenter _calendarPresenter;
 
-    private Clock _clock;
+    private ClockBase _clock;
 
     private Calendar _calendar;
 
@@ -61,7 +76,6 @@ public class CalendarWithClock : Control
 
     public CalendarWithClock()
     {
-        InitCalendarAndClock();
         Loaded += (s, e) =>
         {
             if (_isLoaded) return;
@@ -71,6 +85,34 @@ public class CalendarWithClock : Control
     }
 
     #region Public Properties
+
+    public static readonly DependencyProperty ClockModeProperty = DependencyProperty.Register(
+        nameof(ClockMode), typeof(CalendarClockMode), typeof(CalendarWithClock),
+        new PropertyMetadata(CalendarClockMode.Dial, OnClockModeChanged));
+
+    /// <summary>时间部分用表盘还是列表，默认表盘。</summary>
+    public CalendarClockMode ClockMode
+    {
+        get => (CalendarClockMode) GetValue(ClockModeProperty);
+        set => SetValue(ClockModeProperty, value);
+    }
+
+    private static void OnClockModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var ctl = (CalendarWithClock) d;
+        if (ctl._clock == null) return;
+
+        // 已经创建过时钟：换成另一种，并保留当前时间
+        var time = ctl._clock.DisplayTime;
+        ctl._clock.DisplayTimeChanged -= ctl.Clock_DisplayTimeChanged;
+        ctl._clock = null;
+        ctl.EnsureParts();
+        ctl._clock.SelectedTime = time;
+        if (ctl._clockPresenter != null)
+        {
+            ctl._clockPresenter.Content = ctl._clock;
+        }
+    }
 
     public static readonly DependencyProperty DateTimeFormatProperty = DependencyProperty.Register(
         nameof(DateTimeFormat), typeof(string), typeof(CalendarWithClock), new PropertyMetadata("yyyy-MM-dd HH:mm:ss"));
@@ -115,8 +157,19 @@ public class CalendarWithClock : Control
     private static void OnDisplayDateTimeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var ctl = (CalendarWithClock) d;
-        if (ctl.IsHandlerSuspended(DisplayDateTimeProperty)) return;
         var v = (DateTime) e.NewValue;
+        ctl.EnsureParts();
+
+        if (ctl.ClockMode == CalendarClockMode.List)
+        {
+            // 列表模式沿用原 CalendarWithListClock 的行为：用户在日历或列表上改动时也触发 DisplayDateTimeChanged
+            ctl._clock.SelectedTime = v;
+            ctl._calendar.DisplayDate = v;
+            ctl.OnDisplayDateTimeChanged(new FunctionEventArgs<DateTime>(v));
+            return;
+        }
+
+        if (ctl.IsHandlerSuspended(DisplayDateTimeProperty)) return;
         ctl._clock.SelectedTime = v;
         ctl._calendar.SelectedDate = v;
         ctl._calendar.DisplayDate = v;
@@ -147,11 +200,24 @@ public class CalendarWithClock : Control
         _calendarPresenter = GetTemplateChild(ElementCalendarPresenter) as ContentPresenter;
 
         CheckNull();
+        EnsureParts();
 
         _clockPresenter.Content = _clock;
         _calendarPresenter.Content = _calendar;
 
-        _buttonConfirm.Click += ButtonConfirm_OnClick;
+        // 列表样式的模板没有确认按钮
+        if (_buttonConfirm != null)
+        {
+            _buttonConfirm.Click += ButtonConfirm_OnClick;
+        }
+    }
+
+    /// <summary>同时设置日历选中日期和时钟时间（原 CalendarWithListClock 的方法，名称保持不变以兼容）。</summary>
+    public void UPadtaSelectedDate(DateTime dateTime)
+    {
+        EnsureParts();
+        _calendar.SelectedDate = dateTime;
+        _clock.SelectedTime = dateTime;
     }
 
     #endregion
@@ -203,7 +269,7 @@ public class CalendarWithClock : Control
 
     private void CheckNull()
     {
-        if (_buttonConfirm == null || _clockPresenter == null || _calendarPresenter == null) throw new Exception();
+        if (_clockPresenter == null || _calendarPresenter == null) throw new Exception();
     }
 
     private void ButtonConfirm_OnClick(object sender, RoutedEventArgs e)
@@ -212,24 +278,40 @@ public class CalendarWithClock : Control
         Confirmed?.Invoke();
     }
 
-    private void InitCalendarAndClock()
+    /// <summary>第一次用到时创建日历和时钟（种类由 ClockMode 决定）。</summary>
+    private void EnsureParts()
     {
-        _clock = new Clock
-        {
-            BorderThickness = new Thickness(),
-            Background = Brushes.Transparent
-        };
-        TitleElement.SetBackground(_clock, Brushes.Transparent);
-        _clock.DisplayTimeChanged += Clock_DisplayTimeChanged;
+        var isList = ClockMode == CalendarClockMode.List;
 
-        _calendar = new Calendar
+        if (_clock == null)
         {
-            BorderThickness = new Thickness(),
-            Background = Brushes.Transparent,
-            Focusable = false
-        };
-        TitleElement.SetBackground(_calendar, Brushes.Transparent);
-        _calendar.SelectedDatesChanged += Calendar_SelectedDatesChanged;
+            _clock = isList ? new ListClock() : new Clock();
+            _clock.BorderThickness = new Thickness();
+            _clock.Background = Brushes.Transparent;
+            TitleElement.SetBackground(_clock, Brushes.Transparent);
+            _clock.DisplayTimeChanged += Clock_DisplayTimeChanged;
+        }
+
+        if (_calendar == null)
+        {
+            // 不要在这里写死 Language 与 FirstDayOfWeek：Calendar 一旦被显式赋过 Language，
+            // 切换语言时表头的年月与星期名就不再跟随当前区域性。
+            _calendar = new Calendar
+            {
+                BorderThickness = new Thickness(),
+                Background = Brushes.Transparent,
+                Focusable = false
+            };
+            if (isList)
+            {
+                _calendar.DisplayMode = CalendarMode.Month;
+                _calendar.VerticalAlignment = VerticalAlignment.Bottom;
+                _calendar.SelectionMode = CalendarSelectionMode.SingleDate;
+            }
+
+            TitleElement.SetBackground(_calendar, Brushes.Transparent);
+            _calendar.SelectedDatesChanged += Calendar_SelectedDatesChanged;
+        }
     }
 
     private void Calendar_SelectedDatesChanged(object sender, SelectionChangedEventArgs e)
@@ -242,7 +324,7 @@ public class CalendarWithClock : Control
 
     private void UpdateDisplayTime()
     {
-        if (_calendar.SelectedDate != null)
+        if (_calendar?.SelectedDate != null && _clock != null)
         {
             var date = _calendar.SelectedDate.Value;
             var time = _clock.DisplayTime;

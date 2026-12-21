@@ -127,13 +127,6 @@
                                                        Text="IMulti" Foreground="{DynamicResource ThirdlyTextBrush}" />
                                             <TextBlock Grid.Row="5" Grid.Column="2" FontSize="10.5" Margin="0,3"
                                                        Text='bool[] → Visibility，参数 "And" / "Or"' Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="6" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="NullableToVisibilityConverter" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="6" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IValue" Foreground="{DynamicResource ThirdlyTextBrush}" />
-                                            <TextBlock Grid.Row="6" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="Nullable&lt;T&gt;.HasValue → Visible / Collapsed" Foreground="{DynamicResource SecondaryTextBrush}" />
                                         </Grid>
                                     </Border>
                                     <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,0,0,8"
@@ -382,13 +375,6 @@
                                                        Text="IValue" Foreground="{DynamicResource ThirdlyTextBrush}" />
                                             <TextBlock Grid.Row="4" Grid.Column="2" FontSize="10.5" Margin="0,3"
                                                        Text="Hue double → 色相渐变 LinearGradientBrush" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="5" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="BrushRoundConverter" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="5" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="IValue" Foreground="{DynamicResource ThirdlyTextBrush}" />
-                                            <TextBlock Grid.Row="5" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="Brush → Brush，像素对齐修正消除亚像素模糊" Foreground="{DynamicResource SecondaryTextBrush}" />
                                         </Grid>
                                     </Border>
                                     <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,0,0,8"

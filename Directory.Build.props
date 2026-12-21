@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <!-- ===== 统一作者信息（版本号在各项目 .csproj 中独立声明） ===== -->
+    <!-- ===== 统一作者信息 ===== -->
     <Authors>Ethen.Ge</Authors>
     <Company>聚力智能</Company>
     <Copyright>Copyright © 2025 聚力智能</Copyright>
@@ -14,6 +14,14 @@
 
     <!-- ===== 默认不打包，防止 Shell / Demo 项目意外生成 nupkg ===== -->
     <IsPackable>false</IsPackable>
+
+    <!--
+      ===== PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 三包统一版本号（3.0 起） =====
+      三包的模板与代码强绑定，统一版本号一起发；打包时包之间的依赖写成精确版本
+      （见 Directory.Build.targets 的 PFExactProjectReferenceVersions），版本错配时 NuGet 直接报错。
+      字体包（PF.UI.Fonts.*）与模板无关，版本号仍在各自 .csproj 中独立声明。
+    -->
+    <PFUIVersion>3.0.0</PFUIVersion>
   </PropertyGroup>
 
   <!--

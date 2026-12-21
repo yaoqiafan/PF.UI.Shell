@@ -273,13 +273,6 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "Chip 标签",
-                        Description = "可交互胶囊标签",
-                        ViewName = nameof(ChipDemoView),
-                        Icon = PackIconKind.Label
-                    },
-                    new NavItem
-                    {
                         Title = "Tag & Rate",
                         Description = "Tag / TagContainer / Rate 评分",
                         ViewName = nameof(TagsRateDemoView),
@@ -400,7 +393,7 @@ namespace PF.UI.ViewModels
                     new NavItem
                     {
                         Title = "窗口演示",
-                        Description = "BlurWindow / GlowWindow / PopupWindow / NotifyIcon ...",
+                        Description = "BlurWindow / GlowWindow / Screenshot ...",
                         ViewName = nameof(WindowsDemoView),
                         Icon = PackIconKind.ApplicationOutline
                     },

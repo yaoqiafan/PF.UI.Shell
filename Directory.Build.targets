@@ -4,4 +4,18 @@
     <Error Condition="'$(PFDotNet)' != 'all' And '$(PFDotNet)' != '8' And '$(PFDotNet)' != '10'"
            Text="PFDotNet 只能是 all、8 或 10，当前为 '$(PFDotNet)'。" />
   </Target>
+
+  <!--
+    三包精确依赖：打包时把 ProjectReference 生成的依赖版本从 ">= x" 改成 "[x]"，
+    例如 PF.UI.Resources 3.0.0 只能配 PF.UI.Controls 3.0.0，单独升级其中一个包时 NuGet 直接拦下。
+  -->
+  <Target Name="PFExactProjectReferenceVersions" AfterTargets="_GetProjectReferenceVersions" Condition="'$(IsPackable)' == 'true'">
+    <ItemGroup>
+      <_PFExactProjectReferences Include="@(_ProjectReferencesWithVersions)">
+        <ProjectVersion>[%(_ProjectReferencesWithVersions.ProjectVersion)]</ProjectVersion>
+      </_PFExactProjectReferences>
+      <_ProjectReferencesWithVersions Remove="@(_ProjectReferencesWithVersions)" />
+      <_ProjectReferencesWithVersions Include="@(_PFExactProjectReferences)" />
+    </ItemGroup>
+  </Target>
 </Project>

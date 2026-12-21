@@ -5,8 +5,20 @@
 
   <PropertyGroup>
     <IsPackable>true</IsPackable>
-    <Version>1.4.0</Version>
+    <Version>$(PFUIVersion)</Version>
     <PackageReleaseNotes>
+v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本号，同时提供 net8.0-windows 与 net10.0-windows 两套程序集
+[PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
+[说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
+  没有单独发布，下面各段的改动都包含在 3.0.0 里。
+[删除（不兼容）]
+- Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
+[合并]
+- CalendarWithClock 与 CalendarWithListClock 合并为一个类：新增 ClockMode（Dial 表盘 / List 列表），
+  日历和时钟在第一次用到时才创建；CalendarWithListClock 保留为薄壳（ClockMode 默认 List），旧代码不用改。
+[命名空间（不兼容，下游未使用）]
+- GlowWindow 用到的 ChangeScope、GlowBitmap、GlowBitmapPart、GlowDrawingContext、GlowEdge 从 PF.UI.Shared.Data
+  移到 PF.UI.Controls（它们本来就在本程序集里）。
 v1.4.0 — 主题与 Win11 窗口（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 [须与 PF.UI.Resources 2.4.0、PF.UI.Shared 1.2.0 一起升级]
 [新增]

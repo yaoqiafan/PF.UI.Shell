@@ -5,7 +5,8 @@ using System.Windows.Media.Imaging;
 
 using PF.UI.Shared.Tools.Interop;
 
-namespace PF.UI.Shared.Data;
+using PF.UI.Shared.Data;
+namespace PF.UI.Controls;
 
 public class GlowBitmap : DisposableObject
 {

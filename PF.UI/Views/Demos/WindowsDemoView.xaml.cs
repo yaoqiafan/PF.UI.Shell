@@ -25,8 +25,7 @@ namespace PF.UI.Views.Demos
             {
                 ["PfWindow"] = Section_PfWindow,
                 ["Effects"]  = Section_Effects,
-                ["Popup"]    = Section_Popup,
-                ["Tray"]     = Section_Tray,
+                ["Screenshot"] = Section_Screenshot,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
             if (DataContext is WindowsDemoViewModel vm)

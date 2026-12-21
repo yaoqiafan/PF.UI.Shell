@@ -1,6 +1,7 @@
-﻿using PF.UI.Controls;
+﻿
 
-namespace PF.UI.Shared.Data;
+using PF.UI.Shared.Data;
+namespace PF.UI.Controls;
 
 public class ChangeScope : DisposableObject
 {

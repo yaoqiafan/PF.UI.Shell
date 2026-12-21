@@ -4,8 +4,17 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>1.2.0</Version>
+		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
+v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本号，同时提供 net8.0-windows 与 net10.0-windows 两套程序集
+[PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
+[说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
+  没有单独发布，下面各段的改动都包含在 3.0.0 里。
+[删除（不兼容）]
+- MaterialColors 调色板（PF.UI.Shared.Data.MaterialColors，19 套色板）移到演示程序；NotifyIconInfoType 枚举；
+  NullableToVisibilityConverter、BrushRoundConverter。
+[命名空间（不兼容，下游未使用）]
+- FullScreenHelper 从 PF.Controls 移到 PF.UI.Shared.Tools.Helper。
 v1.2.0 — 主题管理（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 [须与 PF.UI.Controls 1.4.0、PF.UI.Resources 2.4.0 一起升级]
 [新增]

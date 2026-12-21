@@ -71,7 +71,7 @@ dotnet add package PF.UI.Shared
                      Foreground="{DynamicResource PrimaryBrush}" />
         <pf:Growl.GrowlPanel />
         <pf:Badge Content="99+" Status="Error" />
-        <pf:Chip Content="可删除" IsDeletable="True" />
+        <pf:Tag Content="可删除" ShowCloseButton="True" />
         <pf:RangeSlider ValueStart="20" ValueEnd="80" />
     </StackPanel>
 </Window>
@@ -108,12 +108,12 @@ dotnet run --project PF.UI -f net8.0-windows    # 或 -f net10.0-windows
 | **加载/进度** | `LoadingCircle` `LoadingLine` `CircleProgressBar` `WaveProgressBar` |
 | **图标** | `PackIcon`（700+ Material Design 图标）|
 | **动画** | `Ripple` `TransitioningContentControl` `AnimationPath` `Sprite` `RunningBlock` `ToggleBlock` |
-| **标签** | `Tag` `TagContainer` `Chip` |
+| **标签** | `Tag` `TagContainer` |
 | **评分** | `Rate` `RateItem` |
 | **滑块** | `PreviewSlider` `RangeSlider` `CompareSlider` |
 | **时间** | `FlipClock` `Clock` `ListClock` `CalendarWithClock` `DateTimeSelector` |
 | **属性网格** | `PropertyGrid`（12 种 Editor）|
-| **窗口** | `Window` `BlurWindow` `GlowWindow` `PopupWindow` `NotifyIcon` |
+| **窗口** | `Window` `BlurWindow` `GlowWindow` |
 | **截图** | `Screenshot` `ScreenshotWindow` |
 | **文本** | `HighlightTextBlock` `OutlineText` `SimpleText` |
 | **其他** | `DashedBorder` `BlendEffectBox` `GotoTop` `Watermark` `ChatBubble` |
@@ -135,7 +135,7 @@ Button、ToggleButton、RepeatButton、CheckBox、RadioButton、TextBox、Passwo
 
 ### 值转换器（33 个）
 
-`Boolean2BooleanReConverter` · `Boolean2StringConverter` · `Boolean2VisibilityReConverter` · `BooleanArr2BooleanConverter` · `BooleanArr2VisibilityConverter` · `NullableToVisibilityConverter` · `Object2BooleanConverter` · `Object2BooleanReConverter` · `Object2VisibilityConverter` · `Object2VisibilityReConverter` · `Object2StringConverter` · `String2VisibilityConverter` · `String2VisibilityReConverter` · `Int2StringConverter` · `Long2FileSizeConverter` · `Number2PercentageConverter` · `DoubleMinConverter` · `Double2GridLengthConverter` · `DateTimeToStringConverter` · `Color2HexStringConverter` · `Color2ChannelAConverter` · `HsbToColorConverter` · `HsbLinearGradientConverter` · `BrushRoundConverter` 等
+`Boolean2BooleanReConverter` · `Boolean2StringConverter` · `Boolean2VisibilityReConverter` · `BooleanArr2BooleanConverter` · `BooleanArr2VisibilityConverter` · `Object2BooleanConverter` · `Object2BooleanReConverter` · `Object2VisibilityConverter` · `Object2VisibilityReConverter` · `Object2StringConverter` · `String2VisibilityConverter` · `String2VisibilityReConverter` · `Int2StringConverter` · `Long2FileSizeConverter` · `Number2PercentageConverter` · `DoubleMinConverter` · `Double2GridLengthConverter` · `DateTimeToStringConverter` · `Color2HexStringConverter` · `Color2ChannelAConverter` · `HsbToColorConverter` · `HsbLinearGradientConverter` 等
 
 引入主题后已全部以 `StaticResource` 预注册，无需重复声明。
 
@@ -238,7 +238,19 @@ dotnet build -c Release
 ```
 
 默认 `PFDotNet=all`，每个 nupkg 同时带 `lib\net8.0-windows` 与 `lib\net10.0-windows`。
-PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定，三包请一起升级。
+PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.0 起三包用同一个版本号（`Directory.Build.props` 的 `PFUIVersion`），
+包之间是精确依赖，只升级其中一个包时 NuGet 会直接报错。
+
+### 从 2.x 升级到 3.0
+
+3.0 删除了下游没有使用的控件与资源，升级前请在项目里搜一遍下面这些名字：
+
+- 控件：`pf:Chip`（改用 `pf:Tag`）、`PopupWindow`（改用 Prism 对话框或 `pf:Window`）、`pf:NotifyIcon`（改用 WinForms NotifyIcon）
+- 转换器：`NullableToVisibilityConverter`、`NullableToVisibilityReConverter`、`BrushRoundConverter`
+- 资源键：`06_DrawingImages.xaml` 的全部键、`05_Geometries.xaml` 中 44 个图标几何（`ConfigGeometry` 保留）、`PathBaseStyle` 等 17 个路径样式
+- 类型：`PF.UI.Shared.Data.MaterialColors`（已移到演示程序）；`FullScreenHelper` 改在 `PF.UI.Shared.Tools.Helper`；
+  `GlowEdge` 等 5 个 GlowWindow 内部类型改在 `PF.UI.Controls`
+- 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
 
 ## 演示页面列表
 
@@ -261,11 +273,10 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定，�
 | 颜色 | ColorPickerDemoView | ColorPicker |
 | 颜色 | ColorManipulationDemoView | 颜色操作工具 |
 | 颜色 | ColorPaletteDemoView | Material Design 19×14 调色板 |
-| 标签 | ChipDemoView | Chip 全样式 |
 | 标签评分 | TagsRateDemoView | Tag、TagContainer、Rate |
 | 滑块 | SlidersDemoView | Slider、RangeSlider、PreviewSlider、CompareSlider |
 | 时间 | TimeDemoView | FlipClock、Clock、ListClock、TimePicker、DateTimePicker、DateTimeSelector、CalendarWithClock |
 | 附加属性 | AttachedDemoView | InfoElement/TitleElement、IconElement、BorderElement、WindowAttach、ScrollViewerAttach |
 | 转换器 | ConvertersDemoView | 全部 33 个转换器说明与用法 |
 | 交互 | InteractivityDemoView | EventToCommand、ControlCommands、MouseDragElementBehavior、FluidMoveBehavior |
-| 窗口 | WindowsDemoView | pf:Window、BlurWindow、GlowWindow、PopupWindow、NotifyIcon、Screenshot |
+| 窗口 | WindowsDemoView | pf:Window、BlurWindow、GlowWindow、Screenshot |

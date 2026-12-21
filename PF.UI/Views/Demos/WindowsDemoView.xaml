@@ -13,29 +13,6 @@
              prism:ViewModelLocator.AutoWireViewModel="True"
              Background="{DynamicResource BackgroundBrush}">
 
-    <UserControl.Resources>
-        <!-- 系统托盘图标 DrawingImage -->
-        <DrawingImage x:Key="TrayDrawingImage">
-            <DrawingImage.Drawing>
-                <DrawingGroup>
-                    <GeometryDrawing Brush="#2196F3">
-                        <GeometryDrawing.Geometry>
-                            <EllipseGeometry Center="8,8" RadiusX="8" RadiusY="8" />
-                        </GeometryDrawing.Geometry>
-                    </GeometryDrawing>
-                    <GeometryDrawing Brush="White">
-                        <GeometryDrawing.Geometry>
-                            <PathGeometry Figures="M5,8 L7,10 L11,6" />
-                        </GeometryDrawing.Geometry>
-                        <GeometryDrawing.Pen>
-                            <Pen Brush="White" Thickness="1.5" StartLineCap="Round" EndLineCap="Round" LineJoin="Round" />
-                        </GeometryDrawing.Pen>
-                    </GeometryDrawing>
-                </DrawingGroup>
-            </DrawingImage.Drawing>
-        </DrawingImage>
-    </UserControl.Resources>
-
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -54,7 +31,7 @@
                 <StackPanel Grid.Column="0" VerticalAlignment="Center">
                     <TextBlock Text="窗口演示" FontSize="20" FontWeight="Bold"
                                Foreground="{DynamicResource PrimaryTextBrush}" />
-                    <TextBlock Text="pf:Window · BlurWindow · GlowWindow · PopupWindow · NotifyIcon · Screenshot"
+                    <TextBlock Text="pf:Window · BlurWindow · GlowWindow · Screenshot"
                                FontSize="12" Margin="0,4,0,0"
                                Foreground="{DynamicResource SecondaryTextBrush}" />
                 </StackPanel>
@@ -74,23 +51,6 @@
                 </Border>
             </Grid>
         </Border>
-
-        <!-- NotifyIcon 放在视觉树中，自动注册系统托盘 -->
-        <pf:NotifyIcon Grid.Row="0" Token="DemoTray"
-                       Text="PF.UI 控件演示（右键查看菜单）"
-                       Icon="{StaticResource TrayDrawingImage}"
-                       IsBlink="{Binding IsBlinking}">
-            <pf:NotifyIcon.ContextContent>
-                <StackPanel Margin="6,4">
-                    <Button Content="前置主窗口" Height="32" Margin="0,0,0,4"
-                            Command="{x:Static pf:ControlCommands.PushMainWindow2Top}"
-                            Style="{StaticResource ButtonDefault}" />
-                    <Button Content="退出程序" Height="32"
-                            Command="{x:Static pf:ControlCommands.ShutdownApp}"
-                            Style="{StaticResource ButtonDanger}" />
-                </StackPanel>
-            </pf:NotifyIcon.ContextContent>
-        </pf:NotifyIcon>
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
@@ -231,170 +191,17 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- ═══════════ 3. PopupWindow ═══════════ -->
-                    <Border x:Name="Section_Popup" Padding="0,4,0,4">
+                    <!-- ═══════════ 3. Screenshot ═══════════ -->
+                    <Border x:Name="Section_Screenshot" Padding="0,4,0,4">
                         <StackPanel>
-                            <TextBlock Text="3. PopupWindow — 静态弹窗 API" FontSize="16" FontWeight="Bold"
+                            <TextBlock Text="3. Screenshot" FontSize="16" FontWeight="Bold"
                                        Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
                             <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
                                     Padding="16,14" Margin="0,0,0,14"
                                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
-                                               Text="轻量级弹出窗口，提供静态 Show/ShowDialog API，也支持锚定到 UI 元素旁边（无背景模式）" />
-
-                                    <!-- 演示按钮 -->
-                                    <TextBlock Text="静态 API 演示" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10" />
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                                        <Button Content="Show(msg)  非模态消息" Height="36" Margin="0,0,8,0"
-                                                Command="{Binding ShowPopupMsgCommand}"
-                                                Style="{StaticResource ButtonDefault}" />
-                                        <Button Content="ShowDialog(msg)  模态确认" Height="36"
-                                                Command="{Binding ShowPopupDialogCommand}"
-                                                Style="{StaticResource ButtonDefault}" />
-                                    </StackPanel>
-
-                                    <!-- 属性说明 -->
-                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6"
-                                            Padding="12,10" Margin="0,0,0,14">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="160" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                            </Grid.RowDefinitions>
-                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="属性 / API" FontSize="11" FontWeight="Bold"
-                                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8" />
-                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="说明" FontSize="11" FontWeight="Bold"
-                                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8" />
-
-                                            <TextBlock Grid.Row="1" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="Show(string)" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="1" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="纯消息弹窗，非模态，居中屏幕" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="2" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="ShowDialog(msg, title, cancel)" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="2" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="模态对话框，返回 bool?（true/false/null）" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="3" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="Show(element, showBg)" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="3" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="锚定到 UI 元素旁，showBackground=False 无标题栏" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="4" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="PopupElement" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="4" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="自定义 FrameworkElement 内容（代替 ContentStr）" Foreground="{DynamicResource SecondaryTextBrush}" />
-                                        </Grid>
-                                    </Border>
-
-                                    <controls:DemoCodeBlock CodeLanguage="C#"
-                                        Code="{x:Static vm:WindowsDemoViewModel.XamlPopup}" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- ═══════════ 4. NotifyIcon + Screenshot ═══════════ -->
-                    <Border x:Name="Section_Tray" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="4. NotifyIcon · Screenshot" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
-                                               Text="NotifyIcon 是 FrameworkElement，放入视觉树即自动向系统托盘注册。Screenshot 打开全屏透明窗口，框选后触发 Snapped 事件" />
-
-                                    <!-- NotifyIcon 演示区 -->
-                                    <TextBlock Text="NotifyIcon — 系统托盘（已激活，查看任务栏通知区）" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10" />
-                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="8"
-                                            Padding="14,12" Margin="0,0,0,14">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*" />
-                                                <ColumnDefinition Width="Auto" />
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel Grid.Column="0">
-                                                <TextBlock FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           TextWrapping="Wrap" LineHeight="18">
-                                                    <Run Text="当前页面的 NotifyIcon 已注册到系统托盘（Token = &quot;DemoTray&quot;）" />
-                                                    <LineBreak />
-                                                    <Run Text="右键点击任务栏通知区图标可查看 ContextContent 菜单" />
-                                                </TextBlock>
-                                                <CheckBox Content="启用图标闪烁（IsBlink）"
-                                                          IsChecked="{Binding IsBlinking}"
-                                                          Margin="0,10,0,0" />
-                                            </StackPanel>
-                                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0">
-                                                <Border Width="40" Height="40" CornerRadius="8"
-                                                        Background="{DynamicResource PrimaryBrush}"
-                                                        HorizontalAlignment="Center" Margin="0,0,0,4">
-                                                    <pf:PackIcon Kind="TrayFull" Width="20" Height="20"
-                                                                 Foreground="White" HorizontalAlignment="Center"
-                                                                 VerticalAlignment="Center" />
-                                                </Border>
-                                                <TextBlock Text="托盘图标" FontSize="10"
-                                                           HorizontalAlignment="Center"
-                                                           Foreground="{DynamicResource ThirdlyTextBrush}" />
-                                            </StackPanel>
-                                        </Grid>
-                                    </Border>
-
-                                    <!-- NotifyIcon 属性说明 -->
-                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6"
-                                            Padding="12,10" Margin="0,0,0,14">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="160" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Grid.RowDefinitions>
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                                <RowDefinition Height="Auto" />
-                                            </Grid.RowDefinitions>
-                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="属性" FontSize="11" FontWeight="Bold"
-                                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8" />
-                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="说明" FontSize="11" FontWeight="Bold"
-                                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8" />
-
-                                            <TextBlock Grid.Row="1" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="Token" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="1" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="注册 Key（同 DialogOverlay），用于静态 API 定位实例" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="2" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="Icon" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="2" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="ImageSource（推荐 DrawingImage 矢量图标）" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="3" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="ContextContent" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="3" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="右键弹出内容（任意 UIElement）" Foreground="{DynamicResource SecondaryTextBrush}" />
-
-                                            <TextBlock Grid.Row="4" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
-                                                       Text="IsBlink / BlinkInterval" Foreground="{DynamicResource PrimaryBrush}" />
-                                            <TextBlock Grid.Row="4" Grid.Column="1" FontSize="10.5" Margin="0,3"
-                                                       Text="图标闪烁开关 / 闪烁间隔（报警提示场景）" Foreground="{DynamicResource SecondaryTextBrush}" />
-                                        </Grid>
-                                    </Border>
-
-                                    <Separator Margin="0,0,0,14" />
+                                               Text="Screenshot 打开全屏透明窗口，框选后触发 Captured 事件（静态 Snapped 仍可用）。系统托盘请用 WinForms NotifyIcon（pf:NotifyIcon 已在 3.0 删除）" />
 
                                     <!-- Screenshot -->
                                     <TextBlock Text="Screenshot — 框选截图" FontSize="12" FontWeight="SemiBold"

@@ -32,8 +32,7 @@ namespace PF.UI.ViewModels.Demos
         {
             new DemoTocItem { Anchor = "PfWindow", Title = "pf:Window",     Sub = "自定义标题栏基础窗口" },
             new DemoTocItem { Anchor = "Effects",  Title = "特效窗口",      Sub = "BlurWindow · GlowWindow" },
-            new DemoTocItem { Anchor = "Popup",    Title = "PopupWindow",   Sub = "静态弹窗 API" },
-            new DemoTocItem { Anchor = "Tray",     Title = "NotifyIcon",    Sub = "系统托盘 + 截图" },
+            new DemoTocItem { Anchor = "Screenshot", Title = "Screenshot", Sub = "框选截图" },
         };
 
         private string _lastResult = "点击按钮打开演示窗口...";
@@ -41,13 +40,6 @@ namespace PF.UI.ViewModels.Demos
         {
             get => _lastResult;
             set => SetProperty(ref _lastResult, value);
-        }
-
-        private bool _isBlinking;
-        public bool IsBlinking
-        {
-            get => _isBlinking;
-            set => SetProperty(ref _isBlinking, value);
         }
 
         // ─── pf:Window ────────────────────────────────────────────────────
@@ -116,25 +108,6 @@ namespace PF.UI.ViewModels.Demos
             };
             win.Show();
             LastResult = $"GlowWindow 已打开（蓝色激活发光）  ({DateTime.Now:HH:mm:ss})";
-        });
-
-        // ─── PopupWindow ──────────────────────────────────────────────────
-
-        public DelegateCommand ShowPopupMsgCommand => new(() =>
-        {
-            PopupWindow.Show("操作已完成，配方参数已成功写入设备。");
-            LastResult = $"PopupWindow.Show(msg) 已调用  ({DateTime.Now:HH:mm:ss})";
-        });
-
-        public DelegateCommand ShowPopupDialogCommand => new(() =>
-        {
-            var result = PopupWindow.ShowDialog(
-                "此操作将清空所有运行日志，确认继续？",
-                "清空确认",
-                showCancel: true);
-            LastResult = result == true
-                ? $"PopupWindow.ShowDialog → 确定  ({DateTime.Now:HH:mm:ss})"
-                : $"PopupWindow.ShowDialog → 取消  ({DateTime.Now:HH:mm:ss})";
         });
 
         // ─── Screenshot ───────────────────────────────────────────────────
@@ -228,49 +201,7 @@ var win = new GlowWindow
 };
 win.Show();";
 
-        public const string XamlPopup = @"<!-- PopupWindow 静态 API（无需实例化）-->
-
-// 1. 纯消息弹窗（非模态，不阻塞调用线程）
-PopupWindow.Show(""操作已完成，数据已写入设备。"");
-
-// 2. 模态确认弹窗（返回 bool?：true=确定 false=取消 null=关闭）
-bool? result = PopupWindow.ShowDialog(
-    ""此操作不可撤销，确认继续？"",
-    title: ""操作确认"",
-    showCancel: true);
-
-// 3. 锚定到 UI 元素旁边（弹出层，无标题栏/背景）
-var popup = new PopupWindow { PopupElement = myUserControl };
-popup.Show(anchorElement, showBackground: false);
-
-// 4. 指定坐标打开
-popup.Show(ownerWindow, new Point(100, 200));
-
-<!-- 关键属性
-     ContentStr  — 字符串消息内容
-     ShowTitle   — 是否显示标题栏（默认 True）
-     ShowCancel  — 是否显示取消按钮
-     ShowBorder  — 是否显示边框（模态模式默认 True）
-     PopupElement — 自定义 FrameworkElement 内容 -->";
-
-        public const string XamlTray = @"<!-- NotifyIcon：系统托盘图标，放入 Window/UserControl 视觉树即自动注册 -->
-<pf:NotifyIcon Token=""AppTray""
-               Text=""PF.UI 应用（右键查看菜单）""
-               Icon=""{StaticResource TrayDrawingImage}""
-               IsBlink=""{Binding IsAlarm}"">
-    <!-- 右键菜单内容（任意 UIElement）-->
-    <pf:NotifyIcon.ContextContent>
-        <StackPanel Margin=""8"">
-            <Button Content=""前置主窗口""
-                    Command=""{x:Static pf:ControlCommands.PushMainWindow2Top}"" />
-            <Separator />
-            <Button Content=""退出程序""
-                    Command=""{x:Static pf:ControlCommands.ShutdownApp}"" />
-        </StackPanel>
-    </pf:NotifyIcon.ContextContent>
-</pf:NotifyIcon>
-
-<!-- Screenshot：框选截图 -->
+        public const string XamlTray = @"<!-- Screenshot：框选截图 -->
 // 启动截图（打开全屏透明 ScreenshotWindow，框选后触发 Snapped 事件）
 // 推荐用实例事件 Captured；静态事件 Screenshot.Snapped 仍可用，但页面级订阅必须在销毁时退订
 var ss = new Screenshot();
