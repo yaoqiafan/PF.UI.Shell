@@ -61,16 +61,18 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             SnapsToDevicePixels="True" />
+                        <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
                         <Border
                             x:Name="FocusBorder"
-                            BorderBrush="{DynamicResource PrimaryBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            Height="2"
+                            Margin="1,0,1,1"
+                            VerticalAlignment="Bottom"
+                            Background="{DynamicResource PrimarySolidBrush}"
                             IsHitTestVisible="False"
                             RenderTransformOrigin="0.5,0.5"
                             SnapsToDevicePixels="True">
                             <Border.RenderTransform>
-                                <ScaleTransform ScaleX="0" ScaleY="0" />
+                                <ScaleTransform ScaleX="0" />
                             </Border.RenderTransform>
                         </Border>
                         <ScrollViewer
@@ -106,15 +108,6 @@
                                                 <CubicEase EasingMode="EaseOut" />
                                             </DoubleAnimation.EasingFunction>
                                         </DoubleAnimation>
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="FocusBorder"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
-                                            To="1"
-                                            Duration="0:0:0.2">
-                                            <DoubleAnimation.EasingFunction>
-                                                <CubicEase EasingMode="EaseOut" />
-                                            </DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -124,15 +117,6 @@
                                         <DoubleAnimation
                                             Storyboard.TargetName="FocusBorder"
                                             Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                            To="0"
-                                            Duration="0:0:0.15">
-                                            <DoubleAnimation.EasingFunction>
-                                                <CubicEase EasingMode="EaseIn" />
-                                            </DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="FocusBorder"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)"
                                             To="0"
                                             Duration="0:0:0.15">
                                             <DoubleAnimation.EasingFunction>
@@ -187,17 +171,19 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                 SnapsToDevicePixels="True" />
+            <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
             <Border
                 x:Name="FocusBorder"
                 Grid.Row="1"
-                BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                Height="2"
+                Margin="1,0,1,1"
+                VerticalAlignment="Bottom"
+                Background="{DynamicResource PrimarySolidBrush}"
                 IsHitTestVisible="False"
                 RenderTransformOrigin="0.5,0.5"
                 SnapsToDevicePixels="True">
                 <Border.RenderTransform>
-                    <ScaleTransform ScaleX="0" ScaleY="0" />
+                    <ScaleTransform ScaleX="0" />
                 </Border.RenderTransform>
             </Border>
             <TextBlock
@@ -239,9 +225,6 @@
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
                         </Storyboard>
                     </BeginStoryboard>
                 </Trigger.EnterActions>
@@ -249,9 +232,6 @@
                     <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
                         <Storyboard>
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                         </Storyboard>
@@ -300,17 +280,19 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                 SnapsToDevicePixels="True" />
+            <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
             <Border
                 x:Name="FocusBorder"
                 Grid.Column="1"
-                BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                Height="2"
+                Margin="1,0,1,1"
+                VerticalAlignment="Bottom"
+                Background="{DynamicResource PrimarySolidBrush}"
                 IsHitTestVisible="False"
                 RenderTransformOrigin="0.5,0.5"
                 SnapsToDevicePixels="True">
                 <Border.RenderTransform>
-                    <ScaleTransform ScaleX="0" ScaleY="0" />
+                    <ScaleTransform ScaleX="0" />
                 </Border.RenderTransform>
             </Border>
             <TextBlock
@@ -351,9 +333,6 @@
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
                         </Storyboard>
                     </BeginStoryboard>
                 </Trigger.EnterActions>
@@ -361,9 +340,6 @@
                     <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
                         <Storyboard>
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                         </Storyboard>
@@ -434,17 +410,19 @@
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
                 <Border
                     x:Name="FocusBorder"
                     Grid.ColumnSpan="2"
-                    BorderBrush="{DynamicResource PrimaryBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                    Height="2"
+                    Margin="1,0,1,1"
+                    VerticalAlignment="Bottom"
+                    Background="{DynamicResource PrimarySolidBrush}"
                     IsHitTestVisible="False"
                     RenderTransformOrigin="0.5,0.5"
                     SnapsToDevicePixels="True">
                     <Border.RenderTransform>
-                        <ScaleTransform ScaleX="0" ScaleY="0" />
+                        <ScaleTransform ScaleX="0" />
                     </Border.RenderTransform>
                 </Border>
                 <TextBlock
@@ -508,9 +486,6 @@
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
                         </Storyboard>
                     </BeginStoryboard>
                 </Trigger.EnterActions>
@@ -518,9 +493,6 @@
                     <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
                         <Storyboard>
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                         </Storyboard>
@@ -574,17 +546,19 @@
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
                 <Border
                     x:Name="FocusBorder"
                     Grid.ColumnSpan="2"
-                    BorderBrush="{DynamicResource PrimaryBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                    Height="2"
+                    Margin="1,0,1,1"
+                    VerticalAlignment="Bottom"
+                    Background="{DynamicResource PrimarySolidBrush}"
                     IsHitTestVisible="False"
                     RenderTransformOrigin="0.5,0.5"
                     SnapsToDevicePixels="True">
                     <Border.RenderTransform>
-                        <ScaleTransform ScaleX="0" ScaleY="0" />
+                        <ScaleTransform ScaleX="0" />
                     </Border.RenderTransform>
                 </Border>
                 <TextBlock
@@ -648,9 +622,6 @@
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
                         </Storyboard>
                     </BeginStoryboard>
                 </Trigger.EnterActions>
@@ -658,9 +629,6 @@
                     <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
                         <Storyboard>
                             <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                                 <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
                             </DoubleAnimation>
                         </Storyboard>

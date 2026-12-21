@@ -35,19 +35,20 @@
 
     <Color x:Key="TextIconColor">#FFFFFF</Color>
 
-    <Color x:Key="BorderColor">#404040</Color>
-    <Color x:Key="SecondaryBorderColor">#2A2A2A</Color>
+    <!-- 3.0 起深色底色从纯黑改为深灰，区域色逐级提亮（与 Surface0～3 一致），配细描边表达层次 -->
+    <Color x:Key="BorderColor">#3A3D42</Color>
+    <Color x:Key="SecondaryBorderColor">#2C2F33</Color>
 
-    <Color x:Key="BackgroundColor">#000000</Color>
-    <Color x:Key="RegionColor">#141414</Color>
-    <Color x:Key="SecondaryRegionColor">#1E1E1E</Color>
-    <Color x:Key="ThirdlyRegionColor">#2D2D30</Color>
+    <Color x:Key="BackgroundColor">#181A1D</Color>
+    <Color x:Key="RegionColor">#202326</Color>
+    <Color x:Key="SecondaryRegionColor">#282B2F</Color>
+    <Color x:Key="ThirdlyRegionColor">#313439</Color>
 
     <Color x:Key="TitleColor">#FFFFFF</Color>
     <Color x:Key="SecondaryTitleColor">#02AD8B</Color>
 
     <Color x:Key="DefaultColor">#333333</Color>
-    <Color x:Key="DarkDefaultColor">#1E1E1E</Color>
+    <Color x:Key="DarkDefaultColor">#282B2F</Color>
 
     <Color x:Key="AccentColor">#02AD8B</Color>
     <Color x:Key="DarkAccentColor">#01856A</Color>
@@ -61,8 +62,8 @@
     <Color x:Key="Surface1Color">#202326</Color>
     <Color x:Key="Surface2Color">#282B2F</Color>
     <Color x:Key="Surface3Color">#313439</Color>
-    <!-- 彩色填充上的前景：与浅色主题相同（填充色不随主题变） -->
-    <Color x:Key="OnPrimaryColor">#0A0A0A</Color>
+    <!-- 彩色填充上的前景：与浅色主题相同（填充色不随主题变）；主色按钮用深一档的主色底配白字 -->
+    <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
     <Color x:Key="OnWarningColor">#0A0A0A</Color>
     <Color x:Key="OnInfoColor">#FFFFFF</Color>

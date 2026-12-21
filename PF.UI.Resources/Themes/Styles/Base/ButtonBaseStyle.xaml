@@ -77,6 +77,128 @@
         </Style.Triggers>
     </Style>
 
+    <!--
+        3.0 起 ButtonDefault 与彩色按钮（Primary / Success / Info / Warning / Danger）的基样式：
+        纯色填充，悬停和按下各叠一层 8% 的前景色（约 0.12 秒过渡），文字不跟着变淡；禁用改用弱化的底色和文字色。
+        ButtonBaseStyle 本身不变（整体透明度表示状态），ButtonIcon、ButtonDashed、ButtonCustom 等自带模板的样式仍基于它。
+    -->
+    <Style x:Key="ButtonStateLayerBaseStyle" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.Feedback" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                        ClipToBounds="True">
+                        <Grid>
+                            <!--  悬停层与按下层各自淡入淡出，叠加后按下更深；颜色取前景色，深浅主题都适用  -->
+                            <Border
+                                x:Name="HoverLayer"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                IsHitTestVisible="False"
+                                Opacity="0" />
+                            <Border
+                                x:Name="PressLayer"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                IsHitTestVisible="False"
+                                Opacity="0" />
+                            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <StackPanel
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Orientation="Horizontal">
+                                    <Path
+                                        x:Name="PathMain"
+                                        Width="{TemplateBinding pf:IconElement.Width}"
+                                        Height="{TemplateBinding pf:IconElement.Height}"
+                                        Data="{TemplateBinding pf:IconElement.Geometry}"
+                                        Fill="{TemplateBinding Foreground}"
+                                        SnapsToDevicePixels="True"
+                                        Stretch="Uniform" />
+                                    <ContentPresenter
+                                        x:Name="ContentPresenterMain"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        RecognizesAccessKey="True"
+                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </StackPanel>
+                            </pf:Ripple>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Content" Value="{x:Null}">
+                            <Setter TargetName="ContentPresenterMain" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="pf:IconElement.Geometry" Value="{x:Null}">
+                            <Setter TargetName="PathMain" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ContentPresenterMain" Property="Margin" Value="0" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0:0:0.1" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!--  覆盖 ButtonBaseStyle 的整体透明度：悬停、按下由状态层表达，文字不跟着变淡  -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Opacity" Value="1" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="Opacity" Value="1" />
+            </Trigger>
+            <!--  禁用：换成弱化的底色和文字色，而不是整体 40% 透明  -->
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="1" />
+                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
     <Style
         x:Key="ButtonDashedBaseStyle"
         BasedOn="{StaticResource ButtonBaseStyle}"

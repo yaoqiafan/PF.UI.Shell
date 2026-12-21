@@ -79,9 +79,6 @@ namespace PF.UI
             // 回归点检（发版前逐项人工点检，代替单独的测试项目）
             containerRegistry.RegisterForNavigation<RegressionCheckView>();
 
-            // 第三批外观样板（新旧外观对比，确认后搬进控件库并删掉本页）
-            containerRegistry.RegisterForNavigation<AppearancePreviewView>();
-
             // 按钮
             containerRegistry.RegisterForNavigation<ButtonsDemoView>();
 

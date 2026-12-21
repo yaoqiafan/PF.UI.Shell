@@ -54,6 +54,17 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 无人引用的图标与路径资源：05_Geometries.xaml 中 44 个几何键（保留 ConfigGeometry）、06_DrawingImages.xaml 全部 35 个、
   07_Paths.xaml 中 17 个路径样式（ClosePathStyle 保留，基样式设置已展开）。应用层图标请统一用 pf:PackIcon。
 - 包里的 16 张演示图片（Images/PNG/1.png～11.png、DevOps-*.png）。
+[外观（会改变下游外观，已在演示程序样板中确认）]
+- 深色主题底色从纯黑改为深灰：Background #181A1D、Region #202326、SecondaryRegion #282B2F、ThirdlyRegion #313439，
+  边框 #3A3D42 / #2C2F33。浅色主题不变。
+- 按钮：ButtonDefault 与 Primary / Success / Info / Warning / Danger 改为纯色填充（新基样式 ButtonStateLayerBaseStyle），
+  悬停、按下叠一层 8% 前景色，文字不再跟着变淡，禁用改用弱化的底色和文字色。主色按钮底色为 #01856A 配白字；
+  警告按钮深色字，其余白字。ButtonIcon、ButtonDashed、ButtonCustom 等自带模板的样式不变。
+- 文本框聚焦：整圈主色边框从中心缩放弹出 → 底部 2 px 主色线从中间展开。
+- DataGrid：行高 44 → 36（Small 24 → 28，表头 20 → 30），去掉行间距改用底部分隔线；选中行改主色浅底 + 左侧 3 px 主色条、
+  文字保持正文色；表头加表面色与底边线、文字用次要色加粗；滚动条常显 4 px；表格内用 Display 文字模式。
+- PropertyGrid：属性行整行悬停高亮，属性名用次要文字色，表内用 Display 文字模式；分组边框和折叠保持不变。
+- TabControl：选中下划线由标题渐变改为纯主色。
 			v2.4.0 — 主题切换只换色板（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 
 			[须与 PF.UI.Controls 1.4.0、PF.UI.Shared 1.2.0 一起升级]

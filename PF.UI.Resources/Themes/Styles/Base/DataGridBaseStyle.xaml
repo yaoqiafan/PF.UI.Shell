@@ -81,8 +81,10 @@
                     <Condition Property="IsSelected" Value="True" />
                     <Condition Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -90,8 +92,10 @@
                     <Condition Property="pf:DataGridAttach.IsRowSelected" Value="False" />
                     <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -99,21 +103,21 @@
                     <Condition Property="pf:DataGridAttach.IsRowSelected" Value="True" />
                     <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsSelected" Value="True" />
                     <Condition Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsSelected" Value="true" />
                     <Condition Property="Selector.IsSelectionActive" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
         </Style.Triggers>
@@ -130,21 +134,27 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </SelectiveScrollingGrid.RowDefinitions>
-            <!--  背景层：跨两列撑满整行（原先选中时的 380 ms 延迟遮罩已删除，选中立即显示）  -->
+            <!--  背景层：跨两列撑满整行，底部 1 px 分隔线；选中时左侧 3 px 主色条（3.0 起）  -->
             <Border
                 x:Name="DGR_Border"
+                Grid.RowSpan="2"
                 Grid.ColumnSpan="2"
                 Background="{TemplateBinding Background}"
-                BorderBrush="{TemplateBinding BorderBrush}"
-                BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="4"
-                SnapsToDevicePixels="True"
-                ClipToBounds="True" />
+                BorderBrush="{DynamicResource SecondaryBorderBrush}"
+                BorderThickness="0,0,0,1"
+                SnapsToDevicePixels="True" />
+            <Border
+                x:Name="SelectionBar"
+                Grid.RowSpan="2"
+                Grid.ColumnSpan="2"
+                Width="3"
+                HorizontalAlignment="Left"
+                Background="{DynamicResource PrimarySolidBrush}"
+                Visibility="Collapsed" />
             <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
             <pf:Ripple
                 Grid.Row="0"
-                Grid.Column="1"
-                CornerRadius="4">
+                Grid.Column="1">
                 <DataGridCellsPresenter
                     MinHeight="{TemplateBinding MinHeight}"
                     VerticalContentAlignment="Center"
@@ -162,14 +172,20 @@
                 SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical"
                 Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
         </SelectiveScrollingGrid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+            </Trigger>
+        </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="true" />
-        <Setter Property="Margin" Value="0,0,0,4" />
+        <!--  3.0 起去掉行间距，行与行之间用底部分隔线  -->
+        <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="0,6" />
         <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
         <Setter Property="pf:DataGridAttach.IsRowSelected" Value="False" />
@@ -197,16 +213,23 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </SelectiveScrollingGrid.RowDefinitions>
-                        <!--  背景层：跨两列撑满整行（原先选中时的 380 ms 延迟遮罩已删除，选中立即显示）  -->
+                        <!--  背景层：跨两列撑满整行，底部 1 px 分隔线；选中时左侧 3 px 主色条（3.0 起）  -->
                         <Border
                             x:Name="DGR_Border"
+                            Grid.RowSpan="2"
                             Grid.ColumnSpan="2"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="4"
-                            SnapsToDevicePixels="True"
-                            ClipToBounds="True" />
+                            BorderBrush="{DynamicResource SecondaryBorderBrush}"
+                            BorderThickness="0,0,0,1"
+                            SnapsToDevicePixels="True" />
+                        <Border
+                            x:Name="SelectionBar"
+                            Grid.RowSpan="2"
+                            Grid.ColumnSpan="2"
+                            Width="3"
+                            HorizontalAlignment="Left"
+                            Background="{DynamicResource PrimarySolidBrush}"
+                            Visibility="Collapsed" />
                         <DataGridCellsPresenter
                             Grid.Row="0"
                             Grid.Column="1"
@@ -225,16 +248,22 @@
                             SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical"
                             Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
                     </SelectiveScrollingGrid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="true">
-                <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
             </Trigger>
+            <!--  选中：主色浅底 + 左侧主色条，文字保持正文色（原先是主色渐变底配 TextIconBrush，浅色主题下黑字压主色）  -->
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                 <Setter Property="pf:DataGridAttach.IsRowSelected" Value="True" />
             </Trigger>
             <Trigger Property="pf:DataGridAttach.IsRowRippleEnabled" Value="True">
@@ -247,7 +276,7 @@
                     <Condition Property="IsSelected" Value="true" />
                     <Condition Property="Selector.IsSelectionActive" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
         </Style.Triggers>
@@ -270,7 +299,9 @@
     <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <!--  3.0 起表头用次要文字色加粗，表头背景与底边线由 DataGrid 模板提供  -->
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="Template">
             <Setter.Value>

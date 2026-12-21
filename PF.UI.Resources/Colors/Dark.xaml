@@ -29,18 +29,18 @@
     <SolidColorBrush x:Key="ThirdlyTextBrush" o:Freeze="True" Color="#888888" />
     <SolidColorBrush x:Key="ReverseTextBrush" o:Freeze="True" Color="#0A0A0A" />
     <SolidColorBrush x:Key="TextIconBrush" o:Freeze="True" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="BorderBrush" o:Freeze="True" Color="#404040" />
-    <SolidColorBrush x:Key="SecondaryBorderBrush" o:Freeze="True" Color="#2A2A2A" />
-    <SolidColorBrush x:Key="BackgroundBrush" o:Freeze="True" Color="#000000" />
-    <SolidColorBrush x:Key="RegionBrush" o:Freeze="True" Color="#141414" />
-    <SolidColorBrush x:Key="SecondaryRegionBrush" o:Freeze="True" Color="#1E1E1E" />
-    <SolidColorBrush x:Key="ThirdlyRegionBrush" o:Freeze="True" Color="#2D2D30" />
+    <SolidColorBrush x:Key="BorderBrush" o:Freeze="True" Color="#3A3D42" />
+    <SolidColorBrush x:Key="SecondaryBorderBrush" o:Freeze="True" Color="#2C2F33" />
+    <SolidColorBrush x:Key="BackgroundBrush" o:Freeze="True" Color="#181A1D" />
+    <SolidColorBrush x:Key="RegionBrush" o:Freeze="True" Color="#202326" />
+    <SolidColorBrush x:Key="SecondaryRegionBrush" o:Freeze="True" Color="#282B2F" />
+    <SolidColorBrush x:Key="ThirdlyRegionBrush" o:Freeze="True" Color="#313439" />
     <LinearGradientBrush x:Key="TitleBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Offset="0" Color="#FFFFFF" />
         <GradientStop Offset="1" Color="#02AD8B" />
     </LinearGradientBrush>
     <SolidColorBrush x:Key="DefaultBrush" o:Freeze="True" Color="#333333" />
-    <SolidColorBrush x:Key="DarkDefaultBrush" o:Freeze="True" Color="#1E1E1E" />
+    <SolidColorBrush x:Key="DarkDefaultBrush" o:Freeze="True" Color="#282B2F" />
     <SolidColorBrush x:Key="LightDangerBrush" o:Freeze="True" Color="#4A1212" />
     <LinearGradientBrush x:Key="DangerBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Offset="0" Color="#E81123" />
@@ -74,7 +74,7 @@
     <SolidColorBrush x:Key="Surface1Brush" o:Freeze="True" Color="#202326" />
     <SolidColorBrush x:Key="Surface2Brush" o:Freeze="True" Color="#282B2F" />
     <SolidColorBrush x:Key="Surface3Brush" o:Freeze="True" Color="#313439" />
-    <SolidColorBrush x:Key="OnPrimaryBrush" o:Freeze="True" Color="#0A0A0A" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" o:Freeze="True" Color="#FFFFFF" />
     <SolidColorBrush x:Key="OnDangerBrush" o:Freeze="True" Color="#FFFFFF" />
     <SolidColorBrush x:Key="OnWarningBrush" o:Freeze="True" Color="#0A0A0A" />
     <SolidColorBrush x:Key="OnInfoBrush" o:Freeze="True" Color="#FFFFFF" />

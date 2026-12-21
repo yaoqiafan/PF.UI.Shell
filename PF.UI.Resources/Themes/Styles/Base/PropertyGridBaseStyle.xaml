@@ -49,30 +49,48 @@
         </Setter>
     </Style>
 
+    <!--
+        3.0 起属性行：整行悬停高亮，属性名用次要文字色；分组的边框和可折叠保持不变。
+        原先每项之间 6 px 间距、属性名与值同色。
+    -->
     <Style x:Key="PropertyItemBaseStyle" TargetType="pf:PropertyItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
-        <Setter Property="Margin" Value="0,0,0,6" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="Padding" Value="6,3" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:PropertyItem">
-                    <GroupBox pf:TitleElement.TitlePlacement="Left" Style="{StaticResource GroupBoxOriginal}">
-                        <GroupBox.Header>
+                    <Border
+                        MinHeight="34"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="4">
+                        <DockPanel LastChildFill="True">
                             <TextBlock
                                 Width="{Binding Path=(pf:TitleElement.TitleWidth).Value, RelativeSource={RelativeSource TemplatedParent}}"
                                 Padding="0,0,10,0"
+                                VerticalAlignment="Center"
+                                DockPanel.Dock="Left"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
                                 Text="{TemplateBinding DisplayName}"
                                 TextTrimming="CharacterEllipsis">
                                 <TextBlock.ToolTip>
                                     <ToolTip Content="{TemplateBinding Description}" Style="{StaticResource PropertyItemToolTipBaseStyle}" />
                                 </TextBlock.ToolTip>
                             </TextBlock>
-                        </GroupBox.Header>
-                        <ContentPresenter ContentSource="EditorElement" />
-                    </GroupBox>
+                            <ContentPresenter VerticalAlignment="Center" ContentSource="EditorElement" />
+                        </DockPanel>
+                    </Border>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="PropertyItemsControlBaseStyle" TargetType="pf:PropertyItemsControl">
@@ -125,6 +143,8 @@
         <Setter Property="Padding" Value="10" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <!--  只在属性表内用 Display 文字模式（小字号更锐利）  -->
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:PropertyGrid">

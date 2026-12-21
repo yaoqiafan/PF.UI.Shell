@@ -408,26 +408,6 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
-  <ControlTemplate x:Key="DataGridRowRippleTemplate" TargetType="DataGridRow">
-    <SelectiveScrollingGrid>
-      <SelectiveScrollingGrid.ColumnDefinitions>
-        <ColumnDefinition Width="Auto" />
-        <ColumnDefinition Width="*" />
-      </SelectiveScrollingGrid.ColumnDefinitions>
-      <SelectiveScrollingGrid.RowDefinitions>
-        <RowDefinition Height="*" />
-        <RowDefinition Height="Auto" />
-      </SelectiveScrollingGrid.RowDefinitions>
-      <!--  背景层：跨两列撑满整行（原先选中时的 380 ms 延迟遮罩已删除，选中立即显示）  -->
-      <Border x:Name="DGR_Border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True" ClipToBounds="True" />
-      <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
-      <pf:Ripple Grid.Row="0" Grid.Column="1" CornerRadius="4">
-        <DataGridCellsPresenter MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-      </pf:Ripple>
-      <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" Visibility="{TemplateBinding DetailsVisibility}" />
-      <DataGridRowHeader Grid.Row="0" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
-    </SelectiveScrollingGrid>
-  </ControlTemplate>
   <ControlTemplate x:Key="GroupBoxBaseTopTemplate" TargetType="GroupBox">
     <Grid>
       <Grid.RowDefinitions>
@@ -1586,8 +1566,10 @@ Themes\Styles\Custom\Window.xaml
           <Condition Property="IsSelected" Value="True" />
           <Condition Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
         </MultiTrigger.Conditions>
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -1595,8 +1577,10 @@ Themes\Styles\Custom\Window.xaml
           <Condition Property="pf:DataGridAttach.IsRowSelected" Value="False" />
           <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
         </MultiTrigger.Conditions>
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -1604,31 +1588,58 @@ Themes\Styles\Custom\Window.xaml
           <Condition Property="pf:DataGridAttach.IsRowSelected" Value="True" />
           <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
         </MultiTrigger.Conditions>
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
           <Condition Property="IsSelected" Value="True" />
           <Condition Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
         </MultiTrigger.Conditions>
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
           <Condition Property="IsSelected" Value="true" />
           <Condition Property="Selector.IsSelectionActive" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
     </Style.Triggers>
   </Style>
+  <ControlTemplate x:Key="DataGridRowRippleTemplate" TargetType="DataGridRow">
+    <SelectiveScrollingGrid>
+      <SelectiveScrollingGrid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto" />
+        <ColumnDefinition Width="*" />
+      </SelectiveScrollingGrid.ColumnDefinitions>
+      <SelectiveScrollingGrid.RowDefinitions>
+        <RowDefinition Height="*" />
+        <RowDefinition Height="Auto" />
+      </SelectiveScrollingGrid.RowDefinitions>
+      <!--  背景层：跨两列撑满整行，底部 1 px 分隔线；选中时左侧 3 px 主色条（3.0 起）  -->
+      <Border x:Name="DGR_Border" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource SecondaryBorderBrush}" BorderThickness="0,0,0,1" SnapsToDevicePixels="True" />
+      <Border x:Name="SelectionBar" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="3" HorizontalAlignment="Left" Background="{DynamicResource PrimarySolidBrush}" Visibility="Collapsed" />
+      <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
+      <pf:Ripple Grid.Row="0" Grid.Column="1">
+        <DataGridCellsPresenter MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+      </pf:Ripple>
+      <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" Visibility="{TemplateBinding DetailsVisibility}" />
+      <DataGridRowHeader Grid.Row="0" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
+    </SelectiveScrollingGrid>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
   <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="SnapsToDevicePixels" Value="true" />
-    <Setter Property="Margin" Value="0,0,0,4" />
+    <!--  3.0 起去掉行间距，行与行之间用底部分隔线  -->
+    <Setter Property="Margin" Value="0" />
     <Setter Property="Padding" Value="0,6" />
     <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
     <Setter Property="pf:DataGridAttach.IsRowSelected" Value="False" />
@@ -1652,22 +1663,29 @@ Themes\Styles\Custom\Window.xaml
               <RowDefinition Height="*" />
               <RowDefinition Height="Auto" />
             </SelectiveScrollingGrid.RowDefinitions>
-            <!--  背景层：跨两列撑满整行（原先选中时的 380 ms 延迟遮罩已删除，选中立即显示）  -->
-            <Border x:Name="DGR_Border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True" ClipToBounds="True" />
+            <!--  背景层：跨两列撑满整行，底部 1 px 分隔线；选中时左侧 3 px 主色条（3.0 起）  -->
+            <Border x:Name="DGR_Border" Grid.RowSpan="2" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource SecondaryBorderBrush}" BorderThickness="0,0,0,1" SnapsToDevicePixels="True" />
+            <Border x:Name="SelectionBar" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="3" HorizontalAlignment="Left" Background="{DynamicResource PrimarySolidBrush}" Visibility="Collapsed" />
             <DataGridCellsPresenter Grid.Row="0" Grid.Column="1" MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" Visibility="{TemplateBinding DetailsVisibility}" />
             <DataGridRowHeader Grid.Row="0" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
           </SelectiveScrollingGrid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
     <Style.Triggers>
       <Trigger Property="IsMouseOver" Value="true">
-        <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
       </Trigger>
+      <!--  选中：主色浅底 + 左侧主色条，文字保持正文色（原先是主色渐变底配 TextIconBrush，浅色主题下黑字压主色）  -->
       <Trigger Property="IsSelected" Value="True">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="pf:DataGridAttach.IsRowSelected" Value="True" />
       </Trigger>
       <Trigger Property="pf:DataGridAttach.IsRowRippleEnabled" Value="True">
@@ -1680,7 +1698,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition Property="IsSelected" Value="true" />
           <Condition Property="Selector.IsSelectionActive" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
     </Style.Triggers>
@@ -2824,6 +2842,54 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="PropertyItemBaseStyle" TargetType="pf:PropertyItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="Padding" Value="6,3" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:PropertyItem">
+          <Border MinHeight="34" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" CornerRadius="4">
+            <DockPanel LastChildFill="True">
+              <TextBlock Width="{Binding Path=(pf:TitleElement.TitleWidth).Value, RelativeSource={RelativeSource TemplatedParent}}" Padding="0,0,10,0" VerticalAlignment="Center" DockPanel.Dock="Left" Foreground="{DynamicResource SecondaryTextBrush}" Text="{TemplateBinding DisplayName}" TextTrimming="CharacterEllipsis">
+                <TextBlock.ToolTip>
+                  <ToolTip Content="{TemplateBinding Description}" Style="{StaticResource PropertyItemToolTipBaseStyle}" />
+                </TextBlock.ToolTip>
+              </TextBlock>
+              <ContentPresenter VerticalAlignment="Center" ContentSource="EditorElement" />
+            </DockPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="PropertyItemsControlBaseStyle" TargetType="pf:PropertyItemsControl">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource PropertyItemBaseStyle}" />
+    <Setter Property="Focusable" Value="False" />
+    <!--
+            始终开启虚拟化：原先只在不分组时 CanContentScroll=True，而默认按分类排序就是分组状态，
+            导致属性列表从不虚拟化。PropertyItemsControl 已设置 IsVirtualizingWhenGrouping 与按像素滚动。
+        -->
+    <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+    <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:PropertyItemsControl">
+          <pf:ScrollViewer Focusable="false" HorizontalScrollBarVisibility="Disabled">
+            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+          </pf:ScrollViewer>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="PropertyGroupItemBaseStyle" TargetType="GroupItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Margin" Value="0,0,0,6" />
@@ -3925,7 +3991,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
+    <!--  3.0 起下划线用纯主色（原先是标题渐变 TitleBrush）  -->
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
     <Setter Property="Margin" Value="0" />
     <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
     <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
@@ -4172,9 +4239,10 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="TextBox">
           <pf:SimplePanel x:Name="root">
             <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
-            <Border x:Name="FocusBorder" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+            <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
+            <Border x:Name="FocusBorder" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
               <Border.RenderTransform>
-                <ScaleTransform ScaleX="0" ScaleY="0" />
+                <ScaleTransform ScaleX="0" />
               </Border.RenderTransform>
             </Border>
             <ScrollViewer x:Name="PART_ContentHost" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
@@ -4199,11 +4267,6 @@ Themes\Styles\Custom\Window.xaml
                         <CubicEase EasingMode="EaseOut" />
                       </DoubleAnimation.EasingFunction>
                     </DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                      <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                      </DoubleAnimation.EasingFunction>
-                    </DoubleAnimation>
                   </Storyboard>
                 </BeginStoryboard>
               </Trigger.EnterActions>
@@ -4211,11 +4274,6 @@ Themes\Styles\Custom\Window.xaml
                 <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
                   <Storyboard>
                     <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                      <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseIn" />
-                      </DoubleAnimation.EasingFunction>
-                    </DoubleAnimation>
-                    <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                       <DoubleAnimation.EasingFunction>
                         <CubicEase EasingMode="EaseIn" />
                       </DoubleAnimation.EasingFunction>
@@ -4676,7 +4734,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="DataGridRowStyle.Small" BasedOn="{StaticResource DataGridRowStyle}" TargetType="DataGridRow">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="Margin" Value="0" />
   </Style>
   <Style TargetType="{x:Type pf:DialogFrame}" BasedOn="{StaticResource DialogFrameBaseStyle}">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -6300,6 +6358,91 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </Style.Triggers>
   </Style>
+  <Style x:Key="ButtonStateLayerBaseStyle" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+    <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+    <Setter Property="pf:RippleAssist.Feedback" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
+            <Grid>
+              <!--  悬停层与按下层各自淡入淡出，叠加后按下更深；颜色取前景色，深浅主题都适用  -->
+              <Border x:Name="HoverLayer" Background="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <Border x:Name="PressLayer" Background="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" Opacity="0" />
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:Ripple>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="Content" Value="{x:Null}">
+              <Setter TargetName="ContentPresenterMain" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="pf:IconElement.Geometry" Value="{x:Null}">
+              <Setter TargetName="PathMain" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ContentPresenterMain" Property="Margin" Value="0" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Trigger.EnterActions>
+                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0:0:0.12" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="HoverLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Trigger.EnterActions>
+                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0.08" Duration="0:0:0.1" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="PressLayer" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <!--  覆盖 ButtonBaseStyle 的整体透明度：悬停、按下由状态层表达，文字不跟着变淡  -->
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Opacity" Value="1" />
+      </Trigger>
+      <Trigger Property="IsPressed" Value="True">
+        <Setter Property="Opacity" Value="1" />
+      </Trigger>
+      <!--  禁用：换成弱化的底色和文字色，而不是整体 40% 透明  -->
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="Opacity" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
   <Style x:Key="ButtonDashedBaseStyle" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Background" Value="Transparent" />
@@ -7313,47 +7456,6 @@ Themes\Styles\Custom\Window.xaml
               </Trigger.ExitActions>
             </Trigger>
           </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="PropertyItemBaseStyle" TargetType="pf:PropertyItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Focusable" Value="False" />
-    <Setter Property="Margin" Value="0,0,0,6" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="pf:PropertyItem">
-          <GroupBox pf:TitleElement.TitlePlacement="Left" Style="{StaticResource GroupBoxOriginal}">
-            <GroupBox.Header>
-              <TextBlock Width="{Binding Path=(pf:TitleElement.TitleWidth).Value, RelativeSource={RelativeSource TemplatedParent}}" Padding="0,0,10,0" Text="{TemplateBinding DisplayName}" TextTrimming="CharacterEllipsis">
-                <TextBlock.ToolTip>
-                  <ToolTip Content="{TemplateBinding Description}" Style="{StaticResource PropertyItemToolTipBaseStyle}" />
-                </TextBlock.ToolTip>
-              </TextBlock>
-            </GroupBox.Header>
-            <ContentPresenter ContentSource="EditorElement" />
-          </GroupBox>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="PropertyItemsControlBaseStyle" TargetType="pf:PropertyItemsControl">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="ItemContainerStyle" Value="{StaticResource PropertyItemBaseStyle}" />
-    <Setter Property="Focusable" Value="False" />
-    <!--
-            始终开启虚拟化：原先只在不分组时 CanContentScroll=True，而默认按分类排序就是分组状态，
-            导致属性列表从不虚拟化。PropertyItemsControl 已设置 IsVirtualizingWhenGrouping 与按像素滚动。
-        -->
-    <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
-    <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="pf:PropertyItemsControl">
-          <pf:ScrollViewer Focusable="false" HorizontalScrollBarVisibility="Disabled">
-            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-          </pf:ScrollViewer>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -8621,9 +8723,10 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock pf:TextBlockAttach.AutoTooltip="True" Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
       </DockPanel>
       <Border x:Name="border" Grid.Row="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
-      <Border x:Name="FocusBorder" Grid.Row="1" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+      <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
+      <Border x:Name="FocusBorder" Grid.Row="1" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
         <Border.RenderTransform>
-          <ScaleTransform ScaleX="0" ScaleY="0" />
+          <ScaleTransform ScaleX="0" />
         </Border.RenderTransform>
       </Border>
       <TextBlock x:Name="Placeholder" Grid.Row="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                              Converter={StaticResource String2VisibilityReConverter}}" />
@@ -8650,11 +8753,6 @@ Themes\Styles\Custom\Window.xaml
                   <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
               </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
             </Storyboard>
           </BeginStoryboard>
         </Trigger.EnterActions>
@@ -8662,11 +8760,6 @@ Themes\Styles\Custom\Window.xaml
           <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
             <Storyboard>
               <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                 <DoubleAnimation.EasingFunction>
                   <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
@@ -8695,9 +8788,10 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock pf:TextBlockAttach.AutoTooltip="True" Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
       </DockPanel>
       <Border x:Name="border" Grid.Column="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
-      <Border x:Name="FocusBorder" Grid.Column="1" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+      <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
+      <Border x:Name="FocusBorder" Grid.Column="1" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
         <Border.RenderTransform>
-          <ScaleTransform ScaleX="0" ScaleY="0" />
+          <ScaleTransform ScaleX="0" />
         </Border.RenderTransform>
       </Border>
       <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                              Converter={StaticResource String2VisibilityReConverter}}" />
@@ -8724,11 +8818,6 @@ Themes\Styles\Custom\Window.xaml
                   <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
               </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
             </Storyboard>
           </BeginStoryboard>
         </Trigger.EnterActions>
@@ -8736,11 +8825,6 @@ Themes\Styles\Custom\Window.xaml
           <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
             <Storyboard>
               <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                 <DoubleAnimation.EasingFunction>
                   <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
@@ -9224,21 +9308,9 @@ Themes\Styles\Custom\Window.xaml
   <Style BasedOn="{StaticResource AutoCompleteTextBoxBaseStyle}" TargetType="pf:AutoCompleteTextBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
-  <Style x:Key="ButtonDefault" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+  <Style x:Key="ButtonDefault" BasedOn="{StaticResource ButtonStateLayerBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Style.Triggers>
-      <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-      </Trigger>
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsPressed" Value="True" />
-          <Condition Property="pf:RippleAssist.IsRippleEnabled" Value="False" />
-        </MultiTrigger.Conditions>
-        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
-      </MultiTrigger>
-    </Style.Triggers>
   </Style>
   <Style x:Key="ButtonDefault.Small" BasedOn="{StaticResource ButtonDefault}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -9249,11 +9321,12 @@ Themes\Styles\Custom\Window.xaml
   <Style BasedOn="{StaticResource ButtonDefault}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
-  <Style x:Key="ButtonPrimary" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+  <Style x:Key="ButtonPrimary" BasedOn="{StaticResource ButtonStateLayerBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="White" />
+    <!--  主色按钮用深一档的主色底配白字（#01856A，对比度 4.6）  -->
+    <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
   </Style>
   <Style x:Key="ButtonPrimary.Small" BasedOn="{StaticResource ButtonPrimary}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -9261,11 +9334,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Padding" Value="6,1" />
     <Setter Property="pf:IconElement.Height" Value="12" />
   </Style>
-  <Style x:Key="ButtonSuccess" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+  <Style x:Key="ButtonSuccess" BasedOn="{StaticResource ButtonStateLayerBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="White" />
+    <Setter Property="Background" Value="{DynamicResource SuccessSolidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SuccessSolidBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnSuccessBrush}" />
   </Style>
   <Style x:Key="ButtonSuccess.Small" BasedOn="{StaticResource ButtonSuccess}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -9273,11 +9346,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Padding" Value="6,1" />
     <Setter Property="pf:IconElement.Height" Value="12" />
   </Style>
-  <Style x:Key="ButtonInfo" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+  <Style x:Key="ButtonInfo" BasedOn="{StaticResource ButtonStateLayerBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="White" />
+    <Setter Property="Background" Value="{DynamicResource InfoSolidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource InfoSolidBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnInfoBrush}" />
   </Style>
   <Style x:Key="ButtonInfo.Small" BasedOn="{StaticResource ButtonInfo}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -9285,11 +9358,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Padding" Value="6,1" />
     <Setter Property="pf:IconElement.Height" Value="12" />
   </Style>
-  <Style x:Key="ButtonWarning" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+  <Style x:Key="ButtonWarning" BasedOn="{StaticResource ButtonStateLayerBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="White" />
+    <Setter Property="Background" Value="{DynamicResource WarningSolidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource WarningSolidBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnWarningBrush}" />
   </Style>
   <Style x:Key="ButtonWarning.Small" BasedOn="{StaticResource ButtonWarning}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -9297,11 +9370,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Padding" Value="6,1" />
     <Setter Property="pf:IconElement.Height" Value="12" />
   </Style>
-  <Style x:Key="ButtonDanger" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
+  <Style x:Key="ButtonDanger" BasedOn="{StaticResource ButtonStateLayerBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="White" />
+    <Setter Property="Background" Value="{DynamicResource DangerSolidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DangerSolidBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
   </Style>
   <Style x:Key="ButtonDanger.Small" BasedOn="{StaticResource ButtonDanger}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -12896,7 +12969,9 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="DataGridColumnHeaderStyle" TargetType="DataGridColumnHeader">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <!--  3.0 起表头用次要文字色加粗，表头背景与底边线由 DataGrid 模板提供  -->
+    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
     <Setter Property="Padding" Value="12,0" />
     <Setter Property="Template">
       <Setter.Value>
@@ -15132,9 +15207,10 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-        <Border x:Name="FocusBorder" Grid.ColumnSpan="2" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+        <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
+        <Border x:Name="FocusBorder" Grid.ColumnSpan="2" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
           <Border.RenderTransform>
-            <ScaleTransform ScaleX="0" ScaleY="0" />
+            <ScaleTransform ScaleX="0" />
           </Border.RenderTransform>
         </Border>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
@@ -15170,11 +15246,6 @@ Themes\Styles\Custom\Window.xaml
                   <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
               </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
             </Storyboard>
           </BeginStoryboard>
         </Trigger.EnterActions>
@@ -15182,11 +15253,6 @@ Themes\Styles\Custom\Window.xaml
           <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
             <Storyboard>
               <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                 <DoubleAnimation.EasingFunction>
                   <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
@@ -15220,9 +15286,10 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-        <Border x:Name="FocusBorder" Grid.ColumnSpan="2" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
+        <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
+        <Border x:Name="FocusBorder" Grid.ColumnSpan="2" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
           <Border.RenderTransform>
-            <ScaleTransform ScaleX="0" ScaleY="0" />
+            <ScaleTransform ScaleX="0" />
           </Border.RenderTransform>
         </Border>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
@@ -15258,11 +15325,6 @@ Themes\Styles\Custom\Window.xaml
                   <CubicEase EasingMode="EaseOut" />
                 </DoubleAnimation.EasingFunction>
               </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
             </Storyboard>
           </BeginStoryboard>
         </Trigger.EnterActions>
@@ -15270,11 +15332,6 @@ Themes\Styles\Custom\Window.xaml
           <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
             <Storyboard>
               <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" To="0" Duration="0:0:0.15">
                 <DoubleAnimation.EasingFunction>
                   <CubicEase EasingMode="EaseIn" />
                 </DoubleAnimation.EasingFunction>
@@ -15721,10 +15778,12 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="DataGridBaseStyle" TargetType="DataGrid">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="GridLinesVisibility" Value="None" />
+    <!--  只在表格内用 Display 文字模式（小字号更锐利）；全局不设，避免缩放中的文字发虚、抖动  -->
+    <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
     <Setter Property="RowDetailsVisibilityMode" Value="VisibleWhenSelected" />
     <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
     <Setter Property="ScrollViewer.PanningMode" Value="Both" />
@@ -15738,9 +15797,10 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderStyle}" />
     <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}" />
     <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle}" />
-    <Setter Property="Padding" Value="6" />
-    <Setter Property="RowHeight" Value="44" />
-    <Setter Property="ColumnHeaderHeight" Value="44" />
+    <!--  3.0 起行高 44 → 36、去掉内边距（行之间用分隔线）  -->
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="RowHeight" Value="36" />
+    <Setter Property="ColumnHeaderHeight" Value="36" />
     <Setter Property="pf:DataGridAttach.TextColumnStyle" Value="{StaticResource DataGridTextColumnStyle}" />
     <Setter Property="pf:DataGridAttach.EditingTextColumnStyle" Value="{StaticResource DataGridEditingTextColumnStyle}" />
     <Setter Property="pf:DataGridAttach.ComboBoxColumnStyle" Value="{StaticResource DataGridComboBoxColumnStyle}" />
@@ -15754,24 +15814,6 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="DataGrid">
-          <ControlTemplate.Resources>
-            <Storyboard x:Key="StoryboardMouseEnter">
-              <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_VerticalScrollBar" Storyboard.TargetProperty="Opacity">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".8" />
-              </DoubleAnimationUsingKeyFrames>
-              <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_HorizontalScrollBar" Storyboard.TargetProperty="Opacity">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".8" />
-              </DoubleAnimationUsingKeyFrames>
-            </Storyboard>
-            <Storyboard x:Key="StoryboardMouseLeave">
-              <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_VerticalScrollBar" Storyboard.TargetProperty="Opacity">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="0" />
-              </DoubleAnimationUsingKeyFrames>
-              <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_HorizontalScrollBar" Storyboard.TargetProperty="Opacity">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="0" />
-              </DoubleAnimationUsingKeyFrames>
-            </Storyboard>
-          </ControlTemplate.Resources>
           <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True">
             <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">
               <ScrollViewer.Template>
@@ -15785,7 +15827,10 @@ Themes\Styles\Custom\Window.xaml
                     <Grid.RowDefinitions>
                       <RowDefinition Height="Auto" />
                       <RowDefinition Height="*" />
+                      <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
+                    <!--  表头：表面色 + 底边线（3.0 起）  -->
+                    <Border Grid.Row="0" Grid.ColumnSpan="3" Background="{DynamicResource SecondaryRegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1" />
                     <Button Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType=DataGrid}, Converter={StaticResource DoubleMinConverter}}" Height="auto" MaxHeight="30" pf:IconElement.Geometry="{StaticResource AllGeometry}" Command="{x:Static DataGrid.SelectAllCommand}" Foreground="{DynamicResource PrimaryBrush}" Style="{StaticResource ButtonIcon}">
                       <Button.Visibility>
                         <MultiBinding Converter="{StaticResource DataGridSelectAllButtonVisibilityConverter}">
@@ -15795,23 +15840,16 @@ Themes\Styles\Custom\Window.xaml
                       </Button.Visibility>
                     </Button>
                     <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter" Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
-                    <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CanContentScroll="{TemplateBinding CanContentScroll}" />
+                    <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" CanContentScroll="{TemplateBinding CanContentScroll}" />
                     <pf:ToggleBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource AncestorType=DataGrid}, Mode=OneWay}">
                       <pf:ToggleBlock.UnCheckedContent>
                         <pf:Empty Background="{DynamicResource RegionBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
                       </pf:ToggleBlock.UnCheckedContent>
                     </pf:ToggleBlock>
-                    <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="2" Maximum="{TemplateBinding ScrollableHeight}" Opacity="0" Orientation="Vertical" Style="{StaticResource ScrollBarBaseStyle}" ViewportSize="{TemplateBinding ViewportHeight}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
-                    <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="1" Grid.Column="1" VerticalAlignment="Bottom" Maximum="{TemplateBinding ScrollableWidth}" Opacity="0" Orientation="Horizontal" Style="{StaticResource ScrollBarBaseStyle}" ViewportSize="{TemplateBinding ViewportWidth}" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <!--  滚动条常显，4 px 细条（3.0 起；原先鼠标移入才淡入）  -->
+                    <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="2" Width="4" Margin="2" Maximum="{TemplateBinding ScrollableHeight}" Opacity="0.8" Orientation="Vertical" Style="{StaticResource ScrollBarBaseStyle}" ViewportSize="{TemplateBinding ViewportHeight}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="2" Grid.Column="1" Height="4" Margin="2" Maximum="{TemplateBinding ScrollableWidth}" Opacity="0.8" Orientation="Horizontal" Style="{StaticResource ScrollBarBaseStyle}" ViewportSize="{TemplateBinding ViewportWidth}" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                   </Grid>
-                  <ControlTemplate.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                      <BeginStoryboard Storyboard="{StaticResource StoryboardMouseEnter}" />
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                      <BeginStoryboard Storyboard="{StaticResource StoryboardMouseLeave}" />
-                    </EventTrigger>
-                  </ControlTemplate.Triggers>
                 </ControlTemplate>
               </ScrollViewer.Template>
               <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -15848,8 +15886,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle.Small}" />
     <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle.Small}" />
     <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridColumnHeaderStyle.Small}" />
-    <Setter Property="RowHeight" Value="24" />
-    <Setter Property="ColumnHeaderHeight" Value="20" />
+    <Setter Property="RowHeight" Value="28" />
+    <Setter Property="ColumnHeaderHeight" Value="30" />
     <Setter Property="pf:DataGridAttach.EditingTextColumnStyle" Value="{StaticResource DataGridEditingTextColumnStyle.Small}" />
     <Setter Property="pf:DataGridAttach.EditingComboBoxColumnStyle" Value="{StaticResource DataGridEditingComboBoxColumnStyle.Small}" />
   </Style>
@@ -16371,6 +16409,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Padding" Value="10" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <!--  只在属性表内用 Display 文字模式（小字号更锐利）  -->
+    <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:PropertyGrid">

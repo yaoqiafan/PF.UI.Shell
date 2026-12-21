@@ -9,7 +9,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
+        <!--  3.0 起下划线用纯主色（原先是标题渐变 TitleBrush）  -->
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
         <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
         <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />

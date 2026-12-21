@@ -6,10 +6,12 @@
     
     <Style x:Key="DataGridBaseStyle" TargetType="DataGrid">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="GridLinesVisibility" Value="None" />
+        <!--  只在表格内用 Display 文字模式（小字号更锐利）；全局不设，避免缩放中的文字发虚、抖动  -->
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
         <Setter Property="RowDetailsVisibilityMode" Value="VisibleWhenSelected" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
         <Setter Property="ScrollViewer.PanningMode" Value="Both" />
@@ -23,9 +25,10 @@
         <Setter Property="RowHeaderStyle" Value="{StaticResource DataGridRowHeaderStyle}" />
         <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle}" />
         <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle}" />
-        <Setter Property="Padding" Value="6" />
-        <Setter Property="RowHeight" Value="44" />
-        <Setter Property="ColumnHeaderHeight" Value="44" />
+        <!--  3.0 起行高 44 → 36、去掉内边距（行之间用分隔线）  -->
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="RowHeight" Value="36" />
+        <Setter Property="ColumnHeaderHeight" Value="36" />
         <Setter Property="pf:DataGridAttach.TextColumnStyle" Value="{StaticResource DataGridTextColumnStyle}" />
         <Setter Property="pf:DataGridAttach.EditingTextColumnStyle" Value="{StaticResource DataGridEditingTextColumnStyle}" />
         <Setter Property="pf:DataGridAttach.ComboBoxColumnStyle" Value="{StaticResource DataGridComboBoxColumnStyle}" />
@@ -39,24 +42,6 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGrid">
-                    <ControlTemplate.Resources>
-                        <Storyboard x:Key="StoryboardMouseEnter">
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_VerticalScrollBar" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".8" />
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_HorizontalScrollBar" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".8" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                        <Storyboard x:Key="StoryboardMouseLeave">
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_VerticalScrollBar" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="0" />
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="PART_HorizontalScrollBar" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="0" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </ControlTemplate.Resources>
                     <Border
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
@@ -76,7 +61,15 @@
                                         <Grid.RowDefinitions>
                                             <RowDefinition Height="Auto" />
                                             <RowDefinition Height="*" />
+                                            <RowDefinition Height="Auto" />
                                         </Grid.RowDefinitions>
+                                        <!--  表头：表面色 + 底边线（3.0 起）  -->
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.ColumnSpan="3"
+                                            Background="{DynamicResource SecondaryRegionBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}"
+                                            BorderThickness="0,0,0,1" />
                                         <Button
                                             Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType=DataGrid}, Converter={StaticResource DoubleMinConverter}}"
                                             Height="auto"
@@ -102,7 +95,7 @@
                                             x:Name="PART_ScrollContentPresenter"
                                             Grid.Row="1"
                                             Grid.Column="0"
-                                            Grid.ColumnSpan="3"
+                                            Grid.ColumnSpan="2"
                                             HorizontalAlignment="Stretch"
                                             VerticalAlignment="Stretch"
                                             CanContentScroll="{TemplateBinding CanContentScroll}" />
@@ -120,12 +113,15 @@
                                                     BorderThickness="{TemplateBinding BorderThickness}" />
                                             </pf:ToggleBlock.UnCheckedContent>
                                         </pf:ToggleBlock>
+                                        <!--  滚动条常显，4 px 细条（3.0 起；原先鼠标移入才淡入）  -->
                                         <ScrollBar
                                             x:Name="PART_VerticalScrollBar"
                                             Grid.Row="1"
                                             Grid.Column="2"
+                                            Width="4"
+                                            Margin="2"
                                             Maximum="{TemplateBinding ScrollableHeight}"
-                                            Opacity="0"
+                                            Opacity="0.8"
                                             Orientation="Vertical"
                                             Style="{StaticResource ScrollBarBaseStyle}"
                                             ViewportSize="{TemplateBinding ViewportHeight}"
@@ -133,25 +129,18 @@
                                             Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                         <ScrollBar
                                             x:Name="PART_HorizontalScrollBar"
-                                            Grid.Row="1"
+                                            Grid.Row="2"
                                             Grid.Column="1"
-                                            VerticalAlignment="Bottom"
+                                            Height="4"
+                                            Margin="2"
                                             Maximum="{TemplateBinding ScrollableWidth}"
-                                            Opacity="0"
+                                            Opacity="0.8"
                                             Orientation="Horizontal"
                                             Style="{StaticResource ScrollBarBaseStyle}"
                                             ViewportSize="{TemplateBinding ViewportWidth}"
                                             Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"
                                             Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
                                     </Grid>
-                                    <ControlTemplate.Triggers>
-                                        <EventTrigger RoutedEvent="MouseEnter">
-                                            <BeginStoryboard Storyboard="{StaticResource StoryboardMouseEnter}" />
-                                        </EventTrigger>
-                                        <EventTrigger RoutedEvent="MouseLeave">
-                                            <BeginStoryboard Storyboard="{StaticResource StoryboardMouseLeave}" />
-                                        </EventTrigger>
-                                    </ControlTemplate.Triggers>
                                 </ControlTemplate>
                             </ScrollViewer.Template>
                             <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -194,7 +183,7 @@
         BasedOn="{StaticResource DataGridRowStyle}"
         TargetType="DataGridRow">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Margin" Value="0,0,0,2" />
+        <Setter Property="Margin" Value="0" />
     </Style>
 
     <Style
@@ -213,8 +202,8 @@
         <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle.Small}" />
         <Setter Property="RowStyle" Value="{StaticResource DataGridRowStyle.Small}" />
         <Setter Property="ColumnHeaderStyle" Value="{StaticResource DataGridColumnHeaderStyle.Small}" />
-        <Setter Property="RowHeight" Value="24" />
-        <Setter Property="ColumnHeaderHeight" Value="20" />
+        <Setter Property="RowHeight" Value="28" />
+        <Setter Property="ColumnHeaderHeight" Value="30" />
         <Setter Property="pf:DataGridAttach.EditingTextColumnStyle" Value="{StaticResource DataGridEditingTextColumnStyle.Small}" />
         <Setter Property="pf:DataGridAttach.EditingComboBoxColumnStyle" Value="{StaticResource DataGridEditingComboBoxColumnStyle.Small}" />
     </Style>

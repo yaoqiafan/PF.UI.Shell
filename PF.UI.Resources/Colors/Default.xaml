@@ -74,7 +74,7 @@
     <SolidColorBrush x:Key="Surface1Brush" o:Freeze="True" Color="#FFFFFF" />
     <SolidColorBrush x:Key="Surface2Brush" o:Freeze="True" Color="#F7F8FA" />
     <SolidColorBrush x:Key="Surface3Brush" o:Freeze="True" Color="#EBEDF0" />
-    <SolidColorBrush x:Key="OnPrimaryBrush" o:Freeze="True" Color="#0A0A0A" />
+    <SolidColorBrush x:Key="OnPrimaryBrush" o:Freeze="True" Color="#FFFFFF" />
     <SolidColorBrush x:Key="OnDangerBrush" o:Freeze="True" Color="#FFFFFF" />
     <SolidColorBrush x:Key="OnWarningBrush" o:Freeze="True" Color="#0A0A0A" />
     <SolidColorBrush x:Key="OnInfoBrush" o:Freeze="True" Color="#FFFFFF" />

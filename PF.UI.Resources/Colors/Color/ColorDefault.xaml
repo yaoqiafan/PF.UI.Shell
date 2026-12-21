@@ -53,8 +53,9 @@
     <Color x:Key="Surface1Color">#FFFFFF</Color>
     <Color x:Key="Surface2Color">#F7F8FA</Color>
     <Color x:Key="Surface3Color">#EBEDF0</Color>
-    <!-- 彩色填充上的前景（按 WCAG 对比度逐色选定）：主色、警告用深色字，危险、信息、成功用白字 -->
-    <Color x:Key="OnPrimaryColor">#0A0A0A</Color>
+    <!-- 彩色填充上的前景（按 WCAG 对比度逐色选定）：警告用深色字，主色、危险、信息、成功用白字。
+         主色按钮的底色用深一档的 DarkPrimaryColor #01856A，配白字对比度 4.6 -->
+    <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
     <Color x:Key="OnWarningColor">#0A0A0A</Color>
     <Color x:Key="OnInfoColor">#FFFFFF</Color>
