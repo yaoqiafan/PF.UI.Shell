@@ -68,6 +68,13 @@ namespace PF.UI.ViewModels
                         Description = "发版前逐项点检清单 + 本批改动的现场样例",
                         ViewName = nameof(RegressionCheckView),
                         Icon = PackIconKind.ClipboardCheckOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "外观样板",
+                        Description = "第三批新旧外观对比：深色底色、按钮、文本框、表格、属性表",
+                        ViewName = nameof(AppearancePreviewView),
+                        Icon = PackIconKind.PaletteOutline
                     }
                 }
             });

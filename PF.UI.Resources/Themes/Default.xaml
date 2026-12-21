@@ -1030,64 +1030,6 @@ Themes\Styles\Custom\Window.xaml
     <GradientStop Offset="0.75" Color="#BBC5D7" />
     <GradientStop Offset="1" Color="#6D83A9" />
   </LinearGradientBrush>
-  <SolidColorBrush x:Key="LightPrimaryBrush" o:Freeze="True" Color="{DynamicResource LightPrimaryColor}" />
-  <SolidColorBrush x:Key="DeepDarkPrimaryBrush" o:Freeze="True" Color="{DynamicResource DeepDarkPrimaryColor}" />
-  <LinearGradientBrush x:Key="PrimaryBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource PrimaryColor}" />
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource DarkPrimaryColor}" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="LightLightPrimaryBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource LightPrimaryColor}" />
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource PrimaryColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="NomalPrimaryBrush" o:Freeze="True" Color="{DynamicResource PrimaryColor}" />
-  <SolidColorBrush x:Key="DarkPrimaryBrush" o:Freeze="True" Color="{DynamicResource DarkPrimaryColor}" />
-  <SolidColorBrush x:Key="PrimaryTextBrush" o:Freeze="True" Color="{DynamicResource PrimaryTextColor}" />
-  <SolidColorBrush x:Key="SecondaryTextBrush" o:Freeze="True" Color="{DynamicResource SecondaryTextColor}" />
-  <SolidColorBrush x:Key="ThirdlyTextBrush" o:Freeze="True" Color="{DynamicResource ThirdlyTextColor}" />
-  <SolidColorBrush x:Key="ReverseTextBrush" o:Freeze="True" Color="{DynamicResource ReverseTextColor}" />
-  <SolidColorBrush x:Key="TextIconBrush" o:Freeze="True" Color="{DynamicResource TextIconColor}" />
-  <SolidColorBrush x:Key="BorderBrush" o:Freeze="True" Color="{DynamicResource BorderColor}" />
-  <SolidColorBrush x:Key="SecondaryBorderBrush" o:Freeze="True" Color="{DynamicResource SecondaryBorderColor}" />
-  <SolidColorBrush x:Key="BackgroundBrush" o:Freeze="True" Color="{DynamicResource BackgroundColor}" />
-  <SolidColorBrush x:Key="RegionBrush" o:Freeze="True" Color="{DynamicResource RegionColor}" />
-  <SolidColorBrush x:Key="SecondaryRegionBrush" o:Freeze="True" Color="{DynamicResource SecondaryRegionColor}" />
-  <SolidColorBrush x:Key="ThirdlyRegionBrush" o:Freeze="True" Color="{DynamicResource ThirdlyRegionColor}" />
-  <LinearGradientBrush x:Key="TitleBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource TitleColor}" />
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource SecondaryTitleColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="DefaultBrush" o:Freeze="True" Color="{DynamicResource DefaultColor}" />
-  <SolidColorBrush x:Key="DarkDefaultBrush" o:Freeze="True" Color="{DynamicResource DarkDefaultColor}" />
-  <SolidColorBrush x:Key="LightDangerBrush" o:Freeze="True" Color="{DynamicResource LightDangerColor}" />
-  <LinearGradientBrush x:Key="DangerBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource DangerColor}" />
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource DarkDangerColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="DarkDangerBrush" o:Freeze="True" Color="{DynamicResource DarkDangerColor}" />
-  <SolidColorBrush x:Key="LightWarningBrush" o:Freeze="True" Color="{DynamicResource LightWarningColor}" />
-  <LinearGradientBrush x:Key="WarningBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource WarningColor}" />
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource DarkWarningColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="DarkWarningBrush" o:Freeze="True" Color="{DynamicResource DarkWarningColor}" />
-  <SolidColorBrush x:Key="LightInfoBrush" o:Freeze="True" Color="{DynamicResource LightInfoColor}" />
-  <LinearGradientBrush x:Key="InfoBrush" o:Freeze="True" StartPoint="0,1" EndPoint="0,0">
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource InfoColor}" />
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource DarkInfoColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="DarkInfoBrush" o:Freeze="True" Color="{DynamicResource DarkInfoColor}" />
-  <SolidColorBrush x:Key="LightSuccessBrush" o:Freeze="True" Color="{DynamicResource LightSuccessColor}" />
-  <SolidColorBrush x:Key="NomalSuccessBrush" o:Freeze="True" Color="{DynamicResource SuccessColor}" />
-  <LinearGradientBrush x:Key="SuccessBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-    <GradientStop o:Freeze="True" Offset="0" Color="{DynamicResource SuccessColor}" />
-    <GradientStop o:Freeze="True" Offset="1" Color="{DynamicResource DarkSuccessColor}" />
-  </LinearGradientBrush>
-  <SolidColorBrush x:Key="DarkSuccessBrush" o:Freeze="True" Color="{DynamicResource DarkSuccessColor}" />
-  <SolidColorBrush x:Key="AccentBrush" o:Freeze="True" Color="{DynamicResource AccentColor}" />
-  <SolidColorBrush x:Key="DarkAccentBrush" o:Freeze="True" Color="{DynamicResource DarkAccentColor}" />
-  <SolidColorBrush x:Key="DarkMaskBrush" o:Freeze="True" Color="{DynamicResource DarkMaskColor}" />
-  <SolidColorBrush x:Key="DarkOpacityBrush" o:Freeze="True" Color="{DynamicResource DarkOpacityColor}" />
   <DropShadowEffect x:Key="EffectShadow1" o:Freeze="True" BlurRadius="5" Direction="270" Opacity=".2" RenderingBias="Performance" ShadowDepth="1" Color="{StaticResource EffectShadowColor}" />
   <DropShadowEffect x:Key="EffectShadow2" o:Freeze="True" BlurRadius="8" Direction="270" Opacity=".2" RenderingBias="Performance" ShadowDepth="1.5" Color="{StaticResource EffectShadowColor}" />
   <DropShadowEffect x:Key="EffectShadow3" o:Freeze="True" BlurRadius="14" Direction="270" Opacity=".2" RenderingBias="Performance" ShadowDepth="4.5" Color="{StaticResource EffectShadowColor}" />
@@ -2278,7 +2220,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="ValidationErrorTemplate">
       <Setter.Value>
         <ControlTemplate>
-          <TextBlock Margin="2,0,0,0" VerticalAlignment="Center" Foreground="Red" Text="!" />
+          <TextBlock Margin="2,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource DangerBrush}" Text="!" />
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -4565,7 +4507,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="TabItemStyle" TargetType="TabItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
@@ -4690,7 +4632,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="TabItemCapsuleBaseStyle" TargetType="TabItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -5139,7 +5081,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="32" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="CalendarButton">
@@ -5214,7 +5156,7 @@ Themes\Styles\Custom\Window.xaml
               </Grid.RowDefinitions>
               <Border Grid.ColumnSpan="2" Height="42" Margin="4" VerticalAlignment="Top" Background="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
               <ContentPresenter x:Name="PART_CalendarPresenter" Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Margin="-8,-4,-8,-8" />
-              <GroupBox Grid.Row="1" Grid.Column="1" Margin="4" pf:TitleElement.Foreground="{TemplateBinding Foreground}" Background="Transparent" BorderBrush="{StaticResource SecondaryBorderBrush}" Foreground="{TemplateBinding Foreground}" Header="{DynamicResource Lang.TimeSelect}">
+              <GroupBox Grid.Row="1" Grid.Column="1" Margin="4" pf:TitleElement.Foreground="{TemplateBinding Foreground}" Background="Transparent" BorderBrush="{DynamicResource SecondaryBorderBrush}" Foreground="{TemplateBinding Foreground}" Header="{DynamicResource Lang.TimeSelect}">
                 <ContentPresenter x:Name="PART_ClockPresenter" />
               </GroupBox>
             </Grid>
@@ -5546,7 +5488,7 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ListBoxItemCustom" TargetType="ListBoxItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
     <Setter Property="VerticalContentAlignment" Value="Top" />
@@ -6044,7 +5986,7 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ComboBoxItemCapsuleBaseStyle" BasedOn="{x:Null}" TargetType="ComboBoxItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="MinWidth" Value="40" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -6123,18 +6065,16 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="RectangleFocusVisual" TargetType="Rectangle">
     <Setter Property="Margin" Value="-2" />
-    <Setter Property="Opacity" Value=".6" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
-    <Setter Property="Stroke" Value="{DynamicResource SecondaryBorderBrush}" />
+    <Setter Property="Stroke" Value="{DynamicResource FocusBrush}" />
     <Setter Property="StrokeThickness" Value="2" />
-    <Setter Property="StrokeDashArray" Value="1 1" />
   </Style>
   <Style x:Key="RectangleFocusVisualCircular" BasedOn="{StaticResource RectangleFocusVisual}" TargetType="Rectangle">
     <Setter Property="pf:RectangleAttach.Circular" Value="True" />
   </Style>
   <Style TargetType="pf:RibbonTabHeader">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
     <Setter Property="Background" Value="Transparent" />
@@ -6417,7 +6357,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="TabItemSliding" TargetType="TabItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -6796,7 +6736,7 @@ Themes\Styles\Custom\Window.xaml
                 <DrawingBrush TileMode="Tile" Viewbox="0,0,3,3" ViewboxUnits="Absolute" Viewport="0,0,3,3" ViewportUnits="Absolute">
                   <DrawingBrush.Drawing>
                     <DrawingGroup>
-                      <GeometryDrawing Brush="{StaticResource ResizeGripperForeground}">
+                      <GeometryDrawing Brush="{DynamicResource ThirdlyTextBrush}">
                         <GeometryDrawing.Geometry>
                           <RectangleGeometry Rect="0,0,2,2" />
                         </GeometryDrawing.Geometry>
@@ -10624,10 +10564,10 @@ Themes\Styles\Custom\Window.xaml
               <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
               <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
               <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
-              <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+              <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
-              <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+              <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
               <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5,0,0" HorizontalAlignment="Stretch">
@@ -10642,11 +10582,11 @@ Themes\Styles\Custom\Window.xaml
               </Grid>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
                 <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_StartCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
+                <Border x:Name="PART_StartCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
               <Popup x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
                 <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_EndCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
+                <Border x:Name="PART_EndCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
             </Grid>
           </Border>
@@ -10668,7 +10608,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Collapsed" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="PART_RootBorder" Property="BorderBrush" Value="{StaticResource DarkPrimaryBrush}" />
+              <Setter TargetName="PART_RootBorder" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -10700,19 +10640,19 @@ Themes\Styles\Custom\Window.xaml
               </Grid.RowDefinitions>
               <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
               <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
-              <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+              <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
-              <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+              <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
                 <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_StartCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
+                <Border x:Name="PART_StartCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
               <Popup x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
                 <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_EndCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
+                <Border x:Name="PART_EndCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
             </Grid>
             <pf:Card.Header>
@@ -10750,7 +10690,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Collapsed" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="PART_RootCard" Property="BorderBrush" Value="{StaticResource DarkPrimaryBrush}" />
+              <Setter TargetName="PART_RootCard" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -10794,20 +10734,20 @@ Themes\Styles\Custom\Window.xaml
                 <ColumnDefinition Width="*" />
               </Grid.ColumnDefinitions>
               <TextBlock Grid.Column="0" Margin="0,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
-              <Border Grid.Column="1" Height="32" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+              <Border Grid.Column="1" Height="32" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
               <TextBlock Grid.Column="2" Margin="20,0,10,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
-              <Border Grid.Column="3" Height="32" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{StaticResource BorderBrush}" BorderBrush="{StaticResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+              <Border Grid.Column="3" Height="32" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
                 <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
               </Border>
               <Popup x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
                 <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_StartCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
+                <Border x:Name="PART_StartCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
               <Popup x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
                 <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_EndCalendarHost" Background="{StaticResource SecondaryBorderBrush}" CornerRadius="10" />
+                <Border x:Name="PART_EndCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
               </Popup>
             </Grid>
           </pf:Card>
@@ -10829,7 +10769,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Collapsed" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="PART_RootCard" Property="BorderBrush" Value="{StaticResource DarkPrimaryBrush}" />
+              <Setter TargetName="PART_RootCard" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -12317,6 +12257,13 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
       </Trigger>
+      <!--  Snap Layout 开启时，最大化按钮的悬停由窗口命中测试给出（WPF 收不到鼠标消息）  -->
+      <Trigger Property="IsMaxButtonHovered" Value="True">
+        <Setter TargetName="ButtonMax" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="ButtonMax" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
       <Trigger SourceName="ButtonMin" Property="IsMouseOver" Value="True">
         <Setter TargetName="ButtonMin" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter TargetName="ButtonMin" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
@@ -12412,6 +12359,13 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonMax" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
       </Trigger>
       <Trigger SourceName="ButtonRestore" Property="IsMouseOver" Value="True">
+        <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+      <!--  Snap Layout 开启时，最大化按钮的悬停由窗口命中测试给出（WPF 收不到鼠标消息）  -->
+      <Trigger Property="IsMaxButtonHovered" Value="True">
+        <Setter TargetName="ButtonMax" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="ButtonMax" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
         <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
       </Trigger>
@@ -15593,7 +15547,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="TabItemPlusBaseStyle" TargetType="pf:TabItem">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
     <Setter Property="BorderThickness" Value="1,0,1,1" />

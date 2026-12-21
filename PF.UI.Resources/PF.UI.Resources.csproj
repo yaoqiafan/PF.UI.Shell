@@ -75,8 +75,24 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>2.3.0</Version>
+		<Version>2.4.0</Version>
 		<PackageReleaseNotes>
+			v2.4.0 — 主题切换只换色板（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
+
+			[须与 PF.UI.Controls 1.4.0、PF.UI.Shared 1.2.0 一起升级]
+			[性能]
+			- 与主题相关的画刷从 Themes/Default.xaml（01_Brushes.xaml）移到色板字典 Colors/Default.xaml、Colors/Dark.xaml，
+			颜色写死并冻结（由 tools/generate-palette.py 生成）。切换主题只需替换色板（ThemeManager.ApplyTheme），
+			不必重载整个样式字典。下游 App.xaml 的两层写法照常可用。
+			- 日期控件（DateTimeSelector、CalendarWithListClock）里引用画刷的 StaticResource 改为 DynamicResource，主题切换后跟着变。
+			[新增]
+			- 色板新键：Surface0～3、On*（彩色填充上的前景）、*SolidBrush（纯色填充）、FocusBrush。原有键含义不变。
+			- pf:Window 模板：IsMaxButtonHovered 时最大化 / 还原按钮显示悬停色（Snap Layout 用）。
+			[修复]
+			- 键盘焦点描边改为 2 px 实线、颜色用 FocusBrush（原先是 60% 透明的灰色虚线，几乎看不见）；
+			Tab 页、日历按钮、自定义列表项、属性表下拉项、Ribbon 标签头原先关掉了焦点描边，现已打开。只在键盘操作时出现。
+			- 窗口右下角拖拽点改用 ThirdlyTextBrush（原先是写死的白蓝渐变）；DataGrid 校验提示改用 DangerBrush。
+
 			v2.3.0 — 性能优化（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 
 			[须与 PF.UI.Controls 1.3.0、PF.UI.Shared 1.1.1 一起升级]

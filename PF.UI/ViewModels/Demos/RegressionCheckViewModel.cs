@@ -68,6 +68,15 @@ namespace PF.UI.ViewModels.Demos
             new("第二批", "导航", "TabControl 拖动动画", "Plus 风格 Tab 默认没有表头移动动画；设 IsAnimationEnabled=True 后有，拖动排序正常", "导航"),
             new("第二批", "图片", "ImageViewer 解码缓存", "大图模式反复切换几张大图，内存不持续上涨；调用 ImageViewer.ClearDecodeCache() 后内存回落", "图片"),
             new("第二批", "反馈", "Growl 窗口关闭", "在子窗口里弹一条常驻 Growl 后关闭子窗口，再在主窗口弹 Growl 能正常显示", "消息通知"),
+
+            // ── 第三批：主题与外观 ──
+            new("第三批", "主题", "主题切换只换色板", "连续切换深浅主题 10 次，每次立即完成、无闪烁；逐页看渐变画刷、弹出层（下拉、菜单、提示）颜色都跟着变", "全部"),
+            new("第三批", "主题", "日期控件跟随主题", "DateTimePicker、DateTimeSelector、带列表的日历时钟在切换主题后颜色正确（原先有 StaticResource 不跟着变）", "日期时间"),
+            new("第三批", "主题", "跟随系统", "ThemeManager.ApplyTheme(ThemeMode.System) 后在 Windows 设置里切换深浅色，程序跟着变", "启动"),
+            new("第三批", "焦点", "键盘焦点描边", "用 Tab 键在按钮、复选框、Tab 页、日历之间切换，焦点处有清晰的 2 px 描边；鼠标点击不出现", "外观样板"),
+            new("第三批", "窗口", "Win11 圆角与深色标题栏", "Win11 上窗口四角为系统圆角；深色主题下 Alt+空格 弹出的系统菜单是深色，切主题后跟着变", "主窗口"),
+            new("第三批", "窗口", "右下角拖拽点", "可调整大小的窗口右下角拖拽点在深浅主题下都看得见", "窗口演示"),
+            new("第三批", "外观", "外观样板确认", "在外观样板页逐项对比新旧外观，深浅主题各看一遍，定下采用哪些", "外观样板"),
         };
 
         public ObservableCollection<string> SharedCities { get; } = new();

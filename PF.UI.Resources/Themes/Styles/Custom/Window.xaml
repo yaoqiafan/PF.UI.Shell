@@ -4,6 +4,7 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
+    <!--  ResizeGripperForeground 已不再使用（右下角拖拽点改用 ThirdlyTextBrush，随主题变色），保留键以兼容下游  -->
     <LinearGradientBrush x:Key="ResizeGripperForeground" StartPoint="0,0.25" EndPoint="1,0.75">
         <GradientStop Offset="0.3" Color="#FFFFFF" />
         <GradientStop Offset="0.75" Color="#BBC5D7" />
@@ -36,7 +37,7 @@
                                     ViewportUnits="Absolute">
                                     <DrawingBrush.Drawing>
                                         <DrawingGroup>
-                                            <GeometryDrawing Brush="{StaticResource ResizeGripperForeground}">
+                                            <GeometryDrawing Brush="{DynamicResource ThirdlyTextBrush}">
                                                 <GeometryDrawing.Geometry>
                                                     <RectangleGeometry Rect="0,0,2,2" />
                                                 </GeometryDrawing.Geometry>
@@ -239,6 +240,13 @@
                 <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
                 <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
             </Trigger>
+            <!--  Snap Layout 开启时，最大化按钮的悬停由窗口命中测试给出（WPF 收不到鼠标消息）  -->
+            <Trigger Property="IsMaxButtonHovered" Value="True">
+                <Setter TargetName="ButtonMax" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="ButtonMax" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Trigger>
             <Trigger SourceName="ButtonMin" Property="IsMouseOver" Value="True">
                 <Setter TargetName="ButtonMin" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
                 <Setter TargetName="ButtonMin" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
@@ -429,6 +437,13 @@
                 <Setter TargetName="ButtonMax" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
             </Trigger>
             <Trigger SourceName="ButtonRestore" Property="IsMouseOver" Value="True">
+                <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </Trigger>
+            <!--  Snap Layout 开启时，最大化按钮的悬停由窗口命中测试给出（WPF 收不到鼠标消息）  -->
+            <Trigger Property="IsMaxButtonHovered" Value="True">
+                <Setter TargetName="ButtonMax" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="ButtonMax" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
                 <Setter TargetName="ButtonRestore" Property="Background" Value="{Binding OtherButtonHoverBackground, RelativeSource={RelativeSource TemplatedParent}}" />
                 <Setter TargetName="ButtonRestore" Property="Foreground" Value="{Binding OtherButtonHoverForeground, RelativeSource={RelativeSource TemplatedParent}}" />
             </Trigger>

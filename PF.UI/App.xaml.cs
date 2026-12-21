@@ -37,34 +37,21 @@ namespace PF.UI
         }
 
         /// <summary>
-        /// 动态切换皮肤资源字典。
+        /// 切换深浅主题：只替换色板字典（ThemeManager），不再重载整个 Themes/Default.xaml。
         /// </summary>
         internal void UpdateSkin(string str = "Default")
         {
-            // theme.txt 是外部文件，内容可能被改坏：Enum.TryParse 对 "Violet"（没有对应配色文件）
-            // 和任意数字（如 "5"）都会返回 true，随后加载不存在的 .xaml，在主窗口构造期间抛异常导致启动崩溃。
-            // 无法识别时退回浅色主题，而不是什么都不做
-            if (!Enum.TryParse<SkinType>(str, out SkinType skin) ||
-                (skin != SkinType.Default && skin != SkinType.Dark))
+            // theme.txt 是外部文件，内容可能被改坏：无法识别时退回浅色主题，而不是什么都不做
+            var mode = str switch
             {
-                skin = SkinType.Default;
-            }
+                "Dark" => ThemeMode.Dark,
+                "System" => ThemeMode.System,
+                _ => ThemeMode.Light
+            };
 
-            {
-                var skins0 = Resources.MergedDictionaries[0];
-                skins0.MergedDictionaries.Clear();
-                skins0.MergedDictionaries.Add(ResourceHelper.GetSkin(skin));
-
-                var skins1 = Resources.MergedDictionaries[1];
-                skins1.MergedDictionaries.Clear();
-                skins1.MergedDictionaries.Add(new ResourceDictionary
-                {
-                    Source = new Uri("pack://application:,,,/PF.UI.Resources;component/Themes/Default.xaml")
-                });
-
-                Current.MainWindow?.OnApplyTemplate();
-            }
+            ThemeManager.ApplyTheme(mode);
         }
+
         protected override Window CreateShell()
         {
             return Container.Resolve<MainWindow>();
@@ -91,6 +78,9 @@ namespace PF.UI
 
             // 回归点检（发版前逐项人工点检，代替单独的测试项目）
             containerRegistry.RegisterForNavigation<RegressionCheckView>();
+
+            // 第三批外观样板（新旧外观对比，确认后搬进控件库并删掉本页）
+            containerRegistry.RegisterForNavigation<AppearancePreviewView>();
 
             // 按钮
             containerRegistry.RegisterForNavigation<ButtonsDemoView>();

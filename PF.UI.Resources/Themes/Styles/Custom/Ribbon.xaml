@@ -85,7 +85,7 @@
 
     <Style TargetType="pf:RibbonTabHeader">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="Background" Value="Transparent" />

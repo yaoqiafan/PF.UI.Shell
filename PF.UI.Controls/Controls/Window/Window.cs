@@ -15,7 +15,7 @@ using System.Windows.Shell;
 namespace PF.UI.Controls
 {
     [TemplatePart(Name = ElementNonClientArea, Type = typeof(UIElement))]
-    public class Window : System.Windows.Window
+    public partial class Window : System.Windows.Window
     {
         #region fields
 
@@ -263,6 +263,7 @@ namespace PF.UI.Controls
             base.OnApplyTemplate();
             Debug.WriteLine($"OnApplyTemplate - Padding value: {Padding}");
             _nonClientArea = GetTemplateChild(ElementNonClientArea) as UIElement;
+            FindCaptionButtons();
         }
 
         #endregion
@@ -273,6 +274,9 @@ namespace PF.UI.Controls
         {
             base.OnSourceInitialized(e);
             this.GetHwndSource()?.AddHook(HwndSourceHook);
+
+            // Win11：系统圆角、深色标题栏随主题、可选 Mica
+            InitWin11();
 
             // WindowChrome 在 base.OnSourceInitialized 期间会重置扩展样式，
             // 导致 WS_POPUP 窗口（WindowStyle=None）的 WS_EX_APPWINDOW 被清除，
@@ -426,6 +430,13 @@ namespace PF.UI.Controls
 
         private IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
+            var snapResult = IntPtr.Zero;
+            if (HandleSnapLayoutMessage(msg, wparam, lparam, ref snapResult))
+            {
+                handled = true;
+                return snapResult;
+            }
+
             switch (msg)
             {
                 case InteropValues.WM_WINDOWPOSCHANGED:

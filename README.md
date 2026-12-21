@@ -169,11 +169,43 @@ PF.UI.Resources/
 │   │   └── 11_ControlBaseStyle.xaml
 │   └── Default.xaml               ← XAMLTools 构建时自动合并所有 Themes/**/*.xaml
 └── Colors/
-    ├── Default.xaml               ← 浅色主题配色
-    └── Dark.xaml                  ← 深色主题配色
+    ├── Color/ColorDefault.xaml    ← 浅色颜色值（改颜色改这里）
+    ├── Color/ColorDark.xaml       ← 深色颜色值
+    ├── Default.xaml               ← 浅色色板：颜色 + 全部与主题相关的画刷（脚本生成）
+    └── Dark.xaml                  ← 深色色板
 ```
 
 > **注意**：不要直接编辑 `Themes/Default.xaml`，该文件由 `XAMLTools.MSBuild` 在构建时自动生成。请编辑 `Themes/` 子目录下的各分类文件。
+> 色板里的画刷（`Colors/Default.xaml`、`Colors/Dark.xaml`）也不要手改：改了 `Colors/Color/` 下的颜色后，在仓库根目录运行
+> `python3 tools/generate-palette.py` 重新生成，两份色板的画刷键一一对应。
+
+### 切换深浅主题
+
+```csharp
+using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
+
+ThemeManager.ApplyTheme(ThemeMode.Dark);    // 深色
+ThemeManager.ApplyTheme(ThemeMode.Light);   // 浅色
+ThemeManager.ApplyTheme(ThemeMode.System);  // 跟随 Windows 的深浅设置，系统切换时自动跟着变
+```
+
+`ApplyTheme` 只替换色板字典，不重载 `Themes/Default.xaml`，切换是即时的。上面 App.xaml 的两层写法不用改：
+它会找到已合并的色板并原地替换。原先“替换色板 + 重新加载 Themes/Default.xaml”的写法仍然可用，只是慢。
+
+色板从 1.4 / 2.4 起新增这些键（原有键含义不变）：
+
+- `Surface0Brush`～`Surface3Brush`：表面色阶（画布 → 卡片 → 分区 / 表头 / 悬停）
+- `OnPrimaryBrush`、`OnSuccessBrush`、`OnInfoBrush`、`OnWarningBrush`、`OnDangerBrush`：彩色填充上的前景色
+- `PrimarySolidBrush`、`SuccessSolidBrush`、`InfoSolidBrush`、`WarningSolidBrush`、`DangerSolidBrush`：纯色填充
+- `FocusBrush`：键盘焦点描边
+
+### Win11 窗口
+
+`pf:Window` 在 Win11 上默认使用系统圆角，深色标题栏跟随主题（影响 DWM 描边和 Alt+空格 系统菜单）。可调属性：
+`CornerPreference`（设为 `DoNotRound` 改回直角）、`UseDarkTitleBar`（null 跟随主题，true / false 固定）、
+`BackdropType`（Mica 等材质，默认 None，需 Win11 22H2）、`IsSnapLayoutEnabled`（悬停最大化按钮弹出贴靠布局，默认关闭）。
+Win10 及更早系统上这些属性自动无效。
 
 ## Prism 对话框集成
 

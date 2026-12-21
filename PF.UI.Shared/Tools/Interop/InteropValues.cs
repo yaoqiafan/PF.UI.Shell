@@ -1140,7 +1140,19 @@ public class InteropValues
         DWMWA_HAS_ICONIC_BITMAP,
         DWMWA_DISALLOW_PEEK,
         DWMWA_EXCLUDED_FROM_PEEK,
-        DWMWA_LAST
+        DWMWA_LAST,
+
+        /// <summary>深色标题栏（Win10 1809～1909 用的旧编号）。</summary>
+        DWMWA_USE_IMMERSIVE_DARK_MODE_BEFORE_20H1 = 19,
+
+        /// <summary>深色标题栏（Win10 20H1 起、Win11）。</summary>
+        DWMWA_USE_IMMERSIVE_DARK_MODE = 20,
+
+        /// <summary>窗口圆角（Win11）。</summary>
+        DWMWA_WINDOW_CORNER_PREFERENCE = 33,
+
+        /// <summary>系统背景材质，如 Mica（Win11 22H2 起）。</summary>
+        DWMWA_SYSTEMBACKDROP_TYPE = 38
     }
 
     [Flags]

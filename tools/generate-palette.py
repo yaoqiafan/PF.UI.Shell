@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+生成色板画刷：把 PF.UI.Resources/Colors/Color/ColorDefault.xaml、ColorDark.xaml 里的颜色值
+写死进 PF.UI.Resources/Colors/Default.xaml、Dark.xaml 的画刷里（可冻结）。
+
+为什么要写死：画刷若用 {DynamicResource XxxColor} 引用颜色，换掉色板字典后画刷不会重新取值，
+主题切换只能整体重载 Themes/Default.xaml（慢）。画刷本身放进色板字典、颜色写死后，
+切换主题只需替换色板字典（ThemeManager.ApplyTheme），样式里的 {DynamicResource XxxBrush} 原地更新。
+
+用法：改了颜色或下方 BRUSHES 后，在仓库根目录运行
+    python3 tools/generate-palette.py
+两份色板的画刷键由同一份 BRUSHES 生成，保证一一对应；缺颜色键会直接报错。
+"""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+COLORS = ROOT / "PF.UI.Resources" / "Colors"
+
+# (画刷键, 类型, 参数)
+#   S: 纯色，参数为颜色键
+#   G: 线性渐变，参数为 (StartPoint, EndPoint, [(Offset, 颜色键), ...])
+H = ("0,0", "1,0")   # 水平
+V = ("0,1", "0,0")   # 自下而上
+BRUSHES = [
+    ("LightPrimaryBrush", "S", "LightPrimaryColor"),
+    ("DeepDarkPrimaryBrush", "S", "DeepDarkPrimaryColor"),
+    ("PrimaryBrush", "G", (*H, [("0", "PrimaryColor"), ("1", "DarkPrimaryColor")])),
+    ("LightLightPrimaryBrush", "G", (*H, [("0", "LightPrimaryColor"), ("1", "PrimaryColor")])),
+    ("NomalPrimaryBrush", "S", "PrimaryColor"),
+    ("DarkPrimaryBrush", "S", "DarkPrimaryColor"),
+    ("PrimaryTextBrush", "S", "PrimaryTextColor"),
+    ("SecondaryTextBrush", "S", "SecondaryTextColor"),
+    ("ThirdlyTextBrush", "S", "ThirdlyTextColor"),
+    ("ReverseTextBrush", "S", "ReverseTextColor"),
+    ("TextIconBrush", "S", "TextIconColor"),
+    ("BorderBrush", "S", "BorderColor"),
+    ("SecondaryBorderBrush", "S", "SecondaryBorderColor"),
+    ("BackgroundBrush", "S", "BackgroundColor"),
+    ("RegionBrush", "S", "RegionColor"),
+    ("SecondaryRegionBrush", "S", "SecondaryRegionColor"),
+    ("ThirdlyRegionBrush", "S", "ThirdlyRegionColor"),
+    ("TitleBrush", "G", (*H, [("0", "TitleColor"), ("1", "SecondaryTitleColor")])),
+    ("DefaultBrush", "S", "DefaultColor"),
+    ("DarkDefaultBrush", "S", "DarkDefaultColor"),
+    ("LightDangerBrush", "S", "LightDangerColor"),
+    ("DangerBrush", "G", (*H, [("0", "DangerColor"), ("1", "DarkDangerColor")])),
+    ("DarkDangerBrush", "S", "DarkDangerColor"),
+    ("LightWarningBrush", "S", "LightWarningColor"),
+    ("WarningBrush", "G", (*H, [("0", "WarningColor"), ("1", "DarkWarningColor")])),
+    ("DarkWarningBrush", "S", "DarkWarningColor"),
+    ("LightInfoBrush", "S", "LightInfoColor"),
+    ("InfoBrush", "G", (*V, [("1", "InfoColor"), ("0", "DarkInfoColor")])),
+    ("DarkInfoBrush", "S", "DarkInfoColor"),
+    ("LightSuccessBrush", "S", "LightSuccessColor"),
+    ("NomalSuccessBrush", "S", "SuccessColor"),
+    ("SuccessBrush", "G", (*H, [("0", "SuccessColor"), ("1", "DarkSuccessColor")])),
+    ("DarkSuccessBrush", "S", "DarkSuccessColor"),
+    ("AccentBrush", "S", "AccentColor"),
+    ("DarkAccentBrush", "S", "DarkAccentColor"),
+    ("DarkMaskBrush", "S", "DarkMaskColor"),
+    ("DarkOpacityBrush", "S", "DarkOpacityColor"),
+    # ── 1.3 起新增（不改变现有键的含义）──
+    ("Surface0Brush", "S", "Surface0Color"),
+    ("Surface1Brush", "S", "Surface1Color"),
+    ("Surface2Brush", "S", "Surface2Color"),
+    ("Surface3Brush", "S", "Surface3Color"),
+    ("OnPrimaryBrush", "S", "OnPrimaryColor"),
+    ("OnDangerBrush", "S", "OnDangerColor"),
+    ("OnWarningBrush", "S", "OnWarningColor"),
+    ("OnInfoBrush", "S", "OnInfoColor"),
+    ("OnSuccessBrush", "S", "OnSuccessColor"),
+    ("FocusBrush", "S", "FocusColor"),
+    # 纯色填充（渐变画刷 PrimaryBrush、DangerBrush 等保持不变，新样式用纯色）
+    ("PrimarySolidBrush", "S", "PrimaryColor"),
+    ("SuccessSolidBrush", "S", "SuccessColor"),
+    ("InfoSolidBrush", "S", "InfoColor"),
+    ("WarningSolidBrush", "S", "WarningColor"),
+    ("DangerSolidBrush", "S", "DangerColor"),
+]
+
+BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"
+END = "<!--#endregion 画刷-->"
+
+
+def read_colors(path):
+    text = path.read_text(encoding="utf-8-sig")
+    return dict(re.findall(r'<Color x:Key="(\w+)">\s*(#[0-9A-Fa-f]{6,8})\s*</Color>', text))
+
+
+def render(colors, src):
+    out = []
+    for key, kind, arg in BRUSHES:
+        if kind == "S":
+            if arg not in colors:
+                sys.exit(f"{src.name} 缺少颜色键 {arg}（画刷 {key}）")
+            out.append(f'    <SolidColorBrush x:Key="{key}" o:Freeze="True" Color="{colors[arg]}" />')
+        else:
+            start, end, stops = arg
+            out.append(f'    <LinearGradientBrush x:Key="{key}" o:Freeze="True" StartPoint="{start}" EndPoint="{end}">')
+            for offset, ckey in stops:
+                if ckey not in colors:
+                    sys.exit(f"{src.name} 缺少颜色键 {ckey}（画刷 {key}）")
+                out.append(f'        <GradientStop Offset="{offset}" Color="{colors[ckey]}" />')
+            out.append("    </LinearGradientBrush>")
+    return "\n".join(out)
+
+
+def write(palette, color_file):
+    src = COLORS / "Color" / color_file
+    colors = read_colors(src)
+    body = render(colors, src)
+    content = f"""\ufeff<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:o="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+    <!--
+        色板：颜色键（Color/{color_file}）+ 全部与主题相关的画刷。
+        画刷的颜色写死并冻结，切换主题时 ThemeManager 只替换本字典，样式里的 DynamicResource 原地更新。
+        两份色板（Default.xaml / Dark.xaml）的画刷键一一对应。
+    -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="/PF.UI.Resources;component/Colors/Color/{color_file}" />
+    </ResourceDictionary.MergedDictionaries>
+
+    {BEGIN}
+{body}
+    {END}
+</ResourceDictionary>
+"""
+    (COLORS / palette).write_text(content.replace("\n", "\r\n"), encoding="utf-8")
+    print(f"{palette}: {len(BRUSHES)} 个画刷")
+
+
+if __name__ == "__main__":
+    a = read_colors(COLORS / "Color" / "ColorDefault.xaml")
+    b = read_colors(COLORS / "Color" / "ColorDark.xaml")
+    if set(a) != set(b):
+        sys.exit(f"两份颜色键不一致：只在浅色 {sorted(set(a) - set(b))}，只在深色 {sorted(set(b) - set(a))}")
+    write("Default.xaml", "ColorDefault.xaml")
+    write("Dark.xaml", "ColorDark.xaml")

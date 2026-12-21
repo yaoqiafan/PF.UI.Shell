@@ -60,7 +60,7 @@
                                 Margin="4"
                                 pf:TitleElement.Foreground="{TemplateBinding Foreground}"
                                 Background="Transparent"
-                                BorderBrush="{StaticResource SecondaryBorderBrush}"
+                                BorderBrush="{DynamicResource SecondaryBorderBrush}"
                                 Foreground="{TemplateBinding Foreground}"
                                 Header="{DynamicResource Lang.TimeSelect}">
                                 <ContentPresenter x:Name="PART_ClockPresenter" />

@@ -1,0 +1,26 @@
+<!--
+    第三批样板：深色主题新底色（只在演示程序里预览）。
+    原深色底色 BackgroundColor #000000、RegionColor #141414 对比偏硬；新方案以 #181A1D 深灰起，
+    区域色逐级提亮（与色板新增的 Surface0～3 一致），配细描边表达层次。
+    “外观样板”页打开预览开关后，这份字典叠加在应用资源最后，只在深色主题下生效。
+-->
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:o="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
+    <Color x:Key="BackgroundColor">#181A1D</Color>
+    <Color x:Key="RegionColor">#202326</Color>
+    <Color x:Key="SecondaryRegionColor">#282B2F</Color>
+    <Color x:Key="ThirdlyRegionColor">#313439</Color>
+    <Color x:Key="BorderColor">#3A3D42</Color>
+    <Color x:Key="SecondaryBorderColor">#2C2F33</Color>
+    <Color x:Key="DarkDefaultColor">#282B2F</Color>
+
+    <SolidColorBrush x:Key="BackgroundBrush" o:Freeze="True" Color="#181A1D" />
+    <SolidColorBrush x:Key="RegionBrush" o:Freeze="True" Color="#202326" />
+    <SolidColorBrush x:Key="SecondaryRegionBrush" o:Freeze="True" Color="#282B2F" />
+    <SolidColorBrush x:Key="ThirdlyRegionBrush" o:Freeze="True" Color="#313439" />
+    <SolidColorBrush x:Key="BorderBrush" o:Freeze="True" Color="#3A3D42" />
+    <SolidColorBrush x:Key="SecondaryBorderBrush" o:Freeze="True" Color="#2C2F33" />
+    <SolidColorBrush x:Key="DarkDefaultBrush" o:Freeze="True" Color="#282B2F" />
+</ResourceDictionary>

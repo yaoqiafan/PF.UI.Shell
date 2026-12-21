@@ -6,7 +6,7 @@ xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
 xmlns:system="clr-namespace:System;assembly=mscorlib">
     <Style x:Key="TabItemStyle" TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
@@ -133,7 +133,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <Style x:Key="TabItemCapsuleBaseStyle" TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
@@ -197,7 +197,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <Style x:Key="TabItemPlusBaseStyle" TargetType="pf:TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="BorderThickness" Value="1,0,1,1" />
