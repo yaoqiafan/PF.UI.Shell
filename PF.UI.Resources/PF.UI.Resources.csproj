@@ -75,8 +75,13 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>2.2.0</Version>
+		<Version>2.2.1</Version>
 		<PackageReleaseNotes>
+			v2.2.1 — 重新发布，内容与 2.2.0 相同
+
+			- 与 PF.UI.Controls 1.2.1 配套，两包仍须一起升级。
+
+
 			v2.2.0 — ImageViewer 新模板 + 多尺寸程序图标
 
 			[必须与 PF.UI.Controls 1.2.0 一起升级]
