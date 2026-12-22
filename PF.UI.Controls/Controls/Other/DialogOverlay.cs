@@ -3,9 +3,23 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 using PF.UI.Shared.Tools;
 
 namespace PF.UI.Controls;
+
+/// <summary>DialogOverlay 遮罩背景（3.0）。</summary>
+public enum DialogBackdropMode
+{
+    /// <summary>原来的行为：半透明暗色（OverlayBackground）；弹出层材质开启时浅色雾面。</summary>
+    Default,
+
+    /// <summary>总是浅色雾面（FloatingScrimBrush）。</summary>
+    Frosted,
+
+    /// <summary>下面页面的模糊快照（打开时拍一次，1/4 分辨率）。</summary>
+    Blur
+}
 
 /// <summary>
 /// 页内模态对话框。代码构建遮罩层（Border + 居中卡片），不依赖 ControlTemplate。
@@ -155,6 +169,21 @@ public class DialogOverlay : ContentControl
             new PropertyMetadata(new SolidColorBrush(Color.FromArgb(0x8F, 0, 0, 0))));
     public Brush OverlayBackground { get => (Brush)GetValue(OverlayBackgroundProperty); set => SetValue(OverlayBackgroundProperty, value); }
 
+    /// <summary>
+    ///     遮罩背景（3.0）：Default = 原来的行为（OverlayBackground 半透明暗色，弹出层材质开启时浅色雾面）；
+    ///     Frosted = 总是浅色雾面；Blur = 打开时把下面的页面按 1/4 分辨率拍一张、模糊一次当背景（静止，不跟着实时数据变，关闭时释放）。
+    ///     Blur 拍不到 HwndHost 里的内容（WinForms 控件、相机画面、部分视频控件），这些区域会是底色。
+    /// </summary>
+    public static readonly DependencyProperty BackdropModeProperty =
+        DependencyProperty.Register(nameof(BackdropMode), typeof(DialogBackdropMode), typeof(DialogOverlay),
+            new PropertyMetadata(DialogBackdropMode.Default));
+    public DialogBackdropMode BackdropMode { get => (DialogBackdropMode)GetValue(BackdropModeProperty); set => SetValue(BackdropModeProperty, value); }
+
+    /// <summary>Blur 模式的模糊半径（按页面原尺寸计），默认 24。</summary>
+    public static readonly DependencyProperty BlurRadiusProperty =
+        DependencyProperty.Register(nameof(BlurRadius), typeof(double), typeof(DialogOverlay), new PropertyMetadata(24.0));
+    public double BlurRadius { get => (double)GetValue(BlurRadiusProperty); set => SetValue(BlurRadiusProperty, value); }
+
     public static readonly DependencyProperty CloseOnClickAwayProperty =
         DependencyProperty.Register(nameof(CloseOnClickAway), typeof(bool), typeof(DialogOverlay), new PropertyMetadata(false));
     public bool CloseOnClickAway { get => (bool)GetValue(CloseOnClickAwayProperty); set => SetValue(CloseOnClickAwayProperty, value); }
@@ -225,10 +254,20 @@ public class DialogOverlay : ContentControl
         var dur = new Duration(TimeSpan.FromMilliseconds(AnimationHelper.AdjustDuration(280)));
         var ease = new SineEase { EasingMode = EasingMode.EaseOut };
 
-        // 弹出层材质开启时遮罩换成浅色雾面（窗口内拿不到系统模糊，用半透明着色代替），否则用 OverlayBackground
-        var scrim = PopupMaterial.ShouldUse(this) ? TryFindResource("FloatingScrimBrush") as Brush : null;
+        // Blur：遮罩换成下面页面的模糊快照（再叠一层淡淡的暗色，让卡片跳出来）
+        // 其余：弹出层材质开启（或 Frosted）时遮罩换成浅色雾面，否则用 OverlayBackground
+        ReleaseBackdrop();
+        var blurred = BackdropMode == DialogBackdropMode.Blur ? CaptureBlurredBackdrop() : null;
+        var scrim = blurred == null && (BackdropMode == DialogBackdropMode.Frosted || PopupMaterial.ShouldUse(this))
+            ? TryFindResource("FloatingScrimBrush") as Brush
+            : null;
         var frosted = scrim != null;
-        if (frosted)
+        if (blurred != null)
+        {
+            _overlayBorder.SetCurrentValue(Border.BackgroundProperty, new ImageBrush(blurred) { Stretch = Stretch.Fill });
+            _overlayBorder.Child = new Border { Background = new SolidColorBrush(Color.FromArgb(0x26, 0, 0, 0)), IsHitTestVisible = false };
+        }
+        else if (frosted)
         {
             _overlayBorder.SetCurrentValue(Border.BackgroundProperty, scrim);
         }
@@ -239,13 +278,64 @@ public class DialogOverlay : ContentControl
         PopupMaterial.SetIsActive(this, frosted);
 
         _overlayBorder.BeginAnimation(OpacityProperty,
-            new DoubleAnimation(0, frosted ? 1 : 0.56, dur) { EasingFunction = ease });
+            new DoubleAnimation(0, frosted || blurred != null ? 1 : 0.56, dur) { EasingFunction = ease });
         _cardHost.BeginAnimation(OpacityProperty,
             new DoubleAnimation(0, 1, dur) { EasingFunction = ease });
         _cardScale.BeginAnimation(ScaleTransform.ScaleXProperty,
             new DoubleAnimation(0.7, 1, dur) { EasingFunction = ease });
         _cardScale.BeginAnimation(ScaleTransform.ScaleYProperty,
             new DoubleAnimation(0.7, 1, dur) { EasingFunction = ease });
+    }
+
+    /// <summary>关闭后释放快照图片，遮罩回到绑定的 OverlayBackground。</summary>
+    private void ReleaseBackdrop()
+    {
+        if (_overlayBorder.Child == null) return;
+        _overlayBorder.Child = null;
+        _overlayBorder.InvalidateProperty(Border.BackgroundProperty);
+    }
+
+    /// <summary>
+    ///     把遮罩下面的页面（模板根 Grid 里除遮罩、卡片以外的内容）按 1/4 分辨率拍一张，模糊一次。
+    ///     透明的部分（窗口半透明 / 仿 Mica 时）先补 Surface0 底色，免得显示成黑色。失败时返回 null，退回普通遮罩。
+    /// </summary>
+    private BitmapSource? CaptureBlurredBackdrop()
+    {
+        if (_rootGrid == null || _rootGrid.ActualWidth < 1 || _rootGrid.ActualHeight < 1) return null;
+
+        try
+        {
+            var dpi = VisualTreeHelper.GetDpi(this);
+            var width = _rootGrid.ActualWidth;
+            var height = _rootGrid.ActualHeight;
+            var pixelWidth = Math.Max(1, (int) Math.Round(width * dpi.DpiScaleX / 4));
+            var pixelHeight = Math.Max(1, (int) Math.Round(height * dpi.DpiScaleY / 4));
+
+            var visual = new DrawingVisual();
+            using (var dc = visual.RenderOpen())
+            {
+                var rect = new Rect(0, 0, pixelWidth, pixelHeight);
+                dc.DrawRectangle(TryFindResource("Surface0Brush") as Brush ?? Brushes.White, null, rect);
+                foreach (UIElement child in _rootGrid.Children)
+                {
+                    if (ReferenceEquals(child, _overlayBorder) || ReferenceEquals(child, _cardHost) || child.Visibility != Visibility.Visible)
+                        continue;
+                    var offset = child.TranslatePoint(new Point(0, 0), _rootGrid);
+                    var size = child.RenderSize;
+                    var brush = new VisualBrush(child) { Stretch = Stretch.Fill, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top };
+                    dc.DrawRectangle(brush, null, new Rect(offset.X / width * pixelWidth, offset.Y / height * pixelHeight,
+                        size.Width / width * pixelWidth, size.Height / height * pixelHeight));
+                }
+            }
+
+            var snapshot = new RenderTargetBitmap(pixelWidth, pixelHeight, 96, 96, PixelFormats.Pbgra32);
+            snapshot.Render(visual);
+            return BitmapBlur.Blur(snapshot, Math.Max(1, BlurRadius / 4));
+        }
+        catch (Exception)
+        {
+            return null;
+        }
     }
 
     private void PlayClose()
@@ -261,6 +351,7 @@ public class DialogOverlay : ContentControl
         {
             _overlayBorder.Visibility = Visibility.Collapsed;
             _cardHost.Visibility = Visibility.Collapsed;
+            ReleaseBackdrop();
             _tcs?.TrySetResult(DialogResult);
             _tcs = null;
         };

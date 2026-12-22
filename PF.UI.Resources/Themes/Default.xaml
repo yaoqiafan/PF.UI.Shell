@@ -71,6 +71,7 @@ Themes\Styles\Base\SearchComboBoxBaseStyle.xaml
 Themes\Styles\Base\SeparatorBaseStyle.xaml
 Themes\Styles\Base\ShieldBaseStyle.xaml
 Themes\Styles\Base\SideMenuBaseStyle.xaml
+Themes\Styles\Base\SkeletonBaseStyle.xaml
 Themes\Styles\Base\SliderBaseStyle.xaml
 Themes\Styles\Base\SplitButtonBaseStyle.xaml
 Themes\Styles\Base\StatusBarBaseStyle.xaml
@@ -161,6 +162,7 @@ Themes\Styles\Custom\Separator.xaml
 Themes\Styles\Custom\Shield.xaml
 Themes\Styles\Custom\SideMenu.xaml
 Themes\Styles\Custom\SimpleItemsControl.xaml
+Themes\Styles\Custom\Skeleton.xaml
 Themes\Styles\Custom\Slider.xaml
 Themes\Styles\Custom\SplitButton.xaml
 Themes\Styles\Custom\Sprite.xaml
@@ -475,6 +477,126 @@ Themes\Styles\Custom\Window.xaml
     <GradientStop Offset="0.6" Color="#60FFFFFF" />
     <GradientStop Offset="1" Color="#00FFFFFF" />
   </LinearGradientBrush>
+  <Style x:Key="SkeletonPanelBaseStyle" TargetType="pf:SkeletonPanel">
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:SkeletonPanel">
+          <Grid>
+            <!--  Content 为空时 ContentPresenter 不套用模板，所以给一个空字符串  -->
+            <ContentPresenter x:Name="PART_Placeholder" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Placeholder, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=''}" ContentTemplate="{TemplateBinding PlaceholderTemplate}" Visibility="Collapsed" />
+            <ContentPresenter x:Name="PART_Content" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsLoading" Value="True">
+              <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Visible" />
+              <Setter TargetName="PART_Content" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <DataTemplate x:Key="SkeletonTableTemplate">
+    <StackPanel Margin="12">
+      <Grid Margin="0,0,0,14">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" LineHeight="14" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" LineHeight="14" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" LineHeight="14" />
+        <pf:Skeleton Grid.Column="3" LineHeight="14" />
+      </Grid>
+      <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="3" />
+      </Grid>
+      <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="3" />
+      </Grid>
+      <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="3" />
+      </Grid>
+      <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="3" />
+      </Grid>
+      <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="3" />
+      </Grid>
+      <Grid Margin="0,0,0,12">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="3*" />
+          <ColumnDefinition Width="2*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <pf:Skeleton Grid.Column="0" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="1" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="2" Margin="0,0,24,0" />
+        <pf:Skeleton Grid.Column="3" />
+      </Grid>
+    </StackPanel>
+  </DataTemplate>
+  <DataTemplate x:Key="SkeletonCardTemplate">
+    <StackPanel Margin="16">
+      <StackPanel Margin="0,0,0,14" Orientation="Horizontal">
+        <pf:Skeleton Width="32" Height="32" Shape="Circle" />
+        <pf:Skeleton Width="96" Margin="12,0,0,0" VerticalAlignment="Center" LineHeight="14" />
+      </StackPanel>
+      <pf:Skeleton Width="140" Height="28" Margin="0,0,0,14" HorizontalAlignment="Left" Shape="Rect" />
+      <pf:Skeleton Lines="2" />
+    </StackPanel>
+  </DataTemplate>
   <Style x:Key="ToolBarTrayBaseStyle" TargetType="ToolBarTray">
     <Setter Property="Background" Value="Transparent" />
   </Style>
@@ -5333,6 +5455,7 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style BasedOn="{StaticResource SkeletonPanelBaseStyle}" TargetType="pf:SkeletonPanel" />
   <Style BasedOn="{StaticResource CompareSliderBaseStyle}" TargetType="pf:CompareSlider">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>

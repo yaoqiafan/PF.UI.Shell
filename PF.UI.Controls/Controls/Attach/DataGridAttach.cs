@@ -11,6 +11,18 @@ namespace PF.UI.Controls;
 
 public class DataGridAttach
 {
+    /// <summary>
+    ///     新增行淡入（3.0，默认 False）：只对集合“新增”通知里的行淡入（0.2 秒），滚动时虚拟化重用的行不会闪。
+    ///     每秒插入很多行（日志类表格）时会同时播很多动画，这类表格不要开。跟随 AnimationAssist。
+    /// </summary>
+    public static readonly DependencyProperty FadeInNewRowsProperty = DependencyProperty.RegisterAttached(
+        "FadeInNewRows", typeof(bool), typeof(DataGridAttach),
+        new PropertyMetadata(ValueBoxes.FalseBox, (d, e) => { if (d is DataGrid grid) NewItemFade.Attach(grid, (bool) e.NewValue); }));
+
+    public static void SetFadeInNewRows(DependencyObject element, bool value) => element.SetValue(FadeInNewRowsProperty, ValueBoxes.BooleanBox(value));
+
+    public static bool GetFadeInNewRows(DependencyObject element) => (bool) element.GetValue(FadeInNewRowsProperty);
+
     public static readonly DependencyProperty ApplyDefaultStyleProperty = DependencyProperty.RegisterAttached(
         "ApplyDefaultStyle", typeof(bool), typeof(DataGridAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnApplyDefaultStyleChanged));
 

@@ -69,6 +69,112 @@ namespace PF.UI.ViewModels.Demos
 
         public record Row(string Code, string Station, string State);
 
+        // ── 第 4 批：骨架屏 / 对话框快照模糊 / 进度平滑 / 新增行淡入 ──
+
+        private bool _isBusy;
+
+        /// <summary>骨架屏演示：加载中。</summary>
+        public bool IsBusy
+        {
+            get => _isBusy;
+            set => SetProperty(ref _isBusy, value);
+        }
+
+        private bool _shimmer = true;
+
+        public bool Shimmer
+        {
+            get => _shimmer;
+            set => SetProperty(ref _shimmer, value);
+        }
+
+        public Prism.Commands.DelegateCommand SimulateLoadCommand => new(async () =>
+        {
+            if (IsBusy) return;
+            IsBusy = true;
+            await System.Threading.Tasks.Task.Delay(2500);
+            IsBusy = false;
+        });
+
+        public PF.UI.Controls.DialogBackdropMode[] BackdropModes { get; } =
+            (PF.UI.Controls.DialogBackdropMode[]) Enum.GetValues(typeof(PF.UI.Controls.DialogBackdropMode));
+
+        private PF.UI.Controls.DialogBackdropMode _backdrop = PF.UI.Controls.DialogBackdropMode.Blur;
+
+        public PF.UI.Controls.DialogBackdropMode Backdrop
+        {
+            get => _backdrop;
+            set => SetProperty(ref _backdrop, value);
+        }
+
+        public Prism.Commands.DelegateCommand ShowDialogCommand => new(async () =>
+        {
+            var card = new System.Windows.Controls.Border
+            {
+                Width = 360,
+                Padding = new Thickness(24, 20, 24, 16),
+                CornerRadius = new CornerRadius(12)
+            };
+            card.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "FloatingSurfaceBrush");
+            var stack = new System.Windows.Controls.StackPanel();
+            var title = new System.Windows.Controls.TextBlock { Text = $"遮罩：{Backdrop}", FontSize = 16, FontWeight = FontWeights.SemiBold };
+            title.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "PrimaryTextBrush");
+            var body = new System.Windows.Controls.TextBlock
+            {
+                Text = "Blur：打开时把下面的页面按 1/4 分辨率拍一张、模糊一次当背景，对话框打开期间背景是静止的。",
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 10, 0, 16)
+            };
+            body.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "SecondaryTextBrush");
+            var ok = new System.Windows.Controls.Button
+            {
+                Content = "关闭",
+                HorizontalAlignment = HorizontalAlignment.Right,
+                Command = PF.UI.Controls.DialogOverlay.CloseDialogCommand
+            };
+            ok.SetResourceReference(FrameworkElement.StyleProperty, "ButtonPrimary");
+            stack.Children.Add(title);
+            stack.Children.Add(body);
+            stack.Children.Add(ok);
+            card.Child = stack;
+            await PF.UI.Controls.DialogOverlay.Show(card, "MotionDialog");
+        });
+
+        private double _progress = 20;
+
+        public double Progress
+        {
+            get => _progress;
+            set => SetProperty(ref _progress, value);
+        }
+
+        public Prism.Commands.DelegateCommand StepProgressCommand => new(() => Progress = Progress >= 100 ? 0 : Math.Min(100, Progress + 17));
+
+        public System.Collections.ObjectModel.ObservableCollection<Row> LiveRows { get; } = CreateRows();
+
+        private int _rowNo = 3;
+
+        public Prism.Commands.DelegateCommand AddRowCommand => new(() =>
+        {
+            _rowNo++;
+            var states = new[] { "运行中", "待机", "报警" };
+            LiveRows.Insert(0, new Row($"WS{_rowNo % 2 + 1}-{_rowNo:00}", _rowNo % 2 == 0 ? "上料" : "检测", states[_rowNo % 3]));
+        });
+
+        public const string XamlBatch4 = @"<!-- 骨架屏：IsLoading 时显示占位，数据到了内容 0.2 秒淡入；预设 SkeletonTableTemplate / SkeletonCardTemplate -->
+<pf:SkeletonPanel IsLoading=""{Binding IsBusy}"" PlaceholderTemplate=""{StaticResource SkeletonTableTemplate}"">
+    <DataGrid ItemsSource=""{Binding Rows}"" />
+</pf:SkeletonPanel>
+<pf:Skeleton Shape=""Text"" Lines=""3"" />  <pf:Skeleton Shape=""Circle"" Width=""32"" Height=""32"" />
+<!-- 整页大表格在弱显卡上：pf:Skeleton.ShimmerEnabled=""False"" 只留灰块（可继承） -->
+
+<!-- 对话框背景：Default（原来的暗色 / 雾面）/ Frosted / Blur（打开时拍一次快照模糊，拍不到 HwndHost 里的内容） -->
+<pf:DialogOverlay Token=""Main"" BackdropMode=""Blur"" BlurRadius=""24"">...</pf:DialogOverlay>
+
+<!-- 默认关闭的两项 -->
+<ProgressBar Value=""{Binding Progress}"" pf:ProgressBarAttach.SmoothValue=""True"" />
+<DataGrid pf:DataGridAttach.FadeInNewRows=""True"" />   <ListBox pf:ListBoxAttach.FadeInNewItems=""True"" />";
+
         // ── 第 3 批：指示条 / 数字滚动 / 依次入场 ──
 
         private bool _indicatorAnimated = true;

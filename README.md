@@ -306,6 +306,12 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 - 默认 TabControl、TabControlInLine 切换标签时选中线滑过去，默认开；pf:TabIndicator.IsAnimated="False"（设在 TabControl 上）关闭。
 - 数字滚动（默认不用）：<TextBlock pf:NumberRoll.Value="{Binding Output}" pf:NumberRoll.Format="N0" />，不要再绑定 Text；刷新比时长（默认 0.4 秒）快时显示会略落后。
 - 依次入场（默认关）：Panel 上加 pf:EntranceAnimation.IsEnabled="True"，第一次加载时前 12 个子元素依次淡入上移；Prism 页面每次导航都重建时每次都会播，想手动再播一次用 `EntranceAnimation.Replay(panel)`。
+### 骨架屏、对话框背景模糊、进度平滑、新增行淡入
+
+- 骨架屏：<pf:SkeletonPanel IsLoading="{Binding IsBusy}" PlaceholderTemplate="{StaticResource SkeletonTableTemplate}">真实内容</pf:SkeletonPanel>；
+  预设还有 SkeletonCardTemplate，也可以自己用 pf:Skeleton（Shape = Text / Rect / Circle）拼。整页大表格在弱显卡上可设 pf:Skeleton.ShimmerEnabled="False" 只留灰块。
+- 对话框背景：<pf:DialogOverlay BackdropMode="Blur">，打开时把下面页面拍一张模糊一次（静止）；默认 Default 与原来一样。拍不到 WinForms 控件、相机画面等 HwndHost 内容。
+- 默认关闭的两项：pf:ProgressBarAttach.SmoothValue="True"（进度平滑）；pf:DataGridAttach.FadeInNewRows="True"、pf:ListBoxAttach.FadeInNewItems="True"（新增项淡入，日志类频繁插入的表格不要开）。
 ### 输入控件焦点效果
 
 文本框、密码框、下拉框、数字框、日期 / 时间选择器、搜索框等获得焦点或打开下拉时显示同一种效果，用 `pf:FocusEffect.Mode` 选择：

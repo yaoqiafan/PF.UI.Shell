@@ -28,6 +28,14 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 新增 EntranceAnimation（默认关）：Panel 上 pf:EntranceAnimation.IsEnabled，第一次加载时前 MaxItems（12）个子元素每隔
   StaggerMilliseconds（30）毫秒淡入并上移 Offset（12）px，同一面板实例只播一次；EntranceAnimation.Replay(panel) 立即重播。
 - 以上都跟随 AnimationAssist。
+[骨架屏 / 对话框快照模糊 / 进度平滑 / 新增行淡入]
+- 新增 Skeleton（Shape = Text / Rect / Circle，Lines、LineHeight、CornerRadius、Fill 默认 Surface3Brush）与 SkeletonPanel
+  （IsLoading 时显示 Placeholder / PlaceholderTemplate，否则显示内容并 0.2 秒淡入）。光带全程序共用一支画刷、一个时钟（1.5 秒一圈），
+  没有骨架显示时停止；pf:Skeleton.ShimmerEnabled（可继承）关闭光带；关闭动画 / 远程桌面时只画灰块。
+- DialogOverlay 新增 BackdropMode（Default 原行为 / Frosted / Blur）与 BlurRadius（默认 24）：Blur 打开时把下面页面按 1/4 分辨率拍一张、
+  模糊一次当背景（静止），关闭时释放；拍不到 HwndHost 里的内容。模糊与 WallpaperBackdrop 共用 BitmapBlur。
+- 新增 pf:ProgressBarAttach.SmoothValue（默认 False）：值变化时显示值 0.25 秒走到新值，绑定的数据源不受影响；所有 RangeBase 可用。
+- 新增 pf:DataGridAttach.FadeInNewRows、pf:ListBoxAttach.FadeInNewItems（默认 False）：只对集合新增的项在容器生成时淡入，滚动重用的行不闪。
 [删除（不兼容）]
 - Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
 - 零引用的移植残留：ISingleOpen、SingleOpenHelper、SpeTextBlock（TimeBar 从未移植）。

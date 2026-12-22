@@ -190,22 +190,8 @@ namespace PF.UI.Controls
             return image;
         }
 
-        /// <summary>小图上模糊一次。四周各多画一圈，避免边缘被模糊成透明发暗。</summary>
-        private static BitmapSource Blur(BitmapSource source)
-        {
-            var width = source.PixelWidth;
-            var height = source.PixelHeight;
-            var visual = new DrawingVisual { Effect = new BlurEffect { Radius = BlurRadius, KernelType = KernelType.Gaussian } };
-            using (var dc = visual.RenderOpen())
-            {
-                dc.DrawImage(source, new Rect(-BlurRadius, -BlurRadius, width + BlurRadius * 2, height + BlurRadius * 2));
-            }
-
-            var target = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
-            target.Render(visual);
-            target.Freeze();
-            return target;
-        }
+        /// <summary>小图上模糊一次（与 DialogOverlay 背景快照共用 BitmapBlur）。</summary>
+        private static BitmapSource Blur(BitmapSource source) => BitmapBlur.Blur(source, BlurRadius);
 
         private static Color ReadDesktopColor()
         {
