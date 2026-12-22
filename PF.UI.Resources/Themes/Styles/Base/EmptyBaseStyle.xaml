@@ -35,17 +35,32 @@
         HorizontalAlignment="Center"
         x:Shared="False"
         Fill="{StaticResource EmptySimpleLogo}" />
-    <TextBlock
-        x:Key="DescriptionTextBlock4Empty"
-        Margin="0,10,0,0"
+    <!--  3.0 起默认插图改为与 PackIcon 同风格的线形图标；原来的空盒子插图（EmptySimpleLogo / LogoRectangle4Empty）保留，可设 Logo 换回  -->
+    <pf:PackIcon
+        x:Key="LogoIcon4Empty"
+        Width="32"
+        Height="32"
         HorizontalAlignment="Center"
         x:Shared="False"
         Foreground="{DynamicResource ThirdlyTextBrush}"
-        Text="{DynamicResource Lang.NoData}" />
+        Kind="InboxOutline" />
+    <TextBlock
+        x:Key="DescriptionTextBlock4Empty"
+        Margin="0,6,0,0"
+        HorizontalAlignment="Center"
+        x:Shared="False"
+        Foreground="{DynamicResource SecondaryTextBrush}"
+        Text="{DynamicResource Lang.NoData}"
+        TextAlignment="Center"
+        TextWrapping="Wrap" />
 
+    <!--
+        空状态：图标 + 说明 + 可选的下一步操作（放在内容里，例如一个文字按钮“刷新”），三者居中排列。
+        Description 可以是字符串或任意元素，Logo 同理。
+    -->
     <Style x:Key="EmptyBaseStyle" TargetType="pf:Empty">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Logo" Value="{StaticResource LogoRectangle4Empty}" />
+        <Setter Property="Logo" Value="{StaticResource LogoIcon4Empty}" />
         <Setter Property="Description" Value="{StaticResource DescriptionTextBlock4Empty}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -65,9 +80,14 @@
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                             <ContentPresenter ContentSource="Logo" />
                             <ContentPresenter ContentSource="Description" />
-                            <ContentPresenter HorizontalAlignment="Center" />
+                            <ContentPresenter x:Name="ActionPresenter" Margin="0,8,0,0" HorizontalAlignment="Center" />
                         </pf:SimpleStackPanel>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasContent" Value="False">
+                            <Setter TargetName="ActionPresenter" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

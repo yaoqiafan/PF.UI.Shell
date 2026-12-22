@@ -78,4 +78,6 @@
     <Color x:Key="FloatingTintColor">#D9F7F7F7</Color>
     <Color x:Key="FloatingHighlightColor">#B3FFFFFF</Color>
     <Color x:Key="FloatingScrimColor">#99F0F0F0</Color>
+    <!-- 浮层表面（ToolTip、右键菜单、子菜单、下拉层、Poptip、对话框、Growl）：浅色用白底，靠描边和阴影浮起 -->
+    <Color x:Key="FloatingSurfaceColor">#FFFFFF</Color>
 </ResourceDictionary>

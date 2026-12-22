@@ -93,6 +93,7 @@ BRUSHES = [
     ("FloatingTintBrush", "S", "FloatingTintColor"),
     ("FloatingHighlightBrush", "S", "FloatingHighlightColor"),
     ("FloatingScrimBrush", "S", "FloatingScrimColor"),
+    ("FloatingSurfaceBrush", "S", "FloatingSurfaceColor"),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"

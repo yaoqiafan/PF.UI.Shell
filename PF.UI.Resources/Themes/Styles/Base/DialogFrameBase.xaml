@@ -4,7 +4,7 @@
 
     <Style x:Key="DialogFrameBaseStyle" TargetType="{x:Type pf:DialogFrame}">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+        <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="IconBackground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="IconForeground" Value="White" />

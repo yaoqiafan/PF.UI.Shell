@@ -24,7 +24,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Props",      Title = "补遗属性",     Sub = "Flex · 瀑布流 · 分页 · 滚动" },
             new DemoTocItem { Anchor = "DataRules",  Title = "数据源与校验", Sub = "枚举数据源 · 校验规则 · 日期时间编辑器" },
             new DemoTocItem { Anchor = "PopupMaterial", Title = "弹出层材质", Sub = "下拉 · 右键菜单 · ToolTip · Growl 新旧对比" },
-            new DemoTocItem { Anchor = "Design52",   Title = "设计样板",     Sub = "色阶 · 圆角 · 焦点 · 禁用 · 按钮族 · 阴影" },
+            new DemoTocItem { Anchor = "Design52",   Title = "设计样板",     Sub = "色阶 · 圆角 · 焦点 · 滚动条 · Growl · 空状态" },
         };
 
         private string _lastResult = "这一页列出其他演示页没出现过的样式和属性";

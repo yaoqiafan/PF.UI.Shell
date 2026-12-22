@@ -283,7 +283,7 @@
                                 <StackPanel>
                                     <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
                                                TextWrapping="Wrap" Margin="0,0,0,6"
-                                               Text="WindowMode 选择窗口模式，默认 Auto。下面四个按钮分别强制打开一种，方便在同一台电脑上对比；ActualWindowMode 显示最终用的是哪种。" />
+                                               Text="WindowMode 选择窗口模式，默认 Auto。下面几个按钮分别强制打开一种，方便在同一台电脑上对比；ActualWindowMode 显示最终用的是哪种。" />
                                     <TextBlock Text="{Binding MaterialStatus}" FontSize="11" TextWrapping="Wrap"
                                                Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,12" />
                                     <WrapPanel>
@@ -293,7 +293,7 @@
                                                 <TextBlock Text="自动（默认）" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
                                                 <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           Text="能用半透明就用半透明；远程桌面、关了透明效果或软件渲染时，Win11 用系统实底，Win10 用自绘卡片。" />
+                                                           Text="按系统版本选：Win10 一律仿 Mica；Win11 22H2 起能用半透明就用半透明，不能用（远程桌面、关了透明效果等）也用仿 Mica。" />
                                                 <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left" Style="{StaticResource ButtonPrimary}"
                                                         Command="{Binding OpenChromeSplashCommand}" CommandParameter="Auto" />
                                             </StackPanel>
@@ -329,6 +329,17 @@
                                                            Text="圆角卡片，柔和投影、细噪点、主色微光和内高光描边。任何系统都有圆角，但不透明。" />
                                                 <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
                                                         Command="{Binding OpenChromeSplashCommand}" CommandParameter="MaterialCard" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
+                                                Background="{DynamicResource SecondaryRegionBrush}">
+                                            <StackPanel>
+                                                <TextBlock Text="仿 Mica Wallpaper" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                           Text="系统窗口，背景读桌面壁纸自己画（缩小、模糊一次，叠主题色）。不用系统模糊，Win10 工控机也一样，不会发黑。" />
+                                                <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                                        Command="{Binding OpenChromeSplashCommand}" CommandParameter="Wallpaper" />
                                             </StackPanel>
                                         </Border>
                                     </WrapPanel>

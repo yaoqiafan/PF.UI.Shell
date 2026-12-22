@@ -27,18 +27,20 @@
         </Setter>
     </Style>
 
+    <!--
+        3.0：列表项、页签、树节点、侧边菜单等用的两个 Margin0 焦点框，原先是 60% 透明的灰色虚线，
+        改为与按钮、输入框相同的 2 px FocusBrush 实线；贴着控件边缘向内画（Margin 0），
+        在滚动容器里不会被裁掉一半，相邻项之间也不会叠成双层框。键名不变。
+    -->
     <Style x:Key="FocusVisualMargin0">
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
                     <Rectangle
-                        Opacity=".6"
+                        Margin="0"
                         RadiusX="4"
                         RadiusY="4"
-                        SnapsToDevicePixels="true"
-                        Stroke="{DynamicResource SecondaryBorderBrush}"
-                        StrokeDashArray="1 1"
-                        StrokeThickness="2" />
+                        Style="{StaticResource RectangleFocusVisual}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -48,12 +50,7 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle
-                        Opacity=".6"
-                        SnapsToDevicePixels="true"
-                        Stroke="{DynamicResource SecondaryBorderBrush}"
-                        StrokeDashArray="1 1"
-                        StrokeThickness="2" />
+                    <Rectangle Margin="0" Style="{StaticResource RectangleFocusVisual}" />
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

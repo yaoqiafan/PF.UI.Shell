@@ -25,9 +25,10 @@
     <Color x:Key="SuccessColor">#10893E</Color>
     <Color x:Key="DarkSuccessColor">#0A5C29</Color>
 
-    <Color x:Key="PrimaryTextColor">#FFFFFF</Color>
+    <!-- 3.0 起正文不用纯白（对 #181A1D 17:1，大面积白字刺眼），降到 #E6E7E8；次要文字同步降亮 -->
+    <Color x:Key="PrimaryTextColor">#E6E7E8</Color>
 
-    <Color x:Key="SecondaryTextColor">#D0D0D0</Color>
+    <Color x:Key="SecondaryTextColor">#B4B7BB</Color>
 
     <Color x:Key="ThirdlyTextColor">#888888</Color>
 
@@ -87,4 +88,6 @@
     <Color x:Key="FloatingTintColor">#D9282B2F</Color>
     <Color x:Key="FloatingHighlightColor">#1FFFFFFF</Color>
     <Color x:Key="FloatingScrimColor">#99101214</Color>
+    <!-- 浮层表面（ToolTip、右键菜单、子菜单、下拉层、Poptip、对话框、Growl）：深色比卡片亮一档，越浮越亮 -->
+    <Color x:Key="FloatingSurfaceColor">#282B2F</Color>
 </ResourceDictionary>

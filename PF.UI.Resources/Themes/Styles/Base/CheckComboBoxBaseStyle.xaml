@@ -95,7 +95,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3Brush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -159,7 +159,7 @@
                         MinWidth="{Binding ActualWidth, ElementName=border}"
                         MaxHeight="{TemplateBinding MaxDropDownHeight}"
                         Margin="0,0,0,8"
-                        Background="{DynamicResource RegionBrush}"
+                        Background="{DynamicResource FloatingSurfaceBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,1,0,0"
                         CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
@@ -335,7 +335,7 @@
                             MinWidth="{Binding ActualWidth, ElementName=border}"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
-                            Background="{DynamicResource RegionBrush}"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
@@ -499,7 +499,7 @@
                             MinWidth="{Binding ActualWidth, ElementName=border}"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
-                            Background="{DynamicResource RegionBrush}"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
@@ -693,7 +693,7 @@
                             MinWidth="{Binding ActualWidth, ElementName=border}"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
-                            Background="{DynamicResource RegionBrush}"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
@@ -895,7 +895,7 @@
                             MinWidth="{Binding ActualWidth, ElementName=border}"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
-                            Background="{DynamicResource RegionBrush}"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"

@@ -81,7 +81,7 @@
                                 x:Name="dropDownBorder"
                                 MinWidth="{Binding ActualWidth, ElementName=templateRoot}"
                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                                Background="{DynamicResource RegionBrush}"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">

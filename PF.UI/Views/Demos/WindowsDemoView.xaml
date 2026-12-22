@@ -137,6 +137,8 @@
                                                 Command="{Binding OpenWin11WindowCommand}" CommandParameter="Acrylic" />
                                         <Button Content="半透明 Mica" Height="32" Margin="0,0,8,8"
                                                 Command="{Binding OpenWin11WindowCommand}" CommandParameter="Mica" />
+                                        <Button Content="仿 Mica（读壁纸，Win10 可用）" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding OpenWin11WindowCommand}" CommandParameter="FakeMica" />
                                         <Button Content="Snap Layout（悬停最大化按钮）" Height="32" Margin="0,0,8,8"
                                                 Command="{Binding OpenWin11WindowCommand}" CommandParameter="Snap" />
                                         <Button Content="主题跟随 Windows 设置" Height="32" Margin="0,0,8,8"

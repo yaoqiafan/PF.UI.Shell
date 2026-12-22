@@ -76,6 +76,23 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 切页、校验提示等 TransitioningContentControl 动画 0.8 秒 → 0.25 秒；Windows 关闭“动画效果”时不播放，
   抽屉、对话框、通知等用 AnimationHelper 创建的动画时长变为 0（新增 AnimationHelper.IsAnimationEnabled / AdjustDuration）。
 - 标题栏最小化、最大化按钮悬停由 50%/70% 黑色遮罩改为淡色叠层 TitleButtonHoverBrush；关闭按钮红色放进色板 CloseButtonHoverBrush。
+[外观：设计审核 5.2（键名不变或只新增键；禁用态、按钮族、阴影只给浮层三项不做）]
+- 表面色阶：pf:Window 与 Window 默认背景 SecondaryRegionBrush → Surface0Brush（浅色微灰画布 #F3F4F6）；Card 背景 RegionBrush → Surface1Brush（白卡片）。
+  新增 FloatingSurfaceBrush（浅色 #FFFFFF，深色 #282B2F，比卡片亮一档）：ToolTip、ContextMenu、Poptip、DialogFrame、Growl，
+  以及下拉框、多选下拉、搜索下拉、自动完成、子菜单、SplitButton、ToolBar 溢出、PropertyGrid 提示等 28 处弹出层改用它；
+  弹出层里的项悬停由 SecondaryRegionBrush 改为 Surface3Brush（深色下原先与新浮层同色看不出来）。Region 系列键保留不变。
+- 圆角三档：小档 DefaultCornerRadius 4，中档 CornerRadius.Medium 8，大档 CornerRadius.Large 由 10 改为 12。
+  Card、ContextMenu（内边距 4）、Poptip、Growl 用中档；ToolTip 2 → 4、复选框 2 → 4。
+- ToolTip 模板改为使用 Background（原先写死 RegionBrush，设 Background 不生效）。
+- 焦点框：FocusVisualMargin0 / FocusVisualRadius0Margin0（列表项、页签、树节点、侧边菜单等 12 处）由 60% 透明灰色虚线
+  改为 2 px FocusBrush 实线，贴着控件边缘向内画；RectangleFocusVisual 向外 2 px → 1 px；复选框焦点框同样改为实线。
+- 深色主题文字降亮：PrimaryText #FFFFFF → #E6E7E8，SecondaryText #D0D0D0 → #B4B7BB。
+- 滚动条：拇指平时 2 px → 4 px（悬停仍展开到 8 px），原生模板平时不透明度 0.3 → 0.5。
+- Growl：灰底 ThirdlyRegionBrush → FloatingSurfaceBrush + 1 px 边框，左侧 3 px 状态色条（颜色同图标），圆角用中档。
+- Empty：默认插图换成线形图标（PackIcon InboxOutline），说明文字改次要色、可换行；内容（下一步操作，如“刷新”按钮）
+  显示在说明下方，没有内容时不占位。原插图键 EmptySimpleLogo / LogoRectangle4Empty 保留，可设 Logo 换回。
+- 复选框：未勾选底色 White → Surface1Brush（深色主题下不再是白方框），勾选底色 PrimaryBrush → DarkPrimaryBrush，
+  勾用 OnPrimaryBrush（与主色按钮一致，深色主题下不会变成白底白勾）。
 [弹出层材质（PopupMaterial，默认关闭）]
 - 新增 FloatingTintBrush、FloatingHighlightBrush、FloatingScrimBrush；Growl 模板在 pf:PopupMaterial.IsActive 为 True 时改用半透明底和细高光描边。
 - 47 个模板里的 Popup 加上 pf:PopupMaterial.Attach，开关关闭时没有任何变化。
@@ -86,8 +103,9 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 新增 WindowMode（SplashWindowMode，默认 Auto）与只读 ActualWindowMode，MaterialOpacity 默认 0.1：
   Translucent 半透明磨砂（Win11 22H2+ 系统亚克力，系统圆角和阴影；Win10 1809+ 系统模糊，方角）；
   SystemSolid 系统窗口 + 实底；MaterialCard 自绘圆角卡片（柔和投影 + 细噪点 + 主色微光 + 内高光描边，边框改为主题边框色）。
-  Auto 按系统版本选：Win10 一律 MaterialCard（工控机上系统模糊常常不出，且检测不到，失败时底色发黑）；
-  Win11 22H2 起能用半透明就用 Translucent，否则（含 Win11 21H2、远程桌面、关闭透明效果、软件渲染）用 SystemSolid。
+  新增 Wallpaper（仿 Mica）：系统窗口，背景读桌面壁纸自己画（PF.UI.Controls.WallpaperBackdrop），不依赖系统模糊，不会发黑。
+  Auto 按系统版本选：Win10 一律 Wallpaper（工控机上系统模糊常常不出，且检测不到，失败时底色发黑）；
+  Win11 22H2 起能用半透明就用 Translucent，否则（含 Win11 21H2、远程桌面、关闭透明效果、软件渲染）也用 Wallpaper。
   Translucent / SystemSolid 用带边框的窗口样式（标题栏由 WindowChrome 去掉）：系统只在有窗口边框的窗口上画材质和系统阴影；
   MaterialCard 是分层窗口，仍为无边框。
   模糊由系统合成器完成，不用 WPF BlurEffect。系统窗口模式下窗口尺寸为 788×448（卡片大小不变），MaterialCard 为 820×480；

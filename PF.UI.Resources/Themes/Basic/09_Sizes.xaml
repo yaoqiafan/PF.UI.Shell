@@ -17,12 +17,13 @@
     <system:Double x:Key="SmallControlHeight">20</system:Double>
     <Thickness x:Key="DefaultControlPadding">10,5</Thickness>
     <Thickness x:Key="DefaultInputPadding">8,0</Thickness>
+    <!--  圆角三档：小档就是 DefaultCornerRadius（4，按钮/输入框/标签/菜单项/复选框/ToolTip）；
+          中档 CornerRadius.Medium（8，卡片、右键菜单、Poptip、Growl）；大档 CornerRadius.Large（12，对话框、抽屉、大面板）。
+          嵌套时内圆角 = 外圆角 − 内边距。CornerRadius.Small 与 DefaultCornerRadius 相同，仅为兼容保留  -->
     <CornerRadius x:Key="DefaultCornerRadius">4</CornerRadius>
-
-    <!--  圆角三档：Small 用于按钮/输入框/标签，Medium 用于卡片/下拉层/对话框，Large 用于抽屉/大面板。DefaultCornerRadius 保持 4 不变  -->
     <CornerRadius x:Key="CornerRadius.Small">4</CornerRadius>
     <CornerRadius x:Key="CornerRadius.Medium">8</CornerRadius>
-    <CornerRadius x:Key="CornerRadius.Large">10</CornerRadius>
+    <CornerRadius x:Key="CornerRadius.Large">12</CornerRadius>
     <system:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">30</system:Double>
 
 </ResourceDictionary>

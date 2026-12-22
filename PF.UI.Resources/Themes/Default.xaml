@@ -303,7 +303,7 @@ Themes\Styles\Custom\Window.xaml
   <CornerRadius x:Key="DefaultCornerRadius">4</CornerRadius>
   <CornerRadius x:Key="CornerRadius.Small">4</CornerRadius>
   <CornerRadius x:Key="CornerRadius.Medium">8</CornerRadius>
-  <CornerRadius x:Key="CornerRadius.Large">10</CornerRadius>
+  <CornerRadius x:Key="CornerRadius.Large">12</CornerRadius>
   <system:Double x:Key="{x:Static SystemParameters.VerticalScrollBarButtonHeightKey}">30</system:Double>
   <pf:FluidMoveBehavior x:Key="BehaviorXY200" x:Shared="False" AppliesTo="Children" Duration="0:0:.2">
     <pf:FluidMoveBehavior.EaseX>
@@ -642,24 +642,6 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FlowDirection" Value="LeftToRight" />
     <Setter Property="Data" Value="{StaticResource CloseGeometry}" />
   </Style>
-  <Style x:Key="FocusVisualMargin0">
-    <Setter Property="Control.Template">
-      <Setter.Value>
-        <ControlTemplate>
-          <Rectangle Opacity=".6" RadiusX="4" RadiusY="4" SnapsToDevicePixels="true" Stroke="{DynamicResource SecondaryBorderBrush}" StrokeDashArray="1 1" StrokeThickness="2" />
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="FocusVisualRadius0Margin0">
-    <Setter Property="Control.Template">
-      <Setter.Value>
-        <ControlTemplate>
-          <Rectangle Opacity=".6" SnapsToDevicePixels="true" Stroke="{DynamicResource SecondaryBorderBrush}" StrokeDashArray="1 1" StrokeThickness="2" />
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
   <ControlTemplate x:Key="InputElementErrorTemplate">
     <Grid>
       <Grid.RowDefinitions>
@@ -715,7 +697,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsSelected" Value="False" />
                 <Condition Property="IsMouseOver" Value="True" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3Brush}" />
             </MultiTrigger>
             <Trigger Property="IsSelected" Value="True">
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PrimaryBrush}" />
@@ -1024,7 +1006,7 @@ Themes\Styles\Custom\Window.xaml
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3Brush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -1220,7 +1202,7 @@ Themes\Styles\Custom\Window.xaml
       <ContentPresenter x:Name="contentPresenter" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
       <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
         <Decorator Margin="8,0">
-          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
             <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
               <pf:ToggleBlock.CheckedContent>
                 <ScrollViewer Margin="2">
@@ -1308,7 +1290,7 @@ Themes\Styles\Custom\Window.xaml
       <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
       <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
         <Decorator Margin="8,0">
-          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
             <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
               <pf:ToggleBlock.CheckedContent>
                 <ScrollViewer Margin="2">
@@ -1382,7 +1364,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsSelected" Value="False" />
                 <Condition Property="IsMouseOver" Value="True" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3Brush}" />
             </MultiTrigger>
             <MultiTrigger>
               <MultiTrigger.Conditions>
@@ -1891,7 +1873,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="DialogFrameBaseStyle" TargetType="{x:Type pf:DialogFrame}">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource BackgroundBrush}" />
+    <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="IconBackground" Value="{DynamicResource PrimaryBrush}" />
     <Setter Property="IconForeground" Value="White" />
@@ -2052,10 +2034,11 @@ Themes\Styles\Custom\Window.xaml
     </DrawingBrush.Drawing>
   </DrawingBrush>
   <Rectangle x:Key="LogoRectangle4Empty" Width="64" Height="41" HorizontalAlignment="Center" x:Shared="False" Fill="{StaticResource EmptySimpleLogo}" />
-  <TextBlock x:Key="DescriptionTextBlock4Empty" Margin="0,10,0,0" HorizontalAlignment="Center" x:Shared="False" Foreground="{DynamicResource ThirdlyTextBrush}" Text="{DynamicResource Lang.NoData}" />
+  <pf:PackIcon x:Key="LogoIcon4Empty" Width="32" Height="32" HorizontalAlignment="Center" x:Shared="False" Foreground="{DynamicResource ThirdlyTextBrush}" Kind="InboxOutline" />
+  <TextBlock x:Key="DescriptionTextBlock4Empty" Margin="0,6,0,0" HorizontalAlignment="Center" x:Shared="False" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.NoData}" TextAlignment="Center" TextWrapping="Wrap" />
   <Style x:Key="EmptyBaseStyle" TargetType="pf:Empty">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Logo" Value="{StaticResource LogoRectangle4Empty}" />
+    <Setter Property="Logo" Value="{StaticResource LogoIcon4Empty}" />
     <Setter Property="Description" Value="{StaticResource DescriptionTextBlock4Empty}" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -2068,9 +2051,14 @@ Themes\Styles\Custom\Window.xaml
             <pf:SimpleStackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
               <ContentPresenter ContentSource="Logo" />
               <ContentPresenter ContentSource="Description" />
-              <ContentPresenter HorizontalAlignment="Center" />
+              <ContentPresenter x:Name="ActionPresenter" Margin="0,8,0,0" HorizontalAlignment="Center" />
             </pf:SimpleStackPanel>
           </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="HasContent" Value="False">
+              <Setter TargetName="ActionPresenter" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -2650,9 +2638,9 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="VerticalAlignment" Value="Top" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
     <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
     <Setter Property="Template">
       <Setter.Value>
@@ -2817,7 +2805,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToolTip">
-          <Border Margin="8" Padding="{TemplateBinding Padding}" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+          <Border Margin="8" Padding="{TemplateBinding Padding}" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
             <Grid>
               <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -3152,13 +3140,13 @@ Themes\Styles\Custom\Window.xaml
             </Storyboard>
             <Storyboard x:Key="StoryboardMouseLeave">
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Width" Storyboard.TargetName="rectangle">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="2" />
+                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="4" />
               </DoubleAnimationUsingKeyFrames>
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(Rectangle.RadiusX)" Storyboard.TargetName="rectangle">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="2" />
               </DoubleAnimationUsingKeyFrames>
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(Rectangle.RadiusY)" Storyboard.TargetName="rectangle">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="2" />
               </DoubleAnimationUsingKeyFrames>
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(TranslateTransform.X)" Storyboard.TargetName="rectangle">
                 <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="-2" />
@@ -3166,7 +3154,7 @@ Themes\Styles\Custom\Window.xaml
             </Storyboard>
           </ControlTemplate.Resources>
           <Border Width="{TemplateBinding Width}" Background="Transparent">
-            <Rectangle x:Name="rectangle" RadiusX="1" RadiusY="1" HorizontalAlignment="Right" Height="{TemplateBinding Height}" SnapsToDevicePixels="True" Width="2" Fill="{TemplateBinding Background}">
+            <Rectangle x:Name="rectangle" RadiusX="2" RadiusY="2" HorizontalAlignment="Right" Height="{TemplateBinding Height}" SnapsToDevicePixels="True" Width="4" Fill="{TemplateBinding Background}">
               <Rectangle.RenderTransform>
                 <TransformGroup>
                   <TranslateTransform X="-2" />
@@ -3216,13 +3204,13 @@ Themes\Styles\Custom\Window.xaml
             </Storyboard>
             <Storyboard x:Key="StoryboardMouseLeave">
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Height" Storyboard.TargetName="rectangle">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="2" />
+                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="4" />
               </DoubleAnimationUsingKeyFrames>
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(Rectangle.RadiusX)" Storyboard.TargetName="rectangle">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="2" />
               </DoubleAnimationUsingKeyFrames>
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(Rectangle.RadiusY)" Storyboard.TargetName="rectangle">
-                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="1" />
+                <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="2" />
               </DoubleAnimationUsingKeyFrames>
               <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(TranslateTransform.Y)" Storyboard.TargetName="rectangle">
                 <EasingDoubleKeyFrame KeyTime="0:0:.2" Value="-2" />
@@ -3230,7 +3218,7 @@ Themes\Styles\Custom\Window.xaml
             </Storyboard>
           </ControlTemplate.Resources>
           <Border Height="{TemplateBinding Height}" Background="Transparent">
-            <Rectangle x:Name="rectangle" RadiusX="1" RadiusY="1" VerticalAlignment="Bottom" Height="2" SnapsToDevicePixels="True" Width="{TemplateBinding Width}" Fill="{TemplateBinding Background}">
+            <Rectangle x:Name="rectangle" RadiusX="2" RadiusY="2" VerticalAlignment="Bottom" Height="4" SnapsToDevicePixels="True" Width="{TemplateBinding Width}" Fill="{TemplateBinding Background}">
               <Rectangle.RenderTransform>
                 <TransformGroup>
                   <TranslateTransform Y="-2" />
@@ -3328,10 +3316,10 @@ Themes\Styles\Custom\Window.xaml
       </Storyboard>
       <Storyboard x:Key="StoryboardCommon">
         <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity" Storyboard.TargetName="PART_VerticalScrollBar">
-          <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".3" />
+          <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".5" />
         </DoubleAnimationUsingKeyFrames>
         <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity" Storyboard.TargetName="PART_HorizontalScrollBar">
-          <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".3" />
+          <EasingDoubleKeyFrame KeyTime="0:0:.2" Value=".5" />
         </DoubleAnimationUsingKeyFrames>
       </Storyboard>
     </ControlTemplate.Resources>
@@ -3345,8 +3333,8 @@ Themes\Styles\Custom\Window.xaml
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
       <ScrollContentPresenter x:Name="PART_ScrollContentPresenter" Grid.RowSpan="2" Grid.ColumnSpan="2" CanContentScroll="{TemplateBinding CanContentScroll}" CanHorizontallyScroll="False" CanVerticallyScroll="False" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" Grid.Column="0" Margin="{TemplateBinding Padding}" Grid.Row="0" />
-      <ScrollBar x:Name="PART_VerticalScrollBar" Opacity=".3" Style="{StaticResource ScrollBarBaseStyle}" AutomationProperties.AutomationId="VerticalScrollBar" Cursor="Arrow" Grid.Column="1" Maximum="{TemplateBinding ScrollableHeight}" Minimum="0" Grid.Row="0" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" ViewportSize="{TemplateBinding ViewportHeight}" />
-      <ScrollBar x:Name="PART_HorizontalScrollBar" Opacity=".3" Style="{StaticResource ScrollBarBaseStyle}" AutomationProperties.AutomationId="HorizontalScrollBar" Cursor="Arrow" Grid.Column="0" Maximum="{TemplateBinding ScrollableWidth}" Minimum="0" Orientation="Horizontal" Grid.Row="1" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" ViewportSize="{TemplateBinding ViewportWidth}" />
+      <ScrollBar x:Name="PART_VerticalScrollBar" Opacity=".5" Style="{StaticResource ScrollBarBaseStyle}" AutomationProperties.AutomationId="VerticalScrollBar" Cursor="Arrow" Grid.Column="1" Maximum="{TemplateBinding ScrollableHeight}" Minimum="0" Grid.Row="0" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" ViewportSize="{TemplateBinding ViewportHeight}" />
+      <ScrollBar x:Name="PART_HorizontalScrollBar" Opacity=".5" Style="{StaticResource ScrollBarBaseStyle}" AutomationProperties.AutomationId="HorizontalScrollBar" Cursor="Arrow" Grid.Column="0" Maximum="{TemplateBinding ScrollableWidth}" Minimum="0" Orientation="Horizontal" Grid.Row="1" Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" ViewportSize="{TemplateBinding ViewportWidth}" />
     </Grid>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
@@ -3529,7 +3517,7 @@ Themes\Styles\Custom\Window.xaml
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3Brush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PrimaryBrush}" />
@@ -3986,183 +3974,6 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </Style.Triggers>
   </Style>
-  <Style x:Key="TabItemStyle" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-    <!--  3.0 起下划线用纯主色（原先是标题渐变 TitleBrush）  -->
-    <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
-    <Setter Property="Margin" Value="0" />
-    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="TabItem">
-          <pf:SimplePanel x:Name="templateRoot" ClipToBounds="True" SnapsToDevicePixels="true">
-            <Border x:Name="mainBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0" Background="{TemplateBinding Background}" Margin="0" />
-            <pf:Ripple>
-              <ContentPresenter x:Name="contentPresenter" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" ContentSource="Header" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
-            </pf:Ripple>
-          </pf:SimplePanel>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsSelected" Value="False">
-              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,0,0,0" />
-            </Trigger>
-            <Trigger Property="IsEnabled" Value="False">
-              <Setter Property="Opacity" Value="0.4" TargetName="contentPresenter" />
-            </Trigger>
-            <MultiDataTrigger>
-              <MultiDataTrigger.Conditions>
-                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Top" />
-              </MultiDataTrigger.Conditions>
-              <Setter Property="Panel.ZIndex" Value="1" />
-              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
-              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,0,0,2" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-              <MultiDataTrigger.Conditions>
-                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Left" />
-              </MultiDataTrigger.Conditions>
-              <Setter Property="Panel.ZIndex" Value="1" />
-              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
-              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,0,2,0" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-              <MultiDataTrigger.Conditions>
-                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Bottom" />
-              </MultiDataTrigger.Conditions>
-              <Setter Property="Panel.ZIndex" Value="1" />
-              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
-              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,2,0,0" />
-            </MultiDataTrigger>
-            <MultiDataTrigger>
-              <MultiDataTrigger.Conditions>
-                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
-                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Right" />
-              </MultiDataTrigger.Conditions>
-              <Setter Property="Panel.ZIndex" Value="1" />
-              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
-              <Setter Property="BorderThickness" TargetName="mainBorder" Value="2,0,0,0" />
-            </MultiDataTrigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="TabControlBaseStyle" TargetType="TabControl">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemStyle}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="TabControl">
-          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition x:Name="ColumnDefinition0" />
-              <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-              <RowDefinition x:Name="RowDefinition0" Height="Auto" />
-              <RowDefinition x:Name="RowDefinition1" Height="*" />
-            </Grid.RowDefinitions>
-            <TabPanel x:Name="headerPanel" Background="Transparent" Grid.Column="0" IsItemsHost="true" Margin="0" Grid.Row="0" />
-            <Border x:Name="contentPanel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource BorderBrush}" Background="{TemplateBinding Background}" Grid.Column="0" Grid.Row="1">
-              <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-            </Border>
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="TabStripPlacement" Value="Bottom">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
-              <Setter TargetName="headerPanel" Property="Grid.Row" Value="1" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-            </Trigger>
-            <Trigger Property="TabStripPlacement" Value="Left">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
-              <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
-              <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
-              <Setter TargetName="headerPanel" Property="Grid.Column" Value="0" />
-              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="contentPanel" Property="Grid.Column" Value="1" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-            </Trigger>
-            <Trigger Property="TabStripPlacement" Value="Right">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
-              <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
-              <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
-              <Setter TargetName="headerPanel" Property="Grid.Column" Value="1" />
-              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="contentPanel" Property="Grid.Column" Value="0" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="TabItemCapsuleBaseStyle" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="Padding" Value="10,0" />
-    <Setter Property="Margin" Value="-1,0,0,0" />
-    <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
-    <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="TabItem">
-          <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
-            </pf:Ripple>
-          </Border>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-              <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" TargetName="BorderRoot" />
-              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
-            </Trigger>
-            <Trigger Property="IsSelected" Value="true">
-              <Setter Property="BorderBrush" Value="{Binding Path=(pf:TitleElement.BorderBrush),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
-              <Setter Property="Background" Value="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
-              <Setter Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" TargetName="contentPresenter" />
-            </Trigger>
-            <DataTrigger Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Left">
-              <Setter Property="Margin" Value="0,-1,0,0" />
-            </DataTrigger>
-            <DataTrigger Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Right">
-              <Setter Property="Margin" Value="0,-1,0,0" />
-            </DataTrigger>
-            <Trigger Property="IsEnabled" Value="False">
-              <Setter Property="Opacity" Value="0.4" TargetName="contentPresenter" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-    <Style.Triggers>
-      <Trigger Property="IsSelected" Value="True">
-        <Setter Property="Panel.ZIndex" Value="{x:Static system:Int32.MaxValue}" />
-      </Trigger>
-    </Style.Triggers>
-  </Style>
   <ContextMenu x:Key="TabItemMenu" x:Shared="False">
     <MenuItem Command="pf:ControlCommands.Close" Header="{DynamicResource Lang.Close}" />
     <MenuItem Command="pf:ControlCommands.CloseAll" Header="{DynamicResource Lang.CloseAll}" />
@@ -4381,14 +4192,15 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ToolTipBaseStyle" TargetType="ToolTip">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Padding" Value="0,6" />
-    <Setter Property="Background" Value="White" />
+    <!-- 3.0：浮层表面色（模板改为使用 Background，原先写死 RegionBrush，设 Background 不生效），圆角小档 4 -->
+    <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="FontSize" Value="12" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="2" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToolTip">
-          <Border Margin="8" Padding="{TemplateBinding Padding}" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+          <Border Margin="8" Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
             <ContentPresenter Margin="10,0" />
           </Border>
         </ControlTemplate>
@@ -4544,63 +4356,6 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
     <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource TitleBrush}" />
     <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource TextIconBrush}" />
-  </Style>
-  <Style x:Key="CalendarButtonStyle" TargetType="CalendarButton">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="MinWidth" Value="10" />
-    <Setter Property="MinHeight" Value="10" />
-    <Setter Property="FontSize" Value="12" />
-    <Setter Property="Width" Value="40" />
-    <Setter Property="Height" Value="32" />
-    <Setter Property="HorizontalContentAlignment" Value="Center" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="CalendarButton">
-          <pf:SimplePanel>
-            <Rectangle x:Name="SelectedBackground" Fill="{DynamicResource DangerBrush}" Opacity="0" RadiusX="16" RadiusY="16" />
-            <Rectangle x:Name="Background" Fill="{TemplateBinding Background}" Opacity="0" RadiusX="16" RadiusY="16" />
-            <ContentPresenter x:Name="NormalText" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-              <TextElement.Foreground>
-                <SolidColorBrush Color="{DynamicResource PrimaryTextColor}" />
-              </TextElement.Foreground>
-            </ContentPresenter>
-            <Rectangle x:Name="CalendarButtonFocusVisual" IsHitTestVisible="false" RadiusX="16" RadiusY="16" Stroke="{DynamicResource PrimaryBrush}" Visibility="Collapsed" />
-            <VisualStateManager.VisualStateGroups>
-              <VisualStateGroup x:Name="SelectionStates">
-                <VisualStateGroup.Transitions>
-                  <VisualTransition GeneratedDuration="0" />
-                </VisualStateGroup.Transitions>
-                <VisualState x:Name="Unselected" />
-                <VisualState x:Name="Selected">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="SelectedBackground" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:.2" />
-                    <ColorAnimation Storyboard.TargetName="NormalText" Storyboard.TargetProperty="(TextElement.Foreground).(SolidColorBrush.Color)" To="White" Duration="0" />
-                  </Storyboard>
-                </VisualState>
-              </VisualStateGroup>
-              <VisualStateGroup x:Name="ActiveStates">
-                <VisualStateGroup.Transitions>
-                  <VisualTransition GeneratedDuration="0" />
-                </VisualStateGroup.Transitions>
-                <VisualState x:Name="Active" />
-                <VisualState x:Name="Inactive">
-                  <Storyboard>
-                    <ColorAnimation Storyboard.TargetName="NormalText" Storyboard.TargetProperty="(TextElement.Foreground).(SolidColorBrush.Color)" To="{DynamicResource ThirdlyTextColor}" Duration="0" />
-                  </Storyboard>
-                </VisualState>
-              </VisualStateGroup>
-            </VisualStateManager.VisualStateGroups>
-          </pf:SimplePanel>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsFocused" Value="True">
-              <Setter TargetName="CalendarButtonFocusVisual" Property="Visibility" Value="Visible" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
   <Style x:Key="CalendarWithListClockBaseStyle" TargetType="pf:CalendarWithListClock">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -4926,24 +4681,6 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Height" Value="20" />
     <Setter Property="Padding" Value="6,0" />
-  </Style>
-  <Style x:Key="ListBoxItemCustom" TargetType="ListBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="SnapsToDevicePixels" Value="True" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="Padding" Value="0" />
-    <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
-    <Setter Property="VerticalContentAlignment" Value="Top" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="Transparent" />
-    <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ListBoxItem">
-          <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
   <Style x:Key="ListViewBaseStyle" TargetType="ListView">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -5425,68 +5162,6 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
-  <Style x:Key="ComboBoxItemCapsuleBaseStyle" BasedOn="{x:Null}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="MinWidth" Value="40" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="Padding" Value="10,0" />
-    <Setter Property="Margin" Value="-1,0,0,0" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ComboBoxItem">
-          <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-            <ContentPresenter x:Name="contentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" TextElement.Foreground="{TemplateBinding Foreground}" />
-          </Border>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-    <Style.Triggers>
-      <Trigger Property="IsSelected" Value="True">
-        <Setter Property="Panel.ZIndex" Value="{x:Static system:Int32.MaxValue}" />
-      </Trigger>
-      <Trigger Property="IsMouseOver" Value="True">
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-        <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
-      </Trigger>
-      <Trigger Property="IsSelected" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
-      </Trigger>
-    </Style.Triggers>
-  </Style>
-  <Style x:Key="ComboBoxItemCapsuleDefault" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-  </Style>
-  <Style x:Key="ComboBoxItemCapsuleHorizontalFirst" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="4,0,0,4" />
-    <Setter Property="Margin" Value="0" />
-  </Style>
-  <Style x:Key="ComboBoxItemCapsuleHorizontalLast" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="0,4,4,0" />
-  </Style>
-  <Style x:Key="ComboBoxItemCapsuleSingle" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-  </Style>
-  <Style x:Key="ComboBoxItemCapsuleVerticalFirst" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="4,4,0,0" />
-    <Setter Property="Margin" Value="0" />
-  </Style>
-  <Style x:Key="ComboBoxItemCapsuleVerticalLast" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
-  </Style>
   <Style x:Key="ComboBoxCapsule" BasedOn="{x:Null}" TargetType="ComboBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="ItemContainerStyleSelector" Value="{StaticResource ComboBoxItemCapsuleStyleSelector}" />
@@ -5506,42 +5181,13 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
   <Style x:Key="RectangleFocusVisual" TargetType="Rectangle">
-    <Setter Property="Margin" Value="-2" />
+    <Setter Property="Margin" Value="-1" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
     <Setter Property="Stroke" Value="{DynamicResource FocusBrush}" />
     <Setter Property="StrokeThickness" Value="2" />
   </Style>
   <Style x:Key="RectangleFocusVisualCircular" BasedOn="{StaticResource RectangleFocusVisual}" TargetType="Rectangle">
     <Setter Property="pf:RectangleAttach.Circular" Value="True" />
-  </Style>
-  <Style TargetType="pf:RibbonTabHeader">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Margin" Value="0" />
-    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="pf:RibbonTabHeader">
-          <Border Background="{TemplateBinding Background}">
-            <pf:SimplePanel x:Name="templateRoot" SnapsToDevicePixels="true">
-              <Border x:Name="BorderBottom" Margin="12,0,12,2" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,0,0,2" Visibility="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
-              <ContentPresenter x:Name="ContentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-            </pf:SimplePanel>
-          </Border>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-    <Style.Triggers>
-      <Trigger Property="IsSelected" Value="True">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-      </Trigger>
-    </Style.Triggers>
   </Style>
   <Style TargetType="pf:RibbonTab">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -5794,192 +5440,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderBrush" Value="{DynamicResource SecondaryTextBrush}" />
     <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
   </Style>
-  <Style BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-  </Style>
-  <Style x:Key="TabItemSliding" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="Padding" Value="10,0" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="TabItem">
-          <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-            <ContentPresenter x:Name="contentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Header" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" TextElement.Foreground="{TemplateBinding Foreground}" />
-          </Border>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-              <Setter Property="Opacity" Value=".9" />
-            </Trigger>
-            <Trigger Property="IsSelected" Value="true">
-              <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
-            </Trigger>
-            <Trigger Property="IsEnabled" Value="False">
-              <Setter TargetName="contentPresenter" Property="Opacity" Value="0.4" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
   <Style BasedOn="{StaticResource SlidingTabContainerBaseStyle}" TargetType="pf:SlidingTabContainer">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-  </Style>
-  <Style x:Key="TabControlSliding" TargetType="TabControl">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-    <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemSliding}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-    <Setter Property="pf:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
-    <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="TabControl">
-          <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition x:Name="ColumnDefinition0" />
-              <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-              <RowDefinition x:Name="RowDefinition0" Height="Auto" />
-              <RowDefinition x:Name="RowDefinition1" Height="*" />
-            </Grid.RowDefinitions>
-            <pf:SlidingTabContainer x:Name="TabContainer" Grid.Row="0" Grid.Column="0" Background="{TemplateBinding Background}">
-              <StackPanel x:Name="headerPanel" Margin="0" Background="Transparent" IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once" Orientation="Horizontal" />
-            </pf:SlidingTabContainer>
-            <Border x:Name="contentPanel" Grid.Row="1" Grid.Column="0" Margin="0,6,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-              <ContentPresenter x:Name="PART_SelectedContentHost" Margin="0" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-            </Border>
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="TabStripPlacement" Value="Bottom">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
-              <Setter TargetName="TabContainer" Property="Grid.Row" Value="1" />
-              <Setter TargetName="contentPanel" Property="Margin" Value="0,0,0,6" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-            </Trigger>
-            <Trigger Property="TabStripPlacement" Value="Left">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
-              <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
-              <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
-              <Setter TargetName="contentPanel" Property="Grid.Column" Value="1" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="contentPanel" Property="Margin" Value="6,0,0,0" />
-              <Setter TargetName="TabContainer" Property="Grid.Column" Value="0" />
-              <Setter TargetName="TabContainer" Property="Grid.Row" Value="0" />
-              <Setter TargetName="headerPanel" Property="Orientation" Value="Vertical" />
-            </Trigger>
-            <Trigger Property="TabStripPlacement" Value="Right">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
-              <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
-              <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
-              <Setter TargetName="contentPanel" Property="Grid.Column" Value="0" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="contentPanel" Property="Margin" Value="0,0,6,0" />
-              <Setter TargetName="TabContainer" Property="Grid.Column" Value="1" />
-              <Setter TargetName="TabContainer" Property="Grid.Row" Value="0" />
-              <Setter TargetName="headerPanel" Property="Orientation" Value="Vertical" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="TabItemInLine" BasedOn="{StaticResource TabItemStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="MinWidth" Value="0" />
-  </Style>
-  <Style x:Key="TabControlInLine" BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemInLine}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="TabControl">
-          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition x:Name="ColumnDefinition0" />
-              <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-              <RowDefinition x:Name="RowDefinition0" Height="Auto" />
-              <RowDefinition x:Name="RowDefinition1" Height="*" />
-            </Grid.RowDefinitions>
-            <UniformGrid x:Name="headerPanel" Grid.Row="0" Grid.Column="0" Margin="0" Background="Transparent" IsItemsHost="true" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once" Rows="1" />
-            <Border x:Name="contentPanel" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-              <ContentPresenter x:Name="PART_SelectedContentHost" Margin="0" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-            </Border>
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="TabStripPlacement" Value="Bottom">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
-              <Setter TargetName="headerPanel" Property="Grid.Row" Value="1" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-            </Trigger>
-            <Trigger Property="TabStripPlacement" Value="Left">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
-              <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
-              <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
-              <Setter TargetName="contentPanel" Property="Grid.Column" Value="1" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="headerPanel" Property="Grid.Column" Value="0" />
-              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="headerPanel" Property="Rows" Value="0" />
-              <Setter TargetName="headerPanel" Property="Columns" Value="1" />
-            </Trigger>
-            <Trigger Property="TabStripPlacement" Value="Right">
-              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
-              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
-              <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
-              <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
-              <Setter TargetName="contentPanel" Property="Grid.Column" Value="0" />
-              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="headerPanel" Property="Grid.Column" Value="1" />
-              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
-              <Setter TargetName="headerPanel" Property="Rows" Value="0" />
-              <Setter TargetName="headerPanel" Property="Columns" Value="1" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
-  <Style x:Key="TabItemCapsuleDefault" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-  </Style>
-  <Style x:Key="TabItemCapsuleHorizontalFirst" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="4,0,0,4" />
-    <Setter Property="Margin" Value="0" />
-  </Style>
-  <Style x:Key="TabItemCapsuleHorizontalLast" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="0,4,4,0" />
-  </Style>
-  <Style x:Key="TabItemCapsuleSingle" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-  </Style>
-  <Style x:Key="TabItemCapsuleVerticalFirst" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="4,4,0,0" />
-    <Setter Property="Margin" Value="0" />
-  </Style>
-  <Style x:Key="TabItemCapsuleVerticalLast" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
   </Style>
   <Style x:Key="TabControlCapsule" TargetType="TabControl">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -6195,7 +5657,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style TargetType="Window">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+    <Setter Property="Background" Value="{DynamicResource Surface0Brush}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="UseLayoutRounding" Value="True" />
   </Style>
@@ -6213,6 +5675,24 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate>
           <Rectangle Style="{StaticResource RectangleFocusVisual}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="FocusVisualMargin0">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="0" RadiusX="4" RadiusY="4" Style="{StaticResource RectangleFocusVisual}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="FocusVisualRadius0Margin0">
+    <Setter Property="Control.Template">
+      <Setter.Value>
+        <ControlTemplate>
+          <Rectangle Margin="0" Style="{StaticResource RectangleFocusVisual}" />
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -6264,7 +5744,7 @@ Themes\Styles\Custom\Window.xaml
               <TextBox x:Name="PART_SearchTextBox" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
             </Border>
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
-              <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="8,0,8,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+              <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="8,0,8,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
                 <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                   <pf:ToggleBlock.CheckedContent>
                     <ScrollViewer Margin="0,4">
@@ -6539,11 +6019,12 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="CardBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="pf:Card">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <!-- 3.0：卡片用表面色阶 Surface1（浅色白卡片放在微灰画布上），圆角中档 8 -->
+    <Setter Property="Background" Value="{DynamicResource Surface1Brush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="Focusable" Value="False" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:Card">
@@ -6575,14 +6056,14 @@ Themes\Styles\Custom\Window.xaml
           <Setter Property="Control.Template">
             <Setter.Value>
               <ControlTemplate>
-                <Rectangle Margin="-4" Opacity=".6" RadiusX="4" RadiusY="4" SnapsToDevicePixels="true" Stroke="{DynamicResource SecondaryBorderBrush}" StrokeDashArray="1 1" StrokeThickness="2" />
+                <Rectangle Margin="-3" RadiusX="6" RadiusY="6" Style="{StaticResource RectangleFocusVisual}" />
               </ControlTemplate>
             </Setter.Value>
           </Setter>
         </Style>
       </Setter.Value>
     </Setter>
-    <Setter Property="Background" Value="White" />
+    <Setter Property="Background" Value="{DynamicResource Surface1Brush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -6609,12 +6090,12 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border Width="16" Height="16" Background="{TemplateBinding Background}" CornerRadius="2" />
+            <Border Width="16" Height="16" Background="{TemplateBinding Background}" CornerRadius="{StaticResource DefaultCornerRadius}" />
             <pf:SimplePanel x:Name="markGrid" Grid.Column="0" Width="16" Height="16">
-              <Path x:Name="path" Width="12" Height="12" Data="{StaticResource CheckedGeometry}" FlowDirection="LeftToRight" Stretch="Uniform" Stroke="{DynamicResource TextIconBrush}" StrokeDashArray="8,8" StrokeDashOffset="8" StrokeThickness="2" UseLayoutRounding="True" />
+              <Path x:Name="path" Width="12" Height="12" Data="{StaticResource CheckedGeometry}" FlowDirection="LeftToRight" Stretch="Uniform" Stroke="{DynamicResource OnPrimaryBrush}" StrokeDashArray="8,8" StrokeDashOffset="8" StrokeThickness="2" UseLayoutRounding="True" />
               <Rectangle x:Name="indeterminateMark" Margin="2" Fill="{DynamicResource PrimaryBrush}" Opacity="0" RadiusX="2" RadiusY="2" />
             </pf:SimplePanel>
-            <Border x:Name="border" Width="16" Height="16" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="2" />
+            <Border x:Name="border" Width="16" Height="16" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource DefaultCornerRadius}" />
             <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -6646,7 +6127,7 @@ Themes\Styles\Custom\Window.xaml
                 <BeginStoryboard Storyboard="{StaticResource StoryboardCheckedFalse}" />
               </Trigger.ExitActions>
               <Setter TargetName="indeterminateMark" Property="Opacity" Value="0" />
-              <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
               <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
               <Setter TargetName="border" Property="Visibility" Value="Collapsed" />
             </Trigger>
@@ -6693,7 +6174,7 @@ Themes\Styles\Custom\Window.xaml
         <ContentPresenter x:Name="contentPresenter" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -6775,7 +6256,7 @@ Themes\Styles\Custom\Window.xaml
         <ContentPresenter x:Name="contentPresenter" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -6856,7 +6337,7 @@ Themes\Styles\Custom\Window.xaml
         <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -6934,7 +6415,7 @@ Themes\Styles\Custom\Window.xaml
         <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -8737,6 +8218,183 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </Style.Triggers>
   </Style>
+  <Style x:Key="TabItemStyle" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <!--  3.0 起下划线用纯主色（原先是标题渐变 TitleBrush）  -->
+    <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
+    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+    <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+          <pf:SimplePanel x:Name="templateRoot" ClipToBounds="True" SnapsToDevicePixels="true">
+            <Border x:Name="mainBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0" Background="{TemplateBinding Background}" Margin="0" />
+            <pf:Ripple>
+              <ContentPresenter x:Name="contentPresenter" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" ContentSource="Header" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
+            </pf:Ripple>
+          </pf:SimplePanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsSelected" Value="False">
+              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,0,0,0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4" TargetName="contentPresenter" />
+            </Trigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
+                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Top" />
+              </MultiDataTrigger.Conditions>
+              <Setter Property="Panel.ZIndex" Value="1" />
+              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
+              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,0,0,2" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
+                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Left" />
+              </MultiDataTrigger.Conditions>
+              <Setter Property="Panel.ZIndex" Value="1" />
+              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
+              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,0,2,0" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
+                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Bottom" />
+              </MultiDataTrigger.Conditions>
+              <Setter Property="Panel.ZIndex" Value="1" />
+              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
+              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0,2,0,0" />
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="true" />
+                <Condition Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Right" />
+              </MultiDataTrigger.Conditions>
+              <Setter Property="Panel.ZIndex" Value="1" />
+              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
+              <Setter Property="BorderThickness" TargetName="mainBorder" Value="2,0,0,0" />
+            </MultiDataTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="TabControlBaseStyle" TargetType="TabControl">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemStyle}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabControl">
+          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition x:Name="ColumnDefinition0" />
+              <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition x:Name="RowDefinition0" Height="Auto" />
+              <RowDefinition x:Name="RowDefinition1" Height="*" />
+            </Grid.RowDefinitions>
+            <TabPanel x:Name="headerPanel" Background="Transparent" Grid.Column="0" IsItemsHost="true" Margin="0" Grid.Row="0" />
+            <Border x:Name="contentPanel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource BorderBrush}" Background="{TemplateBinding Background}" Grid.Column="0" Grid.Row="1">
+              <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="TabStripPlacement" Value="Bottom">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
+              <Setter TargetName="headerPanel" Property="Grid.Row" Value="1" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Left">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+              <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
+              <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
+              <Setter TargetName="headerPanel" Property="Grid.Column" Value="0" />
+              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="contentPanel" Property="Grid.Column" Value="1" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Right">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+              <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
+              <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
+              <Setter TargetName="headerPanel" Property="Grid.Column" Value="1" />
+              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="contentPanel" Property="Grid.Column" Value="0" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="TabItemCapsuleBaseStyle" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
+    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Margin" Value="-1,0,0,0" />
+    <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+    <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+          <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
+            </pf:Ripple>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" TargetName="BorderRoot" />
+              <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="true">
+              <Setter Property="BorderBrush" Value="{Binding Path=(pf:TitleElement.BorderBrush),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
+              <Setter Property="Background" Value="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
+              <Setter Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" TargetName="contentPresenter" />
+            </Trigger>
+            <DataTrigger Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Left">
+              <Setter Property="Margin" Value="0,-1,0,0" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding TabStripPlacement, RelativeSource={RelativeSource AncestorType=TabControl}}" Value="Right">
+              <Setter Property="Margin" Value="0,-1,0,0" />
+            </DataTrigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4" TargetName="contentPresenter" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Panel.ZIndex" Value="{x:Static system:Int32.MaxValue}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
   <ControlTemplate x:Key="TextBoxExtendTopTemplate" TargetType="TextBox">
     <Grid>
       <Grid.RowDefinitions>
@@ -9655,6 +9313,63 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
   </Style>
+  <Style x:Key="CalendarButtonStyle" TargetType="CalendarButton">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="MinWidth" Value="10" />
+    <Setter Property="MinHeight" Value="10" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Width" Value="40" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="CalendarButton">
+          <pf:SimplePanel>
+            <Rectangle x:Name="SelectedBackground" Fill="{DynamicResource DangerBrush}" Opacity="0" RadiusX="16" RadiusY="16" />
+            <Rectangle x:Name="Background" Fill="{TemplateBinding Background}" Opacity="0" RadiusX="16" RadiusY="16" />
+            <ContentPresenter x:Name="NormalText" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+              <TextElement.Foreground>
+                <SolidColorBrush Color="{DynamicResource PrimaryTextColor}" />
+              </TextElement.Foreground>
+            </ContentPresenter>
+            <Rectangle x:Name="CalendarButtonFocusVisual" IsHitTestVisible="false" RadiusX="16" RadiusY="16" Stroke="{DynamicResource PrimaryBrush}" Visibility="Collapsed" />
+            <VisualStateManager.VisualStateGroups>
+              <VisualStateGroup x:Name="SelectionStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Unselected" />
+                <VisualState x:Name="Selected">
+                  <Storyboard>
+                    <DoubleAnimation Storyboard.TargetName="SelectedBackground" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:.2" />
+                    <ColorAnimation Storyboard.TargetName="NormalText" Storyboard.TargetProperty="(TextElement.Foreground).(SolidColorBrush.Color)" To="White" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+              <VisualStateGroup x:Name="ActiveStates">
+                <VisualStateGroup.Transitions>
+                  <VisualTransition GeneratedDuration="0" />
+                </VisualStateGroup.Transitions>
+                <VisualState x:Name="Active" />
+                <VisualState x:Name="Inactive">
+                  <Storyboard>
+                    <ColorAnimation Storyboard.TargetName="NormalText" Storyboard.TargetProperty="(TextElement.Foreground).(SolidColorBrush.Color)" To="{DynamicResource ThirdlyTextColor}" Duration="0" />
+                  </Storyboard>
+                </VisualState>
+              </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+          </pf:SimplePanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsFocused" Value="True">
+              <Setter TargetName="CalendarButtonFocusVisual" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="CalendarDayButtonStyle" BasedOn="{StaticResource BaseStyle}" TargetType="CalendarDayButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="MinWidth" Value="10" />
@@ -10283,8 +9998,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Width" Value="320" />
     <Setter Property="Margin" Value="10,10,10,0" />
     <Setter Property="MaxWidth" Value="320" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="8" />
-    <Setter Property="Background" Value="{DynamicResource ThirdlyRegionBrush}" />
+    <!-- 3.0：灰底换成浮层表面色 + 细描边，左侧 3 px 状态色条（颜色同图标），圆角中档 -->
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
+    <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:Growl">
@@ -10303,7 +10021,8 @@ Themes\Styles\Custom\Window.xaml
               <RowDefinition />
               <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
-            <Border Name="SurfaceBorder" Grid.RowSpan="2" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}" />
+            <Border Name="SurfaceBorder" Grid.RowSpan="2" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}" />
+            <Border Name="StatusBar" Grid.RowSpan="2" Grid.Column="0" Width="3" Margin="1,1,0,1" HorizontalAlignment="Left" Background="{TemplateBinding IconBrush}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" />
             <Path Grid.Row="0" Grid.Column="0" Width="30" Height="30" Margin="0,15,0,0" VerticalAlignment="Top" Data="{TemplateBinding Icon}" Fill="{TemplateBinding IconBrush}" FlowDirection="LeftToRight" Stretch="Uniform" />
             <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,10,10,10" VerticalAlignment="Center">
               <TextBlock HorizontalAlignment="Left" Style="{StaticResource TextBlockDefault}" Text="{TemplateBinding Message}" TextWrapping="Wrap" />
@@ -10344,6 +10063,24 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ListBox.Small" BasedOn="{StaticResource ListBoxBaseStyle}" TargetType="ListBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemBaseStyle.Small}" />
+  </Style>
+  <Style x:Key="ListBoxItemCustom" TargetType="ListBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
   <Style x:Key="ListBoxCustom" BasedOn="{StaticResource ListBoxBaseStyle}" TargetType="ListBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -10512,6 +10249,68 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ProgressBarDangerWave" BasedOn="{StaticResource ProgressBarWaveBaseStyle}" TargetType="pf:WaveProgressBar">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="WaveFill" Value="{DynamicResource DarkDangerBrush}" />
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleBaseStyle" BasedOn="{x:Null}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="MinWidth" Value="40" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
+    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Margin" Value="-1,0,0,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ComboBoxItem">
+          <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <ContentPresenter x:Name="contentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" ContentTemplateSelector="{TemplateBinding ContentTemplateSelector}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" TextElement.Foreground="{TemplateBinding Foreground}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Panel.ZIndex" Value="{x:Static system:Int32.MaxValue}" />
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
+      </Trigger>
+      <Trigger Property="IsSelected" Value="true">
+        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleDefault" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleHorizontalFirst" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="4,0,0,4" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleHorizontalLast" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="0,4,4,0" />
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleSingle" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleVerticalFirst" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="4,4,0,0" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style x:Key="ComboBoxItemCapsuleVerticalLast" BasedOn="{StaticResource ComboBoxItemCapsuleBaseStyle}" TargetType="ComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
   </Style>
   <Style BasedOn="{StaticResource BaseStyle}" TargetType="RadioButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -11046,6 +10845,35 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style TargetType="pf:RibbonTabHeader">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource TitleBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
+    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:RibbonTabHeader">
+          <Border Background="{TemplateBinding Background}">
+            <pf:SimplePanel x:Name="templateRoot" SnapsToDevicePixels="true">
+              <Border x:Name="BorderBottom" Margin="12,0,12,2" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,0,0,2" Visibility="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <ContentPresenter x:Name="ContentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </pf:SimplePanel>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsSelected" Value="True">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
   <Style BasedOn="{StaticResource RunningBlockBaseStyle}" TargetType="pf:RunningBlock">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
@@ -11122,6 +10950,190 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style BasedOn="{StaticResource StepBarBaseStyle}" TargetType="pf:StepBar">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+  </Style>
+  <Style BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+  </Style>
+  <Style x:Key="TabItemSliding" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Padding" Value="10,0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabItem">
+          <Border Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <ContentPresenter x:Name="contentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Header" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" TextElement.Foreground="{TemplateBinding Foreground}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="Opacity" Value=".9" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="true">
+              <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="contentPresenter" Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="TabControlSliding" TargetType="TabControl">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemSliding}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+    <Setter Property="pf:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabControl">
+          <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition x:Name="ColumnDefinition0" />
+              <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition x:Name="RowDefinition0" Height="Auto" />
+              <RowDefinition x:Name="RowDefinition1" Height="*" />
+            </Grid.RowDefinitions>
+            <pf:SlidingTabContainer x:Name="TabContainer" Grid.Row="0" Grid.Column="0" Background="{TemplateBinding Background}">
+              <StackPanel x:Name="headerPanel" Margin="0" Background="Transparent" IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once" Orientation="Horizontal" />
+            </pf:SlidingTabContainer>
+            <Border x:Name="contentPanel" Grid.Row="1" Grid.Column="0" Margin="0,6,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter x:Name="PART_SelectedContentHost" Margin="0" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="TabStripPlacement" Value="Bottom">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
+              <Setter TargetName="TabContainer" Property="Grid.Row" Value="1" />
+              <Setter TargetName="contentPanel" Property="Margin" Value="0,0,0,6" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Left">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+              <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
+              <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
+              <Setter TargetName="contentPanel" Property="Grid.Column" Value="1" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="contentPanel" Property="Margin" Value="6,0,0,0" />
+              <Setter TargetName="TabContainer" Property="Grid.Column" Value="0" />
+              <Setter TargetName="TabContainer" Property="Grid.Row" Value="0" />
+              <Setter TargetName="headerPanel" Property="Orientation" Value="Vertical" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Right">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+              <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
+              <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
+              <Setter TargetName="contentPanel" Property="Grid.Column" Value="0" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="contentPanel" Property="Margin" Value="0,0,6,0" />
+              <Setter TargetName="TabContainer" Property="Grid.Column" Value="1" />
+              <Setter TargetName="TabContainer" Property="Grid.Row" Value="0" />
+              <Setter TargetName="headerPanel" Property="Orientation" Value="Vertical" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="TabItemInLine" BasedOn="{StaticResource TabItemStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="MinWidth" Value="0" />
+  </Style>
+  <Style x:Key="TabControlInLine" BasedOn="{StaticResource TabControlBaseStyle}" TargetType="TabControl">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemInLine}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="TabControl">
+          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition x:Name="ColumnDefinition0" />
+              <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition x:Name="RowDefinition0" Height="Auto" />
+              <RowDefinition x:Name="RowDefinition1" Height="*" />
+            </Grid.RowDefinitions>
+            <UniformGrid x:Name="headerPanel" Grid.Row="0" Grid.Column="0" Margin="0" Background="Transparent" IsItemsHost="true" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once" Rows="1" />
+            <Border x:Name="contentPanel" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+              <ContentPresenter x:Name="PART_SelectedContentHost" Margin="0" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="TabStripPlacement" Value="Bottom">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
+              <Setter TargetName="headerPanel" Property="Grid.Row" Value="1" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Left">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+              <Setter TargetName="ColumnDefinition0" Property="Width" Value="Auto" />
+              <Setter TargetName="ColumnDefinition1" Property="Width" Value="*" />
+              <Setter TargetName="contentPanel" Property="Grid.Column" Value="1" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="headerPanel" Property="Grid.Column" Value="0" />
+              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="headerPanel" Property="Rows" Value="0" />
+              <Setter TargetName="headerPanel" Property="Columns" Value="1" />
+            </Trigger>
+            <Trigger Property="TabStripPlacement" Value="Right">
+              <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
+              <Setter TargetName="RowDefinition1" Property="Height" Value="0" />
+              <Setter TargetName="ColumnDefinition0" Property="Width" Value="*" />
+              <Setter TargetName="ColumnDefinition1" Property="Width" Value="Auto" />
+              <Setter TargetName="contentPanel" Property="Grid.Column" Value="0" />
+              <Setter TargetName="contentPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="headerPanel" Property="Grid.Column" Value="1" />
+              <Setter TargetName="headerPanel" Property="Grid.Row" Value="0" />
+              <Setter TargetName="headerPanel" Property="Rows" Value="0" />
+              <Setter TargetName="headerPanel" Property="Columns" Value="1" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="TabItemCapsuleDefault" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+  </Style>
+  <Style x:Key="TabItemCapsuleHorizontalFirst" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="4,0,0,4" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style x:Key="TabItemCapsuleHorizontalLast" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="0,4,4,0" />
+  </Style>
+  <Style x:Key="TabItemCapsuleSingle" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+  </Style>
+  <Style x:Key="TabItemCapsuleVerticalFirst" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="4,4,0,0" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style x:Key="TabItemCapsuleVerticalLast" BasedOn="{StaticResource TabItemCapsuleBaseStyle}" TargetType="TabItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="0,0,4,4" />
   </Style>
   <Style x:Key="TextBoxExtend" BasedOn="{StaticResource TextBoxExtendBaseStyle}" TargetType="TextBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -11861,7 +11873,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+    <Setter Property="Background" Value="{DynamicResource Surface0Brush}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="UseLayoutRounding" Value="True" />
     <Setter Property="NonClientAreaBackground" Value="{DynamicResource RegionBrush}" />
@@ -11904,7 +11916,7 @@ Themes\Styles\Custom\Window.xaml
       </Border>
       <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.ColumnSpan="2" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
         <Decorator Margin="8,0">
-          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
             <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
               <pf:ToggleBlock.CheckedContent>
                 <Grid Margin="2" ClipToBounds="False">
@@ -11982,7 +11994,7 @@ Themes\Styles\Custom\Window.xaml
         </Border>
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <Grid Margin="2" ClipToBounds="False">
@@ -12061,7 +12073,7 @@ Themes\Styles\Custom\Window.xaml
         </Border>
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <Grid Margin="2" ClipToBounds="False">
@@ -12142,7 +12154,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,4,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Hidden" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <Grid Margin="2" ClipToBounds="False">
@@ -12244,7 +12256,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,4,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Hidden" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <Grid Margin="2" ClipToBounds="False">
@@ -12352,7 +12364,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12457,7 +12469,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12561,7 +12573,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12662,7 +12674,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12678,7 +12690,7 @@ Themes\Styles\Custom\Window.xaml
         </Popup>
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup_AutoComplete" AllowsTransparency="true" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder_AutoComplete" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder_AutoComplete" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12784,7 +12796,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12885,7 +12897,7 @@ Themes\Styles\Custom\Window.xaml
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -12901,7 +12913,7 @@ Themes\Styles\Custom\Window.xaml
         </Popup>
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup_AutoComplete" AllowsTransparency="true" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
-            <Border x:Name="dropDownBorder_AutoComplete" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+            <Border x:Name="dropDownBorder_AutoComplete" MinWidth="{Binding ActualWidth, ElementName=border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
               <pf:ToggleBlock HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
                 <pf:ToggleBlock.CheckedContent>
                   <ScrollViewer Margin="2">
@@ -13025,10 +13037,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:MenuAttach.ItemPadding" Value="{StaticResource DefaultControlPadding}" />
     <Setter Property="pf:MenuAttach.PopupVerticalOffset" Value="-9" />
     <Setter Property="pf:MenuAttach.PopupHorizontalOffset" Value="10" />
-    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <!-- 3.0：浮层表面色，圆角中档 8；内边距 4，菜单项圆角 4（内圆角 = 外圆角 − 内边距） -->
+    <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-    <Setter Property="Padding" Value="2,2,2,0" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
+    <Setter Property="Padding" Value="4,4,4,2" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ContextMenu">
@@ -14083,12 +14096,12 @@ Themes\Styles\Custom\Window.xaml
                   <ContentPresenter x:Name="menuHeaderContainer" Grid.Column="1" ContentSource="Header" ContentStringFormat="{TemplateBinding HeaderStringFormat}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                   <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Focusable="False" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=templateRoot}">
                     <pf:SimplePanel Margin="8,0,8,8" Effect="{StaticResource EffectShadow2}">
-                      <Border x:Name="SubMenuBorder" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}">
+                      <Border x:Name="SubMenuBorder" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}">
                         <ScrollViewer Margin="2,2,2,0" Style="{StaticResource ScrollViewerUpDown}">
                           <ItemsPresenter x:Name="ItemsPresenter" Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         </ScrollViewer>
                       </Border>
-                      <Border Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" pf:MenuTopLineAttach.Popup="{Binding ElementName=PART_Popup}" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0" />
+                      <Border Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" pf:MenuTopLineAttach.Popup="{Binding ElementName=PART_Popup}" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1,0" />
                     </pf:SimplePanel>
                   </Popup>
                 </Grid>
@@ -14102,7 +14115,7 @@ Themes\Styles\Custom\Window.xaml
                   <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
                 </Trigger>
                 <Trigger Property="IsHighlighted" Value="True">
-                  <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                  <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource Surface3Brush}" />
                   <Setter TargetName="menuHeaderContainer" Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                 </Trigger>
                 <Trigger Property="IsSubmenuOpen" Value="True">
@@ -14142,7 +14155,7 @@ Themes\Styles\Custom\Window.xaml
                   <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
                 </Trigger>
                 <Trigger Property="IsHighlighted" Value="True">
-                  <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                  <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource Surface3Brush}" />
                   <Setter TargetName="menuHeaderContainer" Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                 </Trigger>
                 <Trigger Property="IsSubmenuOpen" Value="True">
@@ -14184,7 +14197,7 @@ Themes\Styles\Custom\Window.xaml
                   <ContentPresenter x:Name="ContentPresenter" Grid.Column="1" Margin="0,3" ContentSource="Header" ContentStringFormat="{TemplateBinding HeaderStringFormat}" ContentTemplate="{TemplateBinding HeaderTemplate}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" TextElement.Foreground="{TemplateBinding Foreground}" />
                   <Path x:Name="Path" Grid.Column="4" Width="10" Height="10" HorizontalAlignment="Left" VerticalAlignment="Center" Data="{StaticResource RightGeometry}" Fill="{TemplateBinding Foreground}" Stretch="Uniform" />
                   <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="1" AllowsTransparency="True" Focusable="False" HorizontalOffset="{Binding Path=(pf:MenuAttach.PopupHorizontalOffset), RelativeSource={RelativeSource AncestorType=MenuBase}}" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Right" VerticalOffset="{Binding Path=(pf:MenuAttach.PopupVerticalOffset), RelativeSource={RelativeSource AncestorType=MenuBase}}">
-                    <Border x:Name="SubMenuBorder" Margin="8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+                    <Border x:Name="SubMenuBorder" Margin="8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
                       <ScrollViewer Margin="2,2,2,0" Style="{StaticResource ScrollViewerUpDown}">
                         <ItemsPresenter x:Name="ItemsPresenter" Grid.IsSharedSizeScope="True" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                       </ScrollViewer>
@@ -14202,7 +14215,7 @@ Themes\Styles\Custom\Window.xaml
         </Setter>
       </Trigger>
       <Trigger Property="IsHighlighted" Value="True">
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="False">
         <Setter Property="Opacity" Value=".4" />
@@ -14881,7 +14894,7 @@ Themes\Styles\Custom\Window.xaml
       <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="1" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" Focusable="True" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
       <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.ColumnSpan="2" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_Border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
         <Decorator Margin="8,0">
-          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=PART_Border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
+          <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=PART_Border}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Margin="0,0,0,8" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Effect="{StaticResource EffectShadow2}">
             <Grid>
               <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
@@ -14982,7 +14995,7 @@ Themes\Styles\Custom\Window.xaml
               </Grid>
             </Border>
             <Popup pf:PopupMaterial.Attach="True" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PopupAnimation="Fade" StaysOpen="False">
-              <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <Border x:Name="dropDownBorder" MinWidth="{Binding ActualWidth, ElementName=templateRoot}" MaxHeight="{TemplateBinding MaxDropDownHeight}" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                 <ScrollViewer x:Name="DropDownScrollViewer" Margin="0,4">
                   <pf:SimplePanel RenderOptions.ClearTypeHint="Enabled">
                     <Canvas Width="0" Height="0" HorizontalAlignment="Left" VerticalAlignment="Top">
@@ -15773,7 +15786,7 @@ Themes\Styles\Custom\Window.xaml
         </DockPanel>
         <ToggleButton x:Name="ButtonOverflow" Grid.Row="1" Margin="2,0,2,2" Padding="6,4" HorizontalContentAlignment="Right" pf:IconElement.Geometry="{StaticResource RightGeometry}" pf:IconElement.Height="8" pf:IconSwitchElement.GeometrySelected="{StaticResource LeftGeometry}" IsChecked="{Binding IsOverflowOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{TemplateBinding HasOverflowItems}" Style="{StaticResource ToolBarOverflowButtonStyle}" />
         <Popup pf:PopupMaterial.Attach="True" AllowsTransparency="true" Focusable="false" IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Right" PlacementTarget="{Binding ElementName=ButtonOverflow}" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="false">
-          <Border Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" RenderOptions.ClearTypeHint="Enabled">
+          <Border Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" RenderOptions.ClearTypeHint="Enabled">
             <ToolBarOverflowPanel x:Name="PART_ToolBarOverflowPanel" Margin="6" FocusVisualStyle="{x:Null}" Focusable="true" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" WrapWidth="200" />
           </Border>
         </Popup>
@@ -15805,7 +15818,7 @@ Themes\Styles\Custom\Window.xaml
         </DockPanel>
         <ToggleButton x:Name="ButtonOverflow" Grid.Column="1" Margin="0,2,2,2" Padding="4,6" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Width="8" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" IsChecked="{Binding IsOverflowOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" IsEnabled="{TemplateBinding HasOverflowItems}" Style="{StaticResource ToolBarOverflowButtonStyle}" />
         <Popup pf:PopupMaterial.Attach="True" AllowsTransparency="true" Focusable="false" IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=ButtonOverflow}" PopupAnimation="{DynamicResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="false">
-          <Border Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" RenderOptions.ClearTypeHint="Enabled">
+          <Border Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" RenderOptions.ClearTypeHint="Enabled">
             <ToolBarOverflowPanel x:Name="PART_ToolBarOverflowPanel" Margin="6" FocusVisualStyle="{x:Null}" Focusable="true" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Cycle" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" WrapWidth="200" />
           </Border>
         </Popup>

@@ -143,6 +143,7 @@ namespace PF.UI.ViewModels.Demos
                 PF.UI.Resources.SplashWindowMode.Translucent  => "半透明：系统材质或系统模糊",
                 PF.UI.Resources.SplashWindowMode.SystemSolid  => "系统窗口 + 实底",
                 PF.UI.Resources.SplashWindowMode.MaterialCard => "自绘圆角卡片",
+                PF.UI.Resources.SplashWindowMode.Wallpaper    => "仿 Mica：读桌面壁纸自己画",
                 _                                             => "自动选择"
             };
             splash.ShowDialog();

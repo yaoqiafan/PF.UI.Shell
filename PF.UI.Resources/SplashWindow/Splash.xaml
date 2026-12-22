@@ -27,7 +27,8 @@
         - Translucent：半透明磨砂（Win11 22H2+ 用系统亚克力，带系统圆角和阴影；Win10 用系统模糊，方角）。
         - SystemSolid：系统窗口 + 实底，圆角、阴影和边框由系统绘制。
         - MaterialCard：自绘圆角卡片，柔和投影 + 细噪点 + 主色微光 + 内高光描边，任何系统都能用。
-        模糊都由系统合成器完成，不用 WPF 的 BlurEffect；各元素的圆角、边距、背景在 ApplyChromeMode 里按模式设置。
+        - Wallpaper：仿 Mica，系统窗口，背景读桌面壁纸自己画（WallpaperBackdrop），不依赖系统模糊，Win10 默认用它。
+        半透明的模糊由系统合成器完成；仿 Mica 只在打开时把缩小的壁纸模糊一次。各元素的圆角、边距、背景在 ApplyChromeMode 里按模式设置。
     -->
 
     <pf:Window.Resources>

@@ -143,8 +143,8 @@ namespace PF.UI.ViewModels.Demos
         }
 
         /// <summary>
-        ///     材质生效时，画布层让位给材质：主窗口范围内把 BackgroundBrush 换成透明，页面底色透出材质，顶栏也透明；
-        ///     卡片、输入框等用 RegionBrush 的控件保持实底，文字看得清。
+        ///     材质生效时，画布层让位给材质：主窗口范围内把画布色（Surface0Brush，以及页面里用的 BackgroundBrush）换成透明，
+        ///     页面底色透出材质，顶栏也透明；卡片、输入框等用 Surface1Brush / RegionBrush 的控件保持实底，文字看得清。
         ///     侧边菜单是盖在页面上面的抽屉（Cover），必须保持实底，否则下面的页面会透出来和菜单项叠在一起。
         ///     材质没有生效（或被系统收回）时全部恢复实底：窗口底层是透明的，留着透明背景会显示成黑色。
         /// </summary>
@@ -153,10 +153,12 @@ namespace PF.UI.ViewModels.Demos
             if (main.IsMaterialActive)
             {
                 main.Resources["BackgroundBrush"] = Brushes.Transparent;
+                main.Resources["Surface0Brush"] = Brushes.Transparent;
             }
             else
             {
                 main.Resources.Remove("BackgroundBrush");
+                main.Resources.Remove("Surface0Brush");
             }
 
             if (main.FindName("TopBar") is Border topBar)
@@ -167,7 +169,7 @@ namespace PF.UI.ViewModels.Demos
                 }
                 else
                 {
-                    topBar.SetResourceReference(Border.BackgroundProperty, "RegionBrush");
+                    topBar.SetResourceReference(Border.BackgroundProperty, "Surface1Brush");
                 }
             }
         }
@@ -199,6 +201,33 @@ namespace PF.UI.ViewModels.Demos
                         "· 页面里的实底控件会挡住材质，外层容器要用透明或半透明背景");
                     win.Loaded += (_, _) => LastResult = $"{win.Title}：{(win.IsMaterialActive ? "材质已生效" : "当前不支持，已用实底")}  ({DateTime.Now:HH:mm:ss})";
                     break;
+                case "FakeMica":
+                {
+                    // 仿 Mica（WallpaperBackdrop）：读壁纸自己画，不用系统模糊。浓度按 0.6 + 0.4 × 滑块：
+                    // 壁纸本身没有底色，要比系统材质叠得更浓，文字才看得清（滑块 0.3 时约 0.72）
+                    var tint = 0.6 + 0.4 * WindowMaterialOpacity;
+                    var backdrop = WallpaperBackdrop.Attach(win, tint);
+                    win.Title = $"仿 Mica（读壁纸），主题色浓度 {tint:0.00}";
+                    var panel = (StackPanel) BuildContent("仿 Mica：读桌面壁纸自己画",
+                        "· 不用系统模糊：打开时把壁纸缩小、模糊一次，按窗口位置取对应的一块做背景，再叠一层主题色\n" +
+                        "· Win10 / Win11 都一样，不会因为系统模糊失效而发黑；拖动窗口时背景跟着位置变\n" +
+                        "· 和系统 Mica 的区别：失去焦点后不变实色；不随系统动态取色\n" +
+                        "· 壁纸是纯色或没有壁纸时就是一层主题色，和实底差不多\n" +
+                        $"· {backdrop.Description}");
+                    var card = new Border
+                    {
+                        Margin = new Thickness(0, 16, 0, 0), Padding = new Thickness(14, 10, 14, 10),
+                        CornerRadius = new CornerRadius(6), BorderThickness = new Thickness(1),
+                        Child = new TextBlock { Text = "实底卡片（RegionBrush）放在仿 Mica 上的样子", FontSize = 12 }
+                    };
+                    card.SetResourceReference(Border.BackgroundProperty, "RegionBrush");
+                    card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+                    ((TextBlock) card.Child).SetResourceReference(TextBlock.ForegroundProperty, "PrimaryTextBrush");
+                    panel.Children.Add(card);
+                    win.Content = panel;
+                    win.Loaded += (_, _) => LastResult = $"{win.Title}：{backdrop.Description}  ({DateTime.Now:HH:mm:ss})";
+                    break;
+                }
                 default:
                     win.Title = "IsSnapLayoutEnabled = True";
                     win.IsSnapLayoutEnabled = true;

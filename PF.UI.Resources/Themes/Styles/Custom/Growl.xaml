@@ -22,8 +22,11 @@
         <Setter Property="Width" Value="320" />
         <Setter Property="Margin" Value="10,10,10,0" />
         <Setter Property="MaxWidth" Value="320" />
-        <Setter Property="pf:BorderElement.CornerRadius" Value="8" />
-        <Setter Property="Background" Value="{DynamicResource ThirdlyRegionBrush}" />
+        <!-- 3.0：灰底换成浮层表面色 + 细描边，左侧 3 px 状态色条（颜色同图标），圆角中档 -->
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
+        <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:Growl">
@@ -47,8 +50,19 @@
                             Grid.RowSpan="2"
                             Grid.ColumnSpan="3"
                             Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             Effect="{StaticResource EffectShadow2}" />
+                        <Border
+                            Name="StatusBar"
+                            Grid.RowSpan="2"
+                            Grid.Column="0"
+                            Width="3"
+                            Margin="1,1,0,1"
+                            HorizontalAlignment="Left"
+                            Background="{TemplateBinding IconBrush}"
+                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" />
                         <Path
                             Grid.Row="0"
                             Grid.Column="0"

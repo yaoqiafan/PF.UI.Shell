@@ -260,8 +260,8 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 3.0 的配色有几处键名不变、外观会变：`PrimaryBrush` 等 5 个状态画刷和 `TitleBrush` 由渐变改为纯色；
 悬停边框改用新键 `BorderStrongBrush`；状态色当文字用时改用新键 `AccentTextBrush` / `DangerTextBrush` 等（对比度够 4.5:1）。
 
-启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，按系统版本选：Win10 一律用自绘圆角卡片（不依赖系统模糊），
-Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448），否则系统实底窗口；
+启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，按系统版本选：Win10 一律用仿 Mica（`Wallpaper`，读桌面壁纸自己画，不依赖系统模糊），
+Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448），不能用时也用仿 Mica；
 要固定样式可设 `WindowMode = SplashWindowMode.MaterialCard / SystemSolid`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
 
 ### 半透明窗口
@@ -280,6 +280,13 @@ Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448）
   自绘按钮、Alt+F4、点标题栏图标弹出的系统菜单不受影响，Alt+空格不再弹出系统菜单
 - 半透明是系统合成器画的，程序只负责打开。有些电脑上系统本身不出模糊（任务栏、开始菜单也是实色），
   常见于装了远程控制软件的虚拟显示器、显卡驱动异常等，这时窗口看到的是系统给的实色底，程序侧无法判断
+
+### 仿 Mica（Win10 可用）
+
+`WallpaperBackdrop.Attach(window, tintOpacity)` 给任意窗口套上仿 Mica 背景：不用系统模糊，读桌面壁纸缩小、模糊一次，
+按窗口在屏幕上的位置取对应一块做背景，再叠主题色（`TintOpacity`，建议 0.6 以上）。Win10 / Win11、远程桌面、软件渲染下都一样，
+不会因为系统模糊失效而发黑；拖动、缩放时只改取图范围，开销只有套用时处理一次小图。和系统 Mica 的区别：失去焦点后不变实色；
+壁纸是纯色或没有壁纸时就是一层主题色。演示程序“窗口演示 > 仿 Mica”和启动屏第 5 节 `Wallpaper` 模式可以看效果。
 
 ### 弹出层材质
 

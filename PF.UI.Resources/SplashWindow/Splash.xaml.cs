@@ -123,18 +123,16 @@ namespace PF.UI.Resources
             if (mode == SplashWindowMode.Auto)
             {
                 // 按系统版本选（窗口创建前就能确定）：
-                // Win10 一律自绘卡片——工控机上系统模糊常常不出（LTSC / IoT、透明效果关闭、驱动旧、远程维护），
+                // Win10 一律仿 Mica——工控机上系统模糊常常不出（LTSC / IoT、透明效果关闭、驱动旧、远程维护），
                 // 而且“开关开着却不出模糊”程序检测不到，系统模糊失败时 Win10 上是一块发黑的底；
-                // 自绘卡片用分层窗口，不依赖系统模糊，任何电脑都一样。
-                // Win11 22H2 起才用系统材质，系统不出模糊时也只是实色底，不会发黑。
-                if (!IsWindows11)
+                // 仿 Mica 读桌面壁纸自己画，不依赖系统模糊，任何电脑都一样。
+                // Win11 22H2 起能用半透明才用系统材质；不能用（含 Win11 21H2、远程桌面、关闭透明效果）也用仿 Mica。
+                if (IsWindows11 && WindowMaterial.SupportsSystemBackdrop && WindowMaterial.IsTranslucencyAvailable)
                 {
-                    return SplashWindowMode.MaterialCard;
+                    return SplashWindowMode.Translucent;
                 }
 
-                return WindowMaterial.SupportsSystemBackdrop && WindowMaterial.IsTranslucencyAvailable
-                    ? SplashWindowMode.Translucent
-                    : SplashWindowMode.SystemSolid;
+                return SplashWindowMode.Wallpaper;
             }
 
             // 指定了半透明但当前不支持（远程桌面、关闭透明效果、软件渲染、旧系统）：回到系统实底窗口
@@ -144,6 +142,21 @@ namespace PF.UI.Resources
             }
 
             return mode;
+        }
+
+        private WallpaperBackdrop? _wallpaperBackdrop;
+
+        /// <summary>仿 Mica 的主题色浓度：壁纸本身没有底色，按 0.6 + 0.4 × MaterialOpacity（默认 0.1 时约 0.64）。</summary>
+        private double WallpaperTintOpacity => 0.6 + 0.4 * MaterialOpacity;
+
+        /// <summary>MaterialOpacity 常在构造之后才设：显示前按最终值更新仿 Mica 的浓度。</summary>
+        protected override void OnSourceInitialized(EventArgs e)
+        {
+            base.OnSourceInitialized(e);
+            if (_wallpaperBackdrop != null)
+            {
+                _wallpaperBackdrop.TintOpacity = WallpaperTintOpacity;
+            }
         }
 
         private Brush ThemeTint(string colorKey, double opacity)
@@ -220,7 +233,14 @@ namespace PF.UI.Resources
             Card.BorderThickness = new Thickness(IsWindows11 ? 0 : 1);
             Card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
 
-            if (mode == SplashWindowMode.Translucent)
+            if (mode == SplashWindowMode.Wallpaper)
+            {
+                // 仿 Mica：窗口背景换成壁纸 + 主题色（只在第一次用到时读壁纸），其余同半透明
+                _wallpaperBackdrop ??= WallpaperBackdrop.Attach(this, WallpaperTintOpacity);
+                Background = _wallpaperBackdrop.Brush;
+            }
+
+            if (mode is SplashWindowMode.Translucent or SplashWindowMode.Wallpaper)
             {
                 // 半透明：窗口背景由 pf:Window 换成材质 + MaterialOpacity 着色；卡片透明，状态栏叠一层浅底和内容区分开
                 Card.Background = Brushes.Transparent;
@@ -401,8 +421,8 @@ namespace PF.UI.Resources
     public enum SplashWindowMode
     {
         /// <summary>
-        /// 自动（默认），按系统版本选：Win10 一律 MaterialCard（不依赖系统模糊）；
-        /// Win11 22H2 起能用半透明材质就用 Translucent，否则 SystemSolid（含 Win11 21H2）。
+        /// 自动（默认），按系统版本选：Win10 一律 Wallpaper（仿 Mica，不依赖系统模糊）；
+        /// Win11 22H2 起能用半透明材质就用 Translucent，否则也用 Wallpaper（含 Win11 21H2、远程桌面、关闭透明效果）。
         /// </summary>
         Auto,
 
@@ -421,7 +441,14 @@ namespace PF.UI.Resources
         /// <summary>
         /// 自绘圆角卡片：柔和投影 + 细噪点 + 主色微光 + 内高光描边，任何系统都有圆角。
         /// </summary>
-        MaterialCard
+        MaterialCard,
+
+        /// <summary>
+        /// 仿 Mica：系统窗口（Win11 圆角，系统阴影），背景读桌面壁纸自己画（缩小、模糊一次，按窗口位置取对应一块，
+        /// 叠主题色，见 <see cref="WallpaperBackdrop"/>）。不用系统模糊，任何电脑都一样，不会发黑；
+        /// 壁纸是纯色或没有壁纸时就是一层主题色。
+        /// </summary>
+        Wallpaper
     }
 
     /// <summary>

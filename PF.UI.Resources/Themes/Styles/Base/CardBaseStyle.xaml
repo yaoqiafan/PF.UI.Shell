@@ -9,11 +9,12 @@
         BasedOn="{StaticResource BaseStyle}"
         TargetType="pf:Card">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <!-- 3.0：卡片用表面色阶 Surface1（浅色白卡片放在微灰画布上），圆角中档 8 -->
+        <Setter Property="Background" Value="{DynamicResource Surface1Brush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Focusable" Value="False" />
-        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:Card">

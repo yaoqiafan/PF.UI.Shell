@@ -16,21 +16,17 @@
                         <Setter.Value>
                             <ControlTemplate>
                                 <Rectangle
-                                    Margin="-4"
-                                    Opacity=".6"
-                                    RadiusX="4"
-                                    RadiusY="4"
-                                    SnapsToDevicePixels="true"
-                                    Stroke="{DynamicResource SecondaryBorderBrush}"
-                                    StrokeDashArray="1 1"
-                                    StrokeThickness="2" />
+                                    Margin="-3"
+                                    RadiusX="6"
+                                    RadiusY="6"
+                                    Style="{StaticResource RectangleFocusVisual}" />
                             </ControlTemplate>
                         </Setter.Value>
                     </Setter>
                 </Style>
             </Setter.Value>
         </Setter>
-        <Setter Property="Background" Value="White" />
+        <Setter Property="Background" Value="{DynamicResource Surface1Brush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -64,7 +60,7 @@
                             Width="16"
                             Height="16"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="2" />
+                            CornerRadius="{StaticResource DefaultCornerRadius}" />
                         <pf:SimplePanel
                             x:Name="markGrid"
                             Grid.Column="0"
@@ -77,7 +73,7 @@
                                 Data="{StaticResource CheckedGeometry}"
                                 FlowDirection="LeftToRight"
                                 Stretch="Uniform"
-                                Stroke="{DynamicResource TextIconBrush}"
+                                Stroke="{DynamicResource OnPrimaryBrush}"
                                 StrokeDashArray="8,8"
                                 StrokeDashOffset="8"
                                 StrokeThickness="2"
@@ -96,7 +92,7 @@
                             Height="16"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="2" />
+                            CornerRadius="{StaticResource DefaultCornerRadius}" />
                         <ContentPresenter
                             x:Name="contentPresenter"
                             Grid.Column="1"
@@ -137,7 +133,7 @@
                                 <BeginStoryboard Storyboard="{StaticResource StoryboardCheckedFalse}" />
                             </Trigger.ExitActions>
                             <Setter TargetName="indeterminateMark" Property="Opacity" Value="0" />
-                            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter TargetName="border" Property="Visibility" Value="Collapsed" />
                         </Trigger>

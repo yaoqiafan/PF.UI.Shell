@@ -21,8 +21,8 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="NomalPrimaryBrush" o:Freeze="True" Color="#02AD8B" />
     <SolidColorBrush x:Key="DarkPrimaryBrush" o:Freeze="True" Color="#01856A" />
-    <SolidColorBrush x:Key="PrimaryTextBrush" o:Freeze="True" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="SecondaryTextBrush" o:Freeze="True" Color="#D0D0D0" />
+    <SolidColorBrush x:Key="PrimaryTextBrush" o:Freeze="True" Color="#E6E7E8" />
+    <SolidColorBrush x:Key="SecondaryTextBrush" o:Freeze="True" Color="#B4B7BB" />
     <SolidColorBrush x:Key="ThirdlyTextBrush" o:Freeze="True" Color="#888888" />
     <SolidColorBrush x:Key="ReverseTextBrush" o:Freeze="True" Color="#0A0A0A" />
     <SolidColorBrush x:Key="TextIconBrush" o:Freeze="True" Color="#FFFFFF" />
@@ -78,5 +78,6 @@
     <SolidColorBrush x:Key="FloatingTintBrush" o:Freeze="True" Color="#D9282B2F" />
     <SolidColorBrush x:Key="FloatingHighlightBrush" o:Freeze="True" Color="#1FFFFFFF" />
     <SolidColorBrush x:Key="FloatingScrimBrush" o:Freeze="True" Color="#99101214" />
+    <SolidColorBrush x:Key="FloatingSurfaceBrush" o:Freeze="True" Color="#282B2F" />
     <!--#endregion 画刷-->
 </ResourceDictionary>

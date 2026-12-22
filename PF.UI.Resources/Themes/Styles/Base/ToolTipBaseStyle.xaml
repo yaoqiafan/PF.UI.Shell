@@ -7,17 +7,18 @@
     <Style x:Key="ToolTipBaseStyle" TargetType="ToolTip">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Padding" Value="0,6" />
-        <Setter Property="Background" Value="White" />
+        <!-- 3.0：浮层表面色（模板改为使用 Background，原先写死 RegionBrush，设 Background 不生效），圆角小档 4 -->
+        <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="pf:BorderElement.CornerRadius" Value="2" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
                     <Border
                         Margin="8"
                         Padding="{TemplateBinding Padding}"
-                        Background="{DynamicResource RegionBrush}"
+                        Background="{TemplateBinding Background}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"

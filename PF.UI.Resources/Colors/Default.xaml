@@ -78,5 +78,6 @@
     <SolidColorBrush x:Key="FloatingTintBrush" o:Freeze="True" Color="#D9F7F7F7" />
     <SolidColorBrush x:Key="FloatingHighlightBrush" o:Freeze="True" Color="#B3FFFFFF" />
     <SolidColorBrush x:Key="FloatingScrimBrush" o:Freeze="True" Color="#99F0F0F0" />
+    <SolidColorBrush x:Key="FloatingSurfaceBrush" o:Freeze="True" Color="#FFFFFF" />
     <!--#endregion 画刷-->
 </ResourceDictionary>

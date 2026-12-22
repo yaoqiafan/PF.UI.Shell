@@ -19,7 +19,7 @@
                     <Border
                         Margin="8"
                         Padding="{TemplateBinding Padding}"
-                        Background="{DynamicResource RegionBrush}"
+                        Background="{DynamicResource FloatingSurfaceBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"

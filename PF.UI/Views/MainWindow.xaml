@@ -9,7 +9,7 @@
            MinHeight="500" MinWidth="800"
            WindowStartupLocation="CenterScreen"
            ShowNonClientArea="True"
-           Background="{DynamicResource BackgroundBrush}">
+           Background="{DynamicResource Surface0Brush}">
 
     <pf:DrawerContainer>
         <Grid>
@@ -24,7 +24,7 @@
                        Opened="NavDrawer_Opened"
                        Closed="NavDrawer_Closed">
                 <Grid x:Name="NavPanel" Width="auto"
-                      Background="{DynamicResource RegionBrush}">
+                      Background="{DynamicResource Surface1Brush}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="*" />
@@ -94,7 +94,7 @@
 
                 <!-- 顶栏：汉堡按钮 + 标题 + 主题切换 -->
                 <Border x:Name="TopBar" Grid.Row="0" Height="48"
-                        Background="{DynamicResource RegionBrush}"
+                        Background="{DynamicResource Surface1Brush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,0,0,1">
                     <Grid>
