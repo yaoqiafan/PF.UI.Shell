@@ -3,6 +3,665 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
+    <!--  region 3.0 新外观共用  -->
+
+    <!--  分段按钮条里的一项（快捷区间）  -->
+    <Style x:Key="DateTimeSelectorSegmentItemStyle" TargetType="ListBoxItem">
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border
+                        x:Name="Chip"
+                        Padding="{TemplateBinding Padding}"
+                        Background="Transparent"
+                        CornerRadius="{DynamicResource CornerRadius.Small}">
+                        <TextBlock
+                            x:Name="Text"
+                            VerticalAlignment="Center"
+                            pf:TimeRangePresetText.Preset="{Binding}"
+                            Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+                            <Setter TargetName="Chip" Property="Effect" Value="{StaticResource EffectShadow1}" />
+                            <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                            <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  分段按钮条最后的“自定义”  -->
+    <Style x:Key="DateTimeSelectorSegmentToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border
+                        x:Name="Chip"
+                        Padding="{TemplateBinding Padding}"
+                        Background="Transparent"
+                        CornerRadius="{DynamicResource CornerRadius.Small}">
+                        <ContentPresenter
+                            x:Name="Text"
+                            VerticalAlignment="Center"
+                            TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Text" Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+                            <Setter TargetName="Chip" Property="Effect" Value="{StaticResource EffectShadow1}" />
+                            <Setter TargetName="Text" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
+                            <Setter TargetName="Text" Property="TextElement.FontWeight" Value="SemiBold" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  弹层里的快捷区间列表项  -->
+    <Style x:Key="DateTimeSelectorPresetListButtonStyle" TargetType="Button">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Command" Value="{x:Static pf:DateTimeSelector.ApplyPresetCommand}" />
+        <Setter Property="CommandParameter" Value="{Binding}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="Chip"
+                        Margin="0,1"
+                        Padding="{TemplateBinding Padding}"
+                        Background="Transparent"
+                        CornerRadius="{DynamicResource CornerRadius.Small}">
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            pf:TimeRangePresetText.Preset="{Binding}"
+                            Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  紧凑胶囊弹层里的大号快捷按钮（触摸也好点）  -->
+    <Style
+        x:Key="DateTimeSelectorPresetTileStyle"
+        BasedOn="{StaticResource DateTimeSelectorPresetListButtonStyle}"
+        TargetType="Button">
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Margin" Value="3" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Command" Value="{x:Static pf:DateTimeSelector.ApplyPresetNowCommand}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border
+                        x:Name="Chip"
+                        Background="{DynamicResource SecondaryRegionBrush}"
+                        BorderBrush="Transparent"
+                        BorderThickness="1"
+                        CornerRadius="{DynamicResource CornerRadius.Small}">
+                        <TextBlock
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            pf:TimeRangePresetText.Preset="{Binding}"
+                            Foreground="{TemplateBinding Foreground}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  输入框右侧的日历按钮  -->
+    <Style x:Key="DateTimeSelectorDropDownToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Width" Value="34" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Chip" Background="Transparent">
+                        <Path
+                            Width="14"
+                            Height="14"
+                            Data="{StaticResource CalendarGeometry}"
+                            Fill="{TemplateBinding Foreground}"
+                            Stretch="Uniform" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  弹层外框：浮层表面色、8 px 圆角、阴影  -->
+    <Style x:Key="DateTimeSelectorDropDownBorderStyle" TargetType="Border">
+        <Setter Property="Margin" Value="8,4,8,12" />
+        <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource CornerRadius.Medium}" />
+        <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
+    </Style>
+
+    <!--  endregion  -->
+
+    <!--  region 方案 A：一体化区间框（Mode=Range）  -->
+    <ControlTemplate x:Key="DateTimeSelectorRangeTemplate" TargetType="pf:DateTimeSelector">
+        <Grid x:Name="Root" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" MinWidth="330" />
+            </Grid.ColumnDefinitions>
+
+            <!--  时间筛选开关  -->
+            <StackPanel
+                x:Name="FilterPanel"
+                Margin="0,0,12,0"
+                VerticalAlignment="Center"
+                Orientation="Horizontal">
+                <ToggleButton
+                    VerticalAlignment="Center"
+                    IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                    Style="{StaticResource ToggleButtonSwitch.Small}" />
+                <ContentPresenter
+                    Margin="6,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="{TemplateBinding FilterLabel}"
+                    TextElement.Foreground="{DynamicResource SecondaryTextBrush}" />
+            </StackPanel>
+
+            <!--  快捷区间分段按钮  -->
+            <Border
+                x:Name="PresetBar"
+                Grid.Column="1"
+                Height="36"
+                Margin="0,0,8,0"
+                Padding="2"
+                VerticalAlignment="Center"
+                Background="{DynamicResource SecondaryRegionBrush}"
+                CornerRadius="{DynamicResource DefaultCornerRadius}">
+                <StackPanel Orientation="Horizontal">
+                    <ListBox
+                        Background="Transparent"
+                        BorderThickness="0"
+                        Focusable="False"
+                        ItemContainerStyle="{StaticResource DateTimeSelectorSegmentItemStyle}"
+                        ItemsSource="{TemplateBinding BarPresets}"
+                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                        SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                        <ListBox.Template>
+                            <ControlTemplate TargetType="ListBox">
+                                <ItemsPresenter />
+                            </ControlTemplate>
+                        </ListBox.Template>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                    <ToggleButton
+                        Command="{x:Static pf:DateTimeSelector.ToggleDropDownCommand}"
+                        Content="{DynamicResource Lang.Custom}"
+                        IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}"
+                        IsChecked="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource Object2BooleanReConverter}}"
+                        Style="{StaticResource DateTimeSelectorSegmentToggleStyle}" />
+                </StackPanel>
+            </Border>
+
+            <!--  起止输入框  -->
+            <Border
+                x:Name="border"
+                Grid.Column="2"
+                Height="36"
+                VerticalAlignment="Center"
+                Background="{DynamicResource RegionBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="{DynamicResource DefaultCornerRadius}"
+                ToolTip="{TemplateBinding ErrorText}"
+                ToolTipService.IsEnabled="{TemplateBinding HasError}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Path
+                        Width="14"
+                        Height="14"
+                        Margin="10,0,8,0"
+                        Data="{StaticResource ClockGeometry}"
+                        Fill="{DynamicResource SecondaryTextBrush}"
+                        Stretch="Uniform" />
+                    <pf:DateTimeSegmentBox
+                        Grid.Column="1"
+                        Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}"
+                        Style="{StaticResource DateTimeSegmentBoxPlainStyle}"
+                        Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                    <TextBlock
+                        Grid.Column="2"
+                        Margin="8,0"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="→" />
+                    <pf:DateTimeSegmentBox
+                        Grid.Column="3"
+                        Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}"
+                        Style="{StaticResource DateTimeSegmentBoxPlainStyle}"
+                        Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                    <ToggleButton
+                        Grid.Column="5"
+                        IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                        IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}"
+                        Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+                </Grid>
+            </Border>
+
+            <!--  弹层：快捷列表 + 双月日历 + 时分秒 + 确定  -->
+            <Popup
+                x:Name="PART_DropDown"
+                pf:PopupMaterial.Attach="True"
+                AllowsTransparency="True"
+                IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                Placement="Bottom"
+                PlacementTarget="{Binding ElementName=border}"
+                PopupAnimation="Fade"
+                StaysOpen="False">
+                <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                    <Border.InputBindings>
+                        <KeyBinding Key="Enter" Command="{x:Static pf:DateTimeSelector.ConfirmCommand}" />
+                        <KeyBinding Key="Escape" Command="{x:Static pf:DateTimeSelector.CancelCommand}" />
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <Border
+                            Padding="8"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="0,0,1,0">
+                            <StackPanel>
+                                <TextBlock
+                                    Margin="12,4,0,6"
+                                    FontSize="{DynamicResource FontSize.Body.Small}"
+                                    Foreground="{DynamicResource SecondaryTextBrush}"
+                                    Text="{DynamicResource Lang.QuickRange}" />
+                                <ItemsControl Focusable="False" ItemsSource="{TemplateBinding AvailablePresets}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Button Style="{StaticResource DateTimeSelectorPresetListButtonStyle}" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" Margin="4,4,4,0">
+                            <pf:RangeCalendar
+                                FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                                MaxDate="{TemplateBinding MaxDate}"
+                                MinDate="{TemplateBinding MinDate}"
+                                SelectedEnd="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                SelectedStart="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                            <Grid Margin="14,4,14,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="110" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="110" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource SecondaryTextBrush}"
+                                    Text="{DynamicResource Lang.StartTime}" />
+                                <pf:DateTimeSegmentBox
+                                    Grid.Column="1"
+                                    Format="{Binding TimeFormat, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Margin="16,0,8,0"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource SecondaryTextBrush}"
+                                    Text="{DynamicResource Lang.EndTime}" />
+                                <pf:DateTimeSegmentBox
+                                    Grid.Column="4"
+                                    Format="{Binding TimeFormat, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                            </Grid>
+                        </StackPanel>
+
+                        <!--  底部：已选天数 / 错误 + 取消、确定  -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.ColumnSpan="2"
+                            Padding="12,8"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="0,1,0,0">
+                            <DockPanel LastChildFill="False">
+                                <TextBlock
+                                    x:Name="Summary"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource SecondaryTextBrush}"
+                                    Text="{TemplateBinding EditSummary}" />
+                                <TextBlock
+                                    x:Name="Error"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource DangerTextBrush}"
+                                    Text="{TemplateBinding ErrorText}"
+                                    Visibility="Collapsed" />
+                                <Button
+                                    MinWidth="72"
+                                    Margin="8,0,0,0"
+                                    Command="{x:Static pf:DateTimeSelector.ConfirmCommand}"
+                                    Content="{DynamicResource Lang.Confirm}"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ButtonPrimary}" />
+                                <Button
+                                    MinWidth="72"
+                                    Command="{x:Static pf:DateTimeSelector.CancelCommand}"
+                                    Content="{DynamicResource Lang.Cancel}"
+                                    DockPanel.Dock="Right"
+                                    Style="{StaticResource ButtonDefault}" />
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger SourceName="border" Property="IsMouseOver" Value="True">
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            </Trigger>
+            <Trigger SourceName="border" Property="IsKeyboardFocusWithin" Value="True">
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+            </Trigger>
+            <Trigger Property="IsDropDownOpen" Value="True">
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+            </Trigger>
+            <Trigger Property="HasError" Value="True">
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+                <Setter TargetName="Summary" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Error" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="ShowCheckBox" Value="False">
+                <Setter TargetName="FilterPanel" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="False">
+                <Setter TargetName="PresetBar" Property="IsEnabled" Value="False" />
+                <Setter TargetName="PresetBar" Property="Opacity" Value="0.4" />
+                <Setter TargetName="border" Property="IsEnabled" Value="False" />
+                <Setter TargetName="border" Property="Opacity" Value="0.4" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <!--  endregion  -->
+
+    <!--  region 方案 D：紧凑胶囊（Mode=Compact）  -->
+    <ControlTemplate x:Key="DateTimeSelectorCompactTemplate" TargetType="pf:DateTimeSelector">
+        <Grid x:Name="Root" Background="Transparent">
+            <Border
+                x:Name="border"
+                Height="32"
+                Background="{DynamicResource RegionBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1"
+                CornerRadius="16">
+                <ToggleButton
+                    Padding="12,0"
+                    Cursor="Hand"
+                    Focusable="True"
+                    FocusVisualStyle="{x:Null}"
+                    IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                    IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}">
+                    <ToggleButton.Template>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border Padding="{TemplateBinding Padding}" Background="Transparent">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </ToggleButton.Template>
+                    <StackPanel Orientation="Horizontal">
+                        <Path
+                            Width="13"
+                            Height="13"
+                            Margin="0,0,8,0"
+                            Data="{StaticResource ClockGeometry}"
+                            Fill="{DynamicResource AccentTextBrush}"
+                            Stretch="Uniform" />
+                        <TextBlock
+                            x:Name="PresetName"
+                            VerticalAlignment="Center"
+                            pf:TimeRangePresetText.Preset="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}}"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource PrimaryTextBrush}" />
+                        <TextBlock
+                            x:Name="CustomName"
+                            VerticalAlignment="Center"
+                            FontWeight="SemiBold"
+                            Foreground="{DynamicResource PrimaryTextBrush}"
+                            Text="{DynamicResource Lang.Custom}"
+                            Visibility="Collapsed" />
+                        <TextBlock
+                            Margin="8,0"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource ThirdlyTextBrush}"
+                            Text="·" />
+                        <TextBlock VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}">
+                            <Run Text="{Binding StartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, StringFormat='MM-dd HH:mm'}" />
+                            <Run Text=" → " />
+                            <Run Text="{Binding EndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, StringFormat='MM-dd HH:mm'}" />
+                        </TextBlock>
+                        <Path
+                            Width="9"
+                            Height="9"
+                            Margin="8,0,0,0"
+                            Data="{StaticResource DownGeometry}"
+                            Fill="{DynamicResource SecondaryTextBrush}"
+                            Stretch="Uniform" />
+                    </StackPanel>
+                </ToggleButton>
+            </Border>
+
+            <Popup
+                x:Name="PART_DropDown"
+                pf:PopupMaterial.Attach="True"
+                AllowsTransparency="True"
+                IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                Placement="Bottom"
+                PlacementTarget="{Binding ElementName=border}"
+                PopupAnimation="Fade"
+                StaysOpen="False">
+                <Border Width="380" Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                    <Border.InputBindings>
+                        <KeyBinding Key="Enter" Command="{x:Static pf:DateTimeSelector.ConfirmCommand}" />
+                        <KeyBinding Key="Escape" Command="{x:Static pf:DateTimeSelector.CancelCommand}" />
+                    </Border.InputBindings>
+                    <StackPanel Margin="12,10,12,10">
+                        <TextBlock
+                            Margin="3,0,0,6"
+                            FontSize="{DynamicResource FontSize.Body.Small}"
+                            Foreground="{DynamicResource SecondaryTextBrush}"
+                            Text="{DynamicResource Lang.QuickRange}" />
+                        <ItemsControl Focusable="False" ItemsSource="{TemplateBinding AvailablePresets}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="3" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource DateTimeSelectorPresetTileStyle}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <pf:Divider Margin="0,10" />
+
+                        <TextBlock
+                            Margin="3,0,0,6"
+                            FontSize="{DynamicResource FontSize.Body.Small}"
+                            Foreground="{DynamicResource SecondaryTextBrush}"
+                            Text="{DynamicResource Lang.Custom}" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <pf:DateTimeSegmentBox
+                                Height="36"
+                                Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}"
+                                Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Margin="6,0"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                Text="→" />
+                            <pf:DateTimeSegmentBox
+                                Grid.Column="2"
+                                Height="36"
+                                Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}"
+                                Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                            <ToggleButton
+                                x:Name="CalendarToggle"
+                                Grid.Column="3"
+                                Height="36"
+                                Margin="4,0,0,0"
+                                Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+                        </Grid>
+                        <pf:RangeCalendar
+                            x:Name="Calendar"
+                            Margin="-8,6,-8,0"
+                            FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
+                            MaxDate="{TemplateBinding MaxDate}"
+                            MinDate="{TemplateBinding MinDate}"
+                            MonthCount="1"
+                            SelectedEnd="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                            SelectedStart="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                            Visibility="{Binding IsChecked, ElementName=CalendarToggle, Converter={StaticResource Boolean2VisibilityConverter}}" />
+
+                        <DockPanel Margin="0,10,0,0" LastChildFill="False">
+                            <TextBlock
+                                x:Name="Summary"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                Text="{TemplateBinding EditSummary}" />
+                            <TextBlock
+                                x:Name="Error"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource DangerTextBrush}"
+                                Text="{TemplateBinding ErrorText}"
+                                TextWrapping="Wrap"
+                                Visibility="Collapsed" />
+                            <Button
+                                MinWidth="72"
+                                Margin="8,0,0,0"
+                                Command="{x:Static pf:DateTimeSelector.ConfirmCommand}"
+                                Content="{DynamicResource Lang.Apply}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ButtonPrimary}" />
+                            <Button
+                                MinWidth="72"
+                                Command="{x:Static pf:DateTimeSelector.CancelCommand}"
+                                Content="{DynamicResource Lang.Cancel}"
+                                DockPanel.Dock="Right"
+                                Style="{StaticResource ButtonDefault}" />
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Popup>
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="ActivePreset" Value="{x:Null}">
+                <Setter TargetName="PresetName" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="CustomName" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger SourceName="border" Property="IsMouseOver" Value="True">
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            </Trigger>
+            <Trigger Property="IsDropDownOpen" Value="True">
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="HasError" Value="True">
+                <Setter TargetName="Summary" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Error" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <!--  endregion  -->
+
     <Style x:Key="DateTimeSelectorBaseStyle" TargetType="pf:DateTimeSelector">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
@@ -205,6 +864,18 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Setter Property="FilterLabel" Value="{DynamicResource Lang.TimeFilter}" />
+        <Style.Triggers>
+            <!--  3.0：按 Mode 换外观。旧的 Split 外观保持不变，第 2 步换成新版  -->
+            <Trigger Property="Mode" Value="Range">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Template" Value="{StaticResource DateTimeSelectorRangeTemplate}" />
+            </Trigger>
+            <Trigger Property="Mode" Value="Compact">
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="Template" Value="{StaticResource DateTimeSelectorCompactTemplate}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="DateTimeSelectorCardStyle" TargetType="pf:DateTimeSelector">

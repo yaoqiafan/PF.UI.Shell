@@ -29,6 +29,9 @@ namespace PF.UI.Controls
         /// <summary>点快捷区间。参数为 TimeRangePreset 或它的 Key。</summary>
         public static readonly RoutedCommand ApplyPresetCommand = new(nameof(ApplyPresetCommand), typeof(DateTimeSelector));
 
+        /// <summary>立即应用快捷区间并关闭弹层（不等“确定”）。参数同 <see cref="ApplyPresetCommand" />。</summary>
+        public static readonly RoutedCommand ApplyPresetNowCommand = new(nameof(ApplyPresetNowCommand), typeof(DateTimeSelector));
+
         /// <summary>弹层里的“确定”。</summary>
         public static readonly RoutedCommand ConfirmCommand = new(nameof(ConfirmCommand), typeof(DateTimeSelector));
 
@@ -76,6 +79,10 @@ namespace PF.UI.Controls
             Unloaded += (_, _) => DefaultShifts.CollectionChanged -= DefaultShifts_CollectionChanged;
 
             CommandBindings.Add(new CommandBinding(ApplyPresetCommand, (_, e) => ApplyPresetFromUi(e.Parameter)));
+            CommandBindings.Add(new CommandBinding(ApplyPresetNowCommand, (_, e) =>
+            {
+                if (ApplyPreset(FindPreset(e.Parameter))) SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.FalseBox);
+            }));
             CommandBindings.Add(new CommandBinding(ConfirmCommand, (_, _) => Confirm(), (_, e) => e.CanExecute = !HasError));
             CommandBindings.Add(new CommandBinding(CancelCommand, (_, _) => Cancel()));
             CommandBindings.Add(new CommandBinding(ToggleDropDownCommand, (_, _) => SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.BooleanBox(!IsDropDownOpen))));
@@ -468,7 +475,7 @@ namespace PF.UI.Controls
 
             // 手动改了时间，弹层里记下的快捷区间作废
             c._pendingPreset = null;
-            c.SetValue(EditDaysPropertyKey, DaysOf(c.EditStartTime, c.EditEndTime));
+            c.UpdateEditDays(c.EditStartTime, c.EditEndTime);
 
             var valid = c.Validate(c.EditStartTime, c.EditEndTime);
             var deferred = c.EffectiveCommitMode == TimeRangeCommitMode.OnConfirm && c.IsDropDownOpen;
@@ -485,6 +492,21 @@ namespace PF.UI.Controls
         public static readonly DependencyProperty EditDaysProperty = EditDaysPropertyKey.DependencyProperty;
 
         public int EditDays => (int) GetValue(EditDaysProperty);
+
+        private static readonly DependencyPropertyKey EditSummaryPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(EditSummary), typeof(string), typeof(DateTimeSelector), new PropertyMetadata(null));
+
+        /// <summary>“已选 N 天”（按当前语言）。</summary>
+        public static readonly DependencyProperty EditSummaryProperty = EditSummaryPropertyKey.DependencyProperty;
+
+        public string EditSummary => (string) GetValue(EditSummaryProperty);
+
+        private void UpdateEditDays(DateTime start, DateTime end)
+        {
+            var days = DaysOf(start, end);
+            SetValue(EditDaysPropertyKey, days);
+            SetValue(EditSummaryPropertyKey, string.Format(Text("Lang.SelectedDaysFormat", "已选 {0} 天"), days));
+        }
 
         private static int DaysOf(DateTime start, DateTime end) => end < start ? 0 : (end.Date - start.Date).Days + 1;
 
@@ -503,7 +525,7 @@ namespace PF.UI.Controls
                 _syncingEdit = false;
             }
 
-            SetValue(EditDaysPropertyKey, DaysOf(range.Start, range.End));
+            UpdateEditDays(range.Start, range.End);
             Validate(range.Start, range.End);
         }
 
@@ -606,9 +628,12 @@ namespace PF.UI.Controls
 
         private TimeRangePresetContext CreateContext() => new(DateTime.Now, EffectiveShifts, FirstDayOfWeek);
 
+        private TimeRangePreset FindPreset(object parameter) =>
+            parameter as TimeRangePreset ?? (parameter is string key ? _presets?.FirstOrDefault(p => p.Key == key) : null);
+
         private void ApplyPresetFromUi(object parameter)
         {
-            var preset = parameter as TimeRangePreset ?? (parameter is string key ? _presets?.FirstOrDefault(p => p.Key == key) : null);
+            var preset = FindPreset(parameter);
             if (preset == null) return;
 
             if (IsDropDownOpen && EffectiveCommitMode == TimeRangeCommitMode.OnConfirm)
