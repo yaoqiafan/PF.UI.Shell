@@ -55,6 +55,7 @@ namespace PF.UI.Resources
             LogoImage.Source = PF.UI.Shared.Tools.ThemeManager.IsDark && ReferenceEquals(source, DefaultLogo.Value)
                 ? DarkDefaultLogo.Value
                 : source;
+            UpdateLogoShineMask();
         }
 
         /// <summary>暗色主题下自带 LOGO 的颜色（亮绿）。</summary>
@@ -380,7 +381,8 @@ namespace PF.UI.Resources
         /// 消费项目可在 LoadingAction 执行过程中通过 splash.Progress = xx 驱动波浪进度显示。
         /// </summary>
         public static readonly DependencyProperty ProgressProperty = DependencyProperty.Register(
-            nameof(Progress), typeof(double), typeof(Splash), new PropertyMetadata(50d));
+            nameof(Progress), typeof(double), typeof(Splash),
+            new PropertyMetadata(50d, (d, e) => ((Splash)d).OnProgressChanged((double)e.NewValue)));
 
         /// <summary>
         /// 加载进度（0~100），绑定到 WaveProgressBar.Value。
@@ -395,7 +397,8 @@ namespace PF.UI.Resources
         /// MessageinfoProperty
         /// </summary>
         public static readonly DependencyProperty MessageinfoProperty = DependencyProperty.Register(
-         nameof(Messageinfo), typeof(string), typeof(Splash), new PropertyMetadata("Loading..."));
+         nameof(Messageinfo), typeof(string), typeof(Splash),
+         new PropertyMetadata("Loading...", (d, e) => ((Splash)d).OnMessageinfoChanged(e.OldValue as string)));
         /// <summary>
         /// Messageinfo
         /// </summary>
@@ -441,6 +444,9 @@ namespace PF.UI.Resources
                 res = await LoadingAction();
             }
 
+            // 退场动画（EnableExitAnimation），播完再关
+            await Dispatcher.InvokeAsync(PlayExitAsync).Task.Unwrap();
+
             Application.Current.Dispatcher.Invoke(() =>
             {
                 this.DialogResult = res;
@@ -449,6 +455,7 @@ namespace PF.UI.Resources
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
+            StartEffects();
             SplashLoaded();
         }
 

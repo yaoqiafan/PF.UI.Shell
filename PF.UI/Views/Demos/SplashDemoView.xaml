@@ -358,6 +358,41 @@
                         </StackPanel>
                     </Border>
 
+                    <!-- ═══════════ 6. 动效（3.0） ═══════════ -->
+                    <Border x:Name="Section_Effects" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="6. 动效（3.0）" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                               TextWrapping="Wrap" Margin="0,0,0,12"
+                                               Text="五项动效各有开关，默认全开；Windows 设置里关了“动画效果”时全部不播放。这里的开关对本页所有“打开”按钮都生效。动画只改透明度、位移和缩放，不重新排版；加载代码占住 UI 线程时动画会停住。" />
+                                    <CheckBox IsChecked="{Binding EffectEntrance}" Margin="0,0,0,8"
+                                              Content="1. 入场编排 EnableEntranceAnimation：窗口画出后卡片放大淡入，LOGO、标题、副标题、版本号依次上浮（约 1.6 秒）" />
+                                    <CheckBox IsChecked="{Binding EffectLogoShine}" Margin="0,0,0,8"
+                                              Content="2. LOGO 扫光 EnableLogoShine：每 3.5 秒一道斜向高光扫过 LOGO" />
+                                    <CheckBox IsChecked="{Binding EffectAmbientGlow}" Margin="0,0,0,8"
+                                              Content="3. 背景流光 EnableAmbientGlow：两团很淡的主色光斑缓慢漂移（软件渲染时不显示）" />
+                                    <CheckBox IsChecked="{Binding EffectStatusTransition}" Margin="0,0,0,8"
+                                              Content="4. 状态过渡 EnableStatusTransition：状态文字新旧两行交叉淡入淡出，波浪进度平滑过渡" />
+                                    <CheckBox IsChecked="{Binding EffectExit}" Margin="0,0,0,12"
+                                              Content="5. 退场 EnableExitAnimation：加载完成后淡出并略微缩小再关闭" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                        <Button Content="打开（分步加载 + 进度）" Style="{StaticResource ButtonPrimary}"
+                                                Command="{Binding OpenEffectsSplashCommand}" />
+                                        <Button Content="打开（自绘卡片模式）" Margin="8,0,0,0"
+                                                Command="{Binding OpenEffectsSplashCommand}" CommandParameter="MaterialCard" />
+                                    </StackPanel>
+                                    <controls:DemoCodeBlock CodeLanguage="CSharp"
+                                        Code="{x:Static vm:SplashDemoViewModel.CsEffects}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
                 </StackPanel>
             </ScrollViewer>
 

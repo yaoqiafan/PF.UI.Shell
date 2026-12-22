@@ -21,7 +21,95 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Integrate", Title = "集成说明",    Sub = "在 App.xaml.cs 中替换启动流程" },
             new DemoTocItem { Anchor = "Icon",      Title = "任务栏图标",  Sub = "图标各尺寸帧 + 启动屏任务栏显示测试" },
             new DemoTocItem { Anchor = "Chrome",    Title = "窗口模式",    Sub = "半透明材质 / 系统实底 / 自绘卡片对比" },
+            new DemoTocItem { Anchor = "Effects",   Title = "动效",        Sub = "入场 / LOGO 扫光 / 背景流光 / 状态过渡 / 退场" },
         };
+
+        #region 动效开关（对本页所有启动屏生效）
+
+        private bool _effectEntrance = true;
+        public bool EffectEntrance { get => _effectEntrance; set => SetProperty(ref _effectEntrance, value); }
+
+        private bool _effectLogoShine = true;
+        public bool EffectLogoShine { get => _effectLogoShine; set => SetProperty(ref _effectLogoShine, value); }
+
+        private bool _effectAmbientGlow = true;
+        public bool EffectAmbientGlow { get => _effectAmbientGlow; set => SetProperty(ref _effectAmbientGlow, value); }
+
+        private bool _effectStatusTransition = true;
+        public bool EffectStatusTransition { get => _effectStatusTransition; set => SetProperty(ref _effectStatusTransition, value); }
+
+        private bool _effectExit = true;
+        public bool EffectExit { get => _effectExit; set => SetProperty(ref _effectExit, value); }
+
+        /// <summary>按本页开关设置启动屏动效，各“打开”按钮在 ShowDialog 前调用。</summary>
+        private PF.UI.Resources.Splash WithEffects(PF.UI.Resources.Splash splash)
+        {
+            splash.EnableEntranceAnimation = EffectEntrance;
+            splash.EnableLogoShine         = EffectLogoShine;
+            splash.EnableAmbientGlow       = EffectAmbientGlow;
+            splash.EnableStatusTransition  = EffectStatusTransition;
+            splash.EnableExitAnimation     = EffectExit;
+            return splash;
+        }
+
+        /// <summary>分步加载 + 进度，看入场、扫光、流光、状态过渡和退场。参数为窗口模式名称，留空为 Auto。</summary>
+        public DelegateCommand<string> OpenEffectsSplashCommand => new(mode =>
+        {
+            var windowMode = Enum.TryParse<PF.UI.Resources.SplashWindowMode>(mode, out var m) ? m : PF.UI.Resources.SplashWindowMode.Auto;
+            PF.UI.Resources.Splash? splash = null;
+            splash = new PF.UI.Resources.Splash
+            {
+                WindowMode        = windowMode,
+                WelcomeText       = "PF.UI 工业自动化平台",
+                VersionNumber     = "v3.0.0",
+                WelcomeText_small = "PF AutoFramework — Industrial Control System",
+                Progress          = 0,
+                LoadingAction     = async () =>
+                {
+                    var steps = new (string Msg, MsgType Type, double Progress)[]
+                    {
+                        ("正在连接数据库...",           MsgType.Info,    15),
+                        ("正在加载系统参数...",         MsgType.Info,    32),
+                        ("正在初始化运动控制卡...",     MsgType.Info,    50),
+                        ("正在连接 IO 设备...",         MsgType.Info,    66),
+                        ("IO 模块响应较慢，正在重试...", MsgType.Warning, 74),
+                        ("正在启动 SECS/GEM 服务...",   MsgType.Info,    88),
+                        ("初始化完成",                  MsgType.Success, 100),
+                    };
+                    await Task.Delay(1200);
+                    foreach (var (msg, type, progress) in steps)
+                    {
+                        splash!.UpdateMessage(msg, type);
+                        splash.Progress = progress;
+                        await Task.Delay(1100);
+                    }
+                    return true;
+                }
+            };
+            WithEffects(splash).ShowDialog();
+            LastResult = $"动效启动屏（{splash.ActualWindowMode}）已关闭  ({DateTime.Now:HH:mm:ss})";
+        });
+
+        public const string CsEffects = @"// 3.0：启动屏动效，五项各有开关，默认全开（Windows 关闭“动画效果”时全部不播放）
+var splash = new Splash
+{
+    EnableEntranceAnimation = true,   // 入场：窗口画出后卡片放大淡入，LOGO / 标题 / 副标题 / 版本号依次上浮
+    EnableLogoShine         = true,   // LOGO 扫光：每 3.5 秒一道高光扫过 LOGO（只落在 LOGO 形状上）
+    EnableAmbientGlow       = true,   // 背景流光：两团很淡的主色光斑缓慢漂移，软件渲染时不显示
+    EnableStatusTransition  = true,   // 状态过渡：状态文字交叉淡入淡出，Progress 变化时波浪进度平滑过渡
+    EnableExitAnimation     = true,   // 退场：加载完成后淡出并略微缩小再关闭（约 0.3 秒）
+    LoadingAction = async () =>
+    {
+        splash!.UpdateMessage(""正在初始化运动控制卡..."");
+        splash.Progress = 50;
+        // ...
+        return true;
+    }
+};
+splash.ShowDialog();
+// 入场只在显示时读取；扫光和流光显示后也可以切换";
+
+        #endregion
 
         /// <summary>启动屏/主窗口图标（-pfico.ico）里的各尺寸帧，按实际像素大小陈列，供目视检查。</summary>
         public ObservableCollection<IconFrameItem> IconFrames { get; } = LoadIconFrames();
@@ -76,7 +164,7 @@ namespace PF.UI.ViewModels.Demos
                     return true;
                 }
             };
-            splash.ShowDialog();
+            WithEffects(splash).ShowDialog();
             LastResult = $"任务栏图标测试结束  ({DateTime.Now:HH:mm:ss})";
         }
 
@@ -146,7 +234,7 @@ namespace PF.UI.ViewModels.Demos
                 PF.UI.Resources.SplashWindowMode.Wallpaper    => "仿 Mica：读桌面壁纸自己画",
                 _                                             => "自动选择"
             };
-            splash.ShowDialog();
+            WithEffects(splash).ShowDialog();
             LastResult = $"启动屏（{windowMode} → {splash.ActualWindowMode}）已关闭  ({DateTime.Now:HH:mm:ss})";
         });
 
@@ -163,7 +251,7 @@ namespace PF.UI.ViewModels.Demos
                     return true;
                 }
             };
-            splash.ShowDialog();
+            WithEffects(splash).ShowDialog();
             LastResult = $"基础启动屏已关闭  ({DateTime.Now:HH:mm:ss})";
         });
 
@@ -195,7 +283,7 @@ namespace PF.UI.ViewModels.Demos
                     return true;
                 }
             };
-            splash.ShowDialog();
+            WithEffects(splash).ShowDialog();
             LastResult = $"分步启动屏已关闭  ({DateTime.Now:HH:mm:ss})";
         });
 
@@ -218,7 +306,7 @@ namespace PF.UI.ViewModels.Demos
                     return false;
                 }
             };
-            var ok = splash.ShowDialog();
+            var ok = WithEffects(splash).ShowDialog();
             LastResult = ok == true
                 ? $"启动成功  ({DateTime.Now:HH:mm:ss})"
                 : $"启动失败（DialogResult=false），可在此处中止启动  ({DateTime.Now:HH:mm:ss})";
