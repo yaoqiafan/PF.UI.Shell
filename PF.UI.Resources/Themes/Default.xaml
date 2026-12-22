@@ -626,6 +626,18 @@ Themes\Styles\Custom\Window.xaml
   <Storyboard x:Key="FadeTransition" x:Shared="False">
     <DoubleAnimation Storyboard.TargetProperty="(UIElement.Opacity)" From="0" To="1" Duration="0:0:0.25" />
   </Storyboard>
+  <Storyboard x:Key="FadeSlideUpTransition" x:Shared="False">
+    <DoubleAnimation Storyboard.TargetProperty="(UIElement.Opacity)" From="0" To="1" Duration="0:0:0.25">
+      <DoubleAnimation.EasingFunction>
+        <CubicEase EasingMode="EaseOut" />
+      </DoubleAnimation.EasingFunction>
+    </DoubleAnimation>
+    <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)" From="12" To="0" Duration="0:0:0.25">
+      <DoubleAnimation.EasingFunction>
+        <CubicEase EasingMode="EaseOut" />
+      </DoubleAnimation.EasingFunction>
+    </DoubleAnimation>
+  </Storyboard>
   <LinearGradientBrush x:Key="ResizeGripperForeground" StartPoint="0,0.25" EndPoint="1,0.75">
     <GradientStop Offset="0.3" Color="#FFFFFF" />
     <GradientStop Offset="0.75" Color="#BBC5D7" />
@@ -4185,19 +4197,12 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
           <Border Width="16" Height="16" Padding="4" Background="Transparent">
-            <Path x:Name="ExpandPath" Data="{StaticResource TreeArrow}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TreeViewItem}}" RenderTransformOrigin="0.5,0.5" Stretch="Uniform">
-              <Path.RenderTransform>
-                <RotateTransform Angle="-90" />
-              </Path.RenderTransform>
-            </Path>
+            <!--  箭头角度由 ExpandAnimation 转过去（3.0，0.15 秒），原先是直接换 RotateTransform  -->
+            <Path x:Name="ExpandPath" pf:ExpandAnimation.ArrowAngle="-90" Data="{StaticResource TreeArrow}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TreeViewItem}}" RenderTransformOrigin="0.5,0.5" Stretch="Uniform" />
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsChecked" Value="True">
-              <Setter TargetName="ExpandPath" Property="RenderTransform">
-                <Setter.Value>
-                  <RotateTransform Angle="0" />
-                </Setter.Value>
-              </Setter>
+              <Setter TargetName="ExpandPath" Property="pf:ExpandAnimation.ArrowAngle" Value="0" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -8259,6 +8264,10 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
               <Setter Property="BorderThickness" TargetName="mainBorder" Value="2,0,0,0" />
             </MultiDataTrigger>
+            <!--  TabControl 模板里有滑动指示条时，由它画选中线（3.0），标签自己不画  -->
+            <DataTrigger Binding="{Binding Path=(pf:TabIndicator.IsActive), RelativeSource={RelativeSource AncestorType=TabControl}}" Value="True">
+              <Setter Property="BorderThickness" TargetName="mainBorder" Value="0" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -8286,6 +8295,8 @@ Themes\Styles\Custom\Window.xaml
             <Border x:Name="contentPanel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource BorderBrush}" Background="{TemplateBinding Background}" Grid.Column="0" Grid.Row="1">
               <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </Border>
+            <!--  共享选中指示条（3.0）：切换标签时滑过去；pf:TabIndicator.IsAnimated=False 时回到每个标签自己画下划线  -->
+            <pf:TabIndicator Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Fill="{DynamicResource PrimarySolidBrush}" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="TabStripPlacement" Value="Bottom">
@@ -8803,6 +8814,10 @@ Themes\Styles\Custom\Window.xaml
             </Trigger>
             <Trigger Property="IsExpanded" Value="false">
               <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <!--  子项淡入（3.0，ExpandAnimation）  -->
+            <Trigger Property="IsExpanded" Value="true">
+              <Setter TargetName="ItemsHost" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
             </Trigger>
             <Trigger Property="HasItems" Value="false">
               <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
@@ -10974,6 +10989,8 @@ Themes\Styles\Custom\Window.xaml
             <Border x:Name="contentPanel" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
               <ContentPresenter x:Name="PART_SelectedContentHost" Margin="0" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </Border>
+            <!--  共享选中指示条（3.0）  -->
+            <pf:TabIndicator Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Fill="{DynamicResource PrimarySolidBrush}" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="TabStripPlacement" Value="Bottom">
@@ -13641,7 +13658,9 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsExpanded" Value="true">
         <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}" />
         <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-        <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource DownGeometry}" />
+        <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+        <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+        <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value=".4" />
@@ -13664,13 +13683,15 @@ Themes\Styles\Custom\Window.xaml
           <Path Name="PathArrow" Grid.Column="1" Width="12" HorizontalAlignment="Center" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Data="{StaticResource UpGeometry}" Fill="{TemplateBinding Foreground}" IsHitTestVisible="False" Stretch="Uniform" />
         </Grid>
       </ToggleButton>
-      <ContentPresenter Name="ExpandSite" Grid.Row="0" Visibility="Collapsed" />
+      <ContentPresenter Name="ExpandSite" pf:ExpandAnimation.Offset="4" Grid.Row="0" Visibility="Collapsed" />
     </Grid>
     <ControlTemplate.Triggers>
       <Trigger Property="IsExpanded" Value="true">
         <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}" />
         <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-        <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource DownGeometry}" />
+        <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+        <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+        <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value=".4" />
@@ -13704,7 +13725,9 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsExpanded" Value="true">
         <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" />
         <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-        <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource UpGeometry}" />
+        <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+        <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+        <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value=".4" />
@@ -13733,7 +13756,9 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsExpanded" Value="true">
         <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,1,0,0'}" />
         <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-        <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource UpGeometry}" />
+        <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+        <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+        <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value=".4" />

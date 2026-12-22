@@ -208,6 +208,13 @@
                                 ContentSource="SelectedContent"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         </Border>
+                        <!--  共享选中指示条（3.0）  -->
+                        <pf:TabIndicator
+                            Grid.Row="0"
+                            Grid.RowSpan="2"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Fill="{DynamicResource PrimarySolidBrush}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="TabStripPlacement" Value="Bottom">

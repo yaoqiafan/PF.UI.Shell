@@ -75,7 +75,7 @@
     <Color x:Key="TitleButtonHoverColor">#14000000</Color>
     <Color x:Key="CloseButtonHoverColor">#E81123</Color>
     <!-- 弹出层材质开启时（PopupMaterial）：Growl 的半透明底与高光描边、对话框遮罩的浅色雾面 -->
-    <Color x:Key="FloatingTintColor">#D9F7F7F7</Color>
+    <Color x:Key="FloatingTintColor">#D9FFFFFF</Color>
     <Color x:Key="FloatingHighlightColor">#B3FFFFFF</Color>
     <Color x:Key="FloatingScrimColor">#99F0F0F0</Color>
     <!-- 浮层表面（ToolTip、右键菜单、子菜单、下拉层、Poptip、对话框、Growl）：浅色用白底，靠描边和阴影浮起 -->

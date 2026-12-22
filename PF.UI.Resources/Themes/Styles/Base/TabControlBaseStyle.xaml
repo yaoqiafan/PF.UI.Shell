@@ -70,6 +70,10 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" TargetName="contentPresenter" />
                             <Setter Property="BorderThickness" TargetName="mainBorder" Value="2,0,0,0" />
                         </MultiDataTrigger>
+                        <!--  TabControl 模板里有滑动指示条时，由它画选中线（3.0），标签自己不画  -->
+                        <DataTrigger Binding="{Binding Path=(pf:TabIndicator.IsActive), RelativeSource={RelativeSource AncestorType=TabControl}}" Value="True">
+                            <Setter Property="BorderThickness" TargetName="mainBorder" Value="0" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -98,6 +102,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                         <Border x:Name="contentPanel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource BorderBrush}" Background="{TemplateBinding Background}" Grid.Column="0" Grid.Row="1">
                             <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         </Border>
+                        <!--  共享选中指示条（3.0）：切换标签时滑过去；pf:TabIndicator.IsAnimated=False 时回到每个标签自己画下划线  -->
+                        <pf:TabIndicator Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Fill="{DynamicResource PrimarySolidBrush}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="TabStripPlacement" Value="Bottom">

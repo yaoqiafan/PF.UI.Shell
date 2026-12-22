@@ -18,24 +18,18 @@
                         Height="16"
                         Padding="4"
                         Background="Transparent">
+                        <!--  箭头角度由 ExpandAnimation 转过去（3.0，0.15 秒），原先是直接换 RotateTransform  -->
                         <Path
                             x:Name="ExpandPath"
+                            pf:ExpandAnimation.ArrowAngle="-90"
                             Data="{StaticResource TreeArrow}"
                             Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TreeViewItem}}"
                             RenderTransformOrigin="0.5,0.5"
-                            Stretch="Uniform">
-                            <Path.RenderTransform>
-                                <RotateTransform Angle="-90" />
-                            </Path.RenderTransform>
-                        </Path>
+                            Stretch="Uniform" />
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="ExpandPath" Property="RenderTransform">
-                                <Setter.Value>
-                                    <RotateTransform Angle="0" />
-                                </Setter.Value>
-                            </Setter>
+                            <Setter TargetName="ExpandPath" Property="pf:ExpandAnimation.ArrowAngle" Value="0" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -104,6 +98,10 @@
                         </Trigger>
                         <Trigger Property="IsExpanded" Value="false">
                             <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <!--  子项淡入（3.0，ExpandAnimation）  -->
+                        <Trigger Property="IsExpanded" Value="true">
+                            <Setter TargetName="ItemsHost" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
                         </Trigger>
                         <Trigger Property="HasItems" Value="false">
                             <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />

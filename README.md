@@ -295,6 +295,17 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 `<Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />`
 （`xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared"`）。
 
+### 展开折叠、切页、空状态
+
+- Expander、TreeView、PropertyGrid 分组展开时箭头旋转、内容淡入滑入（0.2 秒），默认开；pf:ExpandAnimation.IsEnabled="False" 关闭，可继承，设在窗口上整窗关闭。
+- 切页：<pf:TransitioningContentControl TransitionMode="FadeSlideUp" prism:RegionManager.RegionName="MainRegion" />
+  可以直接作为 Prism 区域使用，切换时淡入并上移 12 px。
+- 空状态：DataGrid、ListView、ListBox、TreeView 设 pf:Empty.ShowEmpty="True"，没有数据时在列表区域中间显示 Empty（淡入）。
+### 选中指示条、数字滚动、依次入场
+
+- 默认 TabControl、TabControlInLine 切换标签时选中线滑过去，默认开；pf:TabIndicator.IsAnimated="False"（设在 TabControl 上）关闭。
+- 数字滚动（默认不用）：<TextBlock pf:NumberRoll.Value="{Binding Output}" pf:NumberRoll.Format="N0" />，不要再绑定 Text；刷新比时长（默认 0.4 秒）快时显示会略落后。
+- 依次入场（默认关）：Panel 上加 pf:EntranceAnimation.IsEnabled="True"，第一次加载时前 12 个子元素依次淡入上移；Prism 页面每次导航都重建时每次都会播，想手动再播一次用 `EntranceAnimation.Replay(panel)`。
 ### 输入控件焦点效果
 
 文本框、密码框、下拉框、数字框、日期 / 时间选择器、搜索框等获得焦点或打开下拉时显示同一种效果，用 `pf:FocusEffect.Mode` 选择：

@@ -108,6 +108,130 @@
                     </StackPanel>
                 </Border>
 
+                <!-- ═══════════ 2. 展开折叠 · 切页 · 空状态 ═══════════ -->
+                <TextBlock Text="2. 展开折叠 · 切页 · 空状态" FontSize="16" FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                        Padding="16,14" Margin="0,0,0,14"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                        pf:ExpandAnimation.IsEnabled="{Binding ExpandAnimated}">
+                    <StackPanel>
+                        <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10"
+                                   Text="展开：箭头 0.15 秒转过去，内容 0.2 秒淡入并轻微滑入；折叠直接收起，不做高度伸缩。切页：左侧菜单切换页面时淡入并上移 12 px。空状态：表格清空后 Empty 淡入。" />
+                        <CheckBox Content="展开动效（pf:ExpandAnimation.IsEnabled，本卡片）" IsChecked="{Binding ExpandAnimated}" Margin="0,0,0,12" />
+
+                        <UniformGrid Columns="2">
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="Expander（向下 / 向上）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <Expander Header="设备参数" Margin="0,0,0,8">
+                                    <StackPanel Margin="12,8">
+                                        <TextBlock Text="轴速度：200 mm/s" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                        <TextBlock Text="加速度：1000 mm/s²" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Expander>
+                                <Expander Header="向上展开" ExpandDirection="Up">
+                                    <TextBlock Text="内容在标题上方，从下往上滑入" Margin="12,8" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                </Expander>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="TreeView" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <TreeView BorderThickness="0" Background="Transparent">
+                                    <TreeViewItem Header="工站">
+                                        <TreeViewItem Header="WS1 上料">
+                                            <TreeViewItem Header="X 轴" />
+                                            <TreeViewItem Header="Y 轴" />
+                                        </TreeViewItem>
+                                        <TreeViewItem Header="WS2 检测" />
+                                    </TreeViewItem>
+                                    <TreeViewItem Header="设备">
+                                        <TreeViewItem Header="相机" />
+                                        <TreeViewItem Header="光源" />
+                                    </TreeViewItem>
+                                </TreeView>
+                            </StackPanel>
+                        </UniformGrid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="DataGrid 空状态（pf:Empty.ShowEmpty=True）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" VerticalAlignment="Center" />
+                            <Button Content="清空 / 恢复数据" Margin="12,0,0,0" Command="{Binding ToggleRowsCommand}" />
+                        </StackPanel>
+                        <DataGrid ItemsSource="{Binding Rows}" pf:Empty.ShowEmpty="True" Height="200" Margin="0,0,0,14"
+                                  AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="编号" Binding="{Binding Code}" Width="120" />
+                                <DataGridTextColumn Header="工站" Binding="{Binding Station}" Width="120" />
+                                <DataGridTextColumn Header="状态" Binding="{Binding State}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <controls:DemoCodeBlock CodeLanguage="XAML" Code="{x:Static vm:MotionDemoViewModel.XamlExpand}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- ═══════════ 3. 选中指示条 · 数字滚动 · 依次入场 ═══════════ -->
+                <TextBlock Text="3. 选中指示条 · 数字滚动 · 依次入场" FontSize="16" FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                        Padding="16,14" Margin="0,0,0,14"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10"
+                                   Text="选中指示条：切换标签时选中线滑到新标签并改变长度（默认 TabControl 与 TabControlInLine，标签在上 / 左都有）。数字滚动、依次入场默认关闭，下面是开启后的样子。" />
+                        <CheckBox Content="滑动指示条（pf:TabIndicator.IsAnimated，下面三个 TabControl）" IsChecked="{Binding IndicatorAnimated}" Margin="0,0,0,10" />
+
+                        <TabControl Height="110" Margin="0,0,0,12" pf:TabIndicator.IsAnimated="{Binding IndicatorAnimated}">
+                            <TabItem Header="概览"><TextBlock Text="概览内容" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                            <TabItem Header="运行参数"><TextBlock Text="运行参数内容" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                            <TabItem Header="报警"><TextBlock Text="报警内容" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                            <TabItem Header="生产记录与追溯"><TextBlock Text="标签宽度不同：指示条长度跟着变" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                        </TabControl>
+                        <UniformGrid Columns="2" Margin="0,0,0,14">
+                            <TabControl Style="{StaticResource TabControlInLine}" Height="110" Margin="0,0,8,0" pf:TabIndicator.IsAnimated="{Binding IndicatorAnimated}">
+                                <TabItem Header="日"><TextBlock Text="TabControlInLine" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                                <TabItem Header="周"><TextBlock Text="周" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                                <TabItem Header="月"><TextBlock Text="月" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                            </TabControl>
+                            <TabControl TabStripPlacement="Left" Height="110" Margin="8,0,0,0" pf:TabIndicator.IsAnimated="{Binding IndicatorAnimated}">
+                                <TabItem Header="工位 1"><TextBlock Text="标签在左：竖向滑动" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                                <TabItem Header="工位 2"><TextBlock Text="工位 2" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                                <TabItem Header="检测"><TextBlock Text="检测" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
+                            </TabControl>
+                        </UniformGrid>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="数字滚动 pf:NumberRoll" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" VerticalAlignment="Center" />
+                            <Button Content="刷新数据" Margin="12,0,0,0" Command="{Binding RollCommand}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                            <StackPanel Margin="0,0,40,0">
+                                <TextBlock Text="今日产量" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}"
+                                           pf:NumberRoll.Value="{Binding Output}" pf:NumberRoll.Format="N0" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="良率 %" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="{DynamicResource SuccessBrush}"
+                                           pf:NumberRoll.Value="{Binding Yield}" pf:NumberRoll.Format="F1" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="依次入场 pf:EntranceAnimation" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" VerticalAlignment="Center" />
+                            <Button Content="重播（EntranceAnimation.Replay）" Margin="12,0,0,0" Click="OnReplayEntranceClick" />
+                        </StackPanel>
+                        <WrapPanel x:Name="EntrancePanel" Margin="0,0,0,14" pf:EntranceAnimation.IsEnabled="True">
+                                        <Border Width="120" Height="64" Margin="0,0,10,10" CornerRadius="8" Background="{DynamicResource SecondaryRegionBrush}"><TextBlock Text="上料" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}" /></Border>
+                                        <Border Width="120" Height="64" Margin="0,0,10,10" CornerRadius="8" Background="{DynamicResource SecondaryRegionBrush}"><TextBlock Text="拉料" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}" /></Border>
+                                        <Border Width="120" Height="64" Margin="0,0,10,10" CornerRadius="8" Background="{DynamicResource SecondaryRegionBrush}"><TextBlock Text="检测" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}" /></Border>
+                                        <Border Width="120" Height="64" Margin="0,0,10,10" CornerRadius="8" Background="{DynamicResource SecondaryRegionBrush}"><TextBlock Text="回料" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}" /></Border>
+                                        <Border Width="120" Height="64" Margin="0,0,10,10" CornerRadius="8" Background="{DynamicResource SecondaryRegionBrush}"><TextBlock Text="数据" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}" /></Border>
+                                        <Border Width="120" Height="64" Margin="0,0,10,10" CornerRadius="8" Background="{DynamicResource SecondaryRegionBrush}"><TextBlock Text="SECS" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource PrimaryTextBrush}" /></Border>
+                        </WrapPanel>
+
+                        <controls:DemoCodeBlock CodeLanguage="XAML" Code="{x:Static vm:MotionDemoViewModel.XamlBatch3}" />
+                    </StackPanel>
+                </Border>
+
             </StackPanel>
         </ScrollViewer>
     </Grid>

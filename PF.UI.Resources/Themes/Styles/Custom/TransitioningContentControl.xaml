@@ -128,6 +128,28 @@
             Duration="0:0:0.25" />
     </Storyboard>
 
+    <!--  3.0：淡入 + 上移 12 px，用于切页（Bottom2TopWithFade 的 100 px 太大）  -->
+    <Storyboard x:Key="FadeSlideUpTransition" x:Shared="False">
+        <DoubleAnimation
+            Storyboard.TargetProperty="(UIElement.Opacity)"
+            From="0"
+            To="1"
+            Duration="0:0:0.25">
+            <DoubleAnimation.EasingFunction>
+                <CubicEase EasingMode="EaseOut" />
+            </DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+        <DoubleAnimation
+            Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)"
+            From="12"
+            To="0"
+            Duration="0:0:0.25">
+            <DoubleAnimation.EasingFunction>
+                <CubicEase EasingMode="EaseOut" />
+            </DoubleAnimation.EasingFunction>
+        </DoubleAnimation>
+    </Storyboard>
+
     <Style TargetType="pf:TransitioningContentControl">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />

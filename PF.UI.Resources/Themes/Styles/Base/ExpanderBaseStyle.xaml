@@ -60,7 +60,9 @@
             <Trigger Property="IsExpanded" Value="true">
                 <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}" />
                 <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-                <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource DownGeometry}" />
+                <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+                <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />
@@ -112,6 +114,7 @@
             </ToggleButton>
             <ContentPresenter
                 Name="ExpandSite"
+                pf:ExpandAnimation.Offset="4"
                 Grid.Row="0"
                 Visibility="Collapsed" />
         </Grid>
@@ -119,7 +122,9 @@
             <Trigger Property="IsExpanded" Value="true">
                 <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}" />
                 <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-                <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource DownGeometry}" />
+                <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+                <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />
@@ -182,7 +187,9 @@
             <Trigger Property="IsExpanded" Value="true">
                 <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" />
                 <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-                <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource UpGeometry}" />
+                <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+                <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />
@@ -240,7 +247,9 @@
             <Trigger Property="IsExpanded" Value="true">
                 <Setter TargetName="ToggleButton" Property="pf:BorderElement.CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,1,0,0'}" />
                 <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
-                <Setter TargetName="PathArrow" Property="Data" Value="{StaticResource UpGeometry}" />
+                <!--  箭头转 180°、内容淡入（3.0，ExpandAnimation），原先是直接换箭头图形  -->
+                <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                <Setter TargetName="ExpandSite" Property="pf:ExpandAnimation.IsContentShown" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />

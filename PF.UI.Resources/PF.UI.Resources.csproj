@@ -53,6 +53,13 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 循环动画跟随 AnimationAssist：不确定进度条（默认、扁平、环形）、条纹进度条、波浪进度、Badge 扩散的触发器改为 MultiDataTrigger，
   多一个 AnimationAssist.State.IsEnabled 条件；关闭时不播放，运行中切换立即停 / 恢复。悬停变色等短过渡不改。
 - 启动屏进度扫描条改由代码启动，关闭动画 / 远程桌面时不播放。
+[展开折叠 / 切页 / 空状态]
+- Expander 箭头不再换图形（UpGeometry / DownGeometry），改为同一个箭头转 180°；TreeView 箭头角度由触发器换变换改为 ExpandAnimation.ArrowAngle。
+- 新增 FadeSlideUpTransition 故事板（淡入 + 上移 12 px，0.25 秒）。
+- 浅色主题 FloatingTintColor / FloatingTintBrush 由 #D9F7F7F7 改为 #D9FFFFFF（Growl 材质底色、对话框雾面遮罩），与浮层白底一致。
+[选中指示条]
+- 默认 TabControl、TabControlInLine 模板加 TabIndicator 层；TabItemStyle 在所属 TabControl 的 pf:TabIndicator.IsActive 为 True 时不画自己的下划线。
+  自定义 TabControl 模板没有这一层时，标签照旧自己画。
 [删除（不兼容）]
 - Chip、PopupWindow 的样式；NullableToVisibilityConverter、NullableToVisibilityReConverter、BrushRoundConverter 三个转换器键。
 - 无人引用的图标与路径资源：05_Geometries.xaml 中 44 个几何键（保留 ConfigGeometry）、06_DrawingImages.xaml 全部 35 个、

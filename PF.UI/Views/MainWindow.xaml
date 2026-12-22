@@ -167,7 +167,9 @@
                 </Border>
 
                 <!-- Prism Region -->
-                <ContentControl Grid.Row="1"
+                <!--  切页过渡（3.0）：淡入 + 上移 12 px，跟随 AnimationAssist  -->
+                <pf:TransitioningContentControl Grid.Row="1"
+                                TransitionMode="FadeSlideUp"
                                 prism:RegionManager.RegionName="DemoRegion" />
 
                 <!-- 主题切换全屏覆盖层（扩散涟漪揭示）-->

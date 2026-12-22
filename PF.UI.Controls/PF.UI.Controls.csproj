@@ -14,6 +14,20 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [动画开关]
 - LoadingCircle / LoadingLine / RunningBlock / AnimationPath 跟随 AnimationAssist：关闭（含远程桌面）时停住，开关恢复后继续；
   AnimationPath 停在路径完整画出的一帧。FocusEffect 经 AnimationHelper 一并跟随。
+[展开折叠 / 切页 / 空状态]
+- 新增 ExpandAnimation（附加属性）：Expander 四个方向、TreeView、PropertyGrid 分组展开时箭头 0.15 秒旋转、内容 0.2 秒淡入并滑入 4 px，
+  折叠直接收起，不做高度伸缩。pf:ExpandAnimation.IsEnabled（可继承，默认 True）关闭；跟随 AnimationAssist；页面打开时已展开的不播放。
+- TransitioningContentControl 支持新增的 TransitionMode.FadeSlideUp。
+- Empty 出现时 0.2 秒淡入（DataGrid / ListView / ListBox / TreeView 设 pf:Empty.ShowEmpty=True 后数据为空时显示）。
+- 弹出层材质（PopupMaterial）改按 FloatingSurfaceColor 着色（与浮层表面色一致），老主题没有这个资源时退回 RegionColor。
+[选中指示条 / 数字滚动 / 依次入场]
+- 新增 TabIndicator：默认 TabControl 与 TabControlInLine 模板里的共享选中线，切换标签时 0.25 秒滑到新标签并改变长度（标签在上下左右都支持），
+  只影响绘制、不重新布局；窗口缩放、标签增删时直接对齐。pf:TabIndicator.IsAnimated（设在 TabControl 上，可继承，默认 True）为 False 时
+  回到每个标签自己画下划线。pf:TabControl（Plus）、胶囊、滑块样式不变。
+- 新增 NumberRoll（默认不用）：TextBlock 上 pf:NumberRoll.Value / Format（默认 N0）/ Duration（默认 0.4 秒），从当前显示值滚到新值。
+- 新增 EntranceAnimation（默认关）：Panel 上 pf:EntranceAnimation.IsEnabled，第一次加载时前 MaxItems（12）个子元素每隔
+  StaggerMilliseconds（30）毫秒淡入并上移 Offset（12）px，同一面板实例只播一次；EntranceAnimation.Replay(panel) 立即重播。
+- 以上都跟随 AnimationAssist。
 [删除（不兼容）]
 - Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
 - 零引用的移植残留：ISingleOpen、SingleOpenHelper、SpeTextBlock（TimeBar 从未移植）。

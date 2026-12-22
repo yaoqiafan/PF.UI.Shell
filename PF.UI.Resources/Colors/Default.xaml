@@ -75,7 +75,7 @@
     <SolidColorBrush x:Key="SuccessTextBrush" o:Freeze="True" Color="#0E7A35" />
     <SolidColorBrush x:Key="TitleButtonHoverBrush" o:Freeze="True" Color="#14000000" />
     <SolidColorBrush x:Key="CloseButtonHoverBrush" o:Freeze="True" Color="#E81123" />
-    <SolidColorBrush x:Key="FloatingTintBrush" o:Freeze="True" Color="#D9F7F7F7" />
+    <SolidColorBrush x:Key="FloatingTintBrush" o:Freeze="True" Color="#D9FFFFFF" />
     <SolidColorBrush x:Key="FloatingHighlightBrush" o:Freeze="True" Color="#B3FFFFFF" />
     <SolidColorBrush x:Key="FloatingScrimBrush" o:Freeze="True" Color="#99F0F0F0" />
     <SolidColorBrush x:Key="FloatingSurfaceBrush" o:Freeze="True" Color="#FFFFFF" />

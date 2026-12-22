@@ -166,7 +166,9 @@ namespace PF.UI.Controls
             }
 
             var surface = (Border) path[path.Count - 1];
-            var region = child.TryFindResource("RegionColor") is Color c ? c : Colors.White;
+            // 按浮层表面色着色（3.0：浮层与卡片分开，浅色白、深色 #282B2F）；老主题没有这个资源时退回 RegionColor
+            var region = child.TryFindResource("FloatingSurfaceColor") is Color f ? f
+                : child.TryFindResource("RegionColor") is Color c ? c : Colors.White;
 
             Restore(child);
             var saved = new SavedLook();
