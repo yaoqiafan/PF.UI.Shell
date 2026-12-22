@@ -54,10 +54,28 @@ public class WaveProgressBar : RangeBase
         translateTransform.Y = y;
     }
 
-    private TranslateTransform GetWaveTranslateTransform() =>
-        _waveElement.RenderTransform is TransformGroup { Children.Count: > 0 } group
-            ? group.Children[0] as TranslateTransform
-            : null;
+    /// <summary>
+    ///     取波浪的位移变换，保证可写。模板里声明的变换是冻结的：以前波浪动画总会在模板应用时启动，
+    ///     启动时 WPF 把它换成可写的副本；动画关闭（AnimationAssist，含远程桌面）时不启动，冻结的那份直接写会抛异常，
+    ///     所以这里遇到冻结的就换成副本。只有动画没启动时才会是冻结的，换掉不影响正在运行的动画。
+    /// </summary>
+    private TranslateTransform? GetWaveTranslateTransform()
+    {
+        if (_waveElement.RenderTransform is not TransformGroup { Children.Count: > 0 } group
+            || group.Children[0] is not TranslateTransform translate)
+        {
+            return null;
+        }
+
+        if (!translate.IsFrozen)
+        {
+            return translate;
+        }
+
+        var writable = group.CloneCurrentValue();
+        _waveElement.RenderTransform = writable;
+        return writable.Children[0] as TranslateTransform;
+    }
 
     public override void OnApplyTemplate()
     {
