@@ -49,6 +49,12 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
   没有单独发布，下面各段的改动都包含在 3.0.0 里。
+[DateTimeSelector 3.0 第 2 步：默认 Split 换新外观]
+- DateTimeSelectorBaseStyle（竖排）/ DateTimeSelectorCardStyle（卡片）/ DateTimeSelectorCardHorizontalStyle（横排卡片）
+  结构不变、外观换新：36 px 逐段键入框、单月日历 + 时分秒列表弹层、快捷区间胶囊、开关代替勾选框，高度约多 20 px。
+- 2.x 原样留作 DateTimeSelectorLegacyStyle / DateTimeSelectorLegacyCardStyle / DateTimeSelectorLegacyCardHorizontalStyle，
+  修了其中勾选框不写回 IsChecked、打开日历时快捷单选被清空两处。
+- 默认样式去掉 Margin="8,0"。
 [DateTimeSelector 3.0 第 1 步]
 - 新增 Mode=Range 一体化区间框模板 DateTimeSelectorRangeTemplate、Mode=Compact 紧凑胶囊模板 DateTimeSelectorCompactTemplate，
   由 DateTimeSelectorBaseStyle 按 Mode 切换；新增 DateTimeSegmentBox、RangeCalendar 的样式

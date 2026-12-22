@@ -195,7 +195,7 @@
                                     <TextBlock Text="DateTimeSelector — 起止时间范围选择：快捷区间、跨月区间日历、逐段键入、结束早于开始时提示"
                                                FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" TextWrapping="Wrap" />
 
-                                    <TextBlock Text="Mode=Split（默认）：结构和 2.x 一样，下游页面不用改"
+                                    <TextBlock Text="Mode=Split（默认，方案 B）：结构和 2.x 一样（开始、结束两栏），框里可直接键入，右侧按钮打开日历，改了马上生效；2.x 原样外观见样式变体页的 Legacy 样式"
                                                FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
                                     <pf:DateTimeSelector
                                         StartTime="{Binding StartTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"

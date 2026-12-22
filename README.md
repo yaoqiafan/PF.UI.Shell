@@ -257,6 +257,16 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 - 附加属性（已删）：`EdgeElement.TopContent` / `RightContent` / `BottomContent`、`IconElement.Image`、`InfoElement.MaxContentHeight`
 - 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
 
+`DateTimeSelector` 默认换了新外观（结构不变，开始、结束两栏，高度约多 20 px），升级前在下游搜：
+
+- `DateTimeSelectorBaseStyle` / `DateTimeSelectorCardStyle` / `DateTimeSelectorCardHorizontalStyle`：外观换新；
+  要和 2.x 完全一样，改用 `DateTimeSelectorLegacyStyle` / `DateTimeSelectorLegacyCardStyle` / `DateTimeSelectorLegacyCardHorizontalStyle`
+- 默认样式不再有 `Margin="8,0"`（2.x 模板里又用了一次，实际左右各空 16 px），需要时在页面上自己设
+- 自定义的 `ControlTemplate TargetType="pf:DateTimeSelector"`：旧的 `PART_` 名都保留，照常工作，但没有键入和校验
+- `CheckBoxHeight`：只对 Legacy 样式有效
+- 没绑定 `StartTime` / `EndTime`、依赖“默认等于程序启动时刻”的代码：现在默认是控件创建时的当天整天
+- `TimeRangeChanged`：点快捷区间时只收到一次（2.x 是两次）
+
 3.0 的配色有几处键名不变、外观会变：`PrimaryBrush` 等 5 个状态画刷和 `TitleBrush` 由渐变改为纯色；
 悬停边框改用新键 `BorderStrongBrush`；状态色当文字用时改用新键 `AccentTextBrush` / `DangerTextBrush` 等（对比度够 4.5:1）。
 
@@ -337,7 +347,9 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 
 同一个控件用 `Mode` 换外观，起止时间、快捷区间、班次、校验逻辑只有一份：
 
-- `Split`（默认）：开始、结束两栏，结构和 2.x 一样，下游页面不用改
+- `Split`（默认）：开始、结束两栏，每栏可直接逐段键入，右侧日历按钮打开单月日历和时分秒列表；快捷区间是一排胶囊。
+  三个样式键：竖排 `DateTimeSelectorBaseStyle`（默认）、卡片 `DateTimeSelectorCardStyle`、横排卡片 `DateTimeSelectorCardHorizontalStyle`；
+  2.x 原样的外观留作 `DateTimeSelectorLegacyStyle` 等三个 Legacy 样式
 - `Range`：一体化区间框，框里直接逐段键入；弹层里有快捷列表、双月区间日历（可跨月）、时分秒，点“确定”才生效
 - `Compact`：32 px 胶囊，适合筛选工具栏；弹层里点快捷按钮立即生效
 - `Shift`、`Touch`：第 3 步加入，现在显示 Split 外观

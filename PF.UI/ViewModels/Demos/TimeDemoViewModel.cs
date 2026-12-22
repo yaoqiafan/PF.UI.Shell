@@ -177,7 +177,8 @@ DateTimeSelector.DefaultShifts.Add(new ShiftDefinition(""N"", ""夜班"", TimeSp
 <!-- 原生 WPF DatePicker（自动应用 PF 主题） -->
 <DatePicker Width=""220"" />";
 
-        public const string XamlDateTimeRange = @"<!-- DateTimeSelector — 起止时间范围选择器 -->
+        public const string XamlDateTimeRange = @"<!-- DateTimeSelector — 起止时间范围选择器（默认 Mode=Split）-->
+<!-- 卡片：Style=""{StaticResource DateTimeSelectorCardStyle}""；和 2.x 完全一样：Style=""{StaticResource DateTimeSelectorLegacyStyle}"" -->
 <pf:DateTimeSelector
     StartTime=""{Binding StartTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}""
     EndTime=""{Binding EndTime, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"" />";
