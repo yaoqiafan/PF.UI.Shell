@@ -65,6 +65,14 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   文字保持正文色；表头加表面色与底边线、文字用次要色加粗；滚动条常显 4 px；表格内用 Display 文字模式。
 - PropertyGrid：属性行整行悬停高亮，属性名用次要文字色，表内用 Display 文字模式；分组边框和折叠保持不变。
 - TabControl：选中下划线由标题渐变改为纯主色。
+[启动屏 Splash（3.0）]
+- 新增 UseNativeChrome（bool?，默认 null 自动）与只读 IsNativeChrome。Win11 默认改用系统窗口：圆角、阴影和边框由系统绘制，
+  与 pf:Window 一致，边框深浅跟随主题，不再是透明分层窗口，启动更省资源；卡片大小不变（788×448），窗口尺寸随之变为 788×448。
+  Win10 默认仍是透明圆角卡片（窗口 820×480），投影移到独立底层，扫描条和波浪动画不再触发投影每帧重算。
+- 状态文字改用主题色：Info 用 PrimaryTextBrush（旧版写死白色，浅色主题下看不见），Success / Warning / Error / Fatal
+  用 SuccessBrush / WarningBrush / DangerBrush / DarkDangerBrush。MessageType 默认值由 Success 改为 Info（旧版初始文字是绿色）。
+  MessageTypeToBrushConverter 保留，同样改取主题色。
+- 版本号胶囊与主色按钮一致：DarkPrimaryBrush 底 + OnPrimaryBrush 白字；副标题改用 SecondaryTextBrush。
 			v2.4.0 — 主题切换只换色板（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 
 			[须与 PF.UI.Controls 1.4.0、PF.UI.Shared 1.2.0 一起升级]

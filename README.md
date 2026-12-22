@@ -252,6 +252,9 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
   `GlowEdge` 等 5 个 GlowWindow 内部类型改在 `PF.UI.Controls`
 - 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
 
+启动屏 `Splash` 接口不变，外观有两处会变：Win11 上默认改用系统窗口（系统圆角和阴影，窗口尺寸 788×448），
+要保持旧版透明卡片可设 `UseNativeChrome = false`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
+
 ## 演示页面列表
 
 | 分组 | 页面 | 覆盖控件 |
@@ -262,7 +265,7 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 | 输入 | SelectorsDemoView | ComboBox、CheckComboBox、SearchComboBox、AutoCompleteTextBox、NumericUpDown |
 | 数据 | DataDemoView | DataGrid、ListBox、ListView、TreeView、PropertyGrid、Pagination |
 | 布局 | PanelsDemoView | FlexPanel、HoneycombPanel、CirclePanel、WaterfallPanel、ClipGrid、Col/Row |
-| 导航 | NavigationDemoView | SideMenu、StepBar、TabControl、SlidingTabContainer、Drawer |
+| 导航 | NavigationDemoView | SideMenu、StepBar、TabControl、pf:TabControl、SlidingTabContainer、Drawer |
 | 反馈 | GrowlNotificationView | Growl、Notification、Badge、Card、Poptip、ChatBubble |
 | 反馈 | StatusIndicatorView | Empty、Divider、Shield、Magnifier |
 | 反馈 | ProgressLoadingView | LoadingCircle、LoadingLine、CircleProgressBar、WaveProgressBar、ConfettiCannon |

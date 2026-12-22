@@ -12,6 +12,7 @@ using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
@@ -30,7 +31,101 @@ namespace PF.UI.Resources
         public Splash()
         {
             InitializeComponent();
+            ApplyChromeMode();
         }
+
+        #region 3.0 窗口模式
+
+        /// <summary>卡片内容区的宽高（两种模式下卡片大小一致）。</summary>
+        private const double CardWidth = 788;
+        private const double CardHeight = 448;
+
+        /// <summary>透明卡片模式下留给投影的外边距。</summary>
+        private const double ShadowMargin = 16;
+
+        private static readonly Version OsVersion = Environment.OSVersion.Version;
+
+        private static bool IsWindows11 => OsVersion.Major >= 10 && OsVersion.Build >= 22000;
+
+        /// <summary>
+        /// UseNativeChromeProperty
+        /// </summary>
+        public static readonly DependencyProperty UseNativeChromeProperty = DependencyProperty.Register(
+            nameof(UseNativeChrome), typeof(bool?), typeof(Splash), new PropertyMetadata(null, OnUseNativeChromeChanged));
+
+        /// <summary>
+        /// 窗口模式。null（默认）= 按系统自动选：Win11 用系统窗口（系统圆角、阴影和边框，和 pf:Window 一致），
+        /// Win10 用透明圆角卡片（Win10 系统不画圆角）。true / false 强制其中一种。
+        /// 必须在 Show / ShowDialog 之前设置，显示后再改无效。
+        /// </summary>
+        public bool? UseNativeChrome
+        {
+            get => (bool?)GetValue(UseNativeChromeProperty);
+            set => SetValue(UseNativeChromeProperty, value);
+        }
+
+        private static readonly DependencyPropertyKey IsNativeChromePropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(IsNativeChrome), typeof(bool), typeof(Splash), new PropertyMetadata(false));
+
+        /// <summary>
+        /// IsNativeChromeProperty
+        /// </summary>
+        public static readonly DependencyProperty IsNativeChromeProperty = IsNativeChromePropertyKey.DependencyProperty;
+
+        /// <summary>
+        /// 当前是否为系统窗口模式（只读，由 UseNativeChrome 和系统版本决定）。
+        /// </summary>
+        public bool IsNativeChrome => (bool)GetValue(IsNativeChromeProperty);
+
+        private static void OnUseNativeChromeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+            => ((Splash)d).ApplyChromeMode();
+
+        private void ApplyChromeMode()
+        {
+            // 窗口句柄创建后不能再改 AllowsTransparency
+            if (new WindowInteropHelper(this).Handle != IntPtr.Zero)
+            {
+                return;
+            }
+
+            var native = UseNativeChrome ?? IsWindows11;
+            SetValue(IsNativeChromePropertyKey, native);
+
+            AllowsTransparency = !native;
+
+            if (native)
+            {
+                // 普通窗口：背景直接用主题背景色，首帧就不会闪白
+                SetResourceReference(BackgroundProperty, "BackgroundBrush");
+                Width = CardWidth;
+                Height = CardHeight;
+                RootLayer.Margin = new Thickness(0);
+                ShadowLayer.Visibility = Visibility.Collapsed;
+
+                // Win11 由系统画圆角和边框；强制在 Win10 上用系统窗口时，系统不画圆角，补一圈 1 px 边框
+                Card.CornerRadius = new CornerRadius(0);
+                Card.BorderThickness = new Thickness(IsWindows11 ? 0 : 1);
+                Card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+                ContentBackground.CornerRadius = new CornerRadius(0);
+                StatusBar.CornerRadius = new CornerRadius(0);
+            }
+            else
+            {
+                Background = Brushes.Transparent;
+                Width = CardWidth + ShadowMargin * 2;
+                Height = CardHeight + ShadowMargin * 2;
+                RootLayer.Margin = new Thickness(ShadowMargin);
+                ShadowLayer.Visibility = Visibility.Visible;
+
+                Card.CornerRadius = new CornerRadius(10);
+                Card.BorderThickness = new Thickness(1);
+                Card.SetResourceReference(Border.BorderBrushProperty, "PrimaryTranspanBrush");
+                ContentBackground.CornerRadius = new CornerRadius(10, 10, 0, 0);
+                StatusBar.CornerRadius = new CornerRadius(0, 0, 10, 10);
+            }
+        }
+
+        #endregion
 
         /// <summary>
         /// WelcomeTextProperty
@@ -136,7 +231,7 @@ namespace PF.UI.Resources
         /// MessageTypeProperty
         /// </summary>
         public static readonly DependencyProperty MessageTypeProperty = DependencyProperty.Register(
-            nameof(MessageType), typeof(MsgType), typeof(Splash), new PropertyMetadata(default));
+            nameof(MessageType), typeof(MsgType), typeof(Splash), new PropertyMetadata(MsgType.Info));
 
         /// <summary>
         /// MessageType
@@ -202,17 +297,24 @@ namespace PF.UI.Resources
         {
             if (value is MsgType level)
             {
+                // 3.0：改取主题色（旧版 Info 写死白色，浅色主题下看不见）；取不到时退回旧颜色
                 return level switch
                 {
-                    MsgType.Info => new SolidColorBrush(Colors.White),
-                    MsgType.Success => new SolidColorBrush(Color.FromRgb(76, 175, 80)),
-                    MsgType.Error => new SolidColorBrush(Color.FromRgb(244, 67, 54)),
-                    MsgType.Fatal => new SolidColorBrush(Color.FromRgb(183, 28, 28)),
-                    _ => Brushes.Gray
+                    MsgType.Success => ThemeBrush("SuccessBrush", Color.FromRgb(76, 175, 80)),
+                    MsgType.Warning => ThemeBrush("WarningBrush", Color.FromRgb(255, 152, 0)),
+                    MsgType.Error => ThemeBrush("DangerBrush", Color.FromRgb(244, 67, 54)),
+                    MsgType.Fatal => ThemeBrush("DarkDangerBrush", Color.FromRgb(183, 28, 28)),
+                    _ => ThemeBrush("PrimaryTextBrush", Colors.Gray)
                 };
             }
-            return Brushes.Gray;
+            return ThemeBrush("PrimaryTextBrush", Colors.Gray);
         }
+
+        /// <summary>
+        /// 按资源键取当前主题画刷
+        /// </summary>
+        private static Brush ThemeBrush(string key, Color fallback)
+            => Application.Current?.TryFindResource(key) as Brush ?? new SolidColorBrush(fallback);
 
         /// <summary>
         /// 转换值

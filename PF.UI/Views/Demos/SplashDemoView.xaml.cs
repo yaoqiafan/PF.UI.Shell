@@ -27,6 +27,7 @@ namespace PF.UI.Views.Demos
                 ["Steps"]     = Section_Steps,
                 ["Integrate"] = Section_Integrate,
                 ["Icon"]      = Section_Icon,
+                ["Chrome"]    = Section_Chrome,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
             if (DataContext is SplashDemoViewModel vm)

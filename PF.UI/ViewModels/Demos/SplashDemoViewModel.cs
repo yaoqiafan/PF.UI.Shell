@@ -20,6 +20,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Steps",     Title = "分步初始化",  Sub = "UpdateMessage 逐步更新状态文字与颜色" },
             new DemoTocItem { Anchor = "Integrate", Title = "集成说明",    Sub = "在 App.xaml.cs 中替换启动流程" },
             new DemoTocItem { Anchor = "Icon",      Title = "任务栏图标",  Sub = "图标各尺寸帧 + 启动屏任务栏显示测试" },
+            new DemoTocItem { Anchor = "Chrome",    Title = "窗口模式",    Sub = "系统窗口 / 透明卡片对比（3.0）" },
         };
 
         /// <summary>启动屏/主窗口图标（-pfico.ico）里的各尺寸帧，按实际像素大小陈列，供目视检查。</summary>
@@ -55,7 +56,7 @@ namespace PF.UI.ViewModels.Demos
             splash = new PF.UI.Resources.Splash
             {
                 WelcomeText       = "任务栏图标测试",
-                VersionNumber     = "v2.5.0",
+                VersionNumber     = "v3.0.0",
                 WelcomeText_small = busyUiThread ? "模拟启动时 UI 线程被同步初始化占用" : "请观察任务栏上的程序图标",
                 LoadingAction     = async () =>
                 {
@@ -89,12 +90,32 @@ namespace PF.UI.ViewModels.Demos
             set => SetProperty(ref _lastResult, value);
         }
 
+        /// <summary>强制以某种窗口模式打开启动屏，用于对比（参数 Native / Card）。</summary>
+        public DelegateCommand<string> OpenChromeSplashCommand => new(mode =>
+        {
+            var native = mode == "Native";
+            var splash = new PF.UI.Resources.Splash
+            {
+                UseNativeChrome   = native,
+                WelcomeText       = "PF.UI 工业自动化平台",
+                VersionNumber     = "v3.0.0",
+                WelcomeText_small = native ? "系统窗口：系统圆角、阴影和边框" : "透明卡片：自绘圆角卡片和投影",
+                LoadingAction     = async () =>
+                {
+                    await Task.Delay(3000);
+                    return true;
+                }
+            };
+            splash.ShowDialog();
+            LastResult = $"{(native ? "系统窗口" : "透明卡片")}模式启动屏已关闭  ({DateTime.Now:HH:mm:ss})";
+        });
+
         public DelegateCommand OpenBasicSplashCommand => new(() =>
         {
             var splash = new PF.UI.Resources.Splash
             {
                 WelcomeText       = "PF.UI 工业自动化平台",
-                VersionNumber     = "v2.5.0",
+                VersionNumber     = "v3.0.0",
                 WelcomeText_small = "PF AutoFramework — Industrial Control System",
                 LoadingAction     = async () =>
                 {
@@ -112,7 +133,7 @@ namespace PF.UI.ViewModels.Demos
             splash = new PF.UI.Resources.Splash
             {
                 WelcomeText       = "PF.UI 工业自动化平台",
-                VersionNumber     = "v2.5.0",
+                VersionNumber     = "v3.0.0",
                 WelcomeText_small = "正在初始化系统，请稍候...",
                 LoadingAction     = async () =>
                 {
@@ -144,7 +165,7 @@ namespace PF.UI.ViewModels.Demos
             splash = new PF.UI.Resources.Splash
             {
                 WelcomeText       = "PF.UI 工业自动化平台",
-                VersionNumber     = "v2.5.0",
+                VersionNumber     = "v3.0.0",
                 WelcomeText_small = "正在初始化系统，请稍候...",
                 LoadingAction     = async () =>
                 {
@@ -163,11 +184,23 @@ namespace PF.UI.ViewModels.Demos
                 : $"启动失败（DialogResult=false），可在此处中止启动  ({DateTime.Now:HH:mm:ss})";
         });
 
+        public const string CsChrome = @"// 3.0：窗口模式，必须在 ShowDialog 之前设置
+var splash = new Splash
+{
+    // null（默认）= 自动：Win11 用系统窗口，Win10 用透明卡片
+    // true  = 系统窗口：系统圆角 / 阴影 / 边框，和 pf:Window 一致，启动更省资源
+    // false = 透明卡片：旧版自绘圆角卡片和投影
+    UseNativeChrome = true,
+    WelcomeText     = ""PF.UI 工业自动化平台"",
+};
+splash.ShowDialog();
+// splash.IsNativeChrome 只读，告诉你最终用的是哪种模式";
+
         public const string CsBasic = @"// 最简用法：传入 LoadingAction，完成后自动关闭
 var splash = new Splash
 {
     WelcomeText       = ""PF.UI 工业自动化平台"",
-    VersionNumber     = ""v2.5.0"",
+    VersionNumber     = ""v3.0.0"",
     WelcomeText_small = ""PF AutoFramework — Industrial Control System"",
     LoadingAction = async () =>
     {
@@ -183,7 +216,7 @@ Splash? splash = null;
 splash = new Splash
 {
     WelcomeText   = ""PF.UI 工业自动化平台"",
-    VersionNumber = ""v2.5.0"",
+    VersionNumber = ""v3.0.0"",
     LoadingAction = async () =>
     {
         splash!.UpdateMessage(""正在连接数据库..."",         MsgType.Info);
