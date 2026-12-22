@@ -28,9 +28,11 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   远程桌面、关闭透明效果、软件渲染或系统低于 Win10 1809 时保持实底。只读附加属性 IsActive 供模板判断。
 [半透明窗口]
 - pf:Window 的 BackdropType 不再只限 Win11 22H2：Win10 1809 起和 Win11 21H2 上换成系统亚克力模糊（方角，拖动时临时换普通模糊避免卡顿）。
-- 新增 MaterialOpacity（0～1，默认 0.15）：叠在材质上的主题背景色浓度，切换主题自动更新；新增只读 IsMaterialActive、MaterialTintBrush。
+- 新增 MaterialOpacity（0～1，默认 0.3）：叠在材质上的主题背景色浓度，切换主题自动更新；新增只读 IsMaterialActive、MaterialTintBrush。
+  Win11 上材质生效时去掉窗口自绘的 1px 方形描边，由系统画圆角边框和阴影（Win10 系统模糊保留描边）。
+  材质生效时去掉 WS_SYSMENU，系统不再在透明标题栏下面画自己的标题栏按钮（原先看起来像重影）；Alt+空格不再弹出系统菜单。
   材质生效时由模板把窗口底色换成 MaterialTintBrush、标题栏改透明，不改 Background 本身（下游在窗口上设的背景不受影响）。
-- 新增 WindowMaterial 静态类：IsTranslucencyAvailable 等能力检测。远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底，
+- 新增 WindowMaterial 静态类：IsTranslucencyAvailable 等能力检测，OSVersion / IsWindows11 / OSDescription（系统版本说明，供界面或日志显示）。远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底，
   透明效果开关变化时自动重新判断。
 [合并]
 - CalendarWithClock 与 CalendarWithListClock 合并为一个类：新增 ClockMode（Dial 表盘 / List 列表），

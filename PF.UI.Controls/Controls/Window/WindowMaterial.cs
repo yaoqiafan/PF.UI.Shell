@@ -14,6 +14,45 @@ namespace PF.UI.Controls
     {
         private static readonly Version OsVersion = Environment.OSVersion.Version;
 
+        /// <summary>当前系统的真实版本号（.NET 5 起不需要清单声明，Win10 / Win11 都是 10.0.build）。</summary>
+        public static Version OSVersion => OsVersion;
+
+        /// <summary>Win11（build 22000 起）。</summary>
+        public static bool IsWindows11 => OsVersion.Major >= 10 && OsVersion.Build >= 22000;
+
+        /// <summary>
+        ///     系统说明，供界面或日志显示，例如“Windows 10 IoT Enterprise LTSC 21H2（build 19044）”。
+        ///     版本名、显示版本从注册表读，读不到时只给 Windows 10 / 11 和 build 号。
+        ///     注册表里 Win11 的 ProductName 仍写着 Windows 10，这里按 build 号改正。
+        /// </summary>
+        public static string OSDescription
+        {
+            get
+            {
+                string product = null, display = null;
+                try
+                {
+                    using var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion");
+                    product = key?.GetValue("ProductName") as string;
+                    display = key?.GetValue("DisplayVersion") as string ?? key?.GetValue("ReleaseId") as string;
+                }
+                catch
+                {
+                    // 读不到就只显示版本号
+                }
+
+                var name = IsWindows11 ? "Windows 11" : OsVersion.Major >= 10 ? "Windows 10" : $"Windows {OsVersion.Major}.{OsVersion.Minor}";
+                if (!string.IsNullOrWhiteSpace(product))
+                {
+                    name = IsWindows11 ? product.Replace("Windows 10", "Windows 11") : product;
+                }
+
+                return string.IsNullOrWhiteSpace(display)
+                    ? $"{name}（build {OsVersion.Build}）"
+                    : $"{name} {display}（build {OsVersion.Build}）";
+            }
+        }
+
         /// <summary>Win11 22H2（build 22621）起：系统背景材质 Mica / Acrylic，带系统圆角和阴影。</summary>
         public static bool SupportsSystemBackdrop => OsVersion.Major >= 10 && OsVersion.Build >= 22621;
 

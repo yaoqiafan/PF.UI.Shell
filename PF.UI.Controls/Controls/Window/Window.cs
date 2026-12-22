@@ -264,6 +264,8 @@ namespace PF.UI.Controls
             Debug.WriteLine($"OnApplyTemplate - Padding value: {Padding}");
             _nonClientArea = GetTemplateChild(ElementNonClientArea) as UIElement;
             FindCaptionButtons();
+            // 换模板（如 ExtendContentToNonClientArea 切换）后，新模板的描边也要按材质状态处理
+            UpdateMaterialFrame();
         }
 
         #endregion
@@ -431,6 +433,7 @@ namespace PF.UI.Controls
         private IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
             HandleMaterialMoveMessage(hwnd, msg);
+            HandleStyleChanging(msg, wparam, lparam);
 
             var snapResult = IntPtr.Zero;
             if (HandleSnapLayoutMessage(msg, wparam, lparam, ref snapResult))

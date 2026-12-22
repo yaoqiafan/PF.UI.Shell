@@ -67,7 +67,7 @@ namespace PF.UI.ViewModels.Demos
 
         // ─── Win11 窗口属性（3.0）──────────────────────────────────────────
 
-        private double _windowMaterialOpacity = 0.15;
+        private double _windowMaterialOpacity = 0.3;
 
         /// <summary>演示窗口与主窗口的材质浓度。</summary>
         public double WindowMaterialOpacity
@@ -88,11 +88,13 @@ namespace PF.UI.ViewModels.Demos
         {
             get
             {
+                var os = $"当前系统：{WindowMaterial.OSDescription}。";
                 if (WindowMaterial.IsTranslucencyAvailable)
                 {
-                    return WindowMaterial.SupportsSystemBackdrop
-                        ? "这台电脑支持半透明：系统材质（Win11 22H2 起，系统圆角和阴影）。"
-                        : "这台电脑支持半透明：系统模糊（Win10，方角）。";
+                    return os + (WindowMaterial.SupportsSystemBackdrop
+                        ? "支持半透明：系统材质（Win11 22H2 起，系统圆角和阴影）。"
+                        : "支持半透明：系统模糊（Win10，方角）。") +
+                        "系统透明开关开着却不出模糊时程序检测不到，看到的会是实色底（开始菜单也不透明就是这种情况）。";
                 }
 
                 var reasons = new System.Collections.Generic.List<string>();
@@ -100,11 +102,11 @@ namespace PF.UI.ViewModels.Demos
                 if (!WindowMaterial.IsTransparencyEffectsEnabled) reasons.Add("Windows 设置里关了透明效果");
                 if (WindowMaterial.IsRemoteSession) reasons.Add("远程桌面");
                 if (!WindowMaterial.IsHardwareRendering) reasons.Add("软件渲染");
-                return $"这台电脑现在不能用半透明（{string.Join("、", reasons)}），开启后会自动用实底。";
+                return os + $"现在不能用半透明（{string.Join("、", reasons)}），开启后会自动用实底。";
             }
         }
 
-        /// <summary>主窗口是否半透明：切换 BackdropType，并把顶栏和侧边菜单的底色改成透明。</summary>
+        /// <summary>主窗口是否半透明：切换 BackdropType，材质生效时页面底色和顶栏改成透明（侧边菜单保持实底）。</summary>
         public bool MainWindowTranslucent
         {
             get => Application.Current?.MainWindow is PF.UI.Controls.Window w && w.BackdropType != WindowBackdropType.None;
@@ -115,39 +117,58 @@ namespace PF.UI.ViewModels.Demos
                 main.MaterialOpacity = WindowMaterialOpacity;
                 main.BackdropType = value ? WindowBackdropType.Acrylic : WindowBackdropType.None;
 
-                // 画布层让位给材质：主窗口范围内把 BackgroundBrush 换成透明，页面底色透出材质；
-                // 卡片、输入框等用 RegionBrush 的控件保持实底，文字看得清
-                if (value && main.IsMaterialActive)
-                {
-                    main.Resources["BackgroundBrush"] = Brushes.Transparent;
-                }
-                else
-                {
-                    main.Resources.Remove("BackgroundBrush");
-                }
-                foreach (var name in new[] { "TopBar", "NavPanel" })
-                {
-                    switch (main.FindName(name))
-                    {
-                        case Border border when value && main.IsMaterialActive:
-                            border.Background = Brushes.Transparent;
-                            break;
-                        case Border border:
-                            border.SetResourceReference(Border.BackgroundProperty, "RegionBrush");
-                            break;
-                        case Panel panel when value && main.IsMaterialActive:
-                            panel.Background = Brushes.Transparent;
-                            break;
-                        case Panel panel:
-                            panel.SetResourceReference(Panel.BackgroundProperty, "RegionBrush");
-                            break;
-                    }
-                }
+                // 材质随时可能被系统收回（关闭透明效果、远程桌面），也可能恢复：
+                // 跟着 IsMaterialActive 变，而不是只在点开关时判断一次
+                WatchMainWindowMaterial(main);
+                ApplyMainWindowLayers(main);
 
                 RaisePropertyChanged();
                 LastResult = value
                     ? $"主窗口半透明：{(main.IsMaterialActive ? "材质已生效" : "当前不支持，仍是实底")}  ({DateTime.Now:HH:mm:ss})"
                     : $"主窗口已改回实底  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        // 主窗口整个程序期间都在，订阅一次即可；本页的 ViewModel 离开页面会销毁，所以订阅和处理都放在静态方法里
+        private static bool _watchingMainWindowMaterial;
+
+        private static void WatchMainWindowMaterial(PF.UI.Controls.Window main)
+        {
+            if (_watchingMainWindowMaterial) return;
+            _watchingMainWindowMaterial = true;
+
+            System.ComponentModel.DependencyPropertyDescriptor
+                .FromProperty(PF.UI.Controls.Window.IsMaterialActiveProperty, typeof(PF.UI.Controls.Window))
+                .AddValueChanged(main, (_, _) => ApplyMainWindowLayers(main));
+        }
+
+        /// <summary>
+        ///     材质生效时，画布层让位给材质：主窗口范围内把 BackgroundBrush 换成透明，页面底色透出材质，顶栏也透明；
+        ///     卡片、输入框等用 RegionBrush 的控件保持实底，文字看得清。
+        ///     侧边菜单是盖在页面上面的抽屉（Cover），必须保持实底，否则下面的页面会透出来和菜单项叠在一起。
+        ///     材质没有生效（或被系统收回）时全部恢复实底：窗口底层是透明的，留着透明背景会显示成黑色。
+        /// </summary>
+        private static void ApplyMainWindowLayers(PF.UI.Controls.Window main)
+        {
+            if (main.IsMaterialActive)
+            {
+                main.Resources["BackgroundBrush"] = Brushes.Transparent;
+            }
+            else
+            {
+                main.Resources.Remove("BackgroundBrush");
+            }
+
+            if (main.FindName("TopBar") is Border topBar)
+            {
+                if (main.IsMaterialActive)
+                {
+                    topBar.Background = Brushes.Transparent;
+                }
+                else
+                {
+                    topBar.SetResourceReference(Border.BackgroundProperty, "RegionBrush");
+                }
             }
         }
 

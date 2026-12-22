@@ -239,7 +239,7 @@ splash.ShowDialog();
 // splash.ActualWindowMode：最终用的是哪种模式
 
 // 主窗口同理：pf:Window 的 BackdropType 设为 Acrylic 或 Mica 即为半透明，MaterialOpacity 调浓度
-// <pf:Window BackdropType=""Acrylic"" MaterialOpacity=""0.15"" ...>";
+// <pf:Window BackdropType=""Acrylic"" MaterialOpacity=""0.3"" ...>";
 
         public const string CsBasic = @"// 最简用法：传入 LoadingAction，完成后自动关闭
 var splash = new Splash

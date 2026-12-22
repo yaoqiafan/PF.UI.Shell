@@ -122,12 +122,19 @@ namespace PF.UI.Resources
             var mode = WindowMode;
             if (mode == SplashWindowMode.Auto)
             {
-                if (WindowMaterial.IsTranslucencyAvailable)
+                // 按系统版本选（窗口创建前就能确定）：
+                // Win10 一律自绘卡片——工控机上系统模糊常常不出（LTSC / IoT、透明效果关闭、驱动旧、远程维护），
+                // 而且“开关开着却不出模糊”程序检测不到，系统模糊失败时 Win10 上是一块发黑的底；
+                // 自绘卡片用分层窗口，不依赖系统模糊，任何电脑都一样。
+                // Win11 22H2 起才用系统材质，系统不出模糊时也只是实色底，不会发黑。
+                if (!IsWindows11)
                 {
-                    return SplashWindowMode.Translucent;
+                    return SplashWindowMode.MaterialCard;
                 }
 
-                return IsWindows11 ? SplashWindowMode.SystemSolid : SplashWindowMode.MaterialCard;
+                return WindowMaterial.SupportsSystemBackdrop && WindowMaterial.IsTranslucencyAvailable
+                    ? SplashWindowMode.Translucent
+                    : SplashWindowMode.SystemSolid;
             }
 
             // 指定了半透明但当前不支持（远程桌面、关闭透明效果、软件渲染、旧系统）：回到系统实底窗口
@@ -387,13 +394,15 @@ namespace PF.UI.Resources
     public enum SplashWindowMode
     {
         /// <summary>
-        /// 自动（默认）：能用半透明材质就用 Translucent；否则 Win11 用 SystemSolid，Win10 用 MaterialCard。
+        /// 自动（默认），按系统版本选：Win10 一律 MaterialCard（不依赖系统模糊）；
+        /// Win11 22H2 起能用半透明材质就用 Translucent，否则 SystemSolid（含 Win11 21H2）。
         /// </summary>
         Auto,
 
         /// <summary>
         /// 半透明材质：Win11 22H2+ 用系统亚克力（系统圆角和阴影），Win10 1809+ 用系统模糊（方角）。
         /// 远程桌面、关闭透明效果、软件渲染时自动退回 SystemSolid。模糊由系统合成器完成。
+        /// 系统透明开关开着却不出模糊时程序检测不到：Win11 上是实色底，Win10 上底色发黑，Win10 工控机不建议指定。
         /// </summary>
         Translucent,
 

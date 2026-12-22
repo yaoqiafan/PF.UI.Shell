@@ -260,17 +260,26 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 3.0 的配色有几处键名不变、外观会变：`PrimaryBrush` 等 5 个状态画刷和 `TitleBrush` 由渐变改为纯色；
 悬停边框改用新键 `BorderStrongBrush`；状态色当文字用时改用新键 `AccentTextBrush` / `DangerTextBrush` 等（对比度够 4.5:1）。
 
-启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，能用时改为半透明磨砂（系统窗口，尺寸 788×448），
+启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，按系统版本选：Win10 一律用自绘圆角卡片（不依赖系统模糊），
+Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448），否则系统实底窗口；
 要固定样式可设 `WindowMode = SplashWindowMode.MaterialCard / SystemSolid`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
 
 ### 半透明窗口
 
-`pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.15）是叠在材质上的主题背景色浓度：
+`pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.3）是叠在材质上的主题背景色浓度：
 
 - Win11 22H2 起用系统材质，带系统圆角和阴影；Win10 1809 起用系统模糊（方角），Mica 在 Win10 上也换成模糊
 - 远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底；`WindowMaterial.IsTranslucencyAvailable` 可查询当前能否用
 - 页面里的实底控件会挡住材质。常用做法是材质生效时在窗口资源里把 `BackgroundBrush` 换成透明，页面底色透出材质，
   卡片、输入框等用 `RegionBrush` 的控件保持实底（演示程序“窗口演示 > 主窗口半透明”就是这样做的）
+- 盖在页面上的抽屉、浮层保持实底，否则下面的页面会透出来和它叠在一起
+- 材质可能在运行中被系统收回或恢复（关闭透明效果、远程桌面）。改透明背景要跟着 `IsMaterialActive` 变化
+  （如 `DependencyPropertyDescriptor.AddValueChanged`），材质没了就恢复实底：窗口底层是透明的，留着透明背景会显示成黑色
+- Win11 上材质生效时窗口不画自己的 1px 描边，边框和阴影由系统画；Win10 系统模糊是方角，保留描边
+- 材质生效时去掉窗口的 `WS_SYSMENU`，否则系统会在透明标题栏下面再画一组最小化 / 最大化 / 关闭按钮（看起来像重影）。
+  自绘按钮、Alt+F4、点标题栏图标弹出的系统菜单不受影响，Alt+空格不再弹出系统菜单
+- 半透明是系统合成器画的，程序只负责打开。有些电脑上系统本身不出模糊（任务栏、开始菜单也是实色），
+  常见于装了远程控制软件的虚拟显示器、显卡驱动异常等，这时窗口看到的是系统给的实色底，程序侧无法判断
 
 ### 弹出层材质
 

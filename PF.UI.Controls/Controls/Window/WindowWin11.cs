@@ -110,10 +110,10 @@ namespace PF.UI.Controls
 
         public static readonly DependencyProperty MaterialOpacityProperty = DependencyProperty.Register(
             nameof(MaterialOpacity), typeof(double), typeof(Window),
-            new PropertyMetadata(0.15, OnWin11PropertyChanged), v => v is double d && d >= 0 && d <= 1);
+            new PropertyMetadata(0.3, OnWin11PropertyChanged), v => v is double d && d >= 0 && d <= 1);
 
         /// <summary>
-        ///     半透明材质上叠的主题背景色浓度（0～1，默认 0.15）：越大越不透明、文字越清楚，0 为只用系统材质本身的着色。
+        ///     半透明材质上叠的主题背景色浓度（0～1，默认 0.3）：越大越不透明、文字越清楚，0 为只用系统材质本身的着色。
         ///     BackdropType 不为 None 时生效；Win11 22H2+ 用系统材质，Win10 1809+ 用系统模糊（方角，系统模糊本身没有底色，
         ///     着色按 0.3 + 0.7 × 浓度 计算，保证文字看得清）；远程桌面、关闭透明效果、软件渲染时自动回到实底。
         /// </summary>
@@ -124,12 +124,39 @@ namespace PF.UI.Controls
         }
 
         private static readonly DependencyPropertyKey IsMaterialActivePropertyKey = DependencyProperty.RegisterReadOnly(
-            nameof(IsMaterialActive), typeof(bool), typeof(Window), new PropertyMetadata(false));
+            nameof(IsMaterialActive), typeof(bool), typeof(Window),
+            new PropertyMetadata(false, (d, _) => ((Window) d).UpdateMaterialFrame()));
 
         public static readonly DependencyProperty IsMaterialActiveProperty = IsMaterialActivePropertyKey.DependencyProperty;
 
-        /// <summary>当前是否真的在用半透明材质（系统不支持或回退到实底时为 false）。模板用它把窗口底色换成材质着色。</summary>
+        /// <summary>
+        ///     当前是否真的在用半透明材质（系统不支持或回退到实底时为 false）。模板用它把窗口底色换成材质着色。
+        ///     材质可能在运行中被系统收回或恢复（关闭透明效果、远程桌面）：在窗口内容上把背景改透明的程序，
+        ///     要跟着这个属性变（如 DependencyPropertyDescriptor.AddValueChanged），材质没了就恢复实底，否则透明处显示成黑色。
+        /// </summary>
         public bool IsMaterialActive => (bool) GetValue(IsMaterialActiveProperty);
+
+        /// <summary>
+        ///     Win11 由系统给窗口画圆角边框和阴影：材质生效时去掉模板里的 1px 方形描边，否则四角会被系统圆角切掉、
+        ///     主题色描边在半透明底上也很显眼。Win10 系统模糊是方角、没有系统边框，保留描边。
+        ///     设的是模板里 WindowRoot 的本地值，清除后回到模板绑定的 BorderThickness；自定义模板没有 WindowRoot 时不处理。
+        /// </summary>
+        private void UpdateMaterialFrame()
+        {
+            if (GetTemplateChild("WindowRoot") is not System.Windows.Controls.Border root)
+            {
+                return;
+            }
+
+            if (IsMaterialActive && IsWindows11)
+            {
+                root.BorderThickness = new Thickness(0);
+            }
+            else
+            {
+                root.ClearValue(System.Windows.Controls.Border.BorderThicknessProperty);
+            }
+        }
 
         private static readonly DependencyPropertyKey MaterialTintBrushPropertyKey = DependencyProperty.RegisterReadOnly(
             nameof(MaterialTintBrush), typeof(Brush), typeof(Window), new PropertyMetadata(Brushes.Transparent));
@@ -353,12 +380,63 @@ namespace PF.UI.Controls
             }
 
             _activeMaterial = kind;
+            UpdateNativeCaptionButtons(hwnd, kind != MaterialKind.None);
 
             if (WindowMaterial.SupportsSystemBackdrop)
             {
                 var type = kind == MaterialKind.System ? (int) BackdropType : (int) WindowBackdropType.None;
                 InteropMethods.DwmSetWindowAttribute(hwnd, InteropValues.DwmWindowAttribute.DWMWA_SYSTEMBACKDROP_TYPE,
                     type, sizeof(int));
+            }
+        }
+
+        private const int WS_SYSMENU = 0x00080000;
+        private bool _sysMenuRemoved;
+
+        /// <summary>
+        ///     玻璃框扩展到整个窗口后，系统会在右上角画自己的最小化 / 最大化 / 关闭按钮；标题栏透明时它们从自绘按钮下面透出来，
+        ///     看起来像重影。材质生效时去掉 WS_SYSMENU 让系统不画这组按钮，材质关闭时恢复。
+        ///     自绘按钮、Alt+F4、标题栏图标的系统菜单（ShowSystemMenuCommand）不受影响；Alt+空格不再弹出系统菜单。
+        ///     WindowStyle 为 None 时 WPF 本来就不带 WS_SYSMENU，恢复时也不加。
+        /// </summary>
+        private void UpdateNativeCaptionButtons(IntPtr hwnd, bool hide)
+        {
+            if (hwnd == IntPtr.Zero || hide == _sysMenuRemoved)
+            {
+                return;
+            }
+
+            // 先改标记：恢复时 WM_STYLECHANGING 拦截不能再把 WS_SYSMENU 去掉
+            _sysMenuRemoved = hide;
+            var style = InteropMethods.GetWindowLong(hwnd, InteropValues.GWL.STYLE);
+            var newStyle = hide ? style & ~WS_SYSMENU
+                : WindowStyle == WindowStyle.None ? style : style | WS_SYSMENU;
+            if (newStyle == style)
+            {
+                return;
+            }
+
+            InteropMethods.SetWindowLong(hwnd, InteropValues.GWL.STYLE, newStyle);
+
+            // 通知系统重新计算边框，按钮立即消失 / 出现（NOSIZE | NOMOVE | NOZORDER | NOACTIVATE | FRAMECHANGED）
+            InteropMethods.SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0004 | 0x0010 | 0x0020);
+        }
+
+        private const int WM_STYLECHANGING = 0x007C;
+
+        /// <summary>WPF 改 WindowStyle（如全屏切换）时会重新算样式、把 WS_SYSMENU 加回来：材质生效期间拦下。</summary>
+        private void HandleStyleChanging(int msg, IntPtr wparam, IntPtr lparam)
+        {
+            if (msg != WM_STYLECHANGING || !_sysMenuRemoved || wparam.ToInt64() != (int) InteropValues.GWL.STYLE)
+            {
+                return;
+            }
+
+            // STYLESTRUCT { DWORD styleOld; DWORD styleNew; }
+            var styleNew = System.Runtime.InteropServices.Marshal.ReadInt32(lparam, 4);
+            if ((styleNew & WS_SYSMENU) != 0)
+            {
+                System.Runtime.InteropServices.Marshal.WriteInt32(lparam, 4, styleNew & ~WS_SYSMENU);
             }
         }
 
