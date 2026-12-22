@@ -166,6 +166,13 @@ namespace PF.UI.Resources
             SetValue(ActualWindowModePropertyKey, mode);
 
             var layered = mode == SplashWindowMode.MaterialCard;
+
+            // 分层窗口必须是无边框窗口（WindowStyle=None）。
+            // 系统窗口模式要带系统边框样式：系统只在有窗口边框（WS_CAPTION）的窗口上画 Acrylic / Mica 和系统阴影，
+            // WindowStyle=None 是无边框弹出窗口，设了材质也不画。标题栏由 WindowChrome 去掉（ShowNonClientArea=False），
+            // 材质生效时 pf:Window 还会去掉 WS_SYSMENU，系统不会画自己的标题栏按钮。
+            WindowStyle = layered ? WindowStyle.None : WindowStyle.SingleBorderWindow;
+            ShowNonClientArea = false;
             AllowsTransparency = layered;
             BackdropType = mode == SplashWindowMode.Translucent ? WindowBackdropType.Acrylic : WindowBackdropType.None;
 

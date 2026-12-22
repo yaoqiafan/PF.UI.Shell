@@ -88,6 +88,8 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   SystemSolid 系统窗口 + 实底；MaterialCard 自绘圆角卡片（柔和投影 + 细噪点 + 主色微光 + 内高光描边，边框改为主题边框色）。
   Auto 按系统版本选：Win10 一律 MaterialCard（工控机上系统模糊常常不出，且检测不到，失败时底色发黑）；
   Win11 22H2 起能用半透明就用 Translucent，否则（含 Win11 21H2、远程桌面、关闭透明效果、软件渲染）用 SystemSolid。
+  Translucent / SystemSolid 用带边框的窗口样式（标题栏由 WindowChrome 去掉）：系统只在有窗口边框的窗口上画材质和系统阴影；
+  MaterialCard 是分层窗口，仍为无边框。
   模糊由系统合成器完成，不用 WPF BlurEffect。系统窗口模式下窗口尺寸为 788×448（卡片大小不变），MaterialCard 为 820×480；
   投影移到独立底层，扫描条和波浪动画不再触发投影每帧重算。
 - 状态文字改用主题色：Info 用 PrimaryTextBrush（旧版写死白色，浅色主题下看不见），Success / Warning / Error / Fatal
