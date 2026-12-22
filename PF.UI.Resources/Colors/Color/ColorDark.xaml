@@ -71,4 +71,16 @@
     <!-- 键盘焦点描边：暗底上用浅一档的主色 -->
     <Color x:Key="FocusColor">#3BD9B6</Color>
 
+    <!-- ── 3.0 起新增 ── -->
+    <!-- 悬停、强调用的边框：对白底（深色对卡片）约 3:1，比默认边框更显眼；SecondaryBorderColor 留作分隔线 -->
+    <Color x:Key="BorderStrongColor">#6B7078</Color>
+    <!-- 状态色当文字用：对卡片底色至少 4.5:1（状态色本身用于填充，当文字对比度不够） -->
+    <Color x:Key="AccentTextColor">#3BD9B6</Color>
+    <Color x:Key="WarningTextColor">#FFB900</Color>
+    <Color x:Key="DangerTextColor">#FF6B6B</Color>
+    <Color x:Key="InfoTextColor">#4CA3F0</Color>
+    <Color x:Key="SuccessTextColor">#3CCB6E</Color>
+    <!-- 标题栏按钮：悬停用淡色叠层，关闭按钮用系统红 -->
+    <Color x:Key="TitleButtonHoverColor">#1FFFFFFF</Color>
+    <Color x:Key="CloseButtonHoverColor">#E81123</Color>
 </ResourceDictionary>

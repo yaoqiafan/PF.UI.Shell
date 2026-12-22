@@ -259,7 +259,7 @@
                     <Condition Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />

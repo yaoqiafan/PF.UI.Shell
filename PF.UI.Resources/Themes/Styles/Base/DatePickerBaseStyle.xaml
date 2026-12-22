@@ -104,7 +104,7 @@
                                 <Condition Property="IsMouseOver" Value="true" />
                                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -140,7 +140,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -207,7 +207,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -241,7 +241,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -308,7 +308,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -359,7 +359,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -445,7 +445,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -487,7 +487,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -573,7 +573,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>

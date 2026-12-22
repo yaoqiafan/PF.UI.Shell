@@ -144,6 +144,23 @@ public class ResourceToken
 
     public const string DarkOpacityBrush = nameof(DarkOpacityBrush);
 
+    // 3.0 起新增
+    public const string BorderStrongBrush = nameof(BorderStrongBrush);
+
+    public const string AccentTextBrush = nameof(AccentTextBrush);
+
+    public const string WarningTextBrush = nameof(WarningTextBrush);
+
+    public const string DangerTextBrush = nameof(DangerTextBrush);
+
+    public const string InfoTextBrush = nameof(InfoTextBrush);
+
+    public const string SuccessTextBrush = nameof(SuccessTextBrush);
+
+    public const string TitleButtonHoverBrush = nameof(TitleButtonHoverBrush);
+
+    public const string CloseButtonHoverBrush = nameof(CloseButtonHoverBrush);
+
     #endregion
 
     #region Converter

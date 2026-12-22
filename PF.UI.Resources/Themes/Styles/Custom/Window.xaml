@@ -486,11 +486,11 @@
         <Setter Property="NonClientAreaForeground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="CloseButtonBackground" Value="Transparent" />
         <Setter Property="CloseButtonForeground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="CloseButtonHoverBackground" Value="#e81123" />
+        <Setter Property="CloseButtonHoverBackground" Value="{DynamicResource CloseButtonHoverBrush}" />
         <Setter Property="CloseButtonHoverForeground" Value="White" />
         <Setter Property="OtherButtonBackground" Value="Transparent" />
         <Setter Property="OtherButtonForeground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="OtherButtonHoverBackground" Value="{DynamicResource DarkMaskBrush}" />
+        <Setter Property="OtherButtonHoverBackground" Value="{DynamicResource TitleButtonHoverBrush}" />
         <Setter Property="OtherButtonHoverForeground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Template" Value="{StaticResource WindowWin10Template}" />
         <Style.Triggers>

@@ -72,7 +72,7 @@
                 TransitionMode="Top2Bottom">
                 <TextBlock
                     Margin="2,2,0,0"
-                    Foreground="{DynamicResource DangerBrush}"
+                    Foreground="{DynamicResource DangerTextBrush}"
                     Text="{Binding Path=AdornedElement.(Validation.Errors)[0].ErrorContent, ElementName=adornedElementPlaceholder}" />
             </pf:TransitioningContentControl>
         </Grid>

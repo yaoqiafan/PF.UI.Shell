@@ -27,7 +27,8 @@ V = ("0,1", "0,0")   # 自下而上
 BRUSHES = [
     ("LightPrimaryBrush", "S", "LightPrimaryColor"),
     ("DeepDarkPrimaryBrush", "S", "DeepDarkPrimaryColor"),
-    ("PrimaryBrush", "G", (*H, [("0", "PrimaryColor"), ("1", "DarkPrimaryColor")])),
+    # 3.0 起 6 个状态与标题画刷改纯色（键名不变）；渐变只剩 LightLightPrimaryBrush（库里没有引用）
+    ("PrimaryBrush", "S", "PrimaryColor"),
     ("LightLightPrimaryBrush", "G", (*H, [("0", "LightPrimaryColor"), ("1", "PrimaryColor")])),
     ("NomalPrimaryBrush", "S", "PrimaryColor"),
     ("DarkPrimaryBrush", "S", "DarkPrimaryColor"),
@@ -42,21 +43,22 @@ BRUSHES = [
     ("RegionBrush", "S", "RegionColor"),
     ("SecondaryRegionBrush", "S", "SecondaryRegionColor"),
     ("ThirdlyRegionBrush", "S", "ThirdlyRegionColor"),
-    ("TitleBrush", "G", (*H, [("0", "TitleColor"), ("1", "SecondaryTitleColor")])),
+    # 标题画刷用作分页、按钮组选中底色和日历标题底，上面是白字，所以用深一档的主色
+    ("TitleBrush", "S", "DarkPrimaryColor"),
     ("DefaultBrush", "S", "DefaultColor"),
     ("DarkDefaultBrush", "S", "DarkDefaultColor"),
     ("LightDangerBrush", "S", "LightDangerColor"),
-    ("DangerBrush", "G", (*H, [("0", "DangerColor"), ("1", "DarkDangerColor")])),
+    ("DangerBrush", "S", "DangerColor"),
     ("DarkDangerBrush", "S", "DarkDangerColor"),
     ("LightWarningBrush", "S", "LightWarningColor"),
-    ("WarningBrush", "G", (*H, [("0", "WarningColor"), ("1", "DarkWarningColor")])),
+    ("WarningBrush", "S", "WarningColor"),
     ("DarkWarningBrush", "S", "DarkWarningColor"),
     ("LightInfoBrush", "S", "LightInfoColor"),
-    ("InfoBrush", "G", (*V, [("1", "InfoColor"), ("0", "DarkInfoColor")])),
+    ("InfoBrush", "S", "InfoColor"),
     ("DarkInfoBrush", "S", "DarkInfoColor"),
     ("LightSuccessBrush", "S", "LightSuccessColor"),
     ("NomalSuccessBrush", "S", "SuccessColor"),
-    ("SuccessBrush", "G", (*H, [("0", "SuccessColor"), ("1", "DarkSuccessColor")])),
+    ("SuccessBrush", "S", "SuccessColor"),
     ("DarkSuccessBrush", "S", "DarkSuccessColor"),
     ("AccentBrush", "S", "AccentColor"),
     ("DarkAccentBrush", "S", "DarkAccentColor"),
@@ -79,6 +81,15 @@ BRUSHES = [
     ("InfoSolidBrush", "S", "InfoColor"),
     ("WarningSolidBrush", "S", "WarningColor"),
     ("DangerSolidBrush", "S", "DangerColor"),
+    # ── 3.0 起新增 ──
+    ("BorderStrongBrush", "S", "BorderStrongColor"),
+    ("AccentTextBrush", "S", "AccentTextColor"),
+    ("WarningTextBrush", "S", "WarningTextColor"),
+    ("DangerTextBrush", "S", "DangerTextColor"),
+    ("InfoTextBrush", "S", "InfoTextColor"),
+    ("SuccessTextBrush", "S", "SuccessTextColor"),
+    ("TitleButtonHoverBrush", "S", "TitleButtonHoverColor"),
+    ("CloseButtonHoverBrush", "S", "CloseButtonHoverColor"),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"

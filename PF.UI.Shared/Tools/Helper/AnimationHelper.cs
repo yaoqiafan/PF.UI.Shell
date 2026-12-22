@@ -14,6 +14,17 @@ namespace PF.UI.Shared.Tools;
 public class AnimationHelper
 {
     /// <summary>
+    ///     Windows 的「动画效果」开关（设置 &gt; 辅助功能 &gt; 视觉效果）。
+    ///     关闭时库里的切页、校验提示、抽屉、对话框、通知等动画直接跳到终点。
+    /// </summary>
+    public static bool IsAnimationEnabled => SystemParameters.ClientAreaAnimation;
+
+    /// <summary>
+    ///     按系统动画开关调整时长：开着返回原值，关着返回 0。
+    /// </summary>
+    public static double AdjustDuration(double milliseconds) => IsAnimationEnabled ? milliseconds : 0;
+
+    /// <summary>
     ///     创建一个Thickness动画
     /// </summary>
     /// <param name="thickness"></param>
@@ -21,7 +32,7 @@ public class AnimationHelper
     /// <returns></returns>
     public static ThicknessAnimation CreateAnimation(Thickness thickness = default, double milliseconds = 200)
     {
-        return new(thickness, new Duration(TimeSpan.FromMilliseconds(milliseconds)))
+        return new(thickness, new Duration(TimeSpan.FromMilliseconds(AdjustDuration(milliseconds))))
         {
             EasingFunction = new PowerEase { EasingMode = EasingMode.EaseInOut }
         };
@@ -35,7 +46,7 @@ public class AnimationHelper
     /// <returns></returns>
     public static DoubleAnimation CreateAnimation(double toValue, double milliseconds = 200)
     {
-        return new(toValue, new Duration(TimeSpan.FromMilliseconds(milliseconds)))
+        return new(toValue, new Duration(TimeSpan.FromMilliseconds(AdjustDuration(milliseconds))))
         {
             EasingFunction = new PowerEase { EasingMode = EasingMode.EaseInOut }
         };

@@ -92,7 +92,7 @@
                             <Setter TargetName="root" Property="Opacity" Value="0.4" />
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="true">
-                            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </Trigger>
                         <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
                             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
@@ -118,7 +118,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -205,7 +205,7 @@
                 <Setter TargetName="root" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger SourceName="root" Property="IsMouseOver" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
@@ -233,7 +233,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -320,7 +320,7 @@
                 <Setter TargetName="root" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger SourceName="root" Property="IsMouseOver" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
@@ -362,7 +362,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -468,7 +468,7 @@
                 <Setter TargetName="root" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger SourceName="root" Property="IsMouseOver" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -501,7 +501,7 @@
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
                     DockPanel.Dock="Right"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
                 <TextBlock
                     pf:TextBlockAttach.AutoTooltip="True"
@@ -607,7 +607,7 @@
                 <Setter TargetName="root" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger SourceName="root" Property="IsMouseOver" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>

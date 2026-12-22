@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using PF.UI.Shared.Tools;
 
 namespace PF.UI.Controls;
 
@@ -221,7 +222,7 @@ public class DialogOverlay : ContentControl
         _cardHost.Visibility = Visibility.Visible;
         _cardScale.ScaleX = _cardScale.ScaleY = 0.7;
 
-        var dur = new Duration(TimeSpan.FromMilliseconds(280));
+        var dur = new Duration(TimeSpan.FromMilliseconds(AnimationHelper.AdjustDuration(280)));
         var ease = new SineEase { EasingMode = EasingMode.EaseOut };
 
         _overlayBorder.BeginAnimation(OpacityProperty,
@@ -239,7 +240,7 @@ public class DialogOverlay : ContentControl
         _overlayBorder.BeginAnimation(OpacityProperty, null);
         _cardHost.BeginAnimation(OpacityProperty, null);
 
-        var dur = new Duration(TimeSpan.FromMilliseconds(200));
+        var dur = new Duration(TimeSpan.FromMilliseconds(AnimationHelper.AdjustDuration(200)));
         var ease = new SineEase { EasingMode = EasingMode.EaseIn };
 
         var anim = new DoubleAnimation(0, dur) { EasingFunction = ease };

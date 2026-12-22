@@ -67,6 +67,9 @@ public class TransitioningContentControl : ContentControl
     {
         if (_contentPresenter == null || !IsVisible) return;
 
+        // Windows 关闭了动画效果：不播放进场动画，内容直接显示在终点位置
+        if (!AnimationHelper.IsAnimationEnabled) return;
+
         if (TransitionStoryboard != null)
         {
             TransitionStoryboard.Begin(_contentPresenter);

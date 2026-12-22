@@ -139,14 +139,14 @@
                             <Setter TargetName="dropDownBorder" Property="MinWidth" Value="{Binding ActualHeight, ElementName=PART_SearchTextBox}" />
                         </Trigger>
                         <Trigger SourceName="PART_SearchTextBox" Property="IsMouseOver" Value="true">
-                            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsMouseOver" Value="true" />
                                 <Condition SourceName="PART_SearchTextBox" Property="IsFocused" Value="false" />
                             </MultiTrigger.Conditions>
-                            <Setter Property="BorderBrush" Value="{DynamicResource SecondaryBorderBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </MultiTrigger>
                         <Trigger SourceName="PART_SearchTextBox" Property="IsFocused" Value="True">
                             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />

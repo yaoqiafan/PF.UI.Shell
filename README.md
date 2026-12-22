@@ -257,6 +257,9 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 - 附加属性（已删）：`EdgeElement.TopContent` / `RightContent` / `BottomContent`、`IconElement.Image`、`InfoElement.MaxContentHeight`
 - 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
 
+3.0 的配色有几处键名不变、外观会变：`PrimaryBrush` 等 5 个状态画刷和 `TitleBrush` 由渐变改为纯色；
+悬停边框改用新键 `BorderStrongBrush`；状态色当文字用时改用新键 `AccentTextBrush` / `DangerTextBrush` 等（对比度够 4.5:1）。
+
 启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，能用时改为半透明磨砂（系统窗口，尺寸 788×448），
 要固定样式可设 `WindowMode = SplashWindowMode.MaterialCard / SystemSolid`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
 

@@ -9,7 +9,7 @@
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)"
             From="100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -21,7 +21,7 @@
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)"
             From="-100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -33,7 +33,7 @@
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)"
             From="100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -45,7 +45,7 @@
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)"
             From="-100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -57,12 +57,12 @@
             Storyboard.TargetProperty="(UIElement.Opacity)"
             From="0"
             To="1"
-            Duration="0:0:0.8" />
+            Duration="0:0:0.25" />
         <DoubleAnimation
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)"
             From="100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -74,12 +74,12 @@
             Storyboard.TargetProperty="(UIElement.Opacity)"
             From="0"
             To="1"
-            Duration="0:0:0.8" />
+            Duration="0:0:0.25" />
         <DoubleAnimation
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)"
             From="-100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -91,12 +91,12 @@
             Storyboard.TargetProperty="(UIElement.Opacity)"
             From="0"
             To="1"
-            Duration="0:0:0.8" />
+            Duration="0:0:0.25" />
         <DoubleAnimation
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)"
             From="100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -108,12 +108,12 @@
             Storyboard.TargetProperty="(UIElement.Opacity)"
             From="0"
             To="1"
-            Duration="0:0:0.8" />
+            Duration="0:0:0.25" />
         <DoubleAnimation
             Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.Y)"
             From="-100"
             To="0"
-            Duration="0:0:0.8">
+            Duration="0:0:0.25">
             <DoubleAnimation.EasingFunction>
                 <CubicEase EasingMode="EaseOut" />
             </DoubleAnimation.EasingFunction>
@@ -125,7 +125,7 @@
             Storyboard.TargetProperty="(UIElement.Opacity)"
             From="0"
             To="1"
-            Duration="0:0:0.8" />
+            Duration="0:0:0.25" />
     </Storyboard>
 
     <Style TargetType="pf:TransitioningContentControl">

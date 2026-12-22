@@ -16,42 +16,42 @@
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
     </Style>
     <Style
         x:Key="TextBlockDefaultPrimary"
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
     </Style>
     <Style
         x:Key="TextBlockDefaultDanger"
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
     </Style>
     <Style
         x:Key="TextBlockDefaultWarning"
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
     </Style>
     <Style
         x:Key="TextBlockDefaultInfo"
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoTextBrush}" />
     </Style>
     <Style
         x:Key="TextBlockDefaultSuccess"
         BasedOn="{StaticResource TextBlockBaseStyle}"
         TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
     </Style>
     <Style
         x:Key="TextBlockDefaultSecLight"

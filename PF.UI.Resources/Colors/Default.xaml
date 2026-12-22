@@ -14,10 +14,7 @@
     <!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->
     <SolidColorBrush x:Key="LightPrimaryBrush" o:Freeze="True" Color="#3BD9B6" />
     <SolidColorBrush x:Key="DeepDarkPrimaryBrush" o:Freeze="True" Color="#E6F7F2" />
-    <LinearGradientBrush x:Key="PrimaryBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Offset="0" Color="#02AD8B" />
-        <GradientStop Offset="1" Color="#01856A" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="PrimaryBrush" o:Freeze="True" Color="#02AD8B" />
     <LinearGradientBrush x:Key="LightLightPrimaryBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
         <GradientStop Offset="0" Color="#3BD9B6" />
         <GradientStop Offset="1" Color="#02AD8B" />
@@ -35,36 +32,21 @@
     <SolidColorBrush x:Key="RegionBrush" o:Freeze="True" Color="#F7F7F7" />
     <SolidColorBrush x:Key="SecondaryRegionBrush" o:Freeze="True" Color="#F0F0F0" />
     <SolidColorBrush x:Key="ThirdlyRegionBrush" o:Freeze="True" Color="#E5E5E5" />
-    <LinearGradientBrush x:Key="TitleBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Offset="0" Color="#0A0A0A" />
-        <GradientStop Offset="1" Color="#02AD8B" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="TitleBrush" o:Freeze="True" Color="#01856A" />
     <SolidColorBrush x:Key="DefaultBrush" o:Freeze="True" Color="#E0E0E0" />
     <SolidColorBrush x:Key="DarkDefaultBrush" o:Freeze="True" Color="#F0F0F0" />
     <SolidColorBrush x:Key="LightDangerBrush" o:Freeze="True" Color="#FDECEE" />
-    <LinearGradientBrush x:Key="DangerBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Offset="0" Color="#E81123" />
-        <GradientStop Offset="1" Color="#A80000" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="DangerBrush" o:Freeze="True" Color="#E81123" />
     <SolidColorBrush x:Key="DarkDangerBrush" o:Freeze="True" Color="#A80000" />
     <SolidColorBrush x:Key="LightWarningBrush" o:Freeze="True" Color="#FFF8E0" />
-    <LinearGradientBrush x:Key="WarningBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Offset="0" Color="#FFB900" />
-        <GradientStop Offset="1" Color="#CC9400" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="WarningBrush" o:Freeze="True" Color="#FFB900" />
     <SolidColorBrush x:Key="DarkWarningBrush" o:Freeze="True" Color="#CC9400" />
     <SolidColorBrush x:Key="LightInfoBrush" o:Freeze="True" Color="#E5F1FB" />
-    <LinearGradientBrush x:Key="InfoBrush" o:Freeze="True" StartPoint="0,1" EndPoint="0,0">
-        <GradientStop Offset="1" Color="#0078D4" />
-        <GradientStop Offset="0" Color="#005A9E" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="InfoBrush" o:Freeze="True" Color="#0078D4" />
     <SolidColorBrush x:Key="DarkInfoBrush" o:Freeze="True" Color="#005A9E" />
     <SolidColorBrush x:Key="LightSuccessBrush" o:Freeze="True" Color="#E3F4EA" />
     <SolidColorBrush x:Key="NomalSuccessBrush" o:Freeze="True" Color="#10893E" />
-    <LinearGradientBrush x:Key="SuccessBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Offset="0" Color="#10893E" />
-        <GradientStop Offset="1" Color="#0A5C29" />
-    </LinearGradientBrush>
+    <SolidColorBrush x:Key="SuccessBrush" o:Freeze="True" Color="#10893E" />
     <SolidColorBrush x:Key="DarkSuccessBrush" o:Freeze="True" Color="#0A5C29" />
     <SolidColorBrush x:Key="AccentBrush" o:Freeze="True" Color="#02AD8B" />
     <SolidColorBrush x:Key="DarkAccentBrush" o:Freeze="True" Color="#01856A" />
@@ -85,5 +67,13 @@
     <SolidColorBrush x:Key="InfoSolidBrush" o:Freeze="True" Color="#0078D4" />
     <SolidColorBrush x:Key="WarningSolidBrush" o:Freeze="True" Color="#FFB900" />
     <SolidColorBrush x:Key="DangerSolidBrush" o:Freeze="True" Color="#E81123" />
+    <SolidColorBrush x:Key="BorderStrongBrush" o:Freeze="True" Color="#878C94" />
+    <SolidColorBrush x:Key="AccentTextBrush" o:Freeze="True" Color="#017A62" />
+    <SolidColorBrush x:Key="WarningTextBrush" o:Freeze="True" Color="#8A6100" />
+    <SolidColorBrush x:Key="DangerTextBrush" o:Freeze="True" Color="#C50F1F" />
+    <SolidColorBrush x:Key="InfoTextBrush" o:Freeze="True" Color="#005A9E" />
+    <SolidColorBrush x:Key="SuccessTextBrush" o:Freeze="True" Color="#0E7A35" />
+    <SolidColorBrush x:Key="TitleButtonHoverBrush" o:Freeze="True" Color="#14000000" />
+    <SolidColorBrush x:Key="CloseButtonHoverBrush" o:Freeze="True" Color="#E81123" />
     <!--#endregion 画刷-->
 </ResourceDictionary>

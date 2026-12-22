@@ -120,7 +120,7 @@
                 <ContentPresenter
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
             </StackPanel>
             <Border
@@ -153,7 +153,7 @@
                 <ContentPresenter
                     Margin="4,0,0,0"
                     Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}"
-                    TextElement.Foreground="{DynamicResource DangerBrush}"
+                    TextElement.Foreground="{DynamicResource DangerTextBrush}"
                     Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
             </StackPanel>
             <Border

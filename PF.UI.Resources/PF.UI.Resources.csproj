@@ -65,6 +65,17 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   文字保持正文色；表头加表面色与底边线、文字用次要色加粗；滚动条常显 4 px；表格内用 Display 文字模式。
 - PropertyGrid：属性行整行悬停高亮，属性名用次要文字色，表内用 Display 文字模式；分组边框和折叠保持不变。
 - TabControl：选中下划线由标题渐变改为纯主色。
+[外观：设计审核 5.1（键名不变或只新增键）]
+- PrimaryBrush、DangerBrush、WarningBrush、InfoBrush、SuccessBrush 由渐变改为纯色；TitleBrush 改为纯色深一档主色 #01856A
+  （分页、按钮组选中底和日历标题底上是白字）。需要渐变的地方请自己定义。
+- 新增 BorderStrongBrush（浅色 #878C94，深色 #6B7078，对底色约 3:1）：输入框、下拉框、复选框等 16 个样式的 69 处悬停边框
+  由 SecondaryBorderBrush（比默认边框还淡）改为它；SecondaryBorderBrush 保留作分隔线。
+- 新增文字用状态色 AccentTextBrush、WarningTextBrush、DangerTextBrush、InfoTextBrush、SuccessTextBrush（对卡片底色至少 4.5:1）：
+  TextBlockDefaultPrimary / Accent / Danger / Warning / Info / Success、校验错误文字、标题上的必填星号、DataGrid 行校验“!”改用它们。
+  状态色本身（DangerBrush 等）仍用于填充。
+- 切页、校验提示等 TransitioningContentControl 动画 0.8 秒 → 0.25 秒；Windows 关闭“动画效果”时不播放，
+  抽屉、对话框、通知等用 AnimationHelper 创建的动画时长变为 0（新增 AnimationHelper.IsAnimationEnabled / AdjustDuration）。
+- 标题栏最小化、最大化按钮悬停由 50%/70% 黑色遮罩改为淡色叠层 TitleButtonHoverBrush；关闭按钮红色放进色板 CloseButtonHoverBrush。
 [修复]
 - Button、ToggleButton、RepeatButton、RadioButton（按钮样式）、SplitButton、ProgressButton 的模板改用 ElasticPadding，
   设了较小 Height / Width 或较大字号时内边距自动收缩，文字不再被裁掉。
