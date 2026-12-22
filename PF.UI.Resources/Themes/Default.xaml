@@ -111,6 +111,7 @@ Themes\Styles\Custom\CoverView.xaml
 Themes\Styles\Custom\DataGrid.xaml
 Themes\Styles\Custom\DatePicker.xaml
 Themes\Styles\Custom\DateTimePicker.xaml
+Themes\Styles\Custom\DateTimeSegmentBox.xaml
 Themes\Styles\Custom\DateTimeSelector.xaml
 Themes\Styles\Custom\DialogFrame.xaml
 Themes\Styles\Custom\DialogOverlay.xaml
@@ -4618,6 +4619,45 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="DataGridRowStyle.Small" BasedOn="{StaticResource DataGridRowStyle}" TargetType="DataGridRow">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style x:Key="DateTimeSegmentBoxBaseStyle" BasedOn="{StaticResource TextBoxBaseStyle}" TargetType="pf:DateTimeSegmentBox">
+    <Setter Property="CaretBrush" Value="Transparent" />
+    <Setter Property="AllowDrop" Value="False" />
+    <Setter Property="IsUndoEnabled" Value="False" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="ContextMenu" Value="{x:Null}" />
+  </Style>
+  <Style BasedOn="{StaticResource DateTimeSegmentBoxBaseStyle}" TargetType="pf:DateTimeSegmentBox" />
+  <Style x:Key="DateTimeSegmentBoxPlainStyle" TargetType="pf:DateTimeSegmentBox">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSize.Body.Standard}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource PrimaryBrush}" />
+    <Setter Property="CaretBrush" Value="Transparent" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="AllowDrop" Value="False" />
+    <Setter Property="IsUndoEnabled" Value="False" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="ContextMenu" Value="{x:Null}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:DateTimeSegmentBox">
+          <Border Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter Property="Opacity" Value="0.4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
   <Style TargetType="{x:Type pf:DialogFrame}" BasedOn="{StaticResource DialogFrameBaseStyle}">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
