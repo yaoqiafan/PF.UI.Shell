@@ -1,4 +1,5 @@
-﻿using PF.UI.Shared.Data;
+﻿using PF.UI.Controls;
+using PF.UI.Shared.Data;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -36,7 +37,7 @@ namespace PF.UI.Resources
 
         #region 3.0 窗口模式
 
-        /// <summary>卡片内容区的宽高（两种模式下卡片大小一致）。</summary>
+        /// <summary>卡片内容区的宽高（各模式下卡片大小一致）。</summary>
         private const double CardWidth = 788;
         private const double CardHeight = 448;
 
@@ -47,38 +48,104 @@ namespace PF.UI.Resources
 
         private static bool IsWindows11 => OsVersion.Major >= 10 && OsVersion.Build >= 22000;
 
-        /// <summary>
-        /// UseNativeChromeProperty
-        /// </summary>
-        public static readonly DependencyProperty UseNativeChromeProperty = DependencyProperty.Register(
-            nameof(UseNativeChrome), typeof(bool?), typeof(Splash), new PropertyMetadata(null, OnUseNativeChromeChanged));
-
-        /// <summary>
-        /// 窗口模式。null（默认）= 按系统自动选：Win11 用系统窗口（系统圆角、阴影和边框，和 pf:Window 一致），
-        /// Win10 用透明圆角卡片（Win10 系统不画圆角）。true / false 强制其中一种。
-        /// 必须在 Show / ShowDialog 之前设置，显示后再改无效。
-        /// </summary>
-        public bool? UseNativeChrome
+        static Splash()
         {
-            get => (bool?)GetValue(UseNativeChromeProperty);
-            set => SetValue(UseNativeChromeProperty, value);
+            // 启动屏上的文字比主窗口少，材质可以更通透一些
+            MaterialOpacityProperty.OverrideMetadata(typeof(Splash), new PropertyMetadata(0.35));
         }
 
-        private static readonly DependencyPropertyKey IsNativeChromePropertyKey = DependencyProperty.RegisterReadOnly(
-            nameof(IsNativeChrome), typeof(bool), typeof(Splash), new PropertyMetadata(false));
+        /// <summary>
+        /// WindowModeProperty
+        /// </summary>
+        public static readonly DependencyProperty WindowModeProperty = DependencyProperty.Register(
+            nameof(WindowMode), typeof(SplashWindowMode), typeof(Splash),
+            new PropertyMetadata(SplashWindowMode.Auto, OnWindowModeChanged));
 
         /// <summary>
-        /// IsNativeChromeProperty
+        /// 窗口模式，默认 Auto。必须在 Show / ShowDialog 之前设置，显示后再改无效。见 <see cref="SplashWindowMode"/>。
         /// </summary>
-        public static readonly DependencyProperty IsNativeChromeProperty = IsNativeChromePropertyKey.DependencyProperty;
+        public SplashWindowMode WindowMode
+        {
+            get => (SplashWindowMode)GetValue(WindowModeProperty);
+            set => SetValue(WindowModeProperty, value);
+        }
+
+        private static readonly DependencyPropertyKey ActualWindowModePropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(ActualWindowMode), typeof(SplashWindowMode), typeof(Splash), new PropertyMetadata(SplashWindowMode.Auto));
 
         /// <summary>
-        /// 当前是否为系统窗口模式（只读，由 UseNativeChrome 和系统版本决定）。
+        /// ActualWindowModeProperty
         /// </summary>
-        public bool IsNativeChrome => (bool)GetValue(IsNativeChromeProperty);
+        public static readonly DependencyProperty ActualWindowModeProperty = ActualWindowModePropertyKey.DependencyProperty;
 
-        private static void OnUseNativeChromeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        /// <summary>
+        /// 实际使用的模式（只读）。Auto 或系统不支持半透明时，这里给出最终落到的模式。
+        /// </summary>
+        public SplashWindowMode ActualWindowMode => (SplashWindowMode)GetValue(ActualWindowModeProperty);
+
+        private static void OnWindowModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
             => ((Splash)d).ApplyChromeMode();
+
+        private static readonly Lazy<Brush> NoiseBrush = new(CreateNoiseBrush);
+
+        /// <summary>64×64 的细噪点平铺画刷，只生成一次，冻结后共享。</summary>
+        private static Brush CreateNoiseBrush()
+        {
+            const int size = 64;
+            var pixels = new byte[size * size * 4];
+            var random = new Random(20261221);
+            for (var i = 0; i < size * size; i++)
+            {
+                var light = random.Next(2) == 0;
+                var v = (byte)(light ? 255 : 0);
+                pixels[i * 4] = v;
+                pixels[i * 4 + 1] = v;
+                pixels[i * 4 + 2] = v;
+                pixels[i * 4 + 3] = (byte)random.Next(0, 12);
+            }
+
+            var bitmap = BitmapSource.Create(size, size, 96, 96, PixelFormats.Bgra32, null, pixels, size * 4);
+            bitmap.Freeze();
+            var brush = new ImageBrush(bitmap)
+            {
+                TileMode = TileMode.Tile,
+                Viewport = new Rect(0, 0, size, size),
+                ViewportUnits = BrushMappingMode.Absolute,
+                Stretch = Stretch.None
+            };
+            brush.Freeze();
+            return brush;
+        }
+
+        private SplashWindowMode ResolveWindowMode()
+        {
+            var mode = WindowMode;
+            if (mode == SplashWindowMode.Auto)
+            {
+                if (WindowMaterial.IsTranslucencyAvailable)
+                {
+                    return SplashWindowMode.Translucent;
+                }
+
+                return IsWindows11 ? SplashWindowMode.SystemSolid : SplashWindowMode.MaterialCard;
+            }
+
+            // 指定了半透明但当前不支持（远程桌面、关闭透明效果、软件渲染、旧系统）：回到系统实底窗口
+            if (mode == SplashWindowMode.Translucent && !WindowMaterial.IsTranslucencyAvailable)
+            {
+                return SplashWindowMode.SystemSolid;
+            }
+
+            return mode;
+        }
+
+        private Brush ThemeTint(string colorKey, double opacity)
+        {
+            var color = TryFindResource(colorKey) is Color c ? c : Colors.Gray;
+            var brush = new SolidColorBrush(WindowMaterial.GetTintColor(color, opacity));
+            brush.Freeze();
+            return brush;
+        }
 
         private void ApplyChromeMode()
         {
@@ -88,40 +155,69 @@ namespace PF.UI.Resources
                 return;
             }
 
-            var native = UseNativeChrome ?? IsWindows11;
-            SetValue(IsNativeChromePropertyKey, native);
+            var mode = ResolveWindowMode();
+            SetValue(ActualWindowModePropertyKey, mode);
 
-            AllowsTransparency = !native;
+            var layered = mode == SplashWindowMode.MaterialCard;
+            AllowsTransparency = layered;
+            BackdropType = mode == SplashWindowMode.Translucent ? WindowBackdropType.Acrylic : WindowBackdropType.None;
 
-            if (native)
+            MaterialLayer.Visibility = layered ? Visibility.Visible : Visibility.Collapsed;
+            HighlightBorder.Visibility = layered ? Visibility.Visible : Visibility.Collapsed;
+            ShadowLayer.Visibility = layered ? Visibility.Visible : Visibility.Collapsed;
+
+            if (layered)
             {
-                // 普通窗口：背景直接用主题背景色，首帧就不会闪白
-                SetResourceReference(BackgroundProperty, "BackgroundBrush");
-                Width = CardWidth;
-                Height = CardHeight;
-                RootLayer.Margin = new Thickness(0);
-                ShadowLayer.Visibility = Visibility.Collapsed;
-
-                // Win11 由系统画圆角和边框；强制在 Win10 上用系统窗口时，系统不画圆角，补一圈 1 px 边框
-                Card.CornerRadius = new CornerRadius(0);
-                Card.BorderThickness = new Thickness(IsWindows11 ? 0 : 1);
-                Card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
-                ContentBackground.CornerRadius = new CornerRadius(0);
-                StatusBar.CornerRadius = new CornerRadius(0);
-            }
-            else
-            {
+                // 自绘卡片：柔和投影 + 细噪点 + 主色微光 + 内高光描边；内容底色略透一点让材质层透出来
                 Background = Brushes.Transparent;
                 Width = CardWidth + ShadowMargin * 2;
                 Height = CardHeight + ShadowMargin * 2;
                 RootLayer.Margin = new Thickness(ShadowMargin);
-                ShadowLayer.Visibility = Visibility.Visible;
 
+                // 软件渲染时去掉投影，避免低端机器卡顿
+                if (!WindowMaterial.IsHardwareRendering)
+                {
+                    ShadowLayer.Effect = null;
+                }
+
+                NoiseLayer.Background = NoiseBrush.Value;
+                Card.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
                 Card.CornerRadius = new CornerRadius(10);
                 Card.BorderThickness = new Thickness(1);
-                Card.SetResourceReference(Border.BorderBrushProperty, "PrimaryTranspanBrush");
+                Card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
                 ContentBackground.CornerRadius = new CornerRadius(10, 10, 0, 0);
+                ContentBackground.Background = ThemeTint("RegionColor", 0.85);
                 StatusBar.CornerRadius = new CornerRadius(0, 0, 10, 10);
+                StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.92);
+                return;
+            }
+
+            // 系统窗口（实底或半透明）：圆角、阴影和边框由系统画
+            SetResourceReference(BackgroundProperty, "BackgroundBrush");
+            Width = CardWidth;
+            Height = CardHeight;
+            RootLayer.Margin = new Thickness(0);
+
+            Card.CornerRadius = new CornerRadius(0);
+            ContentBackground.CornerRadius = new CornerRadius(0);
+            StatusBar.CornerRadius = new CornerRadius(0);
+
+            // Win10 系统不画圆角和边框，补一圈 1 px 边框
+            Card.BorderThickness = new Thickness(IsWindows11 ? 0 : 1);
+            Card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
+
+            if (mode == SplashWindowMode.Translucent)
+            {
+                // 半透明：窗口背景由 pf:Window 换成材质 + MaterialOpacity 着色；卡片透明，状态栏叠一层浅底和内容区分开
+                Card.Background = Brushes.Transparent;
+                ContentBackground.Background = Brushes.Transparent;
+                StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.45);
+            }
+            else
+            {
+                Card.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
+                ContentBackground.SetResourceReference(Border.BackgroundProperty, "RegionBrush");
+                StatusBar.SetResourceReference(Border.BackgroundProperty, "SecondaryRegionBrush");
             }
         }
 
@@ -284,6 +380,33 @@ namespace PF.UI.Resources
         }
     }
 
+
+    /// <summary>
+    /// 启动屏窗口模式。
+    /// </summary>
+    public enum SplashWindowMode
+    {
+        /// <summary>
+        /// 自动（默认）：能用半透明材质就用 Translucent；否则 Win11 用 SystemSolid，Win10 用 MaterialCard。
+        /// </summary>
+        Auto,
+
+        /// <summary>
+        /// 半透明材质：Win11 22H2+ 用系统亚克力（系统圆角和阴影），Win10 1809+ 用系统模糊（方角）。
+        /// 远程桌面、关闭透明效果、软件渲染时自动退回 SystemSolid。模糊由系统合成器完成。
+        /// </summary>
+        Translucent,
+
+        /// <summary>
+        /// 系统窗口 + 实底：圆角、阴影和边框由系统画（Win10 方角），最省资源。
+        /// </summary>
+        SystemSolid,
+
+        /// <summary>
+        /// 自绘圆角卡片：柔和投影 + 细噪点 + 主色微光 + 内高光描边，任何系统都有圆角。
+        /// </summary>
+        MaterialCard
+    }
 
     /// <summary>
     /// 日志级别到颜色转换器

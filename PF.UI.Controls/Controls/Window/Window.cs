@@ -430,6 +430,8 @@ namespace PF.UI.Controls
 
         private IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
+            HandleMaterialMoveMessage(hwnd, msg);
+
             var snapResult = IntPtr.Zero;
             if (HandleSnapLayoutMessage(msg, wparam, lparam, ref snapResult))
             {

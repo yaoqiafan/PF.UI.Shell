@@ -252,8 +252,16 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
   `GlowEdge` 等 5 个 GlowWindow 内部类型改在 `PF.UI.Controls`
 - 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
 
-启动屏 `Splash` 接口不变，外观有两处会变：Win11 上默认改用系统窗口（系统圆角和阴影，窗口尺寸 788×448），
-要保持旧版透明卡片可设 `UseNativeChrome = false`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
+启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，能用时改为半透明磨砂（系统窗口，尺寸 788×448），
+要固定样式可设 `WindowMode = SplashWindowMode.MaterialCard / SystemSolid`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
+
+### 半透明窗口
+
+`pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.4）是叠在材质上的主题背景色浓度：
+
+- Win11 22H2 起用系统材质，带系统圆角和阴影；Win10 1809 起用系统模糊（方角），Mica 在 Win10 上也换成模糊
+- 远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底；`WindowMaterial.IsTranslucencyAvailable` 可查询当前能否用
+- 页面里的实底控件会挡住材质，需要透出的区域把背景设为透明或半透明
 
 ## 演示页面列表
 

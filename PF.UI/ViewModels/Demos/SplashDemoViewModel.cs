@@ -20,7 +20,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Steps",     Title = "分步初始化",  Sub = "UpdateMessage 逐步更新状态文字与颜色" },
             new DemoTocItem { Anchor = "Integrate", Title = "集成说明",    Sub = "在 App.xaml.cs 中替换启动流程" },
             new DemoTocItem { Anchor = "Icon",      Title = "任务栏图标",  Sub = "图标各尺寸帧 + 启动屏任务栏显示测试" },
-            new DemoTocItem { Anchor = "Chrome",    Title = "窗口模式",    Sub = "系统窗口 / 透明卡片对比（3.0）" },
+            new DemoTocItem { Anchor = "Chrome",    Title = "窗口模式",    Sub = "半透明材质 / 系统实底 / 自绘卡片对比" },
         };
 
         /// <summary>启动屏/主窗口图标（-pfico.ico）里的各尺寸帧，按实际像素大小陈列，供目视检查。</summary>
@@ -90,24 +90,63 @@ namespace PF.UI.ViewModels.Demos
             set => SetProperty(ref _lastResult, value);
         }
 
-        /// <summary>强制以某种窗口模式打开启动屏，用于对比（参数 Native / Card）。</summary>
+        private double _splashMaterialOpacity = 0.35;
+
+        /// <summary>半透明模式下材质上叠的主题背景色浓度，演示用。</summary>
+        public double SplashMaterialOpacity
+        {
+            get => _splashMaterialOpacity;
+            set => SetProperty(ref _splashMaterialOpacity, value);
+        }
+
+        /// <summary>当前电脑能否用半透明材质，以及原因。</summary>
+        public string MaterialStatus
+        {
+            get
+            {
+                if (PF.UI.Controls.WindowMaterial.IsTranslucencyAvailable)
+                {
+                    return PF.UI.Controls.WindowMaterial.SupportsSystemBackdrop
+                        ? "这台电脑支持半透明：系统亚克力（Win11 22H2 起）。"
+                        : "这台电脑支持半透明：系统模糊（Win10，方角）。";
+                }
+
+                var reasons = new System.Collections.Generic.List<string>();
+                if (!PF.UI.Controls.WindowMaterial.SupportsSystemBackdrop && !PF.UI.Controls.WindowMaterial.SupportsAccentAcrylic) reasons.Add("系统版本低于 Win10 1809");
+                if (!PF.UI.Controls.WindowMaterial.IsTransparencyEffectsEnabled) reasons.Add("Windows 设置里关了透明效果");
+                if (PF.UI.Controls.WindowMaterial.IsRemoteSession) reasons.Add("远程桌面");
+                if (!PF.UI.Controls.WindowMaterial.IsHardwareRendering) reasons.Add("软件渲染");
+                return $"这台电脑现在不能用半透明（{string.Join("、", reasons)}），半透明模式会自动回到系统实底。";
+            }
+        }
+
+        /// <summary>强制以某种窗口模式打开启动屏，用于对比（参数为 SplashWindowMode 名称）。</summary>
         public DelegateCommand<string> OpenChromeSplashCommand => new(mode =>
         {
-            var native = mode == "Native";
-            var splash = new PF.UI.Resources.Splash
+            var windowMode = Enum.TryParse<PF.UI.Resources.SplashWindowMode>(mode, out var m) ? m : PF.UI.Resources.SplashWindowMode.Auto;
+            PF.UI.Resources.Splash? splash = null;
+            splash = new PF.UI.Resources.Splash
             {
-                UseNativeChrome   = native,
+                WindowMode        = windowMode,
                 WelcomeText       = "PF.UI 工业自动化平台",
                 VersionNumber     = "v3.0.0",
-                WelcomeText_small = native ? "系统窗口：系统圆角、阴影和边框" : "透明卡片：自绘圆角卡片和投影",
                 LoadingAction     = async () =>
                 {
-                    await Task.Delay(3000);
+                    splash!.UpdateMessage($"实际模式：{splash.ActualWindowMode}", MsgType.Info);
+                    await Task.Delay(3500);
                     return true;
                 }
             };
+            splash.MaterialOpacity = SplashMaterialOpacity;
+            splash.WelcomeText_small = windowMode switch
+            {
+                PF.UI.Resources.SplashWindowMode.Translucent  => "半透明：系统材质或系统模糊",
+                PF.UI.Resources.SplashWindowMode.SystemSolid  => "系统窗口 + 实底",
+                PF.UI.Resources.SplashWindowMode.MaterialCard => "自绘圆角卡片",
+                _                                             => "自动选择"
+            };
             splash.ShowDialog();
-            LastResult = $"{(native ? "系统窗口" : "透明卡片")}模式启动屏已关闭  ({DateTime.Now:HH:mm:ss})";
+            LastResult = $"启动屏（{windowMode} → {splash.ActualWindowMode}）已关闭  ({DateTime.Now:HH:mm:ss})";
         });
 
         public DelegateCommand OpenBasicSplashCommand => new(() =>
@@ -184,17 +223,23 @@ namespace PF.UI.ViewModels.Demos
                 : $"启动失败（DialogResult=false），可在此处中止启动  ({DateTime.Now:HH:mm:ss})";
         });
 
-        public const string CsChrome = @"// 3.0：窗口模式，必须在 ShowDialog 之前设置
+        public const string CsChrome = @"// 3.0：窗口模式与半透明材质，必须在 ShowDialog 之前设置
 var splash = new Splash
 {
-    // null（默认）= 自动：Win11 用系统窗口，Win10 用透明卡片
-    // true  = 系统窗口：系统圆角 / 阴影 / 边框，和 pf:Window 一致，启动更省资源
-    // false = 透明卡片：旧版自绘圆角卡片和投影
-    UseNativeChrome = true,
+    // Auto（默认）    能用半透明就用 Translucent；否则 Win11 用 SystemSolid，Win10 用 MaterialCard
+    // Translucent    半透明：Win11 22H2+ 系统亚克力（系统圆角、阴影），Win10 1809+ 系统模糊（方角）
+    //                远程桌面、关闭透明效果、软件渲染时自动退回 SystemSolid
+    // SystemSolid    系统窗口 + 实底，最省资源
+    // MaterialCard   自绘圆角卡片（柔和投影 + 噪点 + 主色微光 + 内高光）
+    WindowMode      = SplashWindowMode.Translucent,
+    MaterialOpacity = 0.35,   // 材质上叠的主题背景色浓度 0～1，越大文字越清楚
     WelcomeText     = ""PF.UI 工业自动化平台"",
 };
 splash.ShowDialog();
-// splash.IsNativeChrome 只读，告诉你最终用的是哪种模式";
+// splash.ActualWindowMode：最终用的是哪种模式
+
+// 主窗口同理：pf:Window 的 BackdropType 设为 Acrylic 或 Mica 即为半透明，MaterialOpacity 调浓度
+// <pf:Window BackdropType=""Acrylic"" MaterialOpacity=""0.4"" ...>";
 
         public const string CsBasic = @"// 最简用法：传入 LoadingAction，完成后自动关闭
 var splash = new Splash

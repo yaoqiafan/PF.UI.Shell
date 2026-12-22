@@ -23,7 +23,7 @@
                        MaskBrush="#40000000"
                        Opened="NavDrawer_Opened"
                        Closed="NavDrawer_Closed">
-                <Grid Width="auto"
+                <Grid x:Name="NavPanel" Width="auto"
                       Background="{DynamicResource RegionBrush}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -93,7 +93,7 @@
                 </Grid.RowDefinitions>
 
                 <!-- 顶栏：汉堡按钮 + 标题 + 主题切换 -->
-                <Border Grid.Row="0" Height="48"
+                <Border x:Name="TopBar" Grid.Row="0" Height="48"
                         Background="{DynamicResource RegionBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="0,0,0,1">

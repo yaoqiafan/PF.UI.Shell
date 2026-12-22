@@ -23,12 +23,11 @@
     mc:Ignorable="d">
 
     <!--
-        3.0 外观（两种窗口模式，由 UseNativeChrome 选择，默认按系统自动选）：
-        - 系统窗口（Win11 默认，IsNativeChrome=True）：普通不透明窗口，圆角、阴影和边框由系统绘制，
-          边框深浅跟随主题，和 pf:Window 一致；不再用分层透明窗口，启动时更省 CPU/GPU。
-        - 透明卡片（Win10 默认，IsNativeChrome=False）：保留旧版圆角卡片 + 投影。投影放在独立的底层，
-          扫描条和波浪动画不在投影层里，动画时不再每帧重算投影。
-        各元素的圆角、边距在 Splash.xaml.cs 的 ApplyChromeMode 里按模式设置。
+        3.0 外观，WindowMode 选择（默认 Auto 按系统自动选，详见 Splash.xaml.cs 的 SplashWindowMode）：
+        - Translucent：半透明磨砂（Win11 22H2+ 用系统亚克力，带系统圆角和阴影；Win10 用系统模糊，方角）。
+        - SystemSolid：系统窗口 + 实底，圆角、阴影和边框由系统绘制。
+        - MaterialCard：自绘圆角卡片，柔和投影 + 细噪点 + 主色微光 + 内高光描边，任何系统都能用。
+        模糊都由系统合成器完成，不用 WPF 的 BlurEffect；各元素的圆角、边距、背景在 ApplyChromeMode 里按模式设置。
     -->
 
     <pf:Window.Resources>
@@ -68,11 +67,11 @@
             CornerRadius="10">
             <Border.Effect>
                 <DropShadowEffect
-                    BlurRadius="28"
+                    BlurRadius="32"
                     Direction="270"
-                    Opacity="0.55"
+                    Opacity="0.28"
                     RenderingBias="Performance"
-                    ShadowDepth="7"
+                    ShadowDepth="5"
                     Color="#000000" />
             </Border.Effect>
         </Border>
@@ -94,6 +93,23 @@
                     <!--  状态栏  -->
                     <RowDefinition Height="56" />
                 </Grid.RowDefinitions>
+
+                <!--  ═══ 材质层（仅 MaterialCard 模式）：细噪点 + 左上角主色微光，静态内容，不参与动画  -->
+                <Grid
+                    x:Name="MaterialLayer"
+                    Grid.RowSpan="3"
+                    IsHitTestVisible="False"
+                    Visibility="Collapsed">
+                    <Border x:Name="NoiseLayer" />
+                    <Border Opacity="0.14">
+                        <Border.Background>
+                            <RadialGradientBrush Center="0,0" GradientOrigin="0,0" RadiusX="1.1" RadiusY="1.4">
+                                <GradientStop Offset="0" Color="{DynamicResource PrimaryColor}" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.Background>
+                    </Border>
+                </Grid>
 
                 <!--  ═══ 内容区背景 ═══  -->
                 <Border
@@ -240,6 +256,23 @@
                     </Grid>
                 </Border>
             </Grid>
+        </Border>
+
+        <!--  内高光描边（仅 MaterialCard 模式）：顶部亮、向下渐隐，让卡片边缘不再生硬  -->
+        <Border
+            x:Name="HighlightBorder"
+            Margin="1"
+            BorderThickness="1"
+            CornerRadius="9"
+            IsHitTestVisible="False"
+            Visibility="Collapsed">
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Offset="0" Color="#59FFFFFF" />
+                    <GradientStop Offset="0.35" Color="#14FFFFFF" />
+                    <GradientStop Offset="1" Color="#00FFFFFF" />
+                </LinearGradientBrush>
+            </Border.BorderBrush>
         </Border>
     </Grid>
 

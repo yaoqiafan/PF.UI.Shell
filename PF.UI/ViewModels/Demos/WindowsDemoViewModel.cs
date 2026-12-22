@@ -67,6 +67,79 @@ namespace PF.UI.ViewModels.Demos
 
         // ─── Win11 窗口属性（3.0）──────────────────────────────────────────
 
+        private double _windowMaterialOpacity = 0.4;
+
+        /// <summary>演示窗口与主窗口的材质浓度。</summary>
+        public double WindowMaterialOpacity
+        {
+            get => _windowMaterialOpacity;
+            set
+            {
+                if (SetProperty(ref _windowMaterialOpacity, value) && MainWindowTranslucent
+                    && Application.Current?.MainWindow is PF.UI.Controls.Window main)
+                {
+                    main.MaterialOpacity = value;
+                }
+            }
+        }
+
+        /// <summary>当前电脑能否用半透明材质，以及原因。</summary>
+        public string MaterialStatus
+        {
+            get
+            {
+                if (WindowMaterial.IsTranslucencyAvailable)
+                {
+                    return WindowMaterial.SupportsSystemBackdrop
+                        ? "这台电脑支持半透明：系统材质（Win11 22H2 起，系统圆角和阴影）。"
+                        : "这台电脑支持半透明：系统模糊（Win10，方角）。";
+                }
+
+                var reasons = new System.Collections.Generic.List<string>();
+                if (!WindowMaterial.SupportsSystemBackdrop && !WindowMaterial.SupportsAccentAcrylic) reasons.Add("系统版本低于 Win10 1809");
+                if (!WindowMaterial.IsTransparencyEffectsEnabled) reasons.Add("Windows 设置里关了透明效果");
+                if (WindowMaterial.IsRemoteSession) reasons.Add("远程桌面");
+                if (!WindowMaterial.IsHardwareRendering) reasons.Add("软件渲染");
+                return $"这台电脑现在不能用半透明（{string.Join("、", reasons)}），开启后会自动用实底。";
+            }
+        }
+
+        /// <summary>主窗口是否半透明：切换 BackdropType，并把顶栏和侧边菜单的底色改成透明。</summary>
+        public bool MainWindowTranslucent
+        {
+            get => Application.Current?.MainWindow is PF.UI.Controls.Window w && w.BackdropType != WindowBackdropType.None;
+            set
+            {
+                if (Application.Current?.MainWindow is not PF.UI.Controls.Window main) return;
+
+                main.MaterialOpacity = WindowMaterialOpacity;
+                main.BackdropType = value ? WindowBackdropType.Acrylic : WindowBackdropType.None;
+                foreach (var name in new[] { "TopBar", "NavPanel" })
+                {
+                    switch (main.FindName(name))
+                    {
+                        case Border border when value && main.IsMaterialActive:
+                            border.Background = Brushes.Transparent;
+                            break;
+                        case Border border:
+                            border.SetResourceReference(Border.BackgroundProperty, "RegionBrush");
+                            break;
+                        case Panel panel when value && main.IsMaterialActive:
+                            panel.Background = Brushes.Transparent;
+                            break;
+                        case Panel panel:
+                            panel.SetResourceReference(Panel.BackgroundProperty, "RegionBrush");
+                            break;
+                    }
+                }
+
+                RaisePropertyChanged();
+                LastResult = value
+                    ? $"主窗口半透明：{(main.IsMaterialActive ? "材质已生效" : "当前不支持，仍是实底")}  ({DateTime.Now:HH:mm:ss})"
+                    : $"主窗口已改回实底  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
         public DelegateCommand<string> OpenWin11WindowCommand => new(mode =>
         {
             var win = new PF.UI.Controls.Window
@@ -83,9 +156,16 @@ namespace PF.UI.ViewModels.Demos
                     win.Content = BuildContent("直角窗口", "· Win11 默认系统圆角；CornerPreference=DoNotRound 改回直角\n· Win10 上没有圆角，这个属性不起作用");
                     break;
                 case "Mica":
-                    win.Title = "BackdropType = Mica";
-                    win.BackdropType = WindowBackdropType.Mica;
-                    win.Content = BuildContent("Mica 材质", "· 需要 Win11 22H2 起；开启后窗口背景改透明，桌面颜色会透过来\n· 页面里的实底控件会挡住材质，外层容器要用透明或半透明背景\n· 默认 None（实底）");
+                case "Acrylic":
+                    win.BackdropType = mode == "Mica" ? WindowBackdropType.Mica : WindowBackdropType.Acrylic;
+                    win.MaterialOpacity = WindowMaterialOpacity;
+                    win.Title = $"BackdropType = {mode}，MaterialOpacity = {WindowMaterialOpacity:0.00}";
+                    win.Content = BuildContent(mode == "Mica" ? "半透明 Mica" : "半透明 Acrylic",
+                        "· Win11 22H2 起用系统材质（系统圆角和阴影）；Win10 1809 起用系统模糊（方角），Mica 在 Win10 上也换成模糊\n" +
+                        "· 远程桌面、关闭透明效果、软件渲染时自动回到实底\n" +
+                        "· MaterialOpacity 是叠在材质上的主题背景色浓度，越大文字越清楚\n" +
+                        "· 页面里的实底控件会挡住材质，外层容器要用透明或半透明背景");
+                    win.Loaded += (_, _) => LastResult = $"{win.Title}：{(win.IsMaterialActive ? "材质已生效" : "当前不支持，已用实底")}  ({DateTime.Now:HH:mm:ss})";
                     break;
                 default:
                     win.Title = "IsSnapLayoutEnabled = True";

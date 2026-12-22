@@ -13,6 +13,11 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   没有单独发布，下面各段的改动都包含在 3.0.0 里。
 [删除（不兼容）]
 - Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
+[半透明窗口]
+- pf:Window 的 BackdropType 不再只限 Win11 22H2：Win10 1809 起和 Win11 21H2 上换成系统亚克力模糊（方角，拖动时临时换普通模糊避免卡顿）。
+- 新增 MaterialOpacity（0～1，默认 0.4）：叠在材质上的主题背景色浓度，切换主题自动更新；新增只读 IsMaterialActive。
+- 新增 WindowMaterial 静态类：IsTranslucencyAvailable 等能力检测。远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底，
+  透明效果开关变化时自动重新判断。
 [合并]
 - CalendarWithClock 与 CalendarWithListClock 合并为一个类：新增 ClockMode（Dial 表盘 / List 列表），
   日历和时钟在第一次用到时才创建；CalendarWithListClock 保留为薄壳（ClockMode 默认 List），旧代码不用改。

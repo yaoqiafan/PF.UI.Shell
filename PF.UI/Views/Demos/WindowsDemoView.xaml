@@ -133,13 +133,31 @@
                                     <WrapPanel Margin="0,0,0,14">
                                         <Button Content="直角窗口" Height="32" Margin="0,0,8,8"
                                                 Command="{Binding OpenWin11WindowCommand}" CommandParameter="Square" />
-                                        <Button Content="Mica 材质" Height="32" Margin="0,0,8,8"
+                                        <Button Content="半透明 Acrylic" Height="32" Margin="0,0,8,8"
+                                                Command="{Binding OpenWin11WindowCommand}" CommandParameter="Acrylic" />
+                                        <Button Content="半透明 Mica" Height="32" Margin="0,0,8,8"
                                                 Command="{Binding OpenWin11WindowCommand}" CommandParameter="Mica" />
                                         <Button Content="Snap Layout（悬停最大化按钮）" Height="32" Margin="0,0,8,8"
                                                 Command="{Binding OpenWin11WindowCommand}" CommandParameter="Snap" />
                                         <Button Content="主题跟随 Windows 设置" Height="32" Margin="0,0,8,8"
                                                 Command="{Binding FollowSystemThemeCommand}" />
                                     </WrapPanel>
+
+                                    <!--  半透明材质（3.0）：BackdropType + MaterialOpacity，Win11 系统材质 / Win10 系统模糊，不支持时自动回到实底  -->
+                                    <TextBlock Text="半透明材质（3.0）" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,4" />
+                                    <TextBlock Text="{Binding MaterialStatus}" FontSize="11" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="浓度 MaterialOpacity" VerticalAlignment="Center" Margin="0,0,10,0"
+                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                        <Slider Width="200" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                                Value="{Binding WindowMaterialOpacity}" VerticalAlignment="Center" />
+                                        <TextBlock Text="{Binding WindowMaterialOpacity, StringFormat={}{0:0.00}}" Margin="10,0,0,0"
+                                                   VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                                    </StackPanel>
+                                    <CheckBox Content="主窗口半透明（标题栏、顶栏和侧边菜单透出材质，页面内容保持实底）"
+                                              IsChecked="{Binding MainWindowTranslucent}" Margin="0,0,0,14" />
 
                                     <!--  Sprite：屏幕右上角的无边框小浮窗，适合常驻的提示或状态  -->
                                     <TextBlock Text="Sprite 屏幕右上角浮窗" FontSize="12" FontWeight="SemiBold"

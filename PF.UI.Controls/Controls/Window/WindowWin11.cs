@@ -24,7 +24,10 @@ namespace PF.UI.Controls
         RoundSmall = 3
     }
 
-    /// <summary>Win11 系统背景材质（DWMWA_SYSTEMBACKDROP_TYPE）。</summary>
+    /// <summary>
+    ///     窗口半透明材质。Win11 22H2+ 用系统材质（DWMWA_SYSTEMBACKDROP_TYPE）；
+    ///     Win10 1809+ 和 Win11 21H2 上，Mica / Acrylic / MicaAlt 都换成系统亚克力模糊（方角）。
+    /// </summary>
     public enum WindowBackdropType
     {
         /// <summary>不使用材质，实底背景（默认）。</summary>
@@ -62,8 +65,6 @@ namespace PF.UI.Controls
         /// <summary>Win11（build 22000 起）。</summary>
         private static bool IsWindows11 => OsVersion.Major >= 10 && OsVersion.Build >= 22000;
 
-        /// <summary>系统背景材质需要 Win11 22H2（build 22621）起。</summary>
-        private static bool SupportsSystemBackdrop => OsVersion.Major >= 10 && OsVersion.Build >= 22621;
 
         #region 依赖属性
 
@@ -97,7 +98,8 @@ namespace PF.UI.Controls
             new PropertyMetadata(WindowBackdropType.None, OnWin11PropertyChanged));
 
         /// <summary>
-        ///     Win11 系统背景材质，默认 None。开启后窗口背景改为透明，需要 Win11 22H2 起；
+        ///     半透明材质，默认 None。开启后窗口背景换成材质 + MaterialOpacity 浓度的主题背景色：
+        ///     Win11 22H2+ 用系统材质，Win10 1809+ 用系统亚克力模糊；不支持或远程桌面、关闭透明效果时自动回到实底。
         ///     页面上的实底控件会挡住材质，按需把外层容器的背景设为透明或半透明。
         /// </summary>
         public WindowBackdropType BackdropType
@@ -105,6 +107,24 @@ namespace PF.UI.Controls
             get => (WindowBackdropType) GetValue(BackdropTypeProperty);
             set => SetValue(BackdropTypeProperty, value);
         }
+
+        public static readonly DependencyProperty MaterialOpacityProperty = DependencyProperty.Register(
+            nameof(MaterialOpacity), typeof(double), typeof(Window),
+            new PropertyMetadata(0.4, OnWin11PropertyChanged), v => v is double d && d >= 0 && d <= 1);
+
+        /// <summary>
+        ///     半透明材质上叠的主题背景色浓度（0～1，默认 0.4）：越大越不透明、文字越清楚。
+        ///     BackdropType 不为 None 时生效；Win11 22H2+ 用系统材质，Win10 1809+ 用系统模糊（方角）；
+        ///     远程桌面、关闭透明效果、软件渲染时自动回到实底。
+        /// </summary>
+        public double MaterialOpacity
+        {
+            get => (double) GetValue(MaterialOpacityProperty);
+            set => SetValue(MaterialOpacityProperty, value);
+        }
+
+        /// <summary>当前是否真的在用半透明材质（系统不支持或回退到实底时为 false）。</summary>
+        public bool IsMaterialActive => _backdropActive;
 
         public static readonly DependencyProperty IsSnapLayoutEnabledProperty = DependencyProperty.Register(
             nameof(IsSnapLayoutEnabled), typeof(bool), typeof(Window),
@@ -177,6 +197,11 @@ namespace PF.UI.Controls
             {
                 ApplyDarkTitleBar(GetHandle());
             }
+
+            if (_backdropActive)
+            {
+                ApplyBackdrop(GetHandle());
+            }
         }
 
         private void ApplyWin11Attributes()
@@ -218,15 +243,45 @@ namespace PF.UI.Controls
             }
         }
 
-        private void ApplyBackdrop(IntPtr hwnd)
+        private enum MaterialKind
         {
-            if (!SupportsSystemBackdrop)
+            None,
+
+            /// <summary>Win11 22H2+ 系统背景材质。</summary>
+            System,
+
+            /// <summary>Win10 / Win11 21H2 窗口合成属性的亚克力模糊。</summary>
+            Accent
+        }
+
+        private MaterialKind _activeMaterial;
+        private bool _subscribedUserPreference;
+
+        private MaterialKind ResolveMaterial()
+        {
+            if (BackdropType == WindowBackdropType.None || !WindowMaterial.IsTranslucencyAvailable)
             {
-                return;
+                return MaterialKind.None;
             }
 
-            var useBackdrop = BackdropType != WindowBackdropType.None;
-            if (!useBackdrop && !_backdropActive)
+            if (WindowMaterial.SupportsSystemBackdrop)
+            {
+                return MaterialKind.System;
+            }
+
+            return WindowMaterial.SupportsAccentAcrylic ? MaterialKind.Accent : MaterialKind.None;
+        }
+
+        private Color GetMaterialTint()
+        {
+            var background = TryFindResource("BackgroundColor") is Color c ? c : (ThemeManager.IsDark ? Color.FromRgb(0x18, 0x1A, 0x1D) : Colors.White);
+            return WindowMaterial.GetTintColor(background, MaterialOpacity);
+        }
+
+        private void ApplyBackdrop(IntPtr hwnd)
+        {
+            var kind = ResolveMaterial();
+            if (kind == MaterialKind.None && !_backdropActive)
             {
                 return;
             }
@@ -234,9 +289,14 @@ namespace PF.UI.Controls
             var chrome = WindowChrome.GetWindowChrome(this);
             var source = HwndSource.FromHwnd(hwnd);
 
-            if (useBackdrop)
+            if (_activeMaterial == MaterialKind.Accent && kind != MaterialKind.Accent)
             {
-                // 材质要透过客户区显示：玻璃框扩展到整个窗口，合成背景和窗口背景改透明
+                WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_DISABLED, Colors.Transparent);
+            }
+
+            if (kind != MaterialKind.None)
+            {
+                // 材质要透过客户区显示：玻璃框扩展到整个窗口，合成背景改透明
                 if (chrome != null)
                 {
                     chrome.GlassFrameThickness = new Thickness(-1);
@@ -247,8 +307,23 @@ namespace PF.UI.Controls
                     source.CompositionTarget.BackgroundColor = Colors.Transparent;
                 }
 
-                SetCurrentValue(BackgroundProperty, Brushes.Transparent);
+                var tint = GetMaterialTint();
+                if (kind == MaterialKind.System)
+                {
+                    // 系统材质自带一层着色，再叠一层主题背景色（MaterialOpacity）保证文字看得清
+                    var brush = new SolidColorBrush(tint);
+                    brush.Freeze();
+                    SetCurrentValue(BackgroundProperty, brush);
+                }
+                else
+                {
+                    // Win10 亚克力的着色由系统画，窗口背景全透明
+                    SetCurrentValue(BackgroundProperty, Brushes.Transparent);
+                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND, tint);
+                }
+
                 _backdropActive = true;
+                SubscribeUserPreference();
             }
             else
             {
@@ -261,9 +336,60 @@ namespace PF.UI.Controls
                 _backdropActive = false;
             }
 
-            var type = (int) BackdropType;
-            InteropMethods.DwmSetWindowAttribute(hwnd, InteropValues.DwmWindowAttribute.DWMWA_SYSTEMBACKDROP_TYPE,
-                type, sizeof(int));
+            _activeMaterial = kind;
+
+            if (WindowMaterial.SupportsSystemBackdrop)
+            {
+                var type = kind == MaterialKind.System ? (int) BackdropType : (int) WindowBackdropType.None;
+                InteropMethods.DwmSetWindowAttribute(hwnd, InteropValues.DwmWindowAttribute.DWMWA_SYSTEMBACKDROP_TYPE,
+                    type, sizeof(int));
+            }
+        }
+
+        /// <summary>Win10 1903 起拖动亚克力窗口会卡顿：拖动期间临时换成普通模糊。</summary>
+        private void HandleMaterialMoveMessage(IntPtr hwnd, int msg)
+        {
+            if (_activeMaterial != MaterialKind.Accent)
+            {
+                return;
+            }
+
+            switch (msg)
+            {
+                case InteropValues.WM_ENTERSIZEMOVE:
+                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_BLURBEHIND, GetMaterialTint());
+                    break;
+                case InteropValues.WM_EXITSIZEMOVE:
+                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND, GetMaterialTint());
+                    break;
+            }
+        }
+
+        /// <summary>透明效果开关、远程桌面切换时重新判断材质，不支持就回到实底。</summary>
+        private void SubscribeUserPreference()
+        {
+            if (_subscribedUserPreference)
+            {
+                return;
+            }
+
+            _subscribedUserPreference = true;
+            Microsoft.Win32.SystemEvents.UserPreferenceChanged += SystemEvents_UserPreferenceChanged;
+            Closed += (_, _) =>
+            {
+                Microsoft.Win32.SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
+                _subscribedUserPreference = false;
+            };
+        }
+
+        private void SystemEvents_UserPreferenceChanged(object sender, Microsoft.Win32.UserPreferenceChangedEventArgs e)
+        {
+            if (e.Category != Microsoft.Win32.UserPreferenceCategory.General)
+            {
+                return;
+            }
+
+            Dispatcher.BeginInvoke(new Action(() => ApplyBackdrop(GetHandle())));
         }
 
         #region Snap Layout
