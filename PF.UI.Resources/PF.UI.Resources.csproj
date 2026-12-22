@@ -60,7 +60,14 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 按钮：ButtonDefault 与 Primary / Success / Info / Warning / Danger 改为纯色填充（新基样式 ButtonStateLayerBaseStyle），
   悬停、按下叠一层 8% 前景色，文字不再跟着变淡，禁用改用弱化的底色和文字色。主色按钮底色为 #01856A 配白字；
   警告按钮深色字，其余白字。ButtonIcon、ButtonDashed、ButtonCustom 等自带模板的样式不变。
-- 文本框聚焦：整圈主色边框从中心缩放弹出 → 底部 2 px 主色线从中间展开。
+- 输入控件焦点效果统一（PF.UI.Controls.FocusEffect）：文本框、密码框、下拉框（含可编辑、多选、搜索、自动完成）、数字框、
+  日期 / 时间 / 日期时间选择器、搜索框、富文本框获得焦点或打开下拉时，默认底部 2 px 主色线从中间展开
+  （文本框原先是整圈主色边框从中心缩放弹出，其余控件原先只是边框变主色、没有动画）。
+  可选 pf:FocusEffect.Mode = Underline（默认）/ Border（整圈边框从中心放大，2.x 的效果）/ None，可继承，设在窗口上即整窗生效；
+  带标题的模板只画在输入框上。pf:BorderElement.IsFocusAnimationEnabled="False" 仍为不播放动画、直接显示整圈主色边框。
+  这些模板里聚焦 / 下拉打开时把 BorderBrush 设为 PrimaryBrush 的触发器（98 处）改为设置 pf:FocusEffect.IsActive。
+- DataGrid 行点击水波纹（pf:DataGridAttach.IsRowRippleEnabled）恢复默认开启（2.3.0 起曾默认关闭）。
+- 启动屏：暗色主题下自带 LOGO 改为亮绿色（#3BD9B6，形状不变），切换主题即时更新；亮色主题、以及项目自己设置的 LogoSource 原样显示。
 - DataGrid：行高 44 → 36（Small 24 → 28，表头 20 → 30），去掉行间距改用底部分隔线；选中行改主色浅底 + 左侧 3 px 主色条、
   文字保持正文色；表头加表面色与底边线、文字用次要色加粗；滚动条常显 4 px；表格内用 Display 文字模式。
 - PropertyGrid：属性行整行悬停高亮，属性名用次要文字色，表内用 Display 文字模式；分组边框和折叠保持不变。

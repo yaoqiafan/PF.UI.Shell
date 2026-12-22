@@ -33,6 +33,55 @@ namespace PF.UI.Resources
         {
             InitializeComponent();
             ApplyChromeMode();
+            UpdateLogo();
+            PF.UI.Shared.Tools.ThemeManager.ThemeChanged += OnThemeChanged;
+            Closed += (_, _) => PF.UI.Shared.Tools.ThemeManager.ThemeChanged -= OnThemeChanged;
+        }
+
+        private void OnThemeChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(UpdateLogo));
+
+        /// <summary>
+        /// 暗色主题下，自带 LOGO（深绿色）在深色底上看不清，换成同形状的亮绿色版本；亮色主题、
+        /// 以及消费项目自己设置的 LogoSource 原样显示。
+        /// </summary>
+        private void UpdateLogo()
+        {
+            if (LogoImage == null)
+            {
+                return;
+            }
+
+            var source = LogoSource;
+            LogoImage.Source = PF.UI.Shared.Tools.ThemeManager.IsDark && ReferenceEquals(source, DefaultLogo.Value)
+                ? DarkDefaultLogo.Value
+                : source;
+        }
+
+        /// <summary>暗色主题下自带 LOGO 的颜色（亮绿）。</summary>
+        private static readonly Color DarkLogoColor = Color.FromRgb(0x3B, 0xD9, 0xB6);
+
+        private static readonly Lazy<ImageSource> DefaultLogo = new(CreateDefaultLogoSource);
+
+        private static readonly Lazy<ImageSource> DarkDefaultLogo = new(() => Recolor((BitmapSource)DefaultLogo.Value, DarkLogoColor));
+
+        /// <summary>保留每个像素的透明度，颜色统一换成 color（LOGO 是单色图，抗锯齿边缘不受影响）。</summary>
+        private static BitmapSource Recolor(BitmapSource source, Color color)
+        {
+            var bgra = new FormatConvertedBitmap(source, PixelFormats.Bgra32, null, 0);
+            var stride = bgra.PixelWidth * 4;
+            var pixels = new byte[stride * bgra.PixelHeight];
+            bgra.CopyPixels(pixels, stride, 0);
+            for (var i = 0; i < pixels.Length; i += 4)
+            {
+                pixels[i] = color.B;
+                pixels[i + 1] = color.G;
+                pixels[i + 2] = color.R;
+            }
+
+            var result = BitmapSource.Create(bgra.PixelWidth, bgra.PixelHeight, source.DpiX, source.DpiY,
+                PixelFormats.Bgra32, null, pixels, stride);
+            result.Freeze();
+            return result;
         }
 
         #region 3.0 窗口模式
@@ -306,7 +355,8 @@ namespace PF.UI.Resources
         /// 通过 splash.LogoSource = ... 覆盖为自己的品牌图标/LOGO（用法与 WelcomeText 一致）。
         /// </summary>
         public static readonly DependencyProperty LogoSourceProperty = DependencyProperty.Register(
-            nameof(LogoSource), typeof(ImageSource), typeof(Splash), new PropertyMetadata(CreateDefaultLogoSource()));
+            nameof(LogoSource), typeof(ImageSource), typeof(Splash),
+            new PropertyMetadata(DefaultLogo.Value, (d, _) => ((Splash)d).UpdateLogo()));
 
         /// <summary>
         /// LOGO/图标来源。展示时使用 Stretch="Uniform"，不会因为外部图片的长宽比例与默认图不同而变形。

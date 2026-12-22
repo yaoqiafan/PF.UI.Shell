@@ -112,13 +112,13 @@
                                 <Condition Property="IsMouseOver" Value="true" />
                                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
                         </MultiTrigger>
                         <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
                         </Trigger>
                         <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -216,13 +216,13 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -318,13 +318,13 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -456,7 +456,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -467,10 +467,10 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -585,7 +585,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -596,10 +596,10 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

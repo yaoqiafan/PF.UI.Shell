@@ -32,6 +32,10 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   Win11 上材质生效时去掉窗口自绘的 1px 方形描边，由系统画圆角边框和阴影（Win10 系统模糊保留描边）。
   材质生效时去掉 WS_SYSMENU，系统不再在透明标题栏下面画自己的标题栏按钮（原先看起来像重影）；Alt+空格不再弹出系统菜单。
   材质生效时由模板把窗口底色换成 MaterialTintBrush、标题栏改透明，不改 Background 本身（下游在窗口上设的背景不受影响）。
+- 新增 FocusEffect（输入控件焦点效果）：附加属性 Mode（FocusEffectMode：Underline 默认 / Border / None，可继承）与 IsActive
+  （由 PF.UI.Resources 的模板触发器设置）；效果画在装饰层上，优先画在模板里名为 border / PART_Border 的元素上。
+  尊重 BorderElement.IsFocusAnimationEnabled 与 Windows“动画效果”开关。
+- DataGridAttach.IsRowRippleEnabled 默认值改为 True（行点击水波纹默认开启）。
 - 新增 WallpaperBackdrop（仿 Mica 窗口背景）：不用系统模糊，读桌面壁纸缩小、模糊一次，按窗口位置取对应一块做背景，
   叠主题色（TintOpacity）。Win10 / Win11、远程桌面、软件渲染下都一样，不会发黑；切换主题、更换壁纸自动更新。
   WallpaperBackdrop.Attach(window, tintOpacity) 套用。

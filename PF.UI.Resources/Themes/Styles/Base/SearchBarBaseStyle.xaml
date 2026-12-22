@@ -60,7 +60,7 @@
                             <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </Trigger>
                         <Trigger Property="IsFocused" Value="true">
-                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -146,7 +146,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -231,7 +231,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -362,7 +362,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -476,7 +476,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

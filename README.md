@@ -281,6 +281,15 @@ Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448）
 - 半透明是系统合成器画的，程序只负责打开。有些电脑上系统本身不出模糊（任务栏、开始菜单也是实色），
   常见于装了远程控制软件的虚拟显示器、显卡驱动异常等，这时窗口看到的是系统给的实色底，程序侧无法判断
 
+### 输入控件焦点效果
+
+文本框、密码框、下拉框、数字框、日期 / 时间选择器、搜索框等获得焦点或打开下拉时显示同一种效果，用 `pf:FocusEffect.Mode` 选择：
+`Underline`（默认，底部主色线从中间展开）、`Border`（整圈主色边框从中心放大，2.x 的效果）、`None`（不显示）。
+它是可继承的附加属性，设在窗口上即整个窗口生效，例如在 App.xaml 的窗口样式里加
+`<Setter Property="pf:FocusEffect.Mode" Value="Border" />`；也可以单独设在某个控件或容器上。
+`pf:BorderElement.IsFocusAnimationEnabled="False"` 时不播放动画，直接显示整圈主色边框。
+自定义输入控件模板想用同样的效果：在获得焦点的触发器里设 `pf:FocusEffect.IsActive="True"`，并把输入框边框命名为 `border`。
+
 ### 仿 Mica（Win10 可用）
 
 `WallpaperBackdrop.Attach(window, tintOpacity)` 给任意窗口套上仿 Mica 背景：不用系统模糊，读桌面壁纸缩小、模糊一次，

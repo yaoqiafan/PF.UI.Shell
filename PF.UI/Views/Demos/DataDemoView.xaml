@@ -81,8 +81,8 @@
                                                Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
                                     <TextBlock Text="CanUserSortColumns=True 点击列头排序；GridLinesVisibility 控制网格线"
                                                FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
-                                    <CheckBox x:Name="RowRippleToggle" Margin="0,0,0,10"
-                                              Content="行点击水波纹（pf:DataGridAttach.IsRowRippleEnabled，默认关闭）" />
+                                    <CheckBox x:Name="RowRippleToggle" Margin="0,0,0,10" IsChecked="True"
+                                              Content="行点击水波纹（pf:DataGridAttach.IsRowRippleEnabled，3.0 起默认开启）" />
 
                                     <DataGrid ItemsSource="{Binding Products}"
                                               AutoGenerateColumns="False"

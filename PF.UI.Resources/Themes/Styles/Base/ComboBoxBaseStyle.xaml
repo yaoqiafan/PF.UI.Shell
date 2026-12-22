@@ -134,10 +134,10 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value="0.4" />
@@ -307,10 +307,10 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -481,10 +481,10 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -638,7 +638,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value="0.4" />
@@ -794,7 +794,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -951,7 +951,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -1267,10 +1267,10 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -1479,10 +1479,10 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -1677,7 +1677,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -1914,7 +1914,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -2109,7 +2109,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -2345,7 +2345,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />

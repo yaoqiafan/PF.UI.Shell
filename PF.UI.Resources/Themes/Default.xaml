@@ -1244,10 +1244,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value="0.4" />
@@ -1332,7 +1332,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value="0.4" />
@@ -1632,7 +1632,7 @@ Themes\Styles\Custom\Window.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
-    <!--  默认模板不带行点击涟漪；DataGridAttach.IsRowRippleEnabled=True 时换成带涟漪的模板  -->
+    <!--  不带涟漪的行模板（IsRowRippleEnabled=False 时）；为 True（3.0 起默认）时换成带涟漪的模板  -->
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="DataGridRow">
@@ -2611,7 +2611,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsFocused" Value="true">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -4050,12 +4050,6 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="TextBox">
           <pf:SimplePanel x:Name="root">
             <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
-            <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-            <Border x:Name="FocusBorder" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-              <Border.RenderTransform>
-                <ScaleTransform ScaleX="0" />
-              </Border.RenderTransform>
-            </Border>
             <ScrollViewer x:Name="PART_ContentHost" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
           </pf:SimplePanel>
           <ControlTemplate.Triggers>
@@ -4066,40 +4060,9 @@ Themes\Styles\Custom\Window.xaml
             <Trigger SourceName="PART_ContentHost" Property="IsMouseOver" Value="true">
               <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
-            <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-              <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-            </Trigger>
             <Trigger Property="IsFocused" Value="True">
-              <Trigger.EnterActions>
-                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                      <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseOut" />
-                      </DoubleAnimation.EasingFunction>
-                    </DoubleAnimation>
-                  </Storyboard>
-                </BeginStoryboard>
-              </Trigger.EnterActions>
-              <Trigger.ExitActions>
-                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                  <Storyboard>
-                    <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                      <DoubleAnimation.EasingFunction>
-                        <CubicEase EasingMode="EaseIn" />
-                      </DoubleAnimation.EasingFunction>
-                    </DoubleAnimation>
-                  </Storyboard>
-                </BeginStoryboard>
-              </Trigger.ExitActions>
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
-            <MultiTrigger>
-              <MultiTrigger.Conditions>
-                <Condition Property="IsFocused" Value="True" />
-                <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-              </MultiTrigger.Conditions>
-              <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-            </MultiTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -5244,7 +5207,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsFocused" Value="true">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -5781,7 +5744,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <Trigger SourceName="PART_SearchTextBox" Property="IsFocused" Value="True">
-              <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
               <Setter Property="Opacity" Value="0.4" />
@@ -6217,10 +6180,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -6299,10 +6262,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -6380,7 +6343,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -6458,7 +6421,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -6730,7 +6693,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -6761,7 +6724,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -8406,12 +8369,6 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock pf:TextBlockAttach.AutoTooltip="True" Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
       </DockPanel>
       <Border x:Name="border" Grid.Row="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
-      <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-      <Border x:Name="FocusBorder" Grid.Row="1" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-        <Border.RenderTransform>
-          <ScaleTransform ScaleX="0" />
-        </Border.RenderTransform>
-      </Border>
       <TextBlock x:Name="Placeholder" Grid.Row="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                              Converter={StaticResource String2VisibilityReConverter}}" />
       <ScrollViewer x:Name="PART_ContentHost" Grid.Row="1" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
     </Grid>
@@ -8424,40 +8381,9 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_ContentHost" Property="IsMouseOver" Value="true">
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
-      <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-        <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-      </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Trigger.EnterActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsFocused" Value="True" />
-          <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-        </MultiTrigger.Conditions>
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TextBoxExtendLeftTemplate" TargetType="TextBox">
@@ -8471,12 +8397,6 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock pf:TextBlockAttach.AutoTooltip="True" Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
       </DockPanel>
       <Border x:Name="border" Grid.Column="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
-      <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-      <Border x:Name="FocusBorder" Grid.Column="1" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-        <Border.RenderTransform>
-          <ScaleTransform ScaleX="0" />
-        </Border.RenderTransform>
-      </Border>
       <TextBlock x:Name="Placeholder" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                              Converter={StaticResource String2VisibilityReConverter}}" />
       <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" Margin="-2,0" Padding="{TemplateBinding Padding}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
     </Grid>
@@ -8489,40 +8409,9 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_ContentHost" Property="IsMouseOver" Value="true">
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
-      <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-        <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-      </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Trigger.EnterActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsFocused" Value="True" />
-          <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-        </MultiTrigger.Conditions>
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="TextBoxExtendBaseStyle" BasedOn="{StaticResource TextBoxBaseStyle}" TargetType="TextBox">
@@ -11961,10 +11850,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value="0.4" />
@@ -12040,10 +11929,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12119,10 +12008,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12221,10 +12110,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12323,10 +12212,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12428,10 +12317,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12533,10 +12422,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12637,7 +12526,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12759,7 +12648,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12860,7 +12749,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -12982,7 +12871,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_EditableTextBox" Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
@@ -13141,13 +13030,13 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsMouseOver" Value="true" />
                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -13196,13 +13085,13 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13248,13 +13137,13 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13317,7 +13206,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -13328,10 +13217,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13380,7 +13269,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -13391,10 +13280,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13446,13 +13335,13 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsMouseOver" Value="true" />
                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -13501,13 +13390,13 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13553,13 +13442,13 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13622,7 +13511,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -13633,10 +13522,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13685,7 +13574,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -13696,10 +13585,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14319,7 +14208,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-              <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -14360,7 +14249,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsReadOnly" Value="True">
         <Setter TargetName="UpButton" Property="IsEnabled" Value="False" />
@@ -14402,7 +14291,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14464,7 +14353,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14512,7 +14401,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14541,7 +14430,7 @@ Themes\Styles\Custom\Window.xaml
         <ContentPresenter Margin="4,0,0,0" Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}" DockPanel.Dock="Right" TextElement.Foreground="{DynamicResource DangerTextBrush}" Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
         <TextBlock pf:TextBlockAttach.AutoTooltip="True" Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
       </DockPanel>
-      <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
+      <Border x:Name="border" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
       <PasswordBox x:Name="PART_PasswordBox" Grid.Row="1" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" PasswordChar="{TemplateBinding PasswordChar}" Style="{StaticResource PasswordBoxPlusInternalStyle}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityReConverter}}" />
       <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="1" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
       <Button Name="ButtonClear" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{TemplateBinding BorderBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
@@ -14552,10 +14441,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger SourceName="PART_PasswordBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -14581,7 +14470,7 @@ Themes\Styles\Custom\Window.xaml
         <ContentPresenter Margin="4,0,0,0" Content="{Binding Path=(pf:InfoElement.Symbol), RelativeSource={RelativeSource TemplatedParent}}" DockPanel.Dock="Right" TextElement.Foreground="{DynamicResource DangerTextBrush}" Visibility="{Binding Path=(pf:InfoElement.Necessary), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" />
         <TextBlock pf:TextBlockAttach.AutoTooltip="True" Text="{Binding Path=(pf:InfoElement.Title), RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
       </DockPanel>
-      <Border Grid.Column="1" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
+      <Border x:Name="border" Grid.Column="1" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="True" />
       <PasswordBox x:Name="PART_PasswordBox" Grid.Column="1" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" PasswordChar="{TemplateBinding PasswordChar}" Style="{StaticResource PasswordBoxPlusInternalStyle}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityReConverter}}" />
       <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Column="1" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
       <Button Name="ButtonClear" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{TemplateBinding BorderBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
@@ -14592,10 +14481,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger SourceName="PART_PasswordBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -14697,7 +14586,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsFocused" Value="true">
-              <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -14734,7 +14623,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14768,7 +14657,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14825,7 +14714,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14868,7 +14757,7 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger Property="IsFocused" Value="true">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -14951,10 +14840,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value="0.4" />
@@ -15301,12 +15190,6 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-        <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-        <Border x:Name="FocusBorder" Grid.ColumnSpan="2" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-          <Border.RenderTransform>
-            <ScaleTransform ScaleX="0" />
-          </Border.RenderTransform>
-        </Border>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
@@ -15328,40 +15211,9 @@ Themes\Styles\Custom\Window.xaml
         </MultiTrigger.Conditions>
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
-      <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-        <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-      </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Trigger.EnterActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsFocused" Value="True" />
-          <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-        </MultiTrigger.Conditions>
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TextBoxPlusLeftTemplate" TargetType="pf:TextBox">
@@ -15380,12 +15232,6 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-        <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-        <Border x:Name="FocusBorder" Grid.ColumnSpan="2" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom" Background="{DynamicResource PrimarySolidBrush}" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="True">
-          <Border.RenderTransform>
-            <ScaleTransform ScaleX="0" />
-          </Border.RenderTransform>
-        </Border>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{Binding BorderBrush, ElementName=border}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
@@ -15407,40 +15253,9 @@ Themes\Styles\Custom\Window.xaml
         </MultiTrigger.Conditions>
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
-      <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-        <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-      </Trigger>
       <Trigger Property="IsFocused" Value="True">
-        <Trigger.EnterActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseOut" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                <DoubleAnimation.EasingFunction>
-                  <CubicEase EasingMode="EaseIn" />
-                </DoubleAnimation.EasingFunction>
-              </DoubleAnimation>
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsFocused" Value="True" />
-          <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-        </MultiTrigger.Conditions>
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="TextBoxPlusBaseStyle" BasedOn="{StaticResource TextBoxExtendBaseStyle}" TargetType="pf:TextBox">
@@ -15490,13 +15305,13 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsMouseOver" Value="true" />
                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -15545,13 +15360,13 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -15597,13 +15412,13 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -15666,7 +15481,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -15677,10 +15492,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -15729,7 +15544,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="true" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -15740,10 +15555,10 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
       </MultiTrigger>
       <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>

@@ -131,10 +131,11 @@
                         Height="96"
                         Margin="0,0,0,24"
                         HorizontalAlignment="Center">
+                        <!--  Source 由代码按 LogoSource 与主题设置（暗色主题下自带 LOGO 换成亮绿色）  -->
                         <Image
+                            x:Name="LogoImage"
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
-                            Source="{Binding LogoSource}"
                             Stretch="Uniform" />
                     </Border>
 

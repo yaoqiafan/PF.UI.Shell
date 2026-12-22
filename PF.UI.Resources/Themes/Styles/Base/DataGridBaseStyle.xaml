@@ -123,7 +123,7 @@
         </Style.Triggers>
     </Style>
 
-    <!--  带行点击涟漪的行模板，仅在 DataGridAttach.IsRowRippleEnabled=True 时使用  -->
+    <!--  带行点击涟漪的行模板，DataGridAttach.IsRowRippleEnabled=True（3.0 起默认）时使用  -->
     <ControlTemplate x:Key="DataGridRowRippleTemplate" TargetType="DataGridRow">
         <SelectiveScrollingGrid>
             <SelectiveScrollingGrid.ColumnDefinitions>
@@ -200,7 +200,7 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
-        <!--  默认模板不带行点击涟漪；DataGridAttach.IsRowRippleEnabled=True 时换成带涟漪的模板  -->
+        <!--  不带涟漪的行模板（IsRowRippleEnabled=False 时）；为 True（3.0 起默认）时换成带涟漪的模板  -->
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGridRow">

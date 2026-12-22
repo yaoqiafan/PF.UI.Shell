@@ -448,7 +448,7 @@
                                             <TextBlock Grid.Row="1" Grid.Column="1" FontSize="10.5" Margin="0,3"
                                                        Text="ApplyDefaultStyle / IsRowRippleEnabled" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             <TextBlock Grid.Row="1" Grid.Column="2" FontSize="10.5" Margin="0,3"
-                                                       Text="列自动套用主题样式；行点击水波纹（默认关闭）" Foreground="{DynamicResource ThirdlyTextBrush}" />
+                                                       Text="列自动套用主题样式；行点击水波纹（3.0 起默认开启）" Foreground="{DynamicResource ThirdlyTextBrush}" />
 
                                             <TextBlock Grid.Row="2" Grid.Column="0" FontFamily="Consolas" FontSize="10.5" Margin="0,3"
                                                        Text="TextBlockAttach" Foreground="{DynamicResource PrimaryBrush}" />

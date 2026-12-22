@@ -61,20 +61,6 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                             SnapsToDevicePixels="True" />
-                        <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-                        <Border
-                            x:Name="FocusBorder"
-                            Height="2"
-                            Margin="1,0,1,1"
-                            VerticalAlignment="Bottom"
-                            Background="{DynamicResource PrimarySolidBrush}"
-                            IsHitTestVisible="False"
-                            RenderTransformOrigin="0.5,0.5"
-                            SnapsToDevicePixels="True">
-                            <Border.RenderTransform>
-                                <ScaleTransform ScaleX="0" />
-                            </Border.RenderTransform>
-                        </Border>
                         <ScrollViewer
                             x:Name="PART_ContentHost"
                             Margin="-2,0"
@@ -92,48 +78,9 @@
                         <Trigger SourceName="PART_ContentHost" Property="IsMouseOver" Value="true">
                             <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </Trigger>
-                        <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-                            <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-                        </Trigger>
                         <Trigger Property="IsFocused" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                                    <Storyboard>
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="FocusBorder"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                            To="1"
-                                            Duration="0:0:0.2">
-                                            <DoubleAnimation.EasingFunction>
-                                                <CubicEase EasingMode="EaseOut" />
-                                            </DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                                    <Storyboard>
-                                        <DoubleAnimation
-                                            Storyboard.TargetName="FocusBorder"
-                                            Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)"
-                                            To="0"
-                                            Duration="0:0:0.15">
-                                            <DoubleAnimation.EasingFunction>
-                                                <CubicEase EasingMode="EaseIn" />
-                                            </DoubleAnimation.EasingFunction>
-                                        </DoubleAnimation>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.ExitActions>
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
                         </Trigger>
-                        <MultiTrigger>
-                            <MultiTrigger.Conditions>
-                                <Condition Property="IsFocused" Value="True" />
-                                <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-                            </MultiTrigger.Conditions>
-                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -171,21 +118,6 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                 SnapsToDevicePixels="True" />
-            <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-            <Border
-                x:Name="FocusBorder"
-                Grid.Row="1"
-                Height="2"
-                Margin="1,0,1,1"
-                VerticalAlignment="Bottom"
-                Background="{DynamicResource PrimarySolidBrush}"
-                IsHitTestVisible="False"
-                RenderTransformOrigin="0.5,0.5"
-                SnapsToDevicePixels="True">
-                <Border.RenderTransform>
-                    <ScaleTransform ScaleX="0" />
-                </Border.RenderTransform>
-            </Border>
             <TextBlock
                 x:Name="Placeholder"
                 Grid.Row="1"
@@ -215,36 +147,9 @@
             <Trigger SourceName="PART_ContentHost" Property="IsMouseOver" Value="true">
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
-            <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-                <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-            </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Trigger.EnterActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.EnterActions>
-                <Trigger.ExitActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.ExitActions>
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
-            <MultiTrigger>
-                <MultiTrigger.Conditions>
-                    <Condition Property="IsFocused" Value="True" />
-                    <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-                </MultiTrigger.Conditions>
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -280,21 +185,6 @@
                 BorderThickness="{TemplateBinding BorderThickness}"
                 CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                 SnapsToDevicePixels="True" />
-            <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-            <Border
-                x:Name="FocusBorder"
-                Grid.Column="1"
-                Height="2"
-                Margin="1,0,1,1"
-                VerticalAlignment="Bottom"
-                Background="{DynamicResource PrimarySolidBrush}"
-                IsHitTestVisible="False"
-                RenderTransformOrigin="0.5,0.5"
-                SnapsToDevicePixels="True">
-                <Border.RenderTransform>
-                    <ScaleTransform ScaleX="0" />
-                </Border.RenderTransform>
-            </Border>
             <TextBlock
                 x:Name="Placeholder"
                 Grid.Column="1"
@@ -323,36 +213,9 @@
             <Trigger SourceName="PART_ContentHost" Property="IsMouseOver" Value="true">
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
-            <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-                <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-            </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Trigger.EnterActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.EnterActions>
-                <Trigger.ExitActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.ExitActions>
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
-            <MultiTrigger>
-                <MultiTrigger.Conditions>
-                    <Condition Property="IsFocused" Value="True" />
-                    <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-                </MultiTrigger.Conditions>
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -410,21 +273,6 @@
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-                <Border
-                    x:Name="FocusBorder"
-                    Grid.ColumnSpan="2"
-                    Height="2"
-                    Margin="1,0,1,1"
-                    VerticalAlignment="Bottom"
-                    Background="{DynamicResource PrimarySolidBrush}"
-                    IsHitTestVisible="False"
-                    RenderTransformOrigin="0.5,0.5"
-                    SnapsToDevicePixels="True">
-                    <Border.RenderTransform>
-                        <ScaleTransform ScaleX="0" />
-                    </Border.RenderTransform>
-                </Border>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
@@ -476,36 +324,9 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
-            <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-                <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-            </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Trigger.EnterActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.EnterActions>
-                <Trigger.ExitActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.ExitActions>
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
-            <MultiTrigger>
-                <MultiTrigger.Conditions>
-                    <Condition Property="IsFocused" Value="True" />
-                    <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-                </MultiTrigger.Conditions>
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -546,21 +367,6 @@
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
-                <!--  聚焦时底部 2 px 主色线从中间展开（3.0 起；原先是整圈主色边框从中心缩放弹出）  -->
-                <Border
-                    x:Name="FocusBorder"
-                    Grid.ColumnSpan="2"
-                    Height="2"
-                    Margin="1,0,1,1"
-                    VerticalAlignment="Bottom"
-                    Background="{DynamicResource PrimarySolidBrush}"
-                    IsHitTestVisible="False"
-                    RenderTransformOrigin="0.5,0.5"
-                    SnapsToDevicePixels="True">
-                    <Border.RenderTransform>
-                        <ScaleTransform ScaleX="0" />
-                    </Border.RenderTransform>
-                </Border>
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
@@ -612,36 +418,9 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
-            <Trigger Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False">
-                <Setter TargetName="FocusBorder" Property="Visibility" Value="Collapsed" />
-            </Trigger>
             <Trigger Property="IsFocused" Value="True">
-                <Trigger.EnterActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="1" Duration="0:0:0.2">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseOut" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.EnterActions>
-                <Trigger.ExitActions>
-                    <BeginStoryboard HandoffBehavior="SnapshotAndReplace">
-                        <Storyboard>
-                            <DoubleAnimation Storyboard.TargetName="FocusBorder" Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" To="0" Duration="0:0:0.15">
-                                <DoubleAnimation.EasingFunction><CubicEase EasingMode="EaseIn" /></DoubleAnimation.EasingFunction>
-                            </DoubleAnimation>
-                        </Storyboard>
-                    </BeginStoryboard>
-                </Trigger.ExitActions>
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
-            <MultiTrigger>
-                <MultiTrigger.Conditions>
-                    <Condition Property="IsFocused" Value="True" />
-                    <Condition Property="pf:BorderElement.IsFocusAnimationEnabled" Value="False" />
-                </MultiTrigger.Conditions>
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 

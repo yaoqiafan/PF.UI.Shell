@@ -95,7 +95,7 @@
                             <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </Trigger>
                         <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -208,7 +208,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
             <Trigger Property="IsReadOnly" Value="True">
                 <Setter TargetName="UpButton" Property="IsEnabled" Value="False" />
@@ -323,7 +323,7 @@
                 <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -479,7 +479,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -618,7 +618,7 @@
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

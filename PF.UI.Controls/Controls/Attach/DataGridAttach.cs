@@ -432,12 +432,12 @@ public class DataGridAttach
         => (bool) element.GetValue(IsRowSelectedProperty);
 
     /// <summary>
-    ///     是否启用行点击涟漪。默认关闭：每行省掉一个 Ripple（约 6 个元素和一套动画对象）。
-    ///     设在 DataGrid 上即对整个表格生效（可继承）。
+    ///     是否启用行点击涟漪（选中行时的水波纹）。3.0 起默认开启；行数很多、对性能敏感的表格可设为 False，
+    ///     每行省掉一个 Ripple（约 6 个元素和一套动画对象）。设在 DataGrid 上即对整个表格生效（可继承）。
     /// </summary>
     public static readonly DependencyProperty IsRowRippleEnabledProperty = DependencyProperty.RegisterAttached(
         "IsRowRippleEnabled", typeof(bool), typeof(DataGridAttach),
-        new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits));
+        new FrameworkPropertyMetadata(ValueBoxes.TrueBox, FrameworkPropertyMetadataOptions.Inherits));
 
     public static void SetIsRowRippleEnabled(DependencyObject element, bool value)
         => element.SetValue(IsRowRippleEnabledProperty, ValueBoxes.BooleanBox(value));
