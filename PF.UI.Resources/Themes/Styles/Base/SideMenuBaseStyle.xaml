@@ -83,7 +83,15 @@
                             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
-                        </Trigger>
+                        </Trigger>                        <!--  侧边菜单有共享色条时（3.0）选中项只留灰色轨道，主色条由 SideMenuIndicator 画  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                        </MultiDataTrigger>
+
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                         </Trigger>
@@ -165,7 +173,15 @@
                             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
-                        </Trigger>
+                        </Trigger>                        <!--  侧边菜单有共享色条时（3.0）主色条由 SideMenuIndicator 画  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="BorderBrush" Value="Transparent" />
+                        </MultiDataTrigger>
+
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                         </Trigger>
@@ -321,7 +337,11 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}">
                         <ScrollViewer>
-                            <StackPanel x:Name="PART_Panel" />
+                            <!--  共享选中色条（3.0）放在滚动内容里，随内容滚动；pf:SlidingIndicator.IsAnimated=False 时回到每项自己画  -->
+                            <Grid>
+                                <StackPanel x:Name="PART_Panel" />
+                                <pf:SideMenuIndicator Fill="{DynamicResource PrimaryBrush}" />
+                            </Grid>
                         </ScrollViewer>
                     </Border>
                 </ControlTemplate>

@@ -945,6 +945,19 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource PrimaryBrush}" />
     <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource RegionBrush}" />
     <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource PrimaryBrush}" />
+    <!--  3.0：加共享选中描边层（单选按钮组切换时描边滑过去）；原先用 ItemsControl 默认模板  -->
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:ButtonGroup">
+          <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+            <Grid>
+              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+              <pf:ButtonGroupIndicator Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
     <Style.Triggers>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -4452,6 +4465,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
     <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource TitleBrush}" />
     <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource TextIconBrush}" />
+    <!--  填充型：滑动的只能是描边，填充块会被按钮底色挡住，所以不用共享指示，选中照旧整块切换（3.0）  -->
+    <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
   </Style>
   <Style x:Key="CalendarWithListClockBaseStyle" TargetType="pf:CalendarWithListClock">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -7313,6 +7328,14 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="BorderRoot" Property="Background" Value="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
               <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
             </Trigger>
+            <!--  按钮组有共享选中描边时（3.0）选中项边框保持普通灰色，主色描边由 ButtonGroupIndicator 画在上面  -->
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:ButtonGroup}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <Setter TargetName="BorderRoot" Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+            </MultiDataTrigger>
             <Trigger Property="Content" Value="{x:Null}">
               <Setter TargetName="contentPresenter" Property="Visibility" Value="Collapsed" />
             </Trigger>
@@ -7543,6 +7566,14 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
               <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
             </Trigger>
+            <!--  侧边菜单有共享色条时（3.0）选中项只留灰色轨道，主色条由 SideMenuIndicator 画  -->
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+            </MultiDataTrigger>
             <Trigger Property="IsMouseOver" Value="true">
               <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
             </Trigger>
@@ -7604,6 +7635,14 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
               <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
             </Trigger>
+            <!--  侧边菜单有共享色条时（3.0）主色条由 SideMenuIndicator 画  -->
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <Setter Property="BorderBrush" Value="Transparent" />
+            </MultiDataTrigger>
             <Trigger Property="IsMouseOver" Value="true">
               <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
             </Trigger>
@@ -7717,7 +7756,11 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="pf:SideMenu">
           <Border Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
             <ScrollViewer>
-              <StackPanel x:Name="PART_Panel" />
+              <!--  共享选中色条（3.0）放在滚动内容里，随内容滚动；pf:SlidingIndicator.IsAnimated=False 时回到每项自己画  -->
+              <Grid>
+                <StackPanel x:Name="PART_Panel" />
+                <pf:SideMenuIndicator Fill="{DynamicResource PrimaryBrush}" />
+              </Grid>
             </ScrollViewer>
           </Border>
         </ControlTemplate>
@@ -10975,7 +11018,11 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="pf:SideMenu">
           <Border Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-            <StackPanel x:Name="PART_Panel" />
+            <!--  共享选中色条（3.0）  -->
+            <Grid>
+              <StackPanel x:Name="PART_Panel" />
+              <pf:SideMenuIndicator Fill="{DynamicResource PrimaryBrush}" />
+            </Grid>
           </Border>
         </ControlTemplate>
       </Setter.Value>

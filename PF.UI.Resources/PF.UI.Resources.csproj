@@ -62,6 +62,10 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   自定义 TabControl 模板没有这一层时，标签照旧自己画。
 [骨架屏]
 - 新增 SkeletonPanel 样式与两个预设占位模板 SkeletonTableTemplate（表头 + 6 行）、SkeletonCardTemplate（图标 + 标题 + 大数字 + 两行）。
+[选中指示：侧边菜单 / 按钮组]
+- SideMenu 默认模板与 SideMenuAccordion 加 SideMenuIndicator 层；菜单项样式在所属 SideMenu 的 pf:SlidingIndicator.IsActive 为 True 时选中项只留灰色轨道（手风琴为透明）。
+- ButtonGroup 样式新增模板（原先是 ItemsControl 默认模板，Border + ItemsPresenter 不变），加 ButtonGroupIndicator 层；
+  RadioGroupItem 选中时边框在所属 ButtonGroup 指示活动时保持普通颜色。ButtonGroupSolid 设 pf:SlidingIndicator.IsAnimated=False。
 [删除（不兼容）]
 - Chip、PopupWindow 的样式；NullableToVisibilityConverter、NullableToVisibilityReConverter、BrushRoundConverter 三个转换器键。
 - 无人引用的图标与路径资源：05_Geometries.xaml 中 44 个几何键（保留 ConfigGeometry）、06_DrawingImages.xaml 全部 35 个、

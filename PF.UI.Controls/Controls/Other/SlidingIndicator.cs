@@ -1,0 +1,309 @@
+using System;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Threading;
+using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
+
+namespace PF.UI.Controls;
+
+/// <summary>
+///     选中指示的共用基类（3.0）：TabIndicator（标签下划线）、SideMenuIndicator（侧边菜单左侧色条）、ButtonGroupIndicator（按钮组选中描边）。
+///     <para>
+///         放在宿主控件模板里、盖住选中项所在的区域（不接收鼠标）；选中项变化时 0.25 秒从旧形状过渡到新形状
+///         （位置、大小、圆角一起插值），只影响绘制、不重新布局。选中项位置因缩放、增删、展开折叠变化时（LayoutUpdated）直接对齐。
+///     </para>
+///     <para>
+///         活动时在宿主上设 <see cref="IsActiveProperty" />，宿主的子项样式据此不再画自己的选中标记；
+///         <see cref="IsAnimatedProperty" />（可继承，设在宿主上）为 False 时指示条隐藏，回到每项自己画。
+///         跟随 <see cref="AnimationAssist.IsEnabled" />：关闭时直接跳到新位置。
+///     </para>
+/// </summary>
+public abstract class SlidingIndicator : FrameworkElement
+{
+    private FrameworkElement? _host;
+
+    private Rect _from = Rect.Empty;
+    private CornerRadius _fromRadius;
+    private Rect _to = Rect.Empty;
+    private CornerRadius _toRadius;
+
+    private bool _pending;
+
+    protected SlidingIndicator()
+    {
+        IsHitTestVisible = false;
+        Focusable = false;
+        Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
+    }
+
+    #region 附加属性（设在宿主上）
+
+    /// <summary>是否使用滑动指示，设在宿主（TabControl、SideMenu、ButtonGroup）上，可继承，默认 True。</summary>
+    public static readonly DependencyProperty IsAnimatedProperty = DependencyProperty.RegisterAttached(
+        "IsAnimated", typeof(bool), typeof(SlidingIndicator),
+        new FrameworkPropertyMetadata(ValueBoxes.TrueBox, FrameworkPropertyMetadataOptions.Inherits, OnIsAnimatedChanged));
+
+    public static void SetIsAnimated(DependencyObject element, bool value) => element.SetValue(IsAnimatedProperty, ValueBoxes.BooleanBox(value));
+
+    public static bool GetIsAnimated(DependencyObject element) => (bool) element.GetValue(IsAnimatedProperty);
+
+    private static void OnIsAnimatedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        if (d is SlidingIndicator indicator)
+        {
+            indicator.UpdateActive();
+        }
+    }
+
+    /// <summary>
+    ///     指示条正在工作（由指示条设在宿主上）：子项样式按“最近的宿主”读取，隐藏自己的选中标记。
+    ///     不可继承：否则内容里嵌套的同类控件也会继承到 True，它的子项就没有选中标记了。
+    /// </summary>
+    public static readonly DependencyProperty IsActiveProperty = DependencyProperty.RegisterAttached(
+        "IsActive", typeof(bool), typeof(SlidingIndicator), new PropertyMetadata(ValueBoxes.FalseBox));
+
+    public static void SetIsActive(DependencyObject element, bool value) => element.SetValue(IsActiveProperty, ValueBoxes.BooleanBox(value));
+
+    public static bool GetIsActive(DependencyObject element) => (bool) element.GetValue(IsActiveProperty);
+
+    #endregion
+
+    public static readonly DependencyProperty FillProperty = DependencyProperty.Register(
+        nameof(Fill), typeof(Brush), typeof(SlidingIndicator),
+        new FrameworkPropertyMetadata(default(Brush), FrameworkPropertyMetadataOptions.AffectsRender));
+
+    /// <summary>指示的颜色（条的填充，或描边的颜色）。</summary>
+    public Brush Fill
+    {
+        get => (Brush) GetValue(FillProperty);
+        set => SetValue(FillProperty, value);
+    }
+
+    /// <summary>过渡进度 0→1：当前形状 = 旧形状与新形状按进度插值。</summary>
+    private static readonly DependencyProperty ProgressProperty = DependencyProperty.Register(
+        "Progress", typeof(double), typeof(SlidingIndicator),
+        new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+
+    /// <summary>宿主控件（模板的 TemplatedParent）。</summary>
+    protected FrameworkElement? Host => _host;
+
+    /// <summary>订阅宿主的选中变化，变化时调用 <see cref="RequestUpdate" />。</summary>
+    protected abstract void Attach(FrameworkElement host);
+
+    protected abstract void Detach(FrameworkElement host);
+
+    /// <summary>当前选中的子项（没有或不可见时返回 null）。</summary>
+    protected abstract FrameworkElement? FindSelected(FrameworkElement host);
+
+    /// <summary>由选中项在指示条坐标系里的范围算出要画的形状。</summary>
+    protected abstract Rect GetShape(FrameworkElement item, Rect itemBounds, out CornerRadius radius);
+
+    /// <summary>画出当前形状。</summary>
+    protected abstract void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius);
+
+    private void OnLoaded(object sender, RoutedEventArgs e)
+    {
+        _host = TemplatedParent as FrameworkElement;
+        if (_host == null)
+        {
+            return;
+        }
+
+        Attach(_host);
+        LayoutUpdated += OnLayoutUpdated;
+        UpdateActive();
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        if (_host != null)
+        {
+            Detach(_host);
+            _host.ClearValue(IsActiveProperty);
+        }
+
+        LayoutUpdated -= OnLayoutUpdated;
+        _host = null;
+        _to = Rect.Empty;
+    }
+
+    private void UpdateActive()
+    {
+        if (_host == null)
+        {
+            return;
+        }
+
+        var active = GetIsAnimated(this);
+        Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+        if (active)
+        {
+            SetIsActive(_host, true);
+            _to = Rect.Empty;
+            Update(false);
+        }
+        else
+        {
+            _host.ClearValue(IsActiveProperty);
+        }
+    }
+
+    /// <summary>选中变化：等这一轮布局完（新选中项可能还没排好）再取位置，滑过去。</summary>
+    protected void RequestUpdate()
+    {
+        if (_pending)
+        {
+            return;
+        }
+
+        _pending = true;
+        Dispatcher.BeginInvoke(new Action(() =>
+        {
+            _pending = false;
+            Update(true);
+        }), DispatcherPriority.Loaded);
+    }
+
+    private void OnLayoutUpdated(object? sender, EventArgs e)
+    {
+        if (!_pending)
+        {
+            Update(false);
+        }
+    }
+
+    private void Update(bool animate)
+    {
+        if (_host == null || Visibility != Visibility.Visible)
+        {
+            return;
+        }
+
+        var item = FindSelected(_host);
+        var bounds = item == null ? Rect.Empty : GetBounds(item);
+        if (bounds.IsEmpty)
+        {
+            if (!_to.IsEmpty)
+            {
+                _to = Rect.Empty;
+                BeginAnimation(ProgressProperty, null);
+                InvalidateVisual();
+            }
+
+            return;
+        }
+
+        var shape = GetShape(item!, bounds, out var radius);
+        if (shape == _to && radius == _toRadius)
+        {
+            return;
+        }
+
+        var hadShape = !_to.IsEmpty;
+        if (animate && hadShape && AnimationAssist.IsEnabled)
+        {
+            // 从“正在显示的形状”出发（上一段过渡可能还没走完）
+            _from = Current(out _fromRadius);
+            _to = shape;
+            _toRadius = radius;
+            BeginAnimation(ProgressProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(250))
+            {
+                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+            }, HandoffBehavior.SnapshotAndReplace);
+        }
+        else
+        {
+            _to = shape;
+            _toRadius = radius;
+            BeginAnimation(ProgressProperty, null);
+            SetValue(ProgressProperty, 1.0);
+            InvalidateVisual();
+        }
+    }
+
+    private Rect GetBounds(FrameworkElement item)
+    {
+        if (!item.IsVisible || item.ActualWidth <= 0 || item.ActualHeight <= 0
+            || PresentationSource.FromVisual(this) is not { } a || !ReferenceEquals(a, PresentationSource.FromVisual(item)))
+        {
+            return Rect.Empty;
+        }
+
+        try
+        {
+            return item.TransformToVisual(this).TransformBounds(new Rect(item.RenderSize));
+        }
+        catch (InvalidOperationException)
+        {
+            return Rect.Empty;
+        }
+    }
+
+    private Rect Current(out CornerRadius radius)
+    {
+        var t = (double) GetValue(ProgressProperty);
+        if (t >= 1 || _from.IsEmpty)
+        {
+            radius = _toRadius;
+            return _to;
+        }
+
+        radius = new CornerRadius(
+            Lerp(_fromRadius.TopLeft, _toRadius.TopLeft, t),
+            Lerp(_fromRadius.TopRight, _toRadius.TopRight, t),
+            Lerp(_fromRadius.BottomRight, _toRadius.BottomRight, t),
+            Lerp(_fromRadius.BottomLeft, _toRadius.BottomLeft, t));
+        return new Rect(
+            Lerp(_from.X, _to.X, t),
+            Lerp(_from.Y, _to.Y, t),
+            Math.Max(0, Lerp(_from.Width, _to.Width, t)),
+            Math.Max(0, Lerp(_from.Height, _to.Height, t)));
+    }
+
+    private static double Lerp(double a, double b, double t) => a + (b - a) * t;
+
+    protected override void OnRender(DrawingContext drawingContext)
+    {
+        if (_to.IsEmpty || Fill == null)
+        {
+            return;
+        }
+
+        var shape = Current(out var radius);
+        if (shape.Width > 0 && shape.Height > 0)
+        {
+            Draw(drawingContext, shape, radius);
+        }
+    }
+
+    /// <summary>画四个角各自不同的圆角矩形（填充或描边）。</summary>
+    protected static Geometry RoundedRect(Rect rect, CornerRadius r)
+    {
+        if (r.TopLeft <= 0 && r.TopRight <= 0 && r.BottomRight <= 0 && r.BottomLeft <= 0)
+        {
+            return new RectangleGeometry(rect);
+        }
+
+        var max = Math.Min(rect.Width, rect.Height) / 2;
+        double tl = Math.Min(r.TopLeft, max), tr = Math.Min(r.TopRight, max), br = Math.Min(r.BottomRight, max), bl = Math.Min(r.BottomLeft, max);
+        var geometry = new StreamGeometry();
+        using (var ctx = geometry.Open())
+        {
+            ctx.BeginFigure(new Point(rect.Left + tl, rect.Top), true, true);
+            ctx.LineTo(new Point(rect.Right - tr, rect.Top), true, false);
+            if (tr > 0) ctx.ArcTo(new Point(rect.Right, rect.Top + tr), new Size(tr, tr), 0, false, SweepDirection.Clockwise, true, false);
+            ctx.LineTo(new Point(rect.Right, rect.Bottom - br), true, false);
+            if (br > 0) ctx.ArcTo(new Point(rect.Right - br, rect.Bottom), new Size(br, br), 0, false, SweepDirection.Clockwise, true, false);
+            ctx.LineTo(new Point(rect.Left + bl, rect.Bottom), true, false);
+            if (bl > 0) ctx.ArcTo(new Point(rect.Left, rect.Bottom - bl), new Size(bl, bl), 0, false, SweepDirection.Clockwise, true, false);
+            ctx.LineTo(new Point(rect.Left, rect.Top + tl), true, false);
+            if (tl > 0) ctx.ArcTo(new Point(rect.Left + tl, rect.Top), new Size(tl, tl), 0, false, SweepDirection.Clockwise, true, false);
+        }
+
+        geometry.Freeze();
+        return geometry;
+    }
+}

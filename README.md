@@ -297,21 +297,26 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 
 ### 展开折叠、切页、空状态
 
-- Expander、TreeView、PropertyGrid 分组展开时箭头旋转、内容淡入滑入（0.2 秒），默认开；pf:ExpandAnimation.IsEnabled="False" 关闭，可继承，设在窗口上整窗关闭。
-- 切页：<pf:TransitioningContentControl TransitionMode="FadeSlideUp" prism:RegionManager.RegionName="MainRegion" />
+- Expander、TreeView、PropertyGrid 分组展开时箭头旋转、内容淡入滑入（0.2 秒），默认开；`pf:ExpandAnimation.IsEnabled="False"` 关闭，可继承，设在窗口上整窗关闭。
+- 切页：`<pf:TransitioningContentControl TransitionMode="FadeSlideUp" prism:RegionManager.RegionName="MainRegion" />`
   可以直接作为 Prism 区域使用，切换时淡入并上移 12 px。
-- 空状态：DataGrid、ListView、ListBox、TreeView 设 pf:Empty.ShowEmpty="True"，没有数据时在列表区域中间显示 Empty（淡入）。
-### 选中指示条、数字滚动、依次入场
+- 空状态：DataGrid、ListView、ListBox、TreeView 设 `pf:Empty.ShowEmpty="True"`，没有数据时在列表区域中间显示 Empty（淡入）。
 
-- 默认 TabControl、TabControlInLine 切换标签时选中线滑过去，默认开；pf:TabIndicator.IsAnimated="False"（设在 TabControl 上）关闭。
-- 数字滚动（默认不用）：<TextBlock pf:NumberRoll.Value="{Binding Output}" pf:NumberRoll.Format="N0" />，不要再绑定 Text；刷新比时长（默认 0.4 秒）快时显示会略落后。
-- 依次入场（默认关）：Panel 上加 pf:EntranceAnimation.IsEnabled="True"，第一次加载时前 12 个子元素依次淡入上移；Prism 页面每次导航都重建时每次都会播，想手动再播一次用 `EntranceAnimation.Replay(panel)`。
+### 选中指示、数字滚动、依次入场
+
+- 选中项变化时指示滑到新位置，默认开：默认 TabControl、`TabControlInLine` 的选中线；侧边菜单（默认样式与 `SideMenuAccordion`）左侧色条，跨分组也滑；
+  单选按钮组的选中描边，首尾圆角一起过渡（填充型 `ButtonGroupSolid` 不滑，选中照旧整块切换）。
+  `pf:SlidingIndicator.IsAnimated="False"`（设在 TabControl / SideMenu / ButtonGroup 上，可继承）关闭，回到每项自己画；`pf:TabIndicator.IsAnimated` 是同一个属性。
+- 数字滚动（默认不用）：`<TextBlock pf:NumberRoll.Value="{Binding Output}" pf:NumberRoll.Format="N0" />`，不要再绑定 `Text`；刷新比时长（默认 0.4 秒）快时显示会略落后。
+- 依次入场（默认关）：Panel 上加 `pf:EntranceAnimation.IsEnabled="True"`，第一次加载时前 12 个子元素依次淡入上移；Prism 页面每次导航都重建时每次都会播，想手动再播一次用 `EntranceAnimation.Replay(panel)`。
+
 ### 骨架屏、对话框背景模糊、进度平滑、新增行淡入
 
-- 骨架屏：<pf:SkeletonPanel IsLoading="{Binding IsBusy}" PlaceholderTemplate="{StaticResource SkeletonTableTemplate}">真实内容</pf:SkeletonPanel>；
-  预设还有 SkeletonCardTemplate，也可以自己用 pf:Skeleton（Shape = Text / Rect / Circle）拼。整页大表格在弱显卡上可设 pf:Skeleton.ShimmerEnabled="False" 只留灰块。
-- 对话框背景：<pf:DialogOverlay BackdropMode="Blur">，打开时把下面页面拍一张模糊一次（静止）；默认 Default 与原来一样。拍不到 WinForms 控件、相机画面等 HwndHost 内容。
-- 默认关闭的两项：pf:ProgressBarAttach.SmoothValue="True"（进度平滑）；pf:DataGridAttach.FadeInNewRows="True"、pf:ListBoxAttach.FadeInNewItems="True"（新增项淡入，日志类频繁插入的表格不要开）。
+- 骨架屏：`<pf:SkeletonPanel IsLoading="{Binding IsBusy}" PlaceholderTemplate="{StaticResource SkeletonTableTemplate}">真实内容</pf:SkeletonPanel>`；
+  预设还有 `SkeletonCardTemplate`，也可以自己用 `pf:Skeleton`（Shape = Text / Rect / Circle）拼。整页大表格在弱显卡上可设 `pf:Skeleton.ShimmerEnabled="False"` 只留灰块。
+- 对话框背景：`<pf:DialogOverlay BackdropMode="Blur">`，打开时把下面页面拍一张模糊一次（静止）；默认 `Default` 与原来一样。拍不到 WinForms 控件、相机画面等 HwndHost 内容。
+- 默认关闭的两项：`pf:ProgressBarAttach.SmoothValue="True"`（进度平滑）；`pf:DataGridAttach.FadeInNewRows="True"`、`pf:ListBoxAttach.FadeInNewItems="True"`（新增项淡入，日志类频繁插入的表格不要开）。
+
 ### 输入控件焦点效果
 
 文本框、密码框、下拉框、数字框、日期 / 时间选择器、搜索框等获得焦点或打开下拉时显示同一种效果，用 `pf:FocusEffect.Mode` 选择：

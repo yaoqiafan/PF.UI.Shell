@@ -24,7 +24,11 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}">
-                        <StackPanel x:Name="PART_Panel" />
+                        <!--  共享选中色条（3.0）  -->
+                        <Grid>
+                            <StackPanel x:Name="PART_Panel" />
+                            <pf:SideMenuIndicator Fill="{DynamicResource PrimaryBrush}" />
+                        </Grid>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

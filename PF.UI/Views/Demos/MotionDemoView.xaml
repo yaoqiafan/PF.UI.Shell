@@ -178,7 +178,7 @@
                     <StackPanel>
                         <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10"
                                    Text="选中指示条：切换标签时选中线滑到新标签并改变长度（默认 TabControl 与 TabControlInLine，标签在上 / 左都有）。数字滚动、依次入场默认关闭，下面是开启后的样子。" />
-                        <CheckBox Content="滑动指示条（pf:TabIndicator.IsAnimated，下面三个 TabControl）" IsChecked="{Binding IndicatorAnimated}" Margin="0,0,0,10" />
+                        <CheckBox Content="滑动指示（pf:SlidingIndicator.IsAnimated，本节的 TabControl、侧边菜单、按钮组）" IsChecked="{Binding IndicatorAnimated}" Margin="0,0,0,10" />
 
                         <TabControl Height="110" Margin="0,0,0,12" pf:TabIndicator.IsAnimated="{Binding IndicatorAnimated}">
                             <TabItem Header="概览"><TextBlock Text="概览内容" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
@@ -198,6 +198,50 @@
                                 <TabItem Header="检测"><TextBlock Text="检测" Margin="12" Foreground="{DynamicResource PrimaryTextBrush}" /></TabItem>
                             </TabControl>
                         </UniformGrid>
+
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,16,0">
+                                <TextBlock Text="侧边菜单（跨分组也滑）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
+                                    <pf:SideMenu Height="260" ExpandMode="ShowAll" AutoSelect="False" BorderThickness="0"
+                                                 pf:SlidingIndicator.IsAnimated="{Binding IndicatorAnimated}">
+                                        <pf:SideMenuItem Header="生产">
+                                            <pf:SideMenuItem Header="总览" />
+                                            <pf:SideMenuItem Header="工站状态" />
+                                        </pf:SideMenuItem>
+                                        <pf:SideMenuItem Header="设备">
+                                            <pf:SideMenuItem Header="轴调试" />
+                                            <pf:SideMenuItem Header="IO 调试" />
+                                        </pf:SideMenuItem>
+                                    </pf:SideMenu>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="按钮组（单选，描边滑动；首尾圆角一起过渡）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:ButtonGroup Margin="0,0,0,12" HorizontalAlignment="Left" pf:SlidingIndicator.IsAnimated="{Binding IndicatorAnimated}">
+                                    <RadioButton Content="日" IsChecked="True" GroupName="MotionRangeH" />
+                                    <RadioButton Content="周" GroupName="MotionRangeH" />
+                                    <RadioButton Content="月" GroupName="MotionRangeH" />
+                                    <RadioButton Content="全年统计" GroupName="MotionRangeH" />
+                                </pf:ButtonGroup>
+                                <pf:ButtonGroup Orientation="Vertical" Width="140" HorizontalAlignment="Left" Margin="0,0,0,12"
+                                                pf:SlidingIndicator.IsAnimated="{Binding IndicatorAnimated}">
+                                    <RadioButton Content="左对齐" IsChecked="True" GroupName="MotionRangeV" />
+                                    <RadioButton Content="居中" GroupName="MotionRangeV" />
+                                    <RadioButton Content="右对齐" GroupName="MotionRangeV" />
+                                </pf:ButtonGroup>
+                                <TextBlock Text="ButtonGroupSolid（填充型，不滑动，选中整块切换）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:ButtonGroup Style="{StaticResource ButtonGroupSolid}" HorizontalAlignment="Left">
+                                    <RadioButton Content="自动" IsChecked="True" GroupName="MotionModeS" />
+                                    <RadioButton Content="手动" GroupName="MotionModeS" />
+                                    <RadioButton Content="空跑" GroupName="MotionModeS" />
+                                </pf:ButtonGroup>
+                            </StackPanel>
+                        </Grid>
 
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                             <TextBlock Text="数字滚动 pf:NumberRoll" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" VerticalAlignment="Center" />

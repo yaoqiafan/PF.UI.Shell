@@ -16,6 +16,8 @@
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource TextIconBrush}" />
+        <!--  填充型：滑动的只能是描边，填充块会被按钮底色挡住，所以不用共享指示，选中照旧整块切换（3.0）  -->
+        <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
     </Style>
 
 </ResourceDictionary>

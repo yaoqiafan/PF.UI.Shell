@@ -387,6 +387,14 @@
                             <Setter TargetName="BorderRoot" Property="Background" Value="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
+                        <!--  按钮组有共享选中描边时（3.0）选中项边框保持普通灰色，主色描边由 ButtonGroupIndicator 画在上面  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:ButtonGroup}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="BorderRoot" Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </MultiDataTrigger>
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="contentPresenter" Property="Visibility" Value="Collapsed" />
                         </Trigger>

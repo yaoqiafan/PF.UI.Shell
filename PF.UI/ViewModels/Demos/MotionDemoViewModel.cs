@@ -212,6 +212,8 @@ namespace PF.UI.ViewModels.Demos
 
         public const string XamlBatch3 = @"<!-- 选中指示条：默认 TabControl、TabControlInLine 切换标签时 2 px 主色线滑过去（0.25 秒），默认开 -->
 <TabControl pf:TabIndicator.IsAnimated=""False"" />   <!-- 关闭：回到每个标签自己画下划线 -->
+<!-- 侧边菜单左侧色条、单选按钮组描边同样会滑（ButtonGroupSolid 除外），关闭用同一个附加属性 -->
+<pf:SideMenu pf:SlidingIndicator.IsAnimated=""False"" />   <pf:ButtonGroup pf:SlidingIndicator.IsAnimated=""False"" />
 
 <!-- 数字滚动（默认不用）：加在 TextBlock 上，不要再绑定 Text -->
 <TextBlock pf:NumberRoll.Value=""{Binding Output}"" pf:NumberRoll.Format=""N0"" pf:NumberRoll.Duration=""0:0:0.4"" />

@@ -33,6 +33,24 @@
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource RegionBrush}" />
         <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource PrimaryBrush}" />
+        <!--  3.0：加共享选中描边层（单选按钮组切换时描边滑过去）；原先用 ItemsControl 默认模板  -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:ButtonGroup">
+                    <Border
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        SnapsToDevicePixels="True">
+                        <Grid>
+                            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            <pf:ButtonGroupIndicator Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
         <Style.Triggers>
             <MultiTrigger>
                 <MultiTrigger.Conditions>

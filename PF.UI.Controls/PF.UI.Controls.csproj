@@ -36,6 +36,12 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   模糊一次当背景（静止），关闭时释放；拍不到 HwndHost 里的内容。模糊与 WallpaperBackdrop 共用 BitmapBlur。
 - 新增 pf:ProgressBarAttach.SmoothValue（默认 False）：值变化时显示值 0.25 秒走到新值，绑定的数据源不受影响；所有 RangeBase 可用。
 - 新增 pf:DataGridAttach.FadeInNewRows、pf:ListBoxAttach.FadeInNewItems（默认 False）：只对集合新增的项在容器生成时淡入，滚动重用的行不闪。
+[选中指示：侧边菜单 / 按钮组]
+- 新增 SlidingIndicator 基类：选中项变化时 0.25 秒从旧形状过渡到新形状（位置、大小、圆角一起插值），TabIndicator 改为继承它（用法不变）。
+  开关统一为 pf:SlidingIndicator.IsAnimated（可继承，pf:TabIndicator.IsAnimated 是同一个属性）。
+- 新增 SideMenuIndicator：侧边菜单选中项左侧 4 px 主色条滑动，跨分组也滑，随内容滚动；默认样式与 SideMenuAccordion 都有。
+- 新增 ButtonGroupIndicator：单选按钮组（RadioButton）的选中描边滑动，首、中、尾项圆角一起过渡；只画描边，所以填充型 ButtonGroupSolid 不用它。
+- 分页（Pagination）不做：每次翻页都重新生成页码按钮，滑动没有意义。
 [删除（不兼容）]
 - Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
 - 零引用的移植残留：ISingleOpen、SingleOpenHelper、SpeTextBlock（TimeBar 从未移植）。
