@@ -370,6 +370,23 @@ Themes\Styles\Custom\Window.xaml
   <system:String x:Key="Lang.Today">当天</system:String>
   <system:String x:Key="Lang.LastWeek">近一周</system:String>
   <system:String x:Key="Lang.LastMonth">近一月</system:String>
+  <system:String x:Key="Lang.Yesterday">昨天</system:String>
+  <system:String x:Key="Lang.Last3Months">近 3 个月</system:String>
+  <system:String x:Key="Lang.ThisMonth">本月</system:String>
+  <system:String x:Key="Lang.PreviousMonth">上月</system:String>
+  <system:String x:Key="Lang.CurrentShift">本班</system:String>
+  <system:String x:Key="Lang.PreviousShift">上一班</system:String>
+  <system:String x:Key="Lang.Custom">自定义</system:String>
+  <system:String x:Key="Lang.QuickRange">快捷区间</system:String>
+  <system:String x:Key="Lang.Clear">清除</system:String>
+  <system:String x:Key="Lang.Apply">应用</system:String>
+  <system:String x:Key="Lang.SelectedDaysFormat">已选 {0} 天</system:String>
+  <system:String x:Key="Lang.DaysFormat">{0} 天</system:String>
+  <system:String x:Key="Lang.HoursFormat">{0} 小时</system:String>
+  <system:String x:Key="Lang.TimeRangeEndBeforeStart">结束时间不能早于开始时间</system:String>
+  <system:String x:Key="Lang.TimeRangeOutOfRange">超出可选范围</system:String>
+  <system:String x:Key="Lang.TimeRangeTooLong">区间不能超过 {0}</system:String>
+  <system:String x:Key="Lang.PickEndDate">再点一下选结束日期</system:String>
   <SineEase x:Key="SineEaseOut" EasingMode="EaseOut" />
   <ItemsPanelTemplate x:Key="ButtonGroupHorizontalUniformItemsPanelTemplate">
     <UniformGrid FocusVisualStyle="{x:Null}" Rows="1" />

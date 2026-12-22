@@ -48,5 +48,22 @@
     <system:String x:Key="Lang.Today">Today</system:String>
     <system:String x:Key="Lang.LastWeek">Last 7 days</system:String>
     <system:String x:Key="Lang.LastMonth">Last 30 days</system:String>
+    <system:String x:Key="Lang.Yesterday">Yesterday</system:String>
+    <system:String x:Key="Lang.Last3Months">Last 3 months</system:String>
+    <system:String x:Key="Lang.ThisMonth">This month</system:String>
+    <system:String x:Key="Lang.PreviousMonth">Last month</system:String>
+    <system:String x:Key="Lang.CurrentShift">Current shift</system:String>
+    <system:String x:Key="Lang.PreviousShift">Previous shift</system:String>
+    <system:String x:Key="Lang.Custom">Custom</system:String>
+    <system:String x:Key="Lang.QuickRange">Quick ranges</system:String>
+    <system:String x:Key="Lang.Clear">Clear</system:String>
+    <system:String x:Key="Lang.Apply">Apply</system:String>
+    <system:String x:Key="Lang.SelectedDaysFormat">{0} days selected</system:String>
+    <system:String x:Key="Lang.DaysFormat">{0} days</system:String>
+    <system:String x:Key="Lang.HoursFormat">{0} hours</system:String>
+    <system:String x:Key="Lang.TimeRangeEndBeforeStart">End time can't be earlier than start time</system:String>
+    <system:String x:Key="Lang.TimeRangeOutOfRange">Outside the allowed range</system:String>
+    <system:String x:Key="Lang.TimeRangeTooLong">Range can't be longer than {0}</system:String>
+    <system:String x:Key="Lang.PickEndDate">Click again to pick the end date</system:String>
 
 </ResourceDictionary>
