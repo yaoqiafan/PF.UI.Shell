@@ -49,22 +49,24 @@
                                 Style="{TemplateBinding ProgressStyle}"
                                 Visibility="Collapsed"
                                 Value="{TemplateBinding Progress}" />
-                            <ContentPresenter
-                                Name="UnCheckedElement"
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                RecognizesAccessKey="True"
-                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            <ContentPresenter
-                                Name="CheckedElement"
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}"
-                                RecognizesAccessKey="True"
-                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                                Visibility="Collapsed" />
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <ContentPresenter
+                                    Name="UnCheckedElement"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </pf:ElasticPadding>
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <ContentPresenter
+                                    Name="CheckedElement"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}"
+                                    RecognizesAccessKey="True"
+                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                                    Visibility="Collapsed" />
+                            </pf:ElasticPadding>
                         </pf:SimplePanel>
                     </Border>
                     <ControlTemplate.Triggers>

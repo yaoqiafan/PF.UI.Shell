@@ -6324,10 +6324,12 @@ Themes\Styles\Custom\Window.xaml
           <!--  单 Border 同时承担背景/边框/矩形裁剪，圆角裁剪由 Ripple.Clip 完成，避免冗余 Clip 几何  -->
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -6375,10 +6377,12 @@ Themes\Styles\Custom\Window.xaml
               <Border x:Name="HoverLayer" Background="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" Opacity="0" />
               <Border x:Name="PressLayer" Background="{TemplateBinding Foreground}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" Opacity="0" />
               <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-                <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                </StackPanel>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                    <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                    <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                  </StackPanel>
+                </pf:ElasticPadding>
               </pf:Ripple>
             </Grid>
           </Border>
@@ -6451,10 +6455,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="Button">
           <pf:DashedBorder Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}" BorderDashArray="3,2" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </pf:DashedBorder>
           <ControlTemplate.Triggers>
@@ -6489,10 +6495,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="Button">
           <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="contentPresenter" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="contentPresenter" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -7586,10 +7594,12 @@ Themes\Styles\Custom\Window.xaml
             </pf:SimplePanel.Clip>
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
               <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                </StackPanel>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                    <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                    <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                  </StackPanel>
+                </pf:ElasticPadding>
               </pf:Ripple>
             </Border>
             <Border x:Name="BorderChecked" Margin="-1" BorderBrush="{DynamicResource DarkMaskBrush}" BorderThickness="4" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed" />
@@ -7641,10 +7651,12 @@ Themes\Styles\Custom\Window.xaml
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
               <Border Name="BorderHighlight" BorderBrush="Transparent" BorderThickness="3,0,0,0">
-                <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                  <Path x:Name="PathMain" Width="{Binding Path=(pf:IconElement.Width), RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding Path=(pf:IconElement.Height), RelativeSource={RelativeSource TemplatedParent}}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                </StackPanel>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                    <Path x:Name="PathMain" Width="{Binding Path=(pf:IconElement.Width), RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding Path=(pf:IconElement.Height), RelativeSource={RelativeSource TemplatedParent}}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                    <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                  </StackPanel>
+                </pf:ElasticPadding>
               </Border>
             </pf:Ripple>
           </Border>
@@ -7700,10 +7712,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="RadioButton">
           <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                <Path x:Name="PathMain" Width="{Binding Path=(pf:IconElement.Width), RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding Path=(pf:IconElement.Height), RelativeSource={RelativeSource TemplatedParent}}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{Binding Path=(TextElement.Foreground), ElementName=contentPresenter}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="contentPresenter" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                  <Path x:Name="PathMain" Width="{Binding Path=(pf:IconElement.Width), RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding Path=(pf:IconElement.Height), RelativeSource={RelativeSource TemplatedParent}}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{Binding Path=(TextElement.Foreground), ElementName=contentPresenter}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="contentPresenter" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -7761,10 +7775,12 @@ Themes\Styles\Custom\Window.xaml
           <!--  单 Border 同时承担背景/边框/矩形裁剪，圆角裁剪由 Ripple.Clip 完成，避免冗余 Clip 几何  -->
           <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}">
-                <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
-                <ContentPresenter x:Name="ContentPresenterMain" RecognizesAccessKey="True" VerticalAlignment="Center" Margin="6,0,0,0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
+                  <ContentPresenter x:Name="ContentPresenterMain" RecognizesAccessKey="True" VerticalAlignment="Center" Margin="6,0,0,0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -7804,10 +7820,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="RepeatButton">
           <pf:DashedBorder BorderDashArray="3,2" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="Transparent" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="{TemplateBinding Padding}">
-                <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
-                <ContentPresenter x:Name="ContentPresenterMain" RecognizesAccessKey="True" VerticalAlignment="Center" Margin="6,0,0,0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
+                  <ContentPresenter x:Name="ContentPresenterMain" RecognizesAccessKey="True" VerticalAlignment="Center" Margin="6,0,0,0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </pf:DashedBorder>
           <ControlTemplate.Triggers>
@@ -8882,10 +8900,12 @@ Themes\Styles\Custom\Window.xaml
             </pf:SimplePanel.Clip>
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
               <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                </StackPanel>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                    <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                    <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                  </StackPanel>
+                </pf:ElasticPadding>
               </pf:Ripple>
             </Border>
             <Border x:Name="BorderChecked" Margin="-1" BorderBrush="{DynamicResource DarkMaskBrush}" BorderThickness="4" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed" />
@@ -8942,9 +8962,11 @@ Themes\Styles\Custom\Window.xaml
           <pf:SimplePanel>
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
               <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                <ContentControl Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-                  <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconSwitchElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                </ContentControl>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <ContentControl HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                    <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconSwitchElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  </ContentControl>
+                </pf:ElasticPadding>
               </pf:Ripple>
             </Border>
             <Border x:Name="BorderChecked" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="4" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" Visibility="Collapsed" />
@@ -9102,10 +9124,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="ToggleButton">
           <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="contentPresenter" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </StackPanel>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="contentPresenter" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </StackPanel>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -9401,17 +9425,19 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="Button">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <!--
-                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
-                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
-                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
-                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
-                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
-                                -->
-                <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </Grid>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <!--
+                                        默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                        图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                        DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                        之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                        规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                    -->
+                  <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </Grid>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -9460,17 +9486,19 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="Button">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Style="{StaticResource BorderCircular}" ClipToBounds="True">
             <pf:Ripple>
-              <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <!--
-                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
-                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
-                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
-                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
-                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
-                                -->
-                <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </Grid>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <!--
+                                        默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                        图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                        DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                        之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                        规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                    -->
+                  <ContentPresenter x:Name="ContentHost" Visibility="Collapsed" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </Grid>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -9581,7 +9609,9 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="true">
-            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </pf:ElasticPadding>
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -10783,10 +10813,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="RepeatButton">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" ClipToBounds="True">
             <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-              <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="ContentHost" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </Grid>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="ContentHost" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </Grid>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -10834,10 +10866,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="RepeatButton">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Style="{StaticResource BorderCircular}" ClipToBounds="True">
             <pf:Ripple>
-              <Grid Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                <ContentPresenter x:Name="ContentHost" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              </Grid>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                  <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                  <ContentPresenter x:Name="ContentHost" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </Grid>
+              </pf:ElasticPadding>
             </pf:Ripple>
           </Border>
           <ControlTemplate.Triggers>
@@ -10941,7 +10975,9 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="RepeatButton">
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="true">
-            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </pf:ElasticPadding>
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -11269,9 +11305,11 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-            <ContentControl Margin="{TemplateBinding Padding}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-              <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Data="{TemplateBinding pf:IconSwitchElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-            </ContentControl>
+            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+              <ContentControl SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
+                <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Data="{TemplateBinding pf:IconSwitchElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+              </ContentControl>
+            </pf:ElasticPadding>
           </Border>
           <ControlTemplate.Triggers>
             <Trigger Property="IsChecked" Value="True">
@@ -11377,7 +11415,9 @@ Themes\Styles\Custom\Window.xaml
                     <ScaleTransform ScaleX="1" />
                   </TransformGroup>
                 </Border.RenderTransform>
-                <ContentPresenter Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <ContentPresenter RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </pf:ElasticPadding>
               </Border>
               <Border Name="CheckedElement" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" RenderTransformOrigin="0.5,0.5" SnapsToDevicePixels="true" Style="{StaticResource BorderCircularClip}">
                 <Border.RenderTransform>
@@ -11385,7 +11425,9 @@ Themes\Styles\Custom\Window.xaml
                     <ScaleTransform ScaleX="0" />
                   </TransformGroup>
                 </Border.RenderTransform>
-                <ContentPresenter Margin="{TemplateBinding Padding}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <ContentPresenter Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </pf:ElasticPadding>
               </Border>
             </pf:SimplePanel>
           </Viewbox>
@@ -11432,8 +11474,12 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="ToggleButton">
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" SnapsToDevicePixels="true">
             <pf:SimplePanel>
-              <ContentPresenter Name="UnCheckedElement" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              <ContentPresenter Name="CheckedElement" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <ContentPresenter Name="UnCheckedElement" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+              </pf:ElasticPadding>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <ContentPresenter Name="CheckedElement" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
+              </pf:ElasticPadding>
             </pf:SimplePanel>
           </Border>
           <ControlTemplate.Triggers>
@@ -11495,8 +11541,12 @@ Themes\Styles\Custom\Window.xaml
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
               <pf:SimplePanel>
-                <ContentPresenter Name="UnCheckedElement" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                <ContentPresenter Name="CheckedElement" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <ContentPresenter Name="UnCheckedElement" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                </pf:ElasticPadding>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <ContentPresenter Name="CheckedElement" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
+                </pf:ElasticPadding>
               </pf:SimplePanel>
               <Viewbox Margin="0,4">
                 <pf:LoadingCircle x:Name="Loading" Width="22" Height="22" DotDiameter="3" Foreground="{TemplateBinding Foreground}" IsRunning="{TemplateBinding IsChecked}" Visibility="Collapsed" />
@@ -14568,8 +14618,12 @@ Themes\Styles\Custom\Window.xaml
           <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
             <pf:SimplePanel>
               <ProgressBar x:Name="ProgressBar" Height="Auto" Maximum="100" Style="{TemplateBinding ProgressStyle}" Visibility="Collapsed" Value="{TemplateBinding Progress}" />
-              <ContentPresenter Name="UnCheckedElement" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              <ContentPresenter Name="CheckedElement" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <ContentPresenter Name="UnCheckedElement" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+              </pf:ElasticPadding>
+              <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                <ContentPresenter Name="CheckedElement" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
+              </pf:ElasticPadding>
             </pf:SimplePanel>
           </Border>
           <ControlTemplate.Triggers>
@@ -14910,10 +14964,12 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition />
                   <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-                <StackPanel Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
-                  <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
-                  <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                </StackPanel>
+                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                  <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
+                    <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                    <ContentPresenter x:Name="ContentPresenterMain" Margin="6,0,0,0" VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                  </StackPanel>
+                </pf:ElasticPadding>
                 <ToggleButton x:Name="PART_Arrow" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,1,1,1'}" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Width="14" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" Foreground="{TemplateBinding Foreground}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
               </Grid>
             </Border>

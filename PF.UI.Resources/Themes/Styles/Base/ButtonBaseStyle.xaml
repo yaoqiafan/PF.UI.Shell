@@ -26,26 +26,27 @@
                         ClipToBounds="True">
                         <pf:Ripple
                             CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                            <StackPanel
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Orientation="Horizontal">
-                                <Path
-                                    x:Name="PathMain"
-                                    Width="{TemplateBinding pf:IconElement.Width}"
-                                    Height="{TemplateBinding pf:IconElement.Height}"
-                                    Data="{TemplateBinding pf:IconElement.Geometry}"
-                                    Fill="{TemplateBinding Foreground}"
-                                    SnapsToDevicePixels="True"
-                                    Stretch="Uniform" />
-                                <ContentPresenter
-                                    x:Name="ContentPresenterMain"
-                                    Margin="6,0,0,0"
-                                    VerticalAlignment="Center"
-                                    RecognizesAccessKey="True"
-                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </StackPanel>
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <StackPanel
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Orientation="Horizontal">
+                                    <Path
+                                        x:Name="PathMain"
+                                        Width="{TemplateBinding pf:IconElement.Width}"
+                                        Height="{TemplateBinding pf:IconElement.Height}"
+                                        Data="{TemplateBinding pf:IconElement.Geometry}"
+                                        Fill="{TemplateBinding Foreground}"
+                                        SnapsToDevicePixels="True"
+                                        Stretch="Uniform" />
+                                    <ContentPresenter
+                                        x:Name="ContentPresenterMain"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        RecognizesAccessKey="True"
+                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </StackPanel>
+                            </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -114,26 +115,27 @@
                                 IsHitTestVisible="False"
                                 Opacity="0" />
                             <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-                                <StackPanel
-                                    Margin="{TemplateBinding Padding}"
-                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    Orientation="Horizontal">
-                                    <Path
-                                        x:Name="PathMain"
-                                        Width="{TemplateBinding pf:IconElement.Width}"
-                                        Height="{TemplateBinding pf:IconElement.Height}"
-                                        Data="{TemplateBinding pf:IconElement.Geometry}"
-                                        Fill="{TemplateBinding Foreground}"
-                                        SnapsToDevicePixels="True"
-                                        Stretch="Uniform" />
-                                    <ContentPresenter
-                                        x:Name="ContentPresenterMain"
-                                        Margin="6,0,0,0"
-                                        VerticalAlignment="Center"
-                                        RecognizesAccessKey="True"
-                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                </StackPanel>
+                                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                    <StackPanel
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        Orientation="Horizontal">
+                                        <Path
+                                            x:Name="PathMain"
+                                            Width="{TemplateBinding pf:IconElement.Width}"
+                                            Height="{TemplateBinding pf:IconElement.Height}"
+                                            Data="{TemplateBinding pf:IconElement.Geometry}"
+                                            Fill="{TemplateBinding Foreground}"
+                                            SnapsToDevicePixels="True"
+                                            Stretch="Uniform" />
+                                        <ContentPresenter
+                                            x:Name="ContentPresenterMain"
+                                            Margin="6,0,0,0"
+                                            VerticalAlignment="Center"
+                                            RecognizesAccessKey="True"
+                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    </StackPanel>
+                                </pf:ElasticPadding>
                             </pf:Ripple>
                         </Grid>
                     </Border>
@@ -217,26 +219,27 @@
                         ClipToBounds="True">
                         <pf:Ripple
                             CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                            <StackPanel
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Orientation="Horizontal">
-                                <Path
-                                    x:Name="PathMain"
-                                    Width="{TemplateBinding pf:IconElement.Width}"
-                                    Height="{TemplateBinding pf:IconElement.Height}"
-                                    Data="{TemplateBinding pf:IconElement.Geometry}"
-                                    Fill="{TemplateBinding Foreground}"
-                                    SnapsToDevicePixels="True"
-                                    Stretch="Uniform" />
-                                <ContentPresenter
-                                    x:Name="ContentPresenterMain"
-                                    Margin="6,0,0,0"
-                                    VerticalAlignment="Center"
-                                    RecognizesAccessKey="True"
-                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </StackPanel>
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <StackPanel
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Orientation="Horizontal">
+                                    <Path
+                                        x:Name="PathMain"
+                                        Width="{TemplateBinding pf:IconElement.Width}"
+                                        Height="{TemplateBinding pf:IconElement.Height}"
+                                        Data="{TemplateBinding pf:IconElement.Geometry}"
+                                        Fill="{TemplateBinding Foreground}"
+                                        SnapsToDevicePixels="True"
+                                        Stretch="Uniform" />
+                                    <ContentPresenter
+                                        x:Name="ContentPresenterMain"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        RecognizesAccessKey="True"
+                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </StackPanel>
+                            </pf:ElasticPadding>
                         </pf:Ripple>
                     </pf:DashedBorder>
                     <ControlTemplate.Triggers>
@@ -282,26 +285,27 @@
                         ClipToBounds="True">
                         <pf:Ripple
                             CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                            <StackPanel
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                Orientation="Horizontal">
-                                <Path
-                                    x:Name="PathMain"
-                                    Width="{TemplateBinding pf:IconElement.Width}"
-                                    Height="{TemplateBinding pf:IconElement.Height}"
-                                    Data="{TemplateBinding pf:IconElement.Geometry}"
-                                    Fill="{TemplateBinding Foreground}"
-                                    SnapsToDevicePixels="True"
-                                    Stretch="Uniform" />
-                                <ContentPresenter
-                                    x:Name="contentPresenter"
-                                    Margin="6,0,0,0"
-                                    VerticalAlignment="Center"
-                                    RecognizesAccessKey="True"
-                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </StackPanel>
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <StackPanel
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Orientation="Horizontal">
+                                    <Path
+                                        x:Name="PathMain"
+                                        Width="{TemplateBinding pf:IconElement.Width}"
+                                        Height="{TemplateBinding pf:IconElement.Height}"
+                                        Data="{TemplateBinding pf:IconElement.Geometry}"
+                                        Fill="{TemplateBinding Foreground}"
+                                        SnapsToDevicePixels="True"
+                                        Stretch="Uniform" />
+                                    <ContentPresenter
+                                        x:Name="contentPresenter"
+                                        Margin="6,0,0,0"
+                                        VerticalAlignment="Center"
+                                        RecognizesAccessKey="True"
+                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </StackPanel>
+                            </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>

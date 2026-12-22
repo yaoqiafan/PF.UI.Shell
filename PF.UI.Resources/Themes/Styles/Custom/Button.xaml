@@ -153,28 +153,30 @@
                         ClipToBounds="True">
                         <pf:Ripple
                             CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                            <Grid Margin="{TemplateBinding Padding}"
-                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                                <Path x:Name="PathIcon"
-                                      Width="{TemplateBinding pf:IconElement.Width}"
-                                      Height="{TemplateBinding pf:IconElement.Height}"
-                                      Data="{TemplateBinding pf:IconElement.Geometry}"
-                                      Fill="{TemplateBinding Foreground}"
-                                      SnapsToDevicePixels="True"
-                                      Stretch="Uniform" />
-                                <!--
-                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
-                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
-                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
-                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
-                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
-                                -->
-                                <ContentPresenter x:Name="ContentHost"
-                                                  Visibility="Collapsed"
-                                                  RecognizesAccessKey="True"
-                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </Grid>
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <Grid
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                    <Path x:Name="PathIcon"
+                                          Width="{TemplateBinding pf:IconElement.Width}"
+                                          Height="{TemplateBinding pf:IconElement.Height}"
+                                          Data="{TemplateBinding pf:IconElement.Geometry}"
+                                          Fill="{TemplateBinding Foreground}"
+                                          SnapsToDevicePixels="True"
+                                          Stretch="Uniform" />
+                                    <!--
+                                        默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                        图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                        DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                        之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                        规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                    -->
+                                    <ContentPresenter x:Name="ContentHost"
+                                                      Visibility="Collapsed"
+                                                      RecognizesAccessKey="True"
+                                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </Grid>
+                            </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -236,28 +238,30 @@
                         Style="{StaticResource BorderCircular}"
                         ClipToBounds="True">
                         <pf:Ripple>
-                            <Grid Margin="{TemplateBinding Padding}"
-                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
-                                <Path x:Name="PathIcon"
-                                      Width="{TemplateBinding pf:IconElement.Width}"
-                                      Height="{TemplateBinding pf:IconElement.Height}"
-                                      Data="{TemplateBinding pf:IconElement.Geometry}"
-                                      Fill="{TemplateBinding Foreground}"
-                                      SnapsToDevicePixels="True"
-                                      Stretch="Uniform" />
-                                <!--
-                                    默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
-                                    图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
-                                    DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
-                                    之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
-                                    规则改为：有图标就只显示图标，没图标时才回落显示 Content。
-                                -->
-                                <ContentPresenter x:Name="ContentHost"
-                                                  Visibility="Collapsed"
-                                                  RecognizesAccessKey="True"
-                                                  SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </Grid>
+                            <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                <Grid
+                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                    <Path x:Name="PathIcon"
+                                          Width="{TemplateBinding pf:IconElement.Width}"
+                                          Height="{TemplateBinding pf:IconElement.Height}"
+                                          Data="{TemplateBinding pf:IconElement.Geometry}"
+                                          Fill="{TemplateBinding Foreground}"
+                                          SnapsToDevicePixels="True"
+                                          Stretch="Uniform" />
+                                    <!--
+                                        默认隐藏：PathIcon 与 ContentHost 在同一个 Grid 单元里重叠摆放，
+                                        图标按钮一旦同时有 Content 就会文字压图标。WPF 自身会给
+                                        DatePicker/Calendar 等控件的图标按钮注入「显示日历」「上一个按钮」
+                                        之类的辅助文本，因此不能依赖「Content 为 null 才隐藏」。
+                                        规则改为：有图标就只显示图标，没图标时才回落显示 Content。
+                                    -->
+                                    <ContentPresenter x:Name="ContentHost"
+                                                      Visibility="Collapsed"
+                                                      RecognizesAccessKey="True"
+                                                      SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </Grid>
+                            </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -436,12 +440,13 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
                         SnapsToDevicePixels="true">
-                        <ContentPresenter
-                            Margin="{TemplateBinding Padding}"
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            RecognizesAccessKey="True"
-                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                RecognizesAccessKey="True"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </pf:ElasticPadding>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">

@@ -34,26 +34,27 @@
                                     <ColumnDefinition />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
-                                <StackPanel
-                                    Margin="{TemplateBinding Padding}"
-                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    Orientation="Horizontal">
-                                    <Path
-                                        x:Name="PathMain"
-                                        Width="{TemplateBinding pf:IconElement.Width}"
-                                        Height="{TemplateBinding pf:IconElement.Height}"
-                                        Data="{TemplateBinding pf:IconElement.Geometry}"
-                                        Fill="{TemplateBinding Foreground}"
-                                        SnapsToDevicePixels="True"
-                                        Stretch="Uniform" />
-                                    <ContentPresenter
-                                        x:Name="ContentPresenterMain"
-                                        Margin="6,0,0,0"
-                                        VerticalAlignment="Center"
-                                        RecognizesAccessKey="True"
-                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                </StackPanel>
+                                <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+                                    <StackPanel
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        Orientation="Horizontal">
+                                        <Path
+                                            x:Name="PathMain"
+                                            Width="{TemplateBinding pf:IconElement.Width}"
+                                            Height="{TemplateBinding pf:IconElement.Height}"
+                                            Data="{TemplateBinding pf:IconElement.Geometry}"
+                                            Fill="{TemplateBinding Foreground}"
+                                            SnapsToDevicePixels="True"
+                                            Stretch="Uniform" />
+                                        <ContentPresenter
+                                            x:Name="ContentPresenterMain"
+                                            Margin="6,0,0,0"
+                                            VerticalAlignment="Center"
+                                            RecognizesAccessKey="True"
+                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    </StackPanel>
+                                </pf:ElasticPadding>
                                 <ToggleButton
                                     x:Name="PART_Arrow"
                                     Grid.Column="1"

@@ -65,6 +65,9 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   文字保持正文色；表头加表面色与底边线、文字用次要色加粗；滚动条常显 4 px；表格内用 Display 文字模式。
 - PropertyGrid：属性行整行悬停高亮，属性名用次要文字色，表内用 Display 文字模式；分组边框和折叠保持不变。
 - TabControl：选中下划线由标题渐变改为纯主色。
+[修复]
+- Button、ToggleButton、RepeatButton、RadioButton（按钮样式）、SplitButton、ProgressButton 的模板改用 ElasticPadding，
+  设了较小 Height / Width 或较大字号时内边距自动收缩，文字不再被裁掉。
 [启动屏 Splash（3.0）]
 - 新增 WindowMode（SplashWindowMode，默认 Auto）与只读 ActualWindowMode，MaterialOpacity 默认 0.1：
   Translucent 半透明磨砂（Win11 22H2+ 系统亚克力，系统圆角和阴影；Win10 1809+ 系统模糊，方角）；
