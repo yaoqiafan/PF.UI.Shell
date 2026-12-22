@@ -172,12 +172,13 @@ namespace PF.UI.Controls
             var control = (DateTimeSelector) d;
             if (control._suppressChanged) return;
 
-            // 代码或绑定直接改了起止：编辑值跟上，快捷区间不再成立
+            // 代码或绑定直接改了起止：编辑值跟上；正好等于某个快捷区间时标出它（例如绑定的初值就是“今天”），否则为“自定义”
             control.SyncEditToCommitted();
+            var match = control.MatchPreset();
             control._applyingPreset = true;
-            control.SetCurrentValue(ActivePresetProperty, null);
+            control.SetCurrentValue(ActivePresetProperty, match);
             control._applyingPreset = false;
-            control.RaiseChanged(TimeRangeChangeSource.Code, null);
+            control.RaiseChanged(TimeRangeChangeSource.Code, match);
         }
 
         protected virtual void OnTimeRangeChanged(TimeRangeChangedEventArgs e)
@@ -625,6 +626,23 @@ namespace PF.UI.Controls
 
         /// <summary>按当前时间重算生效中的快捷区间（例如查询前调用，让“近 7 天”跟上当前时间）。没有生效的快捷区间时返回 false。</summary>
         public bool RefreshPreset() => ActivePreset != null && ApplyPreset(ActivePreset);
+
+        /// <summary>当前起止正好等于哪个快捷区间（按当前时间算）。</summary>
+        private TimeRangePreset MatchPreset()
+        {
+            if (_presets == null || Shifts == null) return null;
+            var context = CreateContext();
+            foreach (var preset in _presets)
+            {
+                if (preset == null || preset.RequiresShifts && EffectiveShifts.Count == 0) continue;
+                var range = preset.Calculate(context);
+                if (range == null) continue;
+                var normalized = Normalize(range.Value);
+                if (normalized.Start == StartTime && normalized.End == EndTime) return preset;
+            }
+
+            return null;
+        }
 
         private TimeRangePresetContext CreateContext() => new(DateTime.Now, EffectiveShifts, FirstDayOfWeek);
 
