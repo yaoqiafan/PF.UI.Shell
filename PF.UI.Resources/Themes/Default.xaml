@@ -181,7 +181,7 @@ Themes\Styles\Custom\TreeView.xaml
 Themes\Styles\Custom\Watermark.xaml
 Themes\Styles\Custom\Window.xaml
 -->
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options" xmlns:local="clr-namespace:PF.UI.Resources" xmlns:converter="clr-namespace:PF.UI.Shared.Tools.Converter;assembly=PF.UI.Shared" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls" xmlns:shapes="clr-namespace:PF.UI.Shared.Shapes;assembly=PF.UI.Shared">
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:o="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options" xmlns:local="clr-namespace:PF.UI.Resources" xmlns:converter="clr-namespace:PF.UI.Shared.Tools.Converter;assembly=PF.UI.Shared" xmlns:system="clr-namespace:System;assembly=mscorlib" xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls" xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared" xmlns:shapes="clr-namespace:PF.UI.Shared.Shapes;assembly=PF.UI.Shared">
   <LinearGradientBrush x:Key="ControlDefultBrush" StartPoint="0,1" EndPoint="0,0">
     <GradientStop Offset="1" Color="#778EB1" />
     <GradientStop Offset="0" Color="#07254A" />
@@ -760,18 +760,19 @@ Themes\Styles\Custom\Window.xaml
       <Border Width="10" Height="10" Margin="{TemplateBinding BadgeMargin}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="5" Visibility="{TemplateBinding ShowBadge,                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
     </pf:SimplePanel>
     <ControlTemplate.Triggers>
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsVisible" Value="True" />
-          <Condition Property="ShowBadge" Value="True" />
-        </MultiTrigger.Conditions>
-        <MultiTrigger.EnterActions>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+          <Condition Binding="{Binding ShowBadge, RelativeSource={RelativeSource Self}}" Value="True" />
+          <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+        </MultiDataTrigger.Conditions>
+        <MultiDataTrigger.EnterActions>
           <BeginStoryboard x:Name="BeginBadgeProcessing" Storyboard="{StaticResource BadgeProcessingStoryboard}" />
-        </MultiTrigger.EnterActions>
-        <MultiTrigger.ExitActions>
+        </MultiDataTrigger.EnterActions>
+        <MultiDataTrigger.ExitActions>
           <StopStoryboard BeginStoryboardName="BeginBadgeProcessing" />
-        </MultiTrigger.ExitActions>
-      </MultiTrigger>
+        </MultiDataTrigger.ExitActions>
+      </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="BadgeBaseStyle" TargetType="pf:Badge">
@@ -2687,14 +2688,18 @@ Themes\Styles\Custom\Window.xaml
               </Setter>
             </Trigger>
             <!--  条纹动画只在可见时运行  -->
-            <Trigger Property="IsVisible" Value="True">
-              <Trigger.EnterActions>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions>
                 <BeginStoryboard x:Name="BeginStripe" Storyboard="{StaticResource OnLoaded}" />
-              </Trigger.EnterActions>
-              <Trigger.ExitActions>
+              </MultiDataTrigger.EnterActions>
+              <MultiDataTrigger.ExitActions>
                 <StopStoryboard BeginStoryboardName="BeginStripe" />
-              </Trigger.ExitActions>
-            </Trigger>
+              </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -2746,18 +2751,19 @@ Themes\Styles\Custom\Window.xaml
     </pf:SimplePanel>
     <ControlTemplate.Triggers>
       <!--  只在不确定状态且可见时运行，状态结束或控件隐藏即停止  -->
-      <MultiTrigger>
-        <MultiTrigger.Conditions>
-          <Condition Property="IsIndeterminate" Value="True" />
-          <Condition Property="IsVisible" Value="True" />
-        </MultiTrigger.Conditions>
-        <MultiTrigger.EnterActions>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsIndeterminate, RelativeSource={RelativeSource Self}}" Value="True" />
+          <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+          <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+        </MultiDataTrigger.Conditions>
+        <MultiDataTrigger.EnterActions>
           <BeginStoryboard x:Name="BeginCircleIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-        </MultiTrigger.EnterActions>
-        <MultiTrigger.ExitActions>
+        </MultiDataTrigger.EnterActions>
+        <MultiDataTrigger.ExitActions>
           <StopStoryboard BeginStoryboardName="BeginCircleIndeterminate" />
-        </MultiTrigger.ExitActions>
-      </MultiTrigger>
+        </MultiDataTrigger.ExitActions>
+      </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="CircleProgressBarTemplate" TargetType="pf:CircleProgressBar">
@@ -5100,18 +5106,19 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Animation" Property="Visibility" Value="Visible" />
             </Trigger>
             <!--  只在不确定状态且可见时运行，状态结束或控件隐藏即停止  -->
-            <MultiTrigger>
-              <MultiTrigger.Conditions>
-                <Condition Property="IsIndeterminate" Value="True" />
-                <Condition Property="IsVisible" Value="True" />
-              </MultiTrigger.Conditions>
-              <MultiTrigger.EnterActions>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsIndeterminate, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions>
                 <BeginStoryboard x:Name="BeginFlatIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-              </MultiTrigger.EnterActions>
-              <MultiTrigger.ExitActions>
+              </MultiDataTrigger.EnterActions>
+              <MultiDataTrigger.ExitActions>
                 <StopStoryboard BeginStoryboardName="BeginFlatIndeterminate" />
-              </MultiTrigger.ExitActions>
-            </MultiTrigger>
+              </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
             <Trigger Property="Orientation" Value="Vertical">
               <Setter Property="Height" Value="{x:Static system:Double.NaN}" />
               <Setter TargetName="TemplateRoot" Property="LayoutTransform">
@@ -6842,18 +6849,19 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Animation" Property="Visibility" Value="Visible" />
             </Trigger>
             <!--  只在不确定状态且可见时运行，状态结束或控件隐藏即停止  -->
-            <MultiTrigger>
-              <MultiTrigger.Conditions>
-                <Condition Property="IsIndeterminate" Value="True" />
-                <Condition Property="IsVisible" Value="True" />
-              </MultiTrigger.Conditions>
-              <MultiTrigger.EnterActions>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsIndeterminate, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions>
                 <BeginStoryboard x:Name="BeginIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-              </MultiTrigger.EnterActions>
-              <MultiTrigger.ExitActions>
+              </MultiDataTrigger.EnterActions>
+              <MultiDataTrigger.ExitActions>
                 <StopStoryboard BeginStoryboardName="BeginIndeterminate" />
-              </MultiTrigger.ExitActions>
-            </MultiTrigger>
+              </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -6906,14 +6914,18 @@ Themes\Styles\Custom\Window.xaml
           </StackPanel>
           <ControlTemplate.Triggers>
             <!--  波浪动画只在可见时运行（卸载时控件也会变为不可见）  -->
-            <Trigger Property="IsVisible" Value="True">
-              <Trigger.EnterActions>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions>
+                <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+              </MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions>
                 <BeginStoryboard Name="BeginStoryboardWave" Storyboard="{StaticResource StoryboardOnLoaded}" />
-              </Trigger.EnterActions>
-              <Trigger.ExitActions>
+              </MultiDataTrigger.EnterActions>
+              <MultiDataTrigger.ExitActions>
                 <StopStoryboard BeginStoryboardName="BeginStoryboardWave" />
-              </Trigger.ExitActions>
-            </Trigger>
+              </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>

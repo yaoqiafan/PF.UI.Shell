@@ -3,6 +3,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared"
     xmlns:system="clr-namespace:System;assembly=mscorlib">
     
     <Style BasedOn="{StaticResource ProgressBarBaseStyle}" TargetType="ProgressBar">
@@ -358,18 +359,19 @@
                             <Setter TargetName="Animation" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <!--  只在不确定状态且可见时运行，状态结束或控件隐藏即停止  -->
-                        <MultiTrigger>
-                            <MultiTrigger.Conditions>
-                                <Condition Property="IsIndeterminate" Value="True" />
-                                <Condition Property="IsVisible" Value="True" />
-                            </MultiTrigger.Conditions>
-                            <MultiTrigger.EnterActions>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsIndeterminate, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <MultiDataTrigger.EnterActions>
                                 <BeginStoryboard x:Name="BeginFlatIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-                            </MultiTrigger.EnterActions>
-                            <MultiTrigger.ExitActions>
+                            </MultiDataTrigger.EnterActions>
+                            <MultiDataTrigger.ExitActions>
                                 <StopStoryboard BeginStoryboardName="BeginFlatIndeterminate" />
-                            </MultiTrigger.ExitActions>
-                        </MultiTrigger>
+                            </MultiDataTrigger.ExitActions>
+                        </MultiDataTrigger>
                         <Trigger Property="Orientation" Value="Vertical">
                             <Setter Property="Height" Value="{x:Static system:Double.NaN}" />
                             <Setter TargetName="TemplateRoot" Property="LayoutTransform">

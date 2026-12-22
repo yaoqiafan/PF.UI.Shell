@@ -79,6 +79,7 @@ namespace PF.UI
             // 回归点检（发版前逐项人工点检，代替单独的测试项目）
             containerRegistry.RegisterForNavigation<RegressionCheckView>();
             containerRegistry.RegisterForNavigation<StyleGalleryDemoView>();
+            containerRegistry.RegisterForNavigation<MotionDemoView>();
 
             // 按钮
             containerRegistry.RegisterForNavigation<ButtonsDemoView>();

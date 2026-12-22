@@ -75,6 +75,13 @@ namespace PF.UI.ViewModels
                         Description = "其他页没出现过的样式变体（含全部 .Small）和属性",
                         ViewName = nameof(StyleGalleryDemoView),
                         Icon = PackIconKind.Palette
+                    },
+                    new NavItem
+                    {
+                        Title = "动效与质感",
+                        Description = "动画开关 AnimationAssist 与各项动效（按实施计划分批加入）",
+                        ViewName = nameof(MotionDemoView),
+                        Icon = PackIconKind.MotionPlayOutline
                     }
                 }
             });

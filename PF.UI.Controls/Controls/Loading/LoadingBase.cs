@@ -5,6 +5,7 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 
 
 namespace PF.UI.Controls;
@@ -64,14 +65,19 @@ public abstract class LoadingBase : ContentControl
         Content = PrivateCanvas;
         // 隐藏/折叠时暂停无限循环动画，避免看不见的加载控件让 WPF 一直以 60 帧重绘
         IsVisibleChanged += (_, _) => UpdateRunState();
+        // 系统动画开关（含远程桌面）变化时立即停 / 恢复
+        Loaded += (_, _) => AnimationAssist.Changed += OnAnimationAssistChanged;
+        Unloaded += (_, _) => AnimationAssist.Changed -= OnAnimationAssistChanged;
     }
 
+    private void OnAnimationAssistChanged(object? sender, System.EventArgs e) => UpdateRunState();
+
     /// <summary>
-    ///     只在 IsRunning 且可见时运行动画，否则暂停。
+    ///     只在 IsRunning、可见且系统允许动画（<see cref="AnimationAssist.IsEnabled" />）时运行，否则停在当前帧。
     /// </summary>
     protected void UpdateRunState()
     {
-        if (IsRunning && IsVisible)
+        if (IsRunning && IsVisible && AnimationAssist.IsEnabled)
         {
             Storyboard?.Resume();
         }

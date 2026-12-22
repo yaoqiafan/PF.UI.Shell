@@ -6,6 +6,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Drawing;
+using PF.UI.Shared.Tools;
 using PF.UI.Shared.Tools.Extension;
 
 namespace PF.UI.Controls;
@@ -106,14 +107,19 @@ public class AnimationPath : Shape
 
     public AnimationPath()
     {
-        Loaded += (s, e) => UpdatePath();
+        Loaded += (s, e) =>
+        {
+            AnimationAssist.Changed += OnAnimationAssistChanged;
+            UpdatePath();
+        };
+        Unloaded += (s, e) => AnimationAssist.Changed -= OnAnimationAssistChanged;
 
         // 默认 RepeatBehavior=Forever：看不见时暂停，重新可见再恢复，避免后台空转
         IsVisibleChanged += (s, e) =>
         {
             if (_storyboard == null) return;
 
-            if (IsVisible && IsPlaying)
+            if (IsVisible && IsPlaying && AnimationAssist.IsEnabled)
             {
                 _storyboard.Resume();
             }
@@ -183,7 +189,40 @@ public class AnimationPath : Shape
 
         _storyboard.Begin();
 
-        if (!IsVisible)
+        if (!AnimationAssist.IsEnabled)
+        {
+            ShowDrawnFrame();
+        }
+        else if (!IsVisible)
+        {
+            _storyboard.Pause();
+        }
+    }
+
+    /// <summary>系统关闭动画（含远程桌面）时停在路径完整画出的那一帧，而不是什么都不显示的起始帧。</summary>
+    private void ShowDrawnFrame()
+    {
+        if (_storyboard == null || !Duration.HasTimeSpan) return;
+
+        // FillBehavior=Stop 时偏移从 L 走到 -L，0（完整画出）在一半处；否则在结尾
+        var drawn = FillBehavior == FillBehavior.Stop ? TimeSpan.FromTicks(Duration.TimeSpan.Ticks / 2) : Duration.TimeSpan;
+        _storyboard.Pause();
+        _storyboard.Seek(drawn);
+    }
+
+    private void OnAnimationAssistChanged(object? sender, EventArgs e)
+    {
+        if (_storyboard == null) return;
+
+        if (!AnimationAssist.IsEnabled)
+        {
+            ShowDrawnFrame();
+        }
+        else if (IsVisible && IsPlaying)
+        {
+            _storyboard.Resume();
+        }
+        else
         {
             _storyboard.Pause();
         }

@@ -14,10 +14,10 @@ namespace PF.UI.Shared.Tools;
 public class AnimationHelper
 {
     /// <summary>
-    ///     Windows 的「动画效果」开关（设置 &gt; 辅助功能 &gt; 视觉效果）。
-    ///     关闭时库里的切页、校验提示、抽屉、对话框、通知等动画直接跳到终点。
+    ///     是否播放动画，等同 <see cref="AnimationAssist.IsEnabled" />：Windows「动画效果」打开、不在远程桌面、程序没有强制关闭。
+    ///     关闭时库里的切页、校验提示、抽屉、对话框、通知等动画直接跳到终点，循环动画停在静止帧。
     /// </summary>
-    public static bool IsAnimationEnabled => SystemParameters.ClientAreaAnimation;
+    public static bool IsAnimationEnabled => AnimationAssist.IsEnabled;
 
     /// <summary>
     ///     按系统动画开关调整时长：开着返回原值，关着返回 0。

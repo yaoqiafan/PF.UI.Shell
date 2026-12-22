@@ -264,6 +264,10 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448），不能用时也用仿 Mica；
 要固定样式可设 `WindowMode = SplashWindowMode.MaterialCard / SystemSolid`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
 
+启动屏默认带五项动效，各有开关（`ShowDialog` 前设置）：`EnableEntranceAnimation` 入场、`EnableLogoShine` LOGO 扫光、
+`EnableAmbientGlow` 背景流光、`EnableStatusTransition` 状态文字与进度过渡、`EnableExitAnimation` 退场。
+Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` 晚约 0.3 秒返回；加载代码同步占住 UI 线程时动画会停住，不影响加载结果。
+
 ### 半透明窗口
 
 `pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.3）是叠在材质上的主题背景色浓度：
@@ -280,6 +284,16 @@ Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448）
   自绘按钮、Alt+F4、点标题栏图标弹出的系统菜单不受影响，Alt+空格不再弹出系统菜单
 - 半透明是系统合成器画的，程序只负责打开。有些电脑上系统本身不出模糊（任务栏、开始菜单也是实色），
   常见于装了远程控制软件的虚拟显示器、显卡驱动异常等，这时窗口看到的是系统给的实色底，程序侧无法判断
+
+### 动画开关（AnimationAssist）
+
+库里的动画统一读 `AnimationAssist.IsEnabled`（`PF.UI.Shared.Tools`）= Windows「动画效果」打开 且 不在远程桌面 且 程序没有设 `AnimationAssist.ForceDisabled`。
+关闭时切页、对话框、通知、焦点效果、启动屏等一次性动画直接显示终点，不确定进度条、波浪进度、Badge 扩散、加载圈、跑马灯、路径动画等循环动画停住；
+悬停变色这类短过渡不受影响。运行中切换立即生效。工控机想再省一点，可在启动时（任何动画创建之前）调用
+`ConfigHelper.Instance.SetTimelineFrameRate(30)` 把全程序动画限制在 30 帧。
+自定义模板里的循环动画想跟随开关：触发器改成 `MultiDataTrigger`，加条件
+`<Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />`
+（`xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared"`）。
 
 ### 输入控件焦点效果
 

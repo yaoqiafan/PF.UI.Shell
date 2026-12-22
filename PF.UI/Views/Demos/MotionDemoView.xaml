@@ -1,0 +1,114 @@
+<UserControl x:Class="PF.UI.Views.Demos.MotionDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             mc:Ignorable="d"
+             d:DesignHeight="1200" d:DesignWidth="900"
+             d:DataContext="{d:DesignInstance vm:MotionDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True"
+             Background="{DynamicResource BackgroundBrush}">
+
+    <!--  动效与质感：按实施计划分批加入，每批一节  -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="24,14,24,12"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1"
+                Background="{DynamicResource RegionBrush}">
+            <StackPanel>
+                <TextBlock Text="动效与质感" FontSize="20" FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                <TextBlock Text="动画只动位置、旋转、缩放、透明度；全部跟随 AnimationAssist（Windows 动画效果 + 远程桌面 + 程序强制关闭）"
+                           FontSize="12" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,4,0,0" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,16,24,24" MaxWidth="900" HorizontalAlignment="Left">
+
+                <!-- ═══════════ 1. 动画开关 AnimationAssist ═══════════ -->
+                <TextBlock Text="1. 动画开关 AnimationAssist" FontSize="16" FontWeight="Bold"
+                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                        Padding="16,14" Margin="0,0,0,14"
+                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10"
+                                   Text="关闭时：切页、对话框、通知、焦点效果、启动屏等一次性动画直接显示终点；下面这些循环动画停在静止帧（路径动画停在完整画出的一帧）。悬停变色这类 0.1～0.2 秒的短过渡不受影响。远程桌面会话自动视为关闭。" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <CheckBox Content="强制关闭全部动画（AnimationAssist.ForceDisabled）" IsChecked="{Binding ForceDisabled}" VerticalAlignment="Center" />
+                            <Button Content="刷新状态" Margin="16,0,0,0" Command="{Binding RefreshCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding StatusText}" FontSize="11" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,14" />
+
+                        <TextBlock Text="循环动画（关闭后应停住）" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                        <UniformGrid Columns="3">
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="不确定进度条" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <ProgressBar IsIndeterminate="True" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="条纹进度条 ProgressBarPrimaryStripe" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <ProgressBar Style="{StaticResource ProgressBarPrimaryStripe}" Value="60" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="扁平不确定 ProgressBarFlat" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <ProgressBar Style="{StaticResource ProgressBarFlat}" IsIndeterminate="True" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="环形不确定 CircleProgressBar" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:CircleProgressBar IsIndeterminate="True" Width="40" Height="40" HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="波浪进度 WaveProgressBar" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:WaveProgressBar Value="45" Width="60" Height="60" HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="Badge 扩散（Status=Processing）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                <pf:Badge Status="Processing" Style="{StaticResource BadgeDanger}" HorizontalAlignment="Left" Margin="0,4,0,0">
+                                    <Button Content="消息" />
+                                </pf:Badge>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="LoadingCircle" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:LoadingCircle HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="LoadingLine" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:LoadingLine />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,16">
+                                <TextBlock Text="AnimationPath（关闭后停在画完的一帧）" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                                <pf:AnimationPath Width="40" Height="40" HorizontalAlignment="Left"
+                                                  Data="{StaticResource SearchGeometry}" RepeatBehavior="Forever"
+                                                  Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="2" Duration="0:0:1.5" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="RunningBlock 跑马灯" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
+                        <pf:RunningBlock Padding="8,4" Orientation="Horizontal" RunningDirection="StartToEnd" Speed="60" Margin="0,0,0,14">
+                            <TextBlock Foreground="{DynamicResource PrimaryTextBrush}"
+                                       Text="跑马灯：关闭动画后停住 — 当前有 3 个任务待处理，请及时查看..." />
+                        </pf:RunningBlock>
+
+                        <TextBlock Text="一次性动画（关闭后直接显示终点）" FontSize="12" FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                        <TextBox pf:InfoElement.Placeholder="点进来：焦点下划线（关闭后直接出现）" Width="320" HorizontalAlignment="Left" Margin="0,0,0,14" />
+
+                        <controls:DemoCodeBlock CodeLanguage="CSharp" Code="{x:Static vm:MotionDemoViewModel.CsAssist}" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

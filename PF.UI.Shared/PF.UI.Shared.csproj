@@ -10,6 +10,11 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
   没有单独发布，下面各段的改动都包含在 3.0.0 里。
+[动画开关]
+- 新增 AnimationAssist（PF.UI.Shared.Tools）：IsEnabled = Windows「动画效果」打开 且 不在远程桌面 且 !ForceDisabled；
+  ForceDisabled 供程序自己关闭全部动画；Changed 事件与 State（INotifyPropertyChanged，XAML 绑定用），运行中切换立即生效。
+- 行为变化：AnimationHelper.IsAnimationEnabled 改为读 AnimationAssist.IsEnabled，远程桌面会话下库里的动画也不再播放。
+  限帧继续用已有的 ConfigHelper.Instance.SetTimelineFrameRate(30)（启动时、任何动画创建前调用）。
 [删除（不兼容）]
 - MaterialColors 调色板（PF.UI.Shared.Data.MaterialColors，19 套色板）移到演示程序；NotifyIconInfoType 枚举；
   NullableToVisibilityConverter、BrushRoundConverter。

@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Media.Animation;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Drawing;
+using PF.UI.Shared.Tools;
 
 
 namespace PF.UI.Controls;
@@ -22,16 +23,21 @@ public class RunningBlock : ContentControl
     {
         // 看不见时暂停跑马灯，重新可见再恢复，避免无限动画在后台空转
         IsVisibleChanged += (s, e) => UpdateRunState();
+        // 系统动画开关（含远程桌面）变化时立即停 / 恢复
+        Loaded += (_, _) => AnimationAssist.Changed += OnAnimationAssistChanged;
+        Unloaded += (_, _) => AnimationAssist.Changed -= OnAnimationAssistChanged;
     }
 
+    private void OnAnimationAssistChanged(object? sender, EventArgs e) => UpdateRunState();
+
     /// <summary>
-    ///     只有 IsRunning 为 true 且控件可见时动画才运行
+    ///     只有 IsRunning 为 true、控件可见且系统允许动画（AnimationAssist.IsEnabled）时才运行
     /// </summary>
     private void UpdateRunState()
     {
         if (_storyboard == null) return;
 
-        if (IsRunning && IsVisible)
+        if (IsRunning && IsVisible && AnimationAssist.IsEnabled)
         {
             _storyboard.Resume();
         }

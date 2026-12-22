@@ -2,7 +2,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared">
     
    
     <SineEase x:Key="SineEaseOut" EasingMode="EaseOut" />
@@ -142,18 +143,19 @@
                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
         </pf:SimplePanel>
         <ControlTemplate.Triggers>
-            <MultiTrigger>
-                <MultiTrigger.Conditions>
-                    <Condition Property="IsVisible" Value="True" />
-                    <Condition Property="ShowBadge" Value="True" />
-                </MultiTrigger.Conditions>
-                <MultiTrigger.EnterActions>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding ShowBadge, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <MultiDataTrigger.EnterActions>
                     <BeginStoryboard x:Name="BeginBadgeProcessing" Storyboard="{StaticResource BadgeProcessingStoryboard}" />
-                </MultiTrigger.EnterActions>
-                <MultiTrigger.ExitActions>
+                </MultiDataTrigger.EnterActions>
+                <MultiDataTrigger.ExitActions>
                     <StopStoryboard BeginStoryboardName="BeginBadgeProcessing" />
-                </MultiTrigger.ExitActions>
-            </MultiTrigger>
+                </MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 

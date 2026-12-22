@@ -180,10 +180,7 @@ public class LoadingCircle : LoadingBase
         }
 
         Storyboard.Begin();
-        if (!IsRunning)
-        {
-            Storyboard.Pause();
-        }
+        UpdateRunState();
     }
 
     private Border CreateBorder(int index, double dotInterval, bool needHidden)

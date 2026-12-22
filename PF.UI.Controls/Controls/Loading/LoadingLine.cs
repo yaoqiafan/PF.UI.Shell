@@ -102,10 +102,7 @@ public class LoadingLine : LoadingBase
         }
 
         Storyboard.Begin();
-        if (!IsRunning)
-        {
-            Storyboard.Pause();
-        }
+        UpdateRunState();
     }
 
     private Ellipse CreateEllipse(int index, double dotInterval, double dotDiameter)
