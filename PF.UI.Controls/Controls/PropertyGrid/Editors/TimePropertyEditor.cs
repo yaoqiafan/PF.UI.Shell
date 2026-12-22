@@ -4,7 +4,7 @@ namespace PF.UI.Controls;
 
 public class TimePropertyEditor : PropertyEditorBase
 {
-    public override FrameworkElement CreateElement(PropertyItem propertyItem) => new DateTimePicker
+    public override FrameworkElement CreateElement(PropertyItem propertyItem) => new TimePicker
     {
         IsEnabled = !propertyItem.IsReadOnly
     };

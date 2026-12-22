@@ -1,5 +1,9 @@
 using System;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
+using PF.UI.Controls;
+using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 using Prism.Commands;
 
 namespace PF.UI.ViewModels.Demos
@@ -18,6 +22,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Containers", Title = "容器与列表",   Sub = "GroupBox · ListBox · Tab · 手风琴" },
             new DemoTocItem { Anchor = "Text",       Title = "文字样式",     Sub = "TextBlock 字号与颜色" },
             new DemoTocItem { Anchor = "Props",      Title = "补遗属性",     Sub = "Flex · 瀑布流 · 分页 · 滚动" },
+            new DemoTocItem { Anchor = "DataRules",  Title = "数据源与校验", Sub = "枚举数据源 · 校验规则 · 日期时间编辑器" },
         };
 
         private string _lastResult = "这一页列出其他演示页没出现过的样式和属性";
@@ -50,6 +55,80 @@ namespace PF.UI.ViewModels.Demos
             RepeatCount++;
             LastResult = $"RepeatButtonCustom 触发第 {RepeatCount} 次  ({DateTime.Now:HH:mm:ss})";
         });
+
+        // ─── 7. 数据源与校验 ───────────────────────────────────────────
+        private DemoDeviceMode _deviceMode = DemoDeviceMode.Auto;
+        public DemoDeviceMode DeviceMode
+        {
+            get => _deviceMode;
+            set
+            {
+                if (SetProperty(ref _deviceMode, value))
+                    LastResult = $"DeviceMode = {value}";
+            }
+        }
+
+        public string RequiredText { get; set; } = "OP10";
+        public string MailText { get; set; } = "ops@example.com";
+        public string NumberText { get; set; } = "120";
+        public string CodeText { get; set; } = "AB-1234";
+
+        private string _ipText = "192.168.1.10";
+        public string IpText
+        {
+            get => _ipText;
+            set => SetProperty(ref _ipText, value);
+        }
+
+        public DelegateCommand CheckIpCommand => new(() =>
+        {
+            var text = IpText?.Trim() ?? "";
+            if (!text.IsIp())
+            {
+                LastResult = $"“{text}” 不是合法的 IP 地址";
+                return;
+            }
+            foreach (IpType type in Enum.GetValues(typeof(IpType)))
+            {
+                if (text.IsIp(type))
+                {
+                    LastResult = $"{text} 属于 {type} 类地址";
+                    return;
+                }
+            }
+            LastResult = $"{text} 是合法 IP，但不属于 IpType 列出的类别";
+        });
+
+        public DemoTimeObject TimeObject { get; } = new();
+    }
+
+    public enum DemoDeviceMode
+    {
+        [Description("自动运行")] Auto,
+        [Description("手动单步")] Manual,
+        [Description("空跑调试")] DryRun,
+        [Browsable(false)] [Description("工厂维护（隐藏）")] Factory,
+    }
+
+    [DisplayName("时间编辑器演示")]
+    public class DemoTimeObject
+    {
+        [Category("日期与时间")]
+        [DisplayName("上次标定日期")]
+        [Description("DatePropertyEditor：只选日期")]
+        [Editor(typeof(DatePropertyEditor), typeof(PropertyEditorBase))]
+        public DateTime CalibrationDate { get; set; } = DateTime.Today.AddDays(-12);
+
+        [Category("日期与时间")]
+        [DisplayName("每日自检时间")]
+        [Description("TimePropertyEditor：只选时间")]
+        [Editor(typeof(TimePropertyEditor), typeof(PropertyEditorBase))]
+        public DateTime SelfTestTime { get; set; } = DateTime.Today.AddHours(7.5);
+
+        [Category("日期与时间")]
+        [DisplayName("下次保养")]
+        [Description("DateTime 类型不加特性时，默认用日期时间编辑器")]
+        public DateTime NextMaintenance { get; set; } = DateTime.Today.AddDays(30).AddHours(9);
     }
 
     public class StyleGalleryRow

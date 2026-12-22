@@ -7,6 +7,8 @@
              xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
              xmlns:controls="clr-namespace:PF.UI.Views.Controls"
              xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             xmlns:pfs="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared"
+             xmlns:pfd="clr-namespace:PF.UI.Shared.Data;assembly=PF.UI.Shared"
              mc:Ignorable="d"
              d:DesignHeight="800" d:DesignWidth="820"
              d:DataContext="{d:DesignInstance vm:StyleGalleryDemoViewModel, IsDesignTimeCreatable=False}"
@@ -974,6 +976,52 @@
                     </WrapPanel>
                     <TextBlock Text="DataGrid：IsTristateSortingEnabled 第三次点表头取消排序，CanUnselectAllWithBlankArea 点空白处取消选中" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
                     <DataGrid ItemsSource="{Binding Rows}" AutoGenerateColumns="True" Height="150" pf:DataGridAttach.IsTristateSortingEnabled="True" pf:DataGridAttach.CanUnselectAllWithBlankArea="True" />
+                        </StackPanel>
+                    </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 7. 数据源与校验 ═══════════ -->
+                    <Border x:Name="Section_DataRules" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="7. 数据源与校验" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10" Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                    <TextBlock Text="EnumDataProvider：把枚举直接做成下拉框的数据源，不用在 ViewModel 里写列表" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                    <TextBlock Text="UseAttributes=False 列出枚举名；UseAttributes=True 只列出带 [Description] 的项并显示中文描述，[Browsable(false)] 的项不出现" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                    <WrapPanel>
+                    <WrapPanel.Resources>
+                    <pfd:EnumDataProvider x:Key="ModeNames" Type="{x:Type vm:DemoDeviceMode}" />
+                    <pfd:EnumDataProvider x:Key="ModeDescriptions" Type="{x:Type vm:DemoDeviceMode}" UseAttributes="True" />
+                    </WrapPanel.Resources>
+                    <StackPanel Margin="0,0,16,0"><ComboBox Width="180" ItemsSource="{Binding Source={StaticResource ModeNames}}" SelectedIndex="0" /><TextBlock Text="UseAttributes=False" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" /></StackPanel>
+                    <StackPanel><ComboBox Width="180" ItemsSource="{Binding Source={StaticResource ModeDescriptions}}" DisplayMemberPath="Description" SelectedValuePath="Value" SelectedValue="{Binding DeviceMode}" /><TextBlock Text="UseAttributes=True，选中值写回 DeviceMode" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" /></StackPanel>
+                    </WrapPanel>
+                    <TextBlock Text="校验规则：RegexRule（按 TextType 或自定义正则）、NoBlankTextRule（必填）" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                    <TextBlock Text="边输入边校验，不合格时输入框显示红框和错误文字" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                    <WrapPanel>
+                    <StackPanel Margin="0,0,10,8" Width="220">
+                    <TextBox Width="200" HorizontalAlignment="Left"><TextBox.Text><Binding Path="RequiredText" UpdateSourceTrigger="PropertyChanged"><Binding.ValidationRules><pfs:NoBlankTextRule ErrorContent="必填" /></Binding.ValidationRules></Binding></TextBox.Text></TextBox>
+                    <TextBlock Text="NoBlankTextRule" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,8" Width="220">
+                    <TextBox Width="200" HorizontalAlignment="Left"><TextBox.Text><Binding Path="MailText" UpdateSourceTrigger="PropertyChanged"><Binding.ValidationRules><pfs:RegexRule Type="Mail" ErrorContent="邮箱格式不对" /></Binding.ValidationRules></Binding></TextBox.Text></TextBox>
+                    <TextBlock Text="RegexRule Type=Mail" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,8" Width="220">
+                    <TextBox Width="200" HorizontalAlignment="Left"><TextBox.Text><Binding Path="NumberText" UpdateSourceTrigger="PropertyChanged"><Binding.ValidationRules><pfs:RegexRule Type="NnInt" ErrorContent="只能填非负整数" /></Binding.ValidationRules></Binding></TextBox.Text></TextBox>
+                    <TextBlock Text="RegexRule Type=NnInt" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,8" Width="220">
+                    <TextBox Width="200" HorizontalAlignment="Left"><TextBox.Text><Binding Path="CodeText" UpdateSourceTrigger="PropertyChanged"><Binding.ValidationRules><pfs:RegexRule Pattern="^[A-Z]{2}-\d{4}$" ErrorContent="格式：两位大写字母-四位数字" /></Binding.ValidationRules></Binding></TextBox.Text></TextBox>
+                    <TextBlock Text="RegexRule Pattern，例 AB-1234" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    </WrapPanel>
+                    <TextBlock Text="RegexJudgment：在代码里直接判断字符串，例如 IP 地址属于哪一类（IpType）" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                    <StackPanel Orientation="Horizontal"><TextBox Width="200" Text="{Binding IpText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,8,0" /><Button Content="判断 IP 类别" Command="{Binding CheckIpCommand}" Style="{StaticResource ButtonPrimary}" /></StackPanel>
+                    <TextBlock Text="PropertyGrid 的日期、时间编辑器：DatePropertyEditor 只选日期，TimePropertyEditor 只选时间（3.0 修复了它们绑错属性的问题）" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                    <pf:PropertyGrid SelectedObject="{Binding TimeObject}" Width="420" Height="170" HorizontalAlignment="Left" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" />
                         </StackPanel>
                     </Border>
                         </StackPanel>

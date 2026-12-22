@@ -19,6 +19,8 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [修复]
 - 新增 ElasticPadding（可收缩内边距）：空间不够时先按比例缩小内边距再裁剪内容。按钮类模板改用它，
   设了较小 Height / Width 或较大字号后文字不再被内边距挤掉一半；默认尺寸下外观不变。
+- PropertyGrid 的 DatePropertyEditor / TimePropertyEditor：原来都建 DateTimePicker 却绑 DatePicker.SelectedDate / TimePicker.SelectedTime，
+  值绑不上；现在分别用 pf:DatePicker 和 pf:TimePicker。
 [半透明窗口]
 - pf:Window 的 BackdropType 不再只限 Win11 22H2：Win10 1809 起和 Win11 21H2 上换成系统亚克力模糊（方角，拖动时临时换普通模糊避免卡顿）。
 - 新增 MaterialOpacity（0～1，默认 0.15）：叠在材质上的主题背景色浓度，切换主题自动更新；新增只读 IsMaterialActive、MaterialTintBrush。
