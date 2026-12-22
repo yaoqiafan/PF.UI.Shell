@@ -623,6 +623,12 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="BorderCircular" TargetType="Border">
     <Setter Property="pf:BorderElement.Circular" Value="True" />
   </Style>
+  <DataTemplate x:Key="DateTimeSelectorStartTimeCalendarTemplate">
+    <pf:CalendarWithClock Background="Transparent" ClockMode="List" DisplayDateTime="{Binding EditStartTime, Mode=TwoWay}" />
+  </DataTemplate>
+  <DataTemplate x:Key="DateTimeSelectorEndTimeCalendarTemplate">
+    <pf:CalendarWithClock Background="Transparent" ClockMode="List" DisplayDateTime="{Binding EditEndTime, Mode=TwoWay}" />
+  </DataTemplate>
   <local:ComboBoxItemCapsuleStyleSelector x:Key="ComboBoxItemCapsuleStyleSelector" />
   <pf:HorizontalAlignmentPathTemplateSelector x:Key="HorizontalAlignmentPathTemplateSelector" />
   <pf:VerticalAlignmentPathTemplateSelector x:Key="VerticalAlignmentPathTemplateSelector" />
@@ -4792,6 +4798,46 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{DynamicResource CornerRadius.Medium}" />
     <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
+  </Style>
+  <Style x:Key="DateTimeSelectorChipItemStyle" TargetType="ListBoxItem">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Chip" Height="28" Padding="12,0" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="14">
+            <TextBlock x:Name="Text" VerticalAlignment="Center" pf:TimeRangePresetText.Preset="{Binding}" Foreground="{TemplateBinding Foreground}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+              <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DateTimeSelectorFieldStyle" TargetType="Border">
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource DefaultCornerRadius}" />
+    <Style.Triggers>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+      </Trigger>
+      <Trigger Property="IsKeyboardFocusWithin" Value="True">
+        <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+      </Trigger>
+    </Style.Triggers>
   </Style>
   <Style TargetType="{x:Type pf:DialogFrame}" BasedOn="{StaticResource DialogFrameBaseStyle}">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -10207,7 +10253,75 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
-  <Style x:Key="DateTimeSelectorCardStyle" TargetType="pf:DateTimeSelector">
+  <Style x:Key="DateTimeSelectorLegacyStyle" TargetType="pf:DateTimeSelector">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="Focusable" Value="False" />
+    <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="Padding" Value="7,0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Margin" Value="8,0" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:DateTimeSelector">
+          <Border x:Name="PART_RootBorder" Margin="{TemplateBinding Margin}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <Grid MinHeight="100" Margin="{TemplateBinding Padding}">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="100" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" MinHeight="30" />
+              </Grid.RowDefinitions>
+              <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource CheckBoxBaseStyle}" />
+              <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
+              <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
+              <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+                <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
+              </Border>
+              <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
+                <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
+              </Border>
+              <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5,0,0" HorizontalAlignment="Stretch">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <RadioButton x:Name="PART_RadioDay" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.Today}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="DAY" />
+                <RadioButton x:Name="PART_RadioWeek" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastWeek}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="WEEK" />
+                <RadioButton x:Name="PART_RadioMonth" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastMonth}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="MONTH" />
+              </Grid>
+              <Popup pf:PopupMaterial.Attach="True" x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_StartCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
+              </Popup>
+              <Popup pf:PopupMaterial.Attach="True" x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
+                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
+                <Border x:Name="PART_EndCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
+              </Popup>
+            </Grid>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="ShowCheckBox" Value="True">
+              <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="ShowCheckBox" Value="False">
+              <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="PART_RootBorder" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DateTimeSelectorLegacyCardStyle" TargetType="pf:DateTimeSelector">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
@@ -10254,7 +10368,7 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition Width="100" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
+                <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" Margin="10" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource CheckBoxBaseStyle}" />
                 <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H2.Title}" FontWeight="Black" Text="{DynamicResource Lang.TimeFilter}" />
                 <pf:ButtonGroup Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center">
                   <RadioButton x:Name="PART_RadioDay" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.Today}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="DAY" />
@@ -10265,16 +10379,6 @@ Themes\Styles\Custom\Window.xaml
             </pf:Card.Header>
           </pf:Card>
           <ControlTemplate.Triggers>
-            <Trigger SourceName="PART_PopStart" Property="IsOpen" Value="true">
-              <Setter TargetName="PART_RadioDay" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioWeek" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioMonth" Property="IsChecked" Value="{x:Null}" />
-            </Trigger>
-            <Trigger SourceName="PART_PopEnd" Property="IsOpen" Value="true">
-              <Setter TargetName="PART_RadioDay" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioWeek" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioMonth" Property="IsChecked" Value="{x:Null}" />
-            </Trigger>
             <Trigger Property="ShowCheckBox" Value="True">
               <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Visible" />
             </Trigger>
@@ -10289,7 +10393,7 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
-  <Style x:Key="DateTimeSelectorCardHorizontalStyle" TargetType="pf:DateTimeSelector">
+  <Style x:Key="DateTimeSelectorLegacyCardHorizontalStyle" TargetType="pf:DateTimeSelector">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
@@ -10309,7 +10413,7 @@ Themes\Styles\Custom\Window.xaml
                   <ColumnDefinition Width="Auto" />
                   <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
-                <CheckBox x:Name="PART_CheckBox" Grid.Column="0" Height="{TemplateBinding CheckBoxHeight}" Margin="10,0" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
+                <CheckBox x:Name="PART_CheckBox" Grid.Column="0" Height="{TemplateBinding CheckBoxHeight}" Margin="10,0" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource CheckBoxBaseStyle}" />
                 <TextBlock Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H2.Title}" FontWeight="Black" Text="{DynamicResource Lang.TimeFilter}" />
                 <pf:ButtonGroup Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center">
                   <RadioButton x:Name="PART_RadioDay" Background="{Binding Background, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Content="{DynamicResource Lang.Today}" FontSize="{Binding FontSize, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Tag="DAY" />
@@ -10344,16 +10448,6 @@ Themes\Styles\Custom\Window.xaml
             </Grid>
           </pf:Card>
           <ControlTemplate.Triggers>
-            <Trigger SourceName="PART_PopStart" Property="IsOpen" Value="true">
-              <Setter TargetName="PART_RadioDay" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioWeek" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioMonth" Property="IsChecked" Value="{x:Null}" />
-            </Trigger>
-            <Trigger SourceName="PART_PopEnd" Property="IsOpen" Value="true">
-              <Setter TargetName="PART_RadioDay" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioWeek" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioMonth" Property="IsChecked" Value="{x:Null}" />
-            </Trigger>
             <Trigger Property="ShowCheckBox" Value="True">
               <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Visible" />
             </Trigger>
@@ -16606,99 +16700,315 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
-  <Style x:Key="DateTimeSelectorBaseStyle" TargetType="pf:DateTimeSelector">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Focusable" Value="False" />
-    <Setter Property="Background" Value="{DynamicResource SecondaryBorderBrush}" />
-    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Padding" Value="7,0" />
-    <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="Margin" Value="8,0" />
-    <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="pf:DateTimeSelector">
-          <Border x:Name="PART_RootBorder" Margin="{TemplateBinding Margin}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-            <Grid MinHeight="100" Margin="{TemplateBinding Padding}">
+  <ControlTemplate x:Key="DateTimeSelectorSplitTemplate" TargetType="pf:DateTimeSelector">
+    <StackPanel x:Name="Root" Background="Transparent">
+      <DockPanel Margin="0,0,0,8" LastChildFill="True">
+        <StackPanel DockPanel.Dock="Left" Margin="0,0,16,0" x:Name="FilterPanel" VerticalAlignment="Center" Orientation="Horizontal">
+          <ToggleButton VerticalAlignment="Center" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonSwitch.Small}" />
+          <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource SecondaryTextBrush}" />
+        </StackPanel>
+        <ListBox Margin="0,6,0,-6" x:Name="Chips" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorChipItemStyle}" ItemsSource="{TemplateBinding BarPresets}" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+          <ListBox.Template>
+            <ControlTemplate TargetType="ListBox">
+              <ItemsPresenter />
+            </ControlTemplate>
+          </ListBox.Template>
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+        </ListBox>
+      </DockPanel>
+      <StackPanel x:Name="Body">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="8" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.StartTime}" />
+          <Border Grid.Column="1" x:Name="StartField" Height="36" MinWidth="230" Style="{StaticResource DateTimeSelectorFieldStyle}">
+            <Grid>
               <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="100" />
                 <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <Grid.RowDefinitions>
-                <RowDefinition Height="*" />
-                <RowDefinition Height="*" />
-                <RowDefinition Height="Auto" MinHeight="30" />
-              </Grid.RowDefinitions>
-              <CheckBox x:Name="PART_CheckBox" Grid.RowSpan="2" Height="{TemplateBinding CheckBoxHeight}" HorizontalAlignment="Left" VerticalAlignment="Center" Panel.ZIndex="1" IsChecked="{TemplateBinding IsChecked}" Style="{StaticResource CheckBoxBaseStyle}" />
-              <TextBlock Grid.Column="1" Margin="0,10,0,0" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.StartTime}" />
-              <TextBlock Grid.Row="1" Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Text="{DynamicResource Lang.EndTime}" />
-              <Border Grid.Column="2" Margin="0,10,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
-                <TextBlock x:Name="PART_TextBlockStart" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding StartTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
-              </Border>
-              <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Center" Background="{DynamicResource BorderBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1" CornerRadius="5">
-                <TextBlock x:Name="PART_TextBlockEnd" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" FontSize="{DynamicResource FontSize.H3.Subtitle}" Foreground="{TemplateBinding Foreground}" Text="{TemplateBinding EndTime,                                                            Converter={StaticResource DateTimeToStringConverter},                                                            ConverterParameter='yyyy-MM-dd HH:mm:ss'}" />
-              </Border>
-              <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,5,0,0" HorizontalAlignment="Stretch">
-                <Grid.ColumnDefinitions>
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                  <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
-                <RadioButton x:Name="PART_RadioDay" Grid.Column="0" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.Today}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="DAY" />
-                <RadioButton x:Name="PART_RadioWeek" Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastWeek}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="WEEK" />
-                <RadioButton x:Name="PART_RadioMonth" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" Background="{TemplateBinding Background}" Content="{DynamicResource Lang.LastMonth}" FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}" Tag="MONTH" />
-              </Grid>
-              <Popup pf:PopupMaterial.Attach="True" x:Name="PART_PopStart" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockStart}" StaysOpen="False">
-                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_StartCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
-              </Popup>
-              <Popup pf:PopupMaterial.Attach="True" x:Name="PART_PopEnd" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_TextBlockEnd}" StaysOpen="False">
-                <!--  日历在第一次打开弹层时由控件创建（DateTimeSelector.EnsureCalendars），不随模板一起建好  -->
-                <Border x:Name="PART_EndCalendarHost" Background="{DynamicResource SecondaryBorderBrush}" CornerRadius="10" />
+              <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+              <ToggleButton x:Name="StartFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=StartPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+              <!--  单月日历 + 时分秒列表；打开时才创建  -->
+              <Popup x:Name="StartPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=StartFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=StartField}" PopupAnimation="Fade" StaysOpen="False">
+                <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                  <ContentControl x:Name="StartPopupHost" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" Focusable="False" />
+                </Border>
               </Popup>
             </Grid>
           </Border>
-          <ControlTemplate.Triggers>
-            <Trigger SourceName="PART_PopStart" Property="IsOpen" Value="true">
-              <Setter TargetName="PART_RadioDay" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioWeek" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioMonth" Property="IsChecked" Value="{x:Null}" />
-            </Trigger>
-            <Trigger SourceName="PART_PopEnd" Property="IsOpen" Value="true">
-              <Setter TargetName="PART_RadioDay" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioWeek" Property="IsChecked" Value="{x:Null}" />
-              <Setter TargetName="PART_RadioMonth" Property="IsChecked" Value="{x:Null}" />
-            </Trigger>
-            <Trigger Property="ShowCheckBox" Value="True">
-              <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Visible" />
-            </Trigger>
-            <Trigger Property="ShowCheckBox" Value="False">
-              <Setter TargetName="PART_CheckBox" Property="Visibility" Value="Collapsed" />
-            </Trigger>
-            <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="PART_RootBorder" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
+          <TextBlock Grid.Row="2" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.EndTime}" />
+          <Border Grid.Row="2" Grid.Column="1" x:Name="EndField" Height="36" MinWidth="230" Style="{StaticResource DateTimeSelectorFieldStyle}">
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+              <ToggleButton x:Name="EndFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=EndPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+              <!--  单月日历 + 时分秒列表；打开时才创建  -->
+              <Popup x:Name="EndPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=EndFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=EndField}" PopupAnimation="Fade" StaysOpen="False">
+                <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                  <ContentControl x:Name="EndPopupHost" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" Focusable="False" />
+                </Border>
+              </Popup>
+            </Grid>
+          </Border>
+        </Grid>
+        <TextBlock x:Name="Error" Margin="0,6,0,0" Foreground="{DynamicResource DangerTextBrush}" Text="{TemplateBinding ErrorText}" TextWrapping="Wrap" Visibility="Collapsed" />
+      </StackPanel>
+    </StackPanel>
+    <ControlTemplate.Triggers>
+      <Trigger Property="HasError" Value="True">
+        <Setter TargetName="Error" Property="Visibility" Value="Visible" />
+        <Setter TargetName="StartField" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter TargetName="EndField" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+      </Trigger>
+      <Trigger Property="ShowCheckBox" Value="False">
+        <Setter TargetName="FilterPanel" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="IsChecked" Value="False">
+        <Setter TargetName="Body" Property="IsEnabled" Value="False" />
+        <Setter TargetName="Body" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <Trigger SourceName="StartPopup" Property="IsOpen" Value="True">
+        <Setter TargetName="StartPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+      <Trigger SourceName="EndPopup" Property="IsOpen" Value="True">
+        <Setter TargetName="EndPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="DateTimeSelectorSplitCardTemplate" TargetType="pf:DateTimeSelector">
+    <Border x:Name="Root" Padding="16,12,16,14" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource CornerRadius.Medium}" Effect="{StaticResource EffectShadow1}">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,12">
+          <StackPanel x:Name="FilterPanel" VerticalAlignment="Center" Orientation="Horizontal">
+            <ToggleButton VerticalAlignment="Center" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonSwitch.Small}" />
+            <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold" />
+          </StackPanel>
+        </DockPanel>
+        <StackPanel x:Name="Body">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="8" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.StartTime}" />
+            <Border Grid.Column="1" x:Name="StartField" Height="36" MinWidth="230" Style="{StaticResource DateTimeSelectorFieldStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                <ToggleButton x:Name="StartFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=StartPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <Popup x:Name="StartPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=StartFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=StartField}" PopupAnimation="Fade" StaysOpen="False">
+                  <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                    <ContentControl x:Name="StartPopupHost" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" Focusable="False" />
+                  </Border>
+                </Popup>
+              </Grid>
+            </Border>
+            <TextBlock Grid.Row="2" Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.EndTime}" />
+            <Border Grid.Row="2" Grid.Column="1" x:Name="EndField" Height="36" MinWidth="230" Style="{StaticResource DateTimeSelectorFieldStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                <ToggleButton x:Name="EndFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=EndPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <Popup x:Name="EndPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=EndFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=EndField}" PopupAnimation="Fade" StaysOpen="False">
+                  <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                    <ContentControl x:Name="EndPopupHost" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" Focusable="False" />
+                  </Border>
+                </Popup>
+              </Grid>
+            </Border>
+          </Grid>
+          <TextBlock x:Name="Error" Margin="0,6,0,0" Foreground="{DynamicResource DangerTextBrush}" Text="{TemplateBinding ErrorText}" TextWrapping="Wrap" Visibility="Collapsed" />
+          <ListBox Margin="0,12,0,-6" x:Name="Chips" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorChipItemStyle}" ItemsSource="{TemplateBinding BarPresets}" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+            <ListBox.Template>
+              <ControlTemplate TargetType="ListBox">
+                <ItemsPresenter />
+              </ControlTemplate>
+            </ListBox.Template>
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+          </ListBox>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="HasError" Value="True">
+        <Setter TargetName="Error" Property="Visibility" Value="Visible" />
+        <Setter TargetName="StartField" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter TargetName="EndField" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+      </Trigger>
+      <Trigger Property="ShowCheckBox" Value="False">
+        <Setter TargetName="FilterPanel" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="IsChecked" Value="False">
+        <Setter TargetName="Body" Property="IsEnabled" Value="False" />
+        <Setter TargetName="Body" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <Trigger SourceName="StartPopup" Property="IsOpen" Value="True">
+        <Setter TargetName="StartPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+      <Trigger SourceName="EndPopup" Property="IsOpen" Value="True">
+        <Setter TargetName="EndPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <ControlTemplate x:Key="DateTimeSelectorSplitCardHorizontalTemplate" TargetType="pf:DateTimeSelector">
+    <Border x:Name="Root" Padding="16,12,16,14" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource CornerRadius.Medium}" Effect="{StaticResource EffectShadow1}">
+      <StackPanel>
+        <DockPanel Margin="0,0,0,12">
+          <StackPanel x:Name="FilterPanel" VerticalAlignment="Center" Orientation="Horizontal">
+            <ToggleButton VerticalAlignment="Center" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonSwitch.Small}" />
+            <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold" />
+          </StackPanel>
+        </DockPanel>
+        <StackPanel x:Name="Body">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.StartTime}" />
+            <Border Grid.Column="1" x:Name="StartField" Height="36" MinWidth="230" Style="{StaticResource DateTimeSelectorFieldStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                <ToggleButton x:Name="StartFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=StartPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <Popup x:Name="StartPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=StartFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=StartField}" PopupAnimation="Fade" StaysOpen="False">
+                  <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                    <ContentControl x:Name="StartPopupHost" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" Focusable="False" />
+                  </Border>
+                </Popup>
+              </Grid>
+            </Border>
+            <TextBlock Grid.Column="2" Margin="16,0,10,0" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" Text="{DynamicResource Lang.EndTime}" />
+            <Border Grid.Column="3" x:Name="EndField" Height="36" MinWidth="230" Style="{StaticResource DateTimeSelectorFieldStyle}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*" />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                <ToggleButton x:Name="EndFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=EndPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
+                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <Popup x:Name="EndPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=EndFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=EndField}" PopupAnimation="Fade" StaysOpen="False">
+                  <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
+                    <ContentControl x:Name="EndPopupHost" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" Focusable="False" />
+                  </Border>
+                </Popup>
+              </Grid>
+            </Border>
+          </Grid>
+          <TextBlock x:Name="Error" Margin="0,6,0,0" Foreground="{DynamicResource DangerTextBrush}" Text="{TemplateBinding ErrorText}" TextWrapping="Wrap" Visibility="Collapsed" />
+          <ListBox Margin="0,12,0,-6" x:Name="Chips" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorChipItemStyle}" ItemsSource="{TemplateBinding BarPresets}" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+            <ListBox.Template>
+              <ControlTemplate TargetType="ListBox">
+                <ItemsPresenter />
+              </ControlTemplate>
+            </ListBox.Template>
+            <ListBox.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+          </ListBox>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+    <ControlTemplate.Triggers>
+      <Trigger Property="HasError" Value="True">
+        <Setter TargetName="Error" Property="Visibility" Value="Visible" />
+        <Setter TargetName="StartField" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter TargetName="EndField" Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+      </Trigger>
+      <Trigger Property="ShowCheckBox" Value="False">
+        <Setter TargetName="FilterPanel" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <Trigger Property="IsChecked" Value="False">
+        <Setter TargetName="Body" Property="IsEnabled" Value="False" />
+        <Setter TargetName="Body" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <Trigger SourceName="StartPopup" Property="IsOpen" Value="True">
+        <Setter TargetName="StartPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+      <Trigger SourceName="EndPopup" Property="IsOpen" Value="True">
+        <Setter TargetName="EndPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
+  <Style x:Key="DateTimeSelectorBaseStyle" TargetType="pf:DateTimeSelector">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="FontSize" Value="{DynamicResource FontSize.Body.Standard}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="Focusable" Value="False" />
     <Setter Property="FilterLabel" Value="{DynamicResource Lang.TimeFilter}" />
+    <Setter Property="Template" Value="{StaticResource DateTimeSelectorSplitTemplate}" />
     <Style.Triggers>
-      <!--  3.0：按 Mode 换外观。旧的 Split 外观保持不变，第 2 步换成新版  -->
       <Trigger Property="Mode" Value="Range">
-        <Setter Property="Margin" Value="0" />
         <Setter Property="Template" Value="{StaticResource DateTimeSelectorRangeTemplate}" />
       </Trigger>
       <Trigger Property="Mode" Value="Compact">
-        <Setter Property="Margin" Value="0" />
         <Setter Property="Template" Value="{StaticResource DateTimeSelectorCompactTemplate}" />
       </Trigger>
     </Style.Triggers>
   </Style>
-  <Style BasedOn="{StaticResource DateTimeSelectorBaseStyle}" TargetType="pf:DateTimeSelector">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+  <Style x:Key="DateTimeSelectorCardStyle" BasedOn="{StaticResource DateTimeSelectorBaseStyle}" TargetType="pf:DateTimeSelector">
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template" Value="{StaticResource DateTimeSelectorSplitCardTemplate}" />
   </Style>
+  <Style x:Key="DateTimeSelectorCardHorizontalStyle" BasedOn="{StaticResource DateTimeSelectorBaseStyle}" TargetType="pf:DateTimeSelector">
+    <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template" Value="{StaticResource DateTimeSelectorSplitCardHorizontalTemplate}" />
+  </Style>
+  <Style BasedOn="{StaticResource DateTimeSelectorBaseStyle}" TargetType="pf:DateTimeSelector" />
   <Style x:Key="DialogWindowStyle" BasedOn="{StaticResource WindowWin10}" TargetType="{x:Type pf:Window}">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <!-- 无边框感：与 DialogFrame 背景融合 -->

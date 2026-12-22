@@ -697,6 +697,18 @@
                     <pf:DateTimeSelector Style="{StaticResource DateTimeSelectorCardHorizontalStyle}" />
                     <TextBlock Text="DateTimeSelectorCardHorizontalStyle" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                     </StackPanel>
+                    <StackPanel Margin="0,0,10,8">
+                    <pf:DateTimeSelector Style="{StaticResource DateTimeSelectorLegacyStyle}" />
+                    <TextBlock Text="DateTimeSelectorLegacyStyle（2.x 原样）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,8">
+                    <pf:DateTimeSelector Style="{StaticResource DateTimeSelectorLegacyCardStyle}" />
+                    <TextBlock Text="DateTimeSelectorLegacyCardStyle（2.x 原样）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,8">
+                    <pf:DateTimeSelector Style="{StaticResource DateTimeSelectorLegacyCardHorizontalStyle}" />
+                    <TextBlock Text="DateTimeSelectorLegacyCardHorizontalStyle（2.x 原样）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                    </StackPanel>
                     </WrapPanel>
                         </StackPanel>
                     </Border>
