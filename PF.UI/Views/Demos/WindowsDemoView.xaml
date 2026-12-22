@@ -156,7 +156,7 @@
                                         <TextBlock Text="{Binding WindowMaterialOpacity, StringFormat={}{0:0.00}}" Margin="10,0,0,0"
                                                    VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
                                     </StackPanel>
-                                    <CheckBox Content="主窗口半透明（标题栏、顶栏和侧边菜单透出材质，页面内容保持实底）"
+                                    <CheckBox Content="主窗口半透明（标题栏、顶栏、侧边菜单和页面底色透出材质，卡片保持实底）"
                                               IsChecked="{Binding MainWindowTranslucent}" Margin="0,0,0,14" />
 
                                     <!--  Sprite：屏幕右上角的无边框小浮窗，适合常驻的提示或状态  -->

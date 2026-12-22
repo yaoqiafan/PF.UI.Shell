@@ -90,7 +90,7 @@ namespace PF.UI.ViewModels.Demos
             set => SetProperty(ref _lastResult, value);
         }
 
-        private double _splashMaterialOpacity = 0.35;
+        private double _splashMaterialOpacity = 0.1;
 
         /// <summary>半透明模式下材质上叠的主题背景色浓度，演示用。</summary>
         public double SplashMaterialOpacity
@@ -232,14 +232,14 @@ var splash = new Splash
     // SystemSolid    系统窗口 + 实底，最省资源
     // MaterialCard   自绘圆角卡片（柔和投影 + 噪点 + 主色微光 + 内高光）
     WindowMode      = SplashWindowMode.Translucent,
-    MaterialOpacity = 0.35,   // 材质上叠的主题背景色浓度 0～1，越大文字越清楚
+    MaterialOpacity = 0.1,    // 材质上叠的主题背景色浓度 0～1，越大文字越清楚
     WelcomeText     = ""PF.UI 工业自动化平台"",
 };
 splash.ShowDialog();
 // splash.ActualWindowMode：最终用的是哪种模式
 
 // 主窗口同理：pf:Window 的 BackdropType 设为 Acrylic 或 Mica 即为半透明，MaterialOpacity 调浓度
-// <pf:Window BackdropType=""Acrylic"" MaterialOpacity=""0.4"" ...>";
+// <pf:Window BackdropType=""Acrylic"" MaterialOpacity=""0.15"" ...>";
 
         public const string CsBasic = @"// 最简用法：传入 LoadingAction，完成后自动关闭
 var splash = new Splash

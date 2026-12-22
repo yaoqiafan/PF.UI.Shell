@@ -11575,7 +11575,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="ItemContainerStyle" Value="{StaticResource TreeViewItemBaseStyle.Small}" />
   </Style>
   <ControlTemplate x:Key="WindowWin10Template" TargetType="pf:Window">
-    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+    <Border x:Name="WindowRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
       <Grid Margin="0">
         <Grid.RowDefinitions>
           <RowDefinition Height="Auto" />
@@ -11628,6 +11628,11 @@ Themes\Styles\Custom\Window.xaml
       </Grid>
     </Border>
     <ControlTemplate.Triggers>
+      <!--  半透明材质生效时：窗口底色换成材质着色，标题栏透明，让材质透出来（不改 Background 本身，下游设的背景不受影响）  -->
+      <Trigger Property="IsMaterialActive" Value="True">
+        <Setter TargetName="WindowRoot" Property="Background" Value="{Binding MaterialTintBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_NonClientArea" Property="Background" Value="Transparent" />
+      </Trigger>
       <Trigger Property="IsActive" Value="False">
         <Setter TargetName="ContentPresenterMain" Property="Opacity" Value=".8" />
         <Setter TargetName="ButtonPanel" Property="Opacity" Value=".8" />
@@ -11685,7 +11690,7 @@ Themes\Styles\Custom\Window.xaml
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="WindowWin10ExtendContentToNonClientTemplate" TargetType="pf:Window">
-    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+    <Border x:Name="WindowRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
       <pf:SimplePanel Margin="{TemplateBinding Padding}">
         <AdornerDecorator>
           <pf:SimplePanel>
@@ -11734,6 +11739,11 @@ Themes\Styles\Custom\Window.xaml
       </pf:SimplePanel>
     </Border>
     <ControlTemplate.Triggers>
+      <!--  半透明材质生效时：窗口底色换成材质着色，标题栏透明，让材质透出来（不改 Background 本身，下游设的背景不受影响）  -->
+      <Trigger Property="IsMaterialActive" Value="True">
+        <Setter TargetName="WindowRoot" Property="Background" Value="{Binding MaterialTintBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter TargetName="PART_NonClientArea" Property="Background" Value="Transparent" />
+      </Trigger>
       <Trigger Property="IsActive" Value="False">
         <Setter TargetName="ButtonPanel" Property="Opacity" Value=".8" />
       </Trigger>

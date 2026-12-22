@@ -15,7 +15,8 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
 [半透明窗口]
 - pf:Window 的 BackdropType 不再只限 Win11 22H2：Win10 1809 起和 Win11 21H2 上换成系统亚克力模糊（方角，拖动时临时换普通模糊避免卡顿）。
-- 新增 MaterialOpacity（0～1，默认 0.4）：叠在材质上的主题背景色浓度，切换主题自动更新；新增只读 IsMaterialActive。
+- 新增 MaterialOpacity（0～1，默认 0.15）：叠在材质上的主题背景色浓度，切换主题自动更新；新增只读 IsMaterialActive、MaterialTintBrush。
+  材质生效时由模板把窗口底色换成 MaterialTintBrush、标题栏改透明，不改 Background 本身（下游在窗口上设的背景不受影响）。
 - 新增 WindowMaterial 静态类：IsTranslucencyAvailable 等能力检测。远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底，
   透明效果开关变化时自动重新判断。
 [合并]

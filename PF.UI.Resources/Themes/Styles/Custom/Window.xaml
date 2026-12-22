@@ -60,6 +60,7 @@
     </Style>
     <ControlTemplate x:Key="WindowWin10Template" TargetType="pf:Window">
         <Border
+            x:Name="WindowRoot"
             Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
@@ -207,6 +208,11 @@
             </Grid>
         </Border>
         <ControlTemplate.Triggers>
+            <!--  半透明材质生效时：窗口底色换成材质着色，标题栏透明，让材质透出来（不改 Background 本身，下游设的背景不受影响）  -->
+            <Trigger Property="IsMaterialActive" Value="True">
+                <Setter TargetName="WindowRoot" Property="Background" Value="{Binding MaterialTintBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="PART_NonClientArea" Property="Background" Value="Transparent" />
+            </Trigger>
             <Trigger Property="IsActive" Value="False">
                 <Setter TargetName="ContentPresenterMain" Property="Opacity" Value=".8" />
                 <Setter TargetName="ButtonPanel" Property="Opacity" Value=".8" />
@@ -265,6 +271,7 @@
     </ControlTemplate>
     <ControlTemplate x:Key="WindowWin10ExtendContentToNonClientTemplate" TargetType="pf:Window">
         <Border
+            x:Name="WindowRoot"
             Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
@@ -408,6 +415,11 @@
             </pf:SimplePanel>
         </Border>
         <ControlTemplate.Triggers>
+            <!--  半透明材质生效时：窗口底色换成材质着色，标题栏透明，让材质透出来（不改 Background 本身，下游设的背景不受影响）  -->
+            <Trigger Property="IsMaterialActive" Value="True">
+                <Setter TargetName="WindowRoot" Property="Background" Value="{Binding MaterialTintBrush, RelativeSource={RelativeSource TemplatedParent}}" />
+                <Setter TargetName="PART_NonClientArea" Property="Background" Value="Transparent" />
+            </Trigger>
             <Trigger Property="IsActive" Value="False">
                 <Setter TargetName="ButtonPanel" Property="Opacity" Value=".8" />
             </Trigger>

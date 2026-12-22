@@ -51,7 +51,7 @@ namespace PF.UI.Resources
         static Splash()
         {
             // 启动屏上的文字比主窗口少，材质可以更通透一些
-            MaterialOpacityProperty.OverrideMetadata(typeof(Splash), new PropertyMetadata(0.35));
+            MaterialOpacityProperty.OverrideMetadata(typeof(Splash), new PropertyMetadata(0.1));
         }
 
         /// <summary>
@@ -211,7 +211,7 @@ namespace PF.UI.Resources
                 // 半透明：窗口背景由 pf:Window 换成材质 + MaterialOpacity 着色；卡片透明，状态栏叠一层浅底和内容区分开
                 Card.Background = Brushes.Transparent;
                 ContentBackground.Background = Brushes.Transparent;
-                StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.45);
+                StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.3);
             }
             else
             {

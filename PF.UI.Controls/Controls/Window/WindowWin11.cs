@@ -110,12 +110,12 @@ namespace PF.UI.Controls
 
         public static readonly DependencyProperty MaterialOpacityProperty = DependencyProperty.Register(
             nameof(MaterialOpacity), typeof(double), typeof(Window),
-            new PropertyMetadata(0.4, OnWin11PropertyChanged), v => v is double d && d >= 0 && d <= 1);
+            new PropertyMetadata(0.15, OnWin11PropertyChanged), v => v is double d && d >= 0 && d <= 1);
 
         /// <summary>
-        ///     半透明材质上叠的主题背景色浓度（0～1，默认 0.4）：越大越不透明、文字越清楚。
-        ///     BackdropType 不为 None 时生效；Win11 22H2+ 用系统材质，Win10 1809+ 用系统模糊（方角）；
-        ///     远程桌面、关闭透明效果、软件渲染时自动回到实底。
+        ///     半透明材质上叠的主题背景色浓度（0～1，默认 0.15）：越大越不透明、文字越清楚，0 为只用系统材质本身的着色。
+        ///     BackdropType 不为 None 时生效；Win11 22H2+ 用系统材质，Win10 1809+ 用系统模糊（方角，系统模糊本身没有底色，
+        ///     着色按 0.3 + 0.7 × 浓度 计算，保证文字看得清）；远程桌面、关闭透明效果、软件渲染时自动回到实底。
         /// </summary>
         public double MaterialOpacity
         {
@@ -123,8 +123,21 @@ namespace PF.UI.Controls
             set => SetValue(MaterialOpacityProperty, value);
         }
 
-        /// <summary>当前是否真的在用半透明材质（系统不支持或回退到实底时为 false）。</summary>
-        public bool IsMaterialActive => _backdropActive;
+        private static readonly DependencyPropertyKey IsMaterialActivePropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(IsMaterialActive), typeof(bool), typeof(Window), new PropertyMetadata(false));
+
+        public static readonly DependencyProperty IsMaterialActiveProperty = IsMaterialActivePropertyKey.DependencyProperty;
+
+        /// <summary>当前是否真的在用半透明材质（系统不支持或回退到实底时为 false）。模板用它把窗口底色换成材质着色。</summary>
+        public bool IsMaterialActive => (bool) GetValue(IsMaterialActiveProperty);
+
+        private static readonly DependencyPropertyKey MaterialTintBrushPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(MaterialTintBrush), typeof(Brush), typeof(Window), new PropertyMetadata(Brushes.Transparent));
+
+        public static readonly DependencyProperty MaterialTintBrushProperty = MaterialTintBrushPropertyKey.DependencyProperty;
+
+        /// <summary>材质生效时模板用的窗口底色（主题背景色 × MaterialOpacity；Win10 系统模糊时由系统着色，这里为透明）。</summary>
+        public Brush MaterialTintBrush => (Brush) GetValue(MaterialTintBrushProperty);
 
         public static readonly DependencyProperty IsSnapLayoutEnabledProperty = DependencyProperty.Register(
             nameof(IsSnapLayoutEnabled), typeof(bool), typeof(Window),
@@ -272,11 +285,12 @@ namespace PF.UI.Controls
             return WindowMaterial.SupportsAccentAcrylic ? MaterialKind.Accent : MaterialKind.None;
         }
 
-        private Color GetMaterialTint()
-        {
-            var background = TryFindResource("BackgroundColor") is Color c ? c : (ThemeManager.IsDark ? Color.FromRgb(0x18, 0x1A, 0x1D) : Colors.White);
-            return WindowMaterial.GetTintColor(background, MaterialOpacity);
-        }
+        private Color GetThemeBackgroundColor()
+            => TryFindResource("BackgroundColor") is Color c ? c : (ThemeManager.IsDark ? Color.FromRgb(0x18, 0x1A, 0x1D) : Colors.White);
+
+        private Color GetMaterialTint() => WindowMaterial.GetTintColor(GetThemeBackgroundColor(), MaterialOpacity);
+
+        private Color GetAccentTint() => WindowMaterial.GetTintColor(GetThemeBackgroundColor(), 0.3 + 0.7 * MaterialOpacity);
 
         private void ApplyBackdrop(IntPtr hwnd)
         {
@@ -307,22 +321,24 @@ namespace PF.UI.Controls
                     source.CompositionTarget.BackgroundColor = Colors.Transparent;
                 }
 
-                var tint = GetMaterialTint();
+                // 不改 Background（下游常在窗口上直接设背景，SetCurrentValue 会被资源刷新冲掉），
+                // 由模板在 IsMaterialActive 时把窗口底色换成 MaterialTintBrush、标题栏改透明
                 if (kind == MaterialKind.System)
                 {
-                    // 系统材质自带一层着色，再叠一层主题背景色（MaterialOpacity）保证文字看得清
-                    var brush = new SolidColorBrush(tint);
+                    // 系统材质自带一层着色，再叠一层主题背景色（MaterialOpacity）
+                    var brush = new SolidColorBrush(GetMaterialTint());
                     brush.Freeze();
-                    SetCurrentValue(BackgroundProperty, brush);
+                    SetValue(MaterialTintBrushPropertyKey, brush);
                 }
                 else
                 {
-                    // Win10 亚克力的着色由系统画，窗口背景全透明
-                    SetCurrentValue(BackgroundProperty, Brushes.Transparent);
-                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND, tint);
+                    // Win10 系统模糊没有底色，着色由系统画：0.3 + 0.7 × 浓度
+                    SetValue(MaterialTintBrushPropertyKey, Brushes.Transparent);
+                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND, GetAccentTint());
                 }
 
                 _backdropActive = true;
+                SetValue(IsMaterialActivePropertyKey, true);
                 SubscribeUserPreference();
             }
             else
@@ -332,8 +348,8 @@ namespace PF.UI.Controls
                     chrome.GlassFrameThickness = new Thickness(0, 0, 0, 1);
                 }
 
-                InvalidateProperty(BackgroundProperty);
                 _backdropActive = false;
+                SetValue(IsMaterialActivePropertyKey, false);
             }
 
             _activeMaterial = kind;
@@ -357,10 +373,10 @@ namespace PF.UI.Controls
             switch (msg)
             {
                 case InteropValues.WM_ENTERSIZEMOVE:
-                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_BLURBEHIND, GetMaterialTint());
+                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_BLURBEHIND, GetAccentTint());
                     break;
                 case InteropValues.WM_EXITSIZEMOVE:
-                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND, GetMaterialTint());
+                    WindowMaterial.SetAccent(hwnd, InteropValues.ACCENTSTATE.ACCENT_ENABLE_ACRYLICBLURBEHIND, GetAccentTint());
                     break;
             }
         }

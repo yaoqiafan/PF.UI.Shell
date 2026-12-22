@@ -66,7 +66,7 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - PropertyGrid：属性行整行悬停高亮，属性名用次要文字色，表内用 Display 文字模式；分组边框和折叠保持不变。
 - TabControl：选中下划线由标题渐变改为纯主色。
 [启动屏 Splash（3.0）]
-- 新增 WindowMode（SplashWindowMode，默认 Auto）与只读 ActualWindowMode，MaterialOpacity 默认 0.35：
+- 新增 WindowMode（SplashWindowMode，默认 Auto）与只读 ActualWindowMode，MaterialOpacity 默认 0.1：
   Translucent 半透明磨砂（Win11 22H2+ 系统亚克力，系统圆角和阴影；Win10 1809+ 系统模糊，方角）；
   SystemSolid 系统窗口 + 实底；MaterialCard 自绘圆角卡片（柔和投影 + 细噪点 + 主色微光 + 内高光描边，边框改为主题边框色）。
   Auto 能用半透明就用 Translucent，远程桌面、关闭透明效果、软件渲染或旧系统时 Win11 用 SystemSolid、Win10 用 MaterialCard。

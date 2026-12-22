@@ -257,11 +257,12 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 
 ### 半透明窗口
 
-`pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.4）是叠在材质上的主题背景色浓度：
+`pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.15）是叠在材质上的主题背景色浓度：
 
 - Win11 22H2 起用系统材质，带系统圆角和阴影；Win10 1809 起用系统模糊（方角），Mica 在 Win10 上也换成模糊
 - 远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底；`WindowMaterial.IsTranslucencyAvailable` 可查询当前能否用
-- 页面里的实底控件会挡住材质，需要透出的区域把背景设为透明或半透明
+- 页面里的实底控件会挡住材质。常用做法是材质生效时在窗口资源里把 `BackgroundBrush` 换成透明，页面底色透出材质，
+  卡片、输入框等用 `RegionBrush` 的控件保持实底（演示程序“窗口演示 > 主窗口半透明”就是这样做的）
 
 ## 演示页面列表
 

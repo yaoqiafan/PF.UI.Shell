@@ -67,7 +67,7 @@ namespace PF.UI.ViewModels.Demos
 
         // ─── Win11 窗口属性（3.0）──────────────────────────────────────────
 
-        private double _windowMaterialOpacity = 0.4;
+        private double _windowMaterialOpacity = 0.15;
 
         /// <summary>演示窗口与主窗口的材质浓度。</summary>
         public double WindowMaterialOpacity
@@ -114,6 +114,17 @@ namespace PF.UI.ViewModels.Demos
 
                 main.MaterialOpacity = WindowMaterialOpacity;
                 main.BackdropType = value ? WindowBackdropType.Acrylic : WindowBackdropType.None;
+
+                // 画布层让位给材质：主窗口范围内把 BackgroundBrush 换成透明，页面底色透出材质；
+                // 卡片、输入框等用 RegionBrush 的控件保持实底，文字看得清
+                if (value && main.IsMaterialActive)
+                {
+                    main.Resources["BackgroundBrush"] = Brushes.Transparent;
+                }
+                else
+                {
+                    main.Resources.Remove("BackgroundBrush");
+                }
                 foreach (var name in new[] { "TopBar", "NavPanel" })
                 {
                     switch (main.FindName(name))
