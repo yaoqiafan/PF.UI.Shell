@@ -333,6 +333,24 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 不会因为系统模糊失效而发黑；拖动、缩放时只改取图范围，开销只有套用时处理一次小图。和系统 Mica 的区别：失去焦点后不变实色；
 壁纸是纯色或没有壁纸时就是一层主题色。演示程序“窗口演示 > 仿 Mica”和启动屏第 5 节 `Wallpaper` 模式可以看效果。
 
+### 时间区间选择（DateTimeSelector 3.0）
+
+同一个控件用 `Mode` 换外观，起止时间、快捷区间、班次、校验逻辑只有一份：
+
+- `Split`（默认）：开始、结束两栏，结构和 2.x 一样，下游页面不用改
+- `Range`：一体化区间框，框里直接逐段键入；弹层里有快捷列表、双月区间日历（可跨月）、时分秒，点“确定”才生效
+- `Compact`：32 px 胶囊，适合筛选工具栏；弹层里点快捷按钮立即生效
+- `Shift`、`Touch`：第 3 步加入，现在显示 Split 外观
+
+常用属性：`ShowSeconds`（不显示秒时开始取 :00、结束取 :59）、`MaxSpan`（最长区间，超过时提示且不生效，默认不限）、
+`MinDate` / `MaxDate`、`HasError` / `ErrorText`、`ActivePreset`（当前快捷区间，手动改时间后为 null）。
+快捷区间点了就记下具体起止，不会随时间自动变；查询前可调用 `RefreshPreset()` 按当前时间重算。
+班次在程序启动时配一次：`DateTimeSelector.DefaultShifts.Add(new ShiftDefinition("N", "夜班", TimeSpan.FromHours(20), TimeSpan.FromHours(8)))`，
+跨午夜的夜班算在开始那天。
+
+两处行为变化：起止默认值改为控件创建时的当天整天（原来是程序启动那一刻）；点“近一周 / 近一月”时 `TimeRangeChanged`
+只触发一次（原来两次）。
+
 ### 弹出层材质
 
 `PopupMaterial.IsEnabled = true` 全局开启（默认关闭），右键菜单、ToolTip、下拉框、子菜单用系统模糊加半透明底（方角，去掉自绘阴影），

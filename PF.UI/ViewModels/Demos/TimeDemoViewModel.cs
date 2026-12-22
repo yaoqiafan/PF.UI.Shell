@@ -70,6 +70,83 @@ namespace PF.UI.ViewModels.Demos
             }
         }
 
+        // ===== DateTimeSelector 3.0 的 Range / Compact 外观 =====
+        private DateTime _rangeStart = DateTime.Today;
+        public DateTime RangeStart
+        {
+            get => _rangeStart;
+            set
+            {
+                if (SetProperty(ref _rangeStart, value))
+                    LastResult = $"Range 模式: {value:MM-dd HH:mm:ss} → {_rangeEnd:MM-dd HH:mm:ss}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        private DateTime _rangeEnd = DateTime.Today.AddDays(1).AddSeconds(-1);
+        public DateTime RangeEnd
+        {
+            get => _rangeEnd;
+            set
+            {
+                if (SetProperty(ref _rangeEnd, value))
+                    LastResult = $"Range 模式: {_rangeStart:MM-dd HH:mm:ss} → {value:MM-dd HH:mm:ss}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        private bool _limitRangeSpan;
+        /// <summary>演示 MaxSpan：勾选后 Range 模式最长 7 天，超过时提示并且不生效。</summary>
+        public bool LimitRangeSpan
+        {
+            get => _limitRangeSpan;
+            set
+            {
+                if (SetProperty(ref _limitRangeSpan, value))
+                    RaisePropertyChanged(nameof(RangeMaxSpan));
+            }
+        }
+
+        public TimeSpan? RangeMaxSpan => _limitRangeSpan ? TimeSpan.FromDays(7) : null;
+
+        private DateTime _compactStart = DateTime.Today;
+        public DateTime CompactStart
+        {
+            get => _compactStart;
+            set
+            {
+                if (SetProperty(ref _compactStart, value))
+                    LastResult = $"Compact 模式: {value:MM-dd HH:mm} → {_compactEnd:MM-dd HH:mm}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        private DateTime _compactEnd = DateTime.Today.AddDays(1).AddSeconds(-1);
+        public DateTime CompactEnd
+        {
+            get => _compactEnd;
+            set
+            {
+                if (SetProperty(ref _compactEnd, value))
+                    LastResult = $"Compact 模式: {_compactStart:MM-dd HH:mm} → {value:MM-dd HH:mm}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        public const string XamlDateTimeSelectorModes = @"<!-- 3.0：同一个控件，Mode 换外观；起止、快捷区间、校验逻辑完全一样 -->
+
+<!-- 方案 A：一体化区间框。框里直接逐段键入；弹层里选好点“确定”才生效 -->
+<pf:DateTimeSelector Mode=""Range""
+    StartTime=""{Binding StartTime, Mode=TwoWay}""
+    EndTime=""{Binding EndTime, Mode=TwoWay}""
+    MaxSpan=""93.00:00:00"" />          <!-- 最长 93 天，超过时提示并且不生效；默认不限 -->
+
+<!-- 方案 D：紧凑胶囊，适合筛选工具栏 -->
+<pf:DateTimeSelector Mode=""Compact"" ShowSeconds=""False"" />
+
+// 后台代码：查询前让“近 7 天”这类快捷区间跟上当前时间
+selector.RefreshPreset();
+
+// 后台代码：班次（本班、上一班）在程序启动时配一次，跨午夜的夜班算在开始那天
+DateTimeSelector.DefaultShifts.Add(new ShiftDefinition(""A"", ""早班"", TimeSpan.FromHours(8), TimeSpan.FromHours(20)));
+DateTimeSelector.DefaultShifts.Add(new ShiftDefinition(""N"", ""夜班"", TimeSpan.FromHours(20), TimeSpan.FromHours(8)));";
+
         public const string XamlFlipClock = @"<!-- FlipClock — 内置 DispatcherTimer 每 200ms 自动刷新 DateTime.Now -->
 <pf:FlipClock />
 

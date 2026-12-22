@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<Import Project="..\Common.Desktop.props" Condition="Exists('..\Common.Desktop.props')" />
 
@@ -49,6 +49,13 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
   没有单独发布，下面各段的改动都包含在 3.0.0 里。
+[DateTimeSelector 3.0 第 1 步]
+- 新增 Mode=Range 一体化区间框模板 DateTimeSelectorRangeTemplate、Mode=Compact 紧凑胶囊模板 DateTimeSelectorCompactTemplate，
+  由 DateTimeSelectorBaseStyle 按 Mode 切换；新增 DateTimeSegmentBox、RangeCalendar 的样式
+  （DateTimeSegmentBoxBaseStyle / DateTimeSegmentBoxPlainStyle / RangeCalendarBaseStyle）。
+- 新增 17 条中英文字符串：Lang.Yesterday、Lang.Last3Months、Lang.ThisMonth、Lang.PreviousMonth、Lang.CurrentShift、
+  Lang.PreviousShift、Lang.Custom、Lang.QuickRange、Lang.Clear、Lang.Apply、Lang.SelectedDaysFormat、Lang.DaysFormat、
+  Lang.HoursFormat、Lang.TimeRangeEndBeforeStart、Lang.TimeRangeOutOfRange、Lang.TimeRangeTooLong、Lang.PickEndDate。
 [动画开关]
 - 循环动画跟随 AnimationAssist：不确定进度条（默认、扁平、环形）、条纹进度条、波浪进度、Badge 扩散的触发器改为 MultiDataTrigger，
   多一个 AnimationAssist.State.IsEnabled 条件；关闭时不播放，运行中切换立即停 / 恢复。悬停变色等短过渡不改。
