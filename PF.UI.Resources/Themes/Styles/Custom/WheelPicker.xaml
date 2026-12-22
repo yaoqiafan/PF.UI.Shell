@@ -1,0 +1,185 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+
+    <!--  滚轮的一行  -->
+    <Style x:Key="WheelPickerItemButtonStyle" TargetType="Button">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Height" Value="{Binding ItemHeight, RelativeSource={RelativeSource AncestorType=pf:WheelPicker}}" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSize.H3.Subtitle}" />
+        <Setter Property="Command" Value="{x:Static pf:WheelPicker.SelectItemCommand}" />
+        <Setter Property="CommandParameter" Value="{Binding}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="Transparent">
+                        <TextBlock
+                            x:Name="Text"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Foreground="{TemplateBinding Foreground}"
+                            Text="{Binding Text}" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                            <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                            <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="WheelPickerBaseStyle" TargetType="pf:WheelPicker">
+        <Setter Property="MinWidth" Value="64" />
+        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:WheelPicker">
+                    <Grid Height="{TemplateBinding ViewportHeight}" Background="Transparent">
+                        <!--  中间那一行是选中值  -->
+                        <Border
+                            x:Name="Band"
+                            Height="{TemplateBinding ItemHeight}"
+                            Margin="2,0"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource SecondaryRegionBrush}"
+                            BorderBrush="Transparent"
+                            BorderThickness="1"
+                            CornerRadius="{DynamicResource DefaultCornerRadius}" />
+                        <ScrollViewer
+                            x:Name="PART_ScrollViewer"
+                            CanContentScroll="False"
+                            Focusable="False"
+                            HorizontalScrollBarVisibility="Disabled"
+                            PanningMode="VerticalOnly"
+                            VerticalScrollBarVisibility="Hidden">
+                            <ItemsControl
+                                Margin="{TemplateBinding EdgePadding}"
+                                Focusable="False"
+                                ItemsSource="{TemplateBinding Items}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource WheelPickerItemButtonStyle}" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                        <!--  上下渐隐，看得出还能滚  -->
+                        <Border IsHitTestVisible="False">
+                            <Border.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#FF000000" />
+                                    <GradientStop Offset="0.25" Color="#00000000" />
+                                    <GradientStop Offset="0.75" Color="#00000000" />
+                                    <GradientStop Offset="1" Color="#FF000000" />
+                                </LinearGradientBrush>
+                            </Border.OpacityMask>
+                            <Border.Background>
+                                <SolidColorBrush Opacity="0.85" Color="{DynamicResource FloatingSurfaceColor}" />
+                            </Border.Background>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Band" Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource WheelPickerBaseStyle}" TargetType="pf:WheelPicker" />
+
+    <!--  年月日时分（秒）滚轮  -->
+    <Style x:Key="DateTimeWheelHeaderStyle" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,0,4" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSize.Body.Small}" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+    </Style>
+
+    <Style x:Key="DateTimeWheelBaseStyle" TargetType="pf:DateTimeWheel">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:DateTimeWheel">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition x:Name="SecondColumn" Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Style="{StaticResource DateTimeWheelHeaderStyle}" Text="{DynamicResource Lang.Year}" />
+                        <TextBlock Grid.Column="1" Style="{StaticResource DateTimeWheelHeaderStyle}" Text="{DynamicResource Lang.Month}" />
+                        <TextBlock Grid.Column="2" Style="{StaticResource DateTimeWheelHeaderStyle}" Text="{DynamicResource Lang.Day}" />
+                        <TextBlock Grid.Column="4" Style="{StaticResource DateTimeWheelHeaderStyle}" Text="{DynamicResource Lang.Hour}" />
+                        <TextBlock Grid.Column="5" Style="{StaticResource DateTimeWheelHeaderStyle}" Text="{DynamicResource Lang.Minute}" />
+                        <TextBlock x:Name="SecondHeader" Grid.Column="6" Style="{StaticResource DateTimeWheelHeaderStyle}" Text="{DynamicResource Lang.Second}" />
+                        <pf:WheelPicker
+                            Grid.Row="1"
+                            ItemFormat="0000"
+                            Maximum="{TemplateBinding MaxYear}"
+                            Minimum="{TemplateBinding MinYear}"
+                            Value="{Binding Year, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <pf:WheelPicker
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Maximum="12"
+                            Minimum="1"
+                            Value="{Binding Month, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <pf:WheelPicker
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Maximum="{TemplateBinding DaysInMonth}"
+                            Minimum="1"
+                            Value="{Binding Day, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <pf:WheelPicker
+                            Grid.Row="1"
+                            Grid.Column="4"
+                            Maximum="23"
+                            Minimum="0"
+                            Value="{Binding Hour, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <pf:WheelPicker
+                            Grid.Row="1"
+                            Grid.Column="5"
+                            Maximum="59"
+                            Minimum="0"
+                            Value="{Binding Minute, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <pf:WheelPicker
+                            x:Name="SecondWheel"
+                            Grid.Row="1"
+                            Grid.Column="6"
+                            Maximum="59"
+                            Minimum="0"
+                            Value="{Binding Second, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ShowSeconds" Value="False">
+                            <Setter TargetName="SecondWheel" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SecondHeader" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SecondColumn" Property="Width" Value="0" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style BasedOn="{StaticResource DateTimeWheelBaseStyle}" TargetType="pf:DateTimeWheel" />
+
+</ResourceDictionary>

@@ -68,5 +68,14 @@
     <system:String x:Key="Lang.TimeRangeOutOfRange">超出可选范围</system:String>
     <system:String x:Key="Lang.TimeRangeTooLong">区间不能超过 {0}</system:String>
     <system:String x:Key="Lang.PickEndDate">再点一下选结束日期</system:String>
+    <system:String x:Key="Lang.AllDay">全天</system:String>
+    <system:String x:Key="Lang.ShiftsNotConfigured">还没配置班次，只能按整天选；在程序启动时设 DateTimeSelector.DefaultShifts</system:String>
+    <system:String x:Key="Lang.Next">下一步</system:String>
+    <system:String x:Key="Lang.Year">年</system:String>
+    <system:String x:Key="Lang.Month">月</system:String>
+    <system:String x:Key="Lang.Day">日</system:String>
+    <system:String x:Key="Lang.Hour">时</system:String>
+    <system:String x:Key="Lang.Minute">分</system:String>
+    <system:String x:Key="Lang.Second">秒</system:String>
 
 </ResourceDictionary>

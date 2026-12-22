@@ -38,6 +38,12 @@ namespace PF.UI.Controls
         /// <summary>弹层里的“取消”：丢掉未确定的修改并关闭弹层。</summary>
         public static readonly RoutedCommand CancelCommand = new(nameof(CancelCommand), typeof(DateTimeSelector));
 
+        /// <summary>打开弹层。参数 "End" 时从结束时间开始编辑（Touch 模式），否则从开始时间。</summary>
+        public static readonly RoutedCommand OpenDropDownCommand = new(nameof(OpenDropDownCommand), typeof(DateTimeSelector));
+
+        /// <summary>弹层里的“下一步”：从编辑开始时间切到编辑结束时间（Touch 模式）。</summary>
+        public static readonly RoutedCommand NextFieldCommand = new(nameof(NextFieldCommand), typeof(DateTimeSelector));
+
         /// <summary>打开或关闭弹层。</summary>
         public static readonly RoutedCommand ToggleDropDownCommand = new(nameof(ToggleDropDownCommand), typeof(DateTimeSelector));
 
@@ -85,6 +91,12 @@ namespace PF.UI.Controls
             }));
             CommandBindings.Add(new CommandBinding(ConfirmCommand, (_, _) => Confirm(), (_, e) => e.CanExecute = !HasError));
             CommandBindings.Add(new CommandBinding(CancelCommand, (_, _) => Cancel()));
+            CommandBindings.Add(new CommandBinding(OpenDropDownCommand, (_, e) =>
+            {
+                SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.TrueBox);
+                SetCurrentValue(IsEditingEndProperty, ValueBoxes.BooleanBox(e.Parameter as string == "End"));
+            }));
+            CommandBindings.Add(new CommandBinding(NextFieldCommand, (_, _) => SetCurrentValue(IsEditingEndProperty, ValueBoxes.TrueBox)));
             CommandBindings.Add(new CommandBinding(ToggleDropDownCommand, (_, _) => SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.BooleanBox(!IsDropDownOpen))));
         }
 
@@ -330,7 +342,31 @@ namespace PF.UI.Controls
 
             // 打开时从已生效的值开始编辑；没点“确定”就关了，丢掉未确定的修改
             c._pendingPreset = (bool) e.NewValue ? c.ActivePreset : null;
+            if ((bool) e.NewValue) c.SetCurrentValue(IsEditingEndProperty, ValueBoxes.FalseBox);
             c.SyncEditToCommitted();
+        }
+
+        /// <summary>弹层里正在编辑结束时间（Touch 模式的“开始 / 结束”切换）。打开弹层时回到开始。</summary>
+        public static readonly DependencyProperty IsEditingEndProperty = DependencyProperty.Register(
+            nameof(IsEditingEnd), typeof(bool), typeof(DateTimeSelector),
+            new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault));
+
+        public bool IsEditingEnd
+        {
+            get => (bool) GetValue(IsEditingEndProperty);
+            set => SetValue(IsEditingEndProperty, ValueBoxes.BooleanBox(value));
+        }
+
+        /// <summary>
+        ///     Split、Compact 模式的弹层改用年月日时分滚轮（适合触摸屏）。Touch 模式总是滚轮；Range 模式不受影响。默认 False。
+        /// </summary>
+        public static readonly DependencyProperty UseWheelPopupProperty = DependencyProperty.Register(
+            nameof(UseWheelPopup), typeof(bool), typeof(DateTimeSelector), new PropertyMetadata(ValueBoxes.FalseBox));
+
+        public bool UseWheelPopup
+        {
+            get => (bool) GetValue(UseWheelPopupProperty);
+            set => SetValue(UseWheelPopupProperty, ValueBoxes.BooleanBox(value));
         }
 
         /// <summary>一周从哪天开始，默认周一。</summary>
@@ -477,6 +513,9 @@ namespace PF.UI.Controls
             // 手动改了时间，弹层里记下的快捷区间作废
             c._pendingPreset = null;
             c.UpdateEditDays(c.EditStartTime, c.EditEndTime);
+            c._syncingEdit = true;
+            c.SetCurrentValue(EditRangeProperty, new TimeRange(c.EditStartTime, c.EditEndTime));
+            c._syncingEdit = false;
 
             var valid = c.Validate(c.EditStartTime, c.EditEndTime);
             var deferred = c.EffectiveCommitMode == TimeRangeCommitMode.OnConfirm && c.IsDropDownOpen;
@@ -493,6 +532,33 @@ namespace PF.UI.Controls
         public static readonly DependencyProperty EditDaysProperty = EditDaysPropertyKey.DependencyProperty;
 
         public int EditDays => (int) GetValue(EditDaysProperty);
+
+        /// <summary>
+        ///     编辑中的整段区间。一次写入起止（只触发一次提交和一次事件），给 Shift 模式的班次选择用。
+        /// </summary>
+        public static readonly DependencyProperty EditRangeProperty = DependencyProperty.Register(
+            nameof(EditRange), typeof(TimeRange), typeof(DateTimeSelector),
+            new FrameworkPropertyMetadata(default(TimeRange), FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnEditRangeChanged));
+
+        public TimeRange EditRange
+        {
+            get => (TimeRange) GetValue(EditRangeProperty);
+            set => SetValue(EditRangeProperty, value);
+        }
+
+        private static void OnEditRangeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            var c = (DateTimeSelector) d;
+            if (c._syncingEdit) return;
+            var range = (TimeRange) e.NewValue;
+            c._pendingPreset = null;
+            c.SetEdit(range);
+            var deferred = c.EffectiveCommitMode == TimeRangeCommitMode.OnConfirm && c.IsDropDownOpen;
+            if (!c.HasError && !deferred)
+            {
+                c.Commit(range.Start, range.End, TimeRangeChangeSource.Shift, null);
+            }
+        }
 
         private static readonly DependencyPropertyKey EditSummaryPropertyKey = DependencyProperty.RegisterReadOnly(
             nameof(EditSummary), typeof(string), typeof(DateTimeSelector), new PropertyMetadata(null));
@@ -520,6 +586,7 @@ namespace PF.UI.Controls
             {
                 SetCurrentValue(EditStartTimeProperty, range.Start);
                 SetCurrentValue(EditEndTimeProperty, range.End);
+                SetCurrentValue(EditRangeProperty, range);
             }
             finally
             {
@@ -554,7 +621,12 @@ namespace PF.UI.Controls
         /// <summary>本控件的班次。为空时用 <see cref="DefaultShifts" />。</summary>
         public ObservableCollection<ShiftDefinition> Shifts { get; }
 
-        /// <summary>实际使用的班次。</summary>
+        private static readonly DependencyPropertyKey EffectiveShiftsPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(EffectiveShifts), typeof(ObservableCollection<ShiftDefinition>), typeof(DateTimeSelector), new PropertyMetadata(null));
+
+        /// <summary>实际使用的班次：本控件的 Shifts 不为空时用它，否则用 DefaultShifts。</summary>
+        public static readonly DependencyProperty EffectiveShiftsProperty = EffectiveShiftsPropertyKey.DependencyProperty;
+
         public ObservableCollection<ShiftDefinition> EffectiveShifts => Shifts.Count > 0 ? Shifts : DefaultShifts;
 
         private void DefaultShifts_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e) => UpdateAvailablePresets();
@@ -580,6 +652,7 @@ namespace PF.UI.Controls
         private void UpdateAvailablePresets()
         {
             if (_presets == null || Shifts == null) return;
+            if (!ReferenceEquals(GetValue(EffectiveShiftsProperty), EffectiveShifts)) SetValue(EffectiveShiftsPropertyKey, EffectiveShifts);
             var hasShifts = EffectiveShifts.Count > 0;
             var available = _presets.Where(p => p != null && (!p.RequiresShifts || hasShifts)).ToList();
             SetValue(AvailablePresetsPropertyKey, new ReadOnlyObservableCollection<TimeRangePreset>(new ObservableCollection<TimeRangePreset>(available)));
