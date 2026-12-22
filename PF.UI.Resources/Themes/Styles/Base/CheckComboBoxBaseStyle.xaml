@@ -144,6 +144,7 @@
                     Spacing="{TemplateBinding TagSpacing}" />
             </Border>
             <Popup
+                pf:PopupMaterial.Attach="True"
                 x:Name="PART_Popup"
                 Grid.ColumnSpan="2"
                 AllowsTransparency="true"
@@ -319,6 +320,7 @@
                         Spacing="{TemplateBinding TagSpacing}" />
                 </Border>
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Margin="1"
                     AllowsTransparency="true"
@@ -482,6 +484,7 @@
                         Spacing="{TemplateBinding TagSpacing}" />
                 </Border>
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Margin="1"
                     AllowsTransparency="true"
@@ -675,6 +678,7 @@
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Hidden" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Margin="1"
                     AllowsTransparency="true"
@@ -876,6 +880,7 @@
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Hidden" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Margin="1"
                     AllowsTransparency="true"

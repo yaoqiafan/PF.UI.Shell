@@ -91,6 +91,7 @@
                                 Style="{StaticResource ComboBoxEditableTextBox}" />
                         </Border>
                         <Popup
+                            pf:PopupMaterial.Attach="True"
                             x:Name="PART_Popup"
                             Margin="1"
                             AllowsTransparency="true"

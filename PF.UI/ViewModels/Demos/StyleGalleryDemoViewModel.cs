@@ -23,6 +23,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "Text",       Title = "文字样式",     Sub = "TextBlock 字号与颜色" },
             new DemoTocItem { Anchor = "Props",      Title = "补遗属性",     Sub = "Flex · 瀑布流 · 分页 · 滚动" },
             new DemoTocItem { Anchor = "DataRules",  Title = "数据源与校验", Sub = "枚举数据源 · 校验规则 · 日期时间编辑器" },
+            new DemoTocItem { Anchor = "PopupMaterial", Title = "弹出层材质", Sub = "下拉 · 右键菜单 · ToolTip · Growl 新旧对比" },
         };
 
         private string _lastResult = "这一页列出其他演示页没出现过的样式和属性";
@@ -100,6 +101,37 @@ namespace PF.UI.ViewModels.Demos
         });
 
         public DemoTimeObject TimeObject { get; } = new();
+
+        // ─── 8. 弹出层材质 ─────────────────────────────────────────────
+        public bool PopupMaterialEnabled
+        {
+            get => PopupMaterial.IsEnabled;
+            set
+            {
+                if (PopupMaterial.IsEnabled == value) return;
+                PopupMaterial.IsEnabled = value;
+                RaisePropertyChanged();
+                LastResult = value ? "已全局开启弹出层材质，打开任意下拉框、右键菜单看效果" : "已关闭弹出层材质";
+            }
+        }
+
+        public string PopupMaterialStatus
+        {
+            get
+            {
+                if (PopupMaterial.IsAvailable) return "这台电脑可以用弹出层模糊。";
+                if (WindowMaterial.IsRemoteSession) return "当前是远程桌面，系统不做模糊，开启后弹出层仍是实底。";
+                if (!WindowMaterial.IsTransparencyEffectsEnabled) return "Windows 设置里关了“透明效果”，开启后弹出层仍是实底。";
+                if (!WindowMaterial.IsHardwareRendering) return "WPF 在用软件渲染，开启后弹出层仍是实底。";
+                return "系统版本不支持（需要 Win10 1809 起），开启后弹出层仍是实底。";
+            }
+        }
+
+        public DelegateCommand ShowGalleryGrowlCommand => new(() =>
+        {
+            Growl.Success("配方已保存（旧样式）", "gallery-growl-old");
+            Growl.Success("配方已保存（新样式）", "gallery-growl-new");
+        });
     }
 
     public enum DemoDeviceMode

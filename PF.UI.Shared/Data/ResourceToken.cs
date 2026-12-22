@@ -161,6 +161,12 @@ public class ResourceToken
 
     public const string CloseButtonHoverBrush = nameof(CloseButtonHoverBrush);
 
+    public const string FloatingTintBrush = nameof(FloatingTintBrush);
+
+    public const string FloatingHighlightBrush = nameof(FloatingHighlightBrush);
+
+    public const string FloatingScrimBrush = nameof(FloatingScrimBrush);
+
     #endregion
 
     #region Converter

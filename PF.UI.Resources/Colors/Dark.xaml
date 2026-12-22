@@ -75,5 +75,8 @@
     <SolidColorBrush x:Key="SuccessTextBrush" o:Freeze="True" Color="#3CCB6E" />
     <SolidColorBrush x:Key="TitleButtonHoverBrush" o:Freeze="True" Color="#1FFFFFFF" />
     <SolidColorBrush x:Key="CloseButtonHoverBrush" o:Freeze="True" Color="#E81123" />
+    <SolidColorBrush x:Key="FloatingTintBrush" o:Freeze="True" Color="#D9282B2F" />
+    <SolidColorBrush x:Key="FloatingHighlightBrush" o:Freeze="True" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="FloatingScrimBrush" o:Freeze="True" Color="#99101214" />
     <!--#endregion 画刷-->
 </ResourceDictionary>

@@ -90,6 +90,9 @@ BRUSHES = [
     ("SuccessTextBrush", "S", "SuccessTextColor"),
     ("TitleButtonHoverBrush", "S", "TitleButtonHoverColor"),
     ("CloseButtonHoverBrush", "S", "CloseButtonHoverColor"),
+    ("FloatingTintBrush", "S", "FloatingTintColor"),
+    ("FloatingHighlightBrush", "S", "FloatingHighlightColor"),
+    ("FloatingScrimBrush", "S", "FloatingScrimColor"),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"

@@ -74,4 +74,8 @@
     <!-- 标题栏按钮：悬停用淡色叠层，关闭按钮用系统红 -->
     <Color x:Key="TitleButtonHoverColor">#14000000</Color>
     <Color x:Key="CloseButtonHoverColor">#E81123</Color>
+    <!-- 弹出层材质开启时（PopupMaterial）：Growl 的半透明底与高光描边、对话框遮罩的浅色雾面 -->
+    <Color x:Key="FloatingTintColor">#D9F7F7F7</Color>
+    <Color x:Key="FloatingHighlightColor">#B3FFFFFF</Color>
+    <Color x:Key="FloatingScrimColor">#99F0F0F0</Color>
 </ResourceDictionary>

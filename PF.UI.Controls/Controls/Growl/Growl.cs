@@ -274,6 +274,9 @@ public class Growl : Control
         _gridMain = GetTemplateChild(ElementGridMain) as Grid;
         _buttonClose = GetTemplateChild(ElementButtonClose) as Button;
 
+        // 弹出层材质：开启时模板换成半透明底和高光描边（Growl 存在时间短，按出现时的开关决定）
+        PopupMaterial.SetIsActive(this, PopupMaterial.ShouldUse(this));
+
         CheckNull();
         Update();
     }

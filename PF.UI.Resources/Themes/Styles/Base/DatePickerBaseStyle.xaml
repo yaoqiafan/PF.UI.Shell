@@ -82,6 +82,7 @@
                             Focusable="{TemplateBinding Focusable}"
                             Style="{StaticResource DatePickerTextBoxStyle}" />
                         <Popup
+                            pf:PopupMaterial.Attach="True"
                             x:Name="PART_Popup"
                             Grid.Column="0"
                             AllowsTransparency="True"
@@ -184,6 +185,7 @@
                     Focusable="{TemplateBinding Focusable}"
                     Style="{StaticResource DatePickerTextBoxStyle}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"
@@ -285,6 +287,7 @@
                     Focusable="{TemplateBinding Focusable}"
                     Style="{StaticResource DatePickerTextBoxStyle}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"
@@ -421,6 +424,7 @@
                     Focusable="{TemplateBinding Focusable}"
                     Style="{StaticResource DatePickerTextBoxStyle}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"
@@ -549,6 +553,7 @@
                     Focusable="{TemplateBinding Focusable}"
                     Style="{StaticResource DatePickerTextBoxStyle}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"

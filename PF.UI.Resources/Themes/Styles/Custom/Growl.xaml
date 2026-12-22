@@ -43,6 +43,7 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Border
+                            Name="SurfaceBorder"
                             Grid.RowSpan="2"
                             Grid.ColumnSpan="3"
                             Background="{TemplateBinding Background}"
@@ -127,6 +128,14 @@
                             </Button>
                         </UniformGrid>
                     </Grid>
+                    <ControlTemplate.Triggers>
+                        <!--  弹出层材质开启（PopupMaterial）：半透明底 + 细高光描边  -->
+                        <Trigger Property="pf:PopupMaterial.IsActive" Value="True">
+                            <Setter TargetName="SurfaceBorder" Property="Background" Value="{DynamicResource FloatingTintBrush}" />
+                            <Setter TargetName="SurfaceBorder" Property="BorderBrush" Value="{DynamicResource FloatingHighlightBrush}" />
+                            <Setter TargetName="SurfaceBorder" Property="BorderThickness" Value="1" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

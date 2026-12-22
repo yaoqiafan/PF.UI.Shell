@@ -157,6 +157,7 @@
                                         RecognizesAccessKey="True"
                                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     <Popup
+                                        pf:PopupMaterial.Attach="True"
                                         x:Name="PART_Popup"
                                         Grid.Column="0"
                                         AllowsTransparency="True"
@@ -376,6 +377,7 @@
                                         Fill="{TemplateBinding Foreground}"
                                         Stretch="Uniform" />
                                     <Popup
+                                        pf:PopupMaterial.Attach="True"
                                         x:Name="PART_Popup"
                                         Grid.Column="1"
                                         AllowsTransparency="True"

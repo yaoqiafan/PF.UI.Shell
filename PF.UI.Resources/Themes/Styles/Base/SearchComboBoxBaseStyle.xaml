@@ -159,6 +159,7 @@
                 Spacing="{TemplateBinding TagSpacing}" />
 
             <Popup
+                pf:PopupMaterial.Attach="True"
                 x:Name="PART_Popup"
                 Grid.ColumnSpan="2"
                 AllowsTransparency="true"

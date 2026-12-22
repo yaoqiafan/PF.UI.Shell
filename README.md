@@ -272,6 +272,12 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 - 页面里的实底控件会挡住材质。常用做法是材质生效时在窗口资源里把 `BackgroundBrush` 换成透明，页面底色透出材质，
   卡片、输入框等用 `RegionBrush` 的控件保持实底（演示程序“窗口演示 > 主窗口半透明”就是这样做的）
 
+### 弹出层材质
+
+`PopupMaterial.IsEnabled = true` 全局开启（默认关闭），右键菜单、ToolTip、下拉框、子菜单用系统模糊加半透明底（方角，去掉自绘阴影），
+Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。单个控件或一片区域可设 `pf:PopupMaterial.UseMaterial="True/False"` 覆盖。
+不满足半透明条件（同上）时保持实底。演示程序“概览 > 样式变体”第 8 节有新旧对比。
+
 ## 演示页面列表
 
 | 分组 | 页面 | 覆盖控件 |

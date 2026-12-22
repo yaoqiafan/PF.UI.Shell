@@ -1026,6 +1026,50 @@
                     </Border>
                         </StackPanel>
                     </Border>
+
+                    <!-- ═══════════ 8. 弹出层材质（新旧对比） ═══════════ -->
+                    <Border x:Name="Section_PopupMaterial" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="8. 弹出层材质（新旧对比）" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10" Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                    <TextBlock Text="{Binding PopupMaterialStatus}" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                    <CheckBox Content="全局开启弹出层材质（PopupMaterial.IsEnabled，默认关闭）" IsChecked="{Binding PopupMaterialEnabled}" Margin="0,0,0,10" HorizontalAlignment="Left" />
+                    <TextBlock Text="左列固定旧样式（UseMaterial=False），右列固定新样式（UseMaterial=True），不受全局开关影响，方便同时对比；窗口放在花哨的背景前效果更明显" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                    <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="1" Text="旧：实底 + 自绘阴影" FontWeight="SemiBold" /><TextBlock Grid.Column="2" Text="新：系统模糊 + 半透明底" FontWeight="SemiBold" /></Grid>
+                    <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="下拉框" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                    <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><ComboBox Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Cities}" SelectedIndex="0" /></ContentControl>
+                    <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><ComboBox Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Cities}" SelectedIndex="0" /></ContentControl>
+                    </Grid>
+                    <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="右键菜单" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                    <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><Button Content="右键这里" Width="200" HorizontalAlignment="Left"><Button.ContextMenu><ContextMenu><MenuItem Header="复制" /><MenuItem Header="粘贴" /><Separator /><MenuItem Header="属性" /></ContextMenu></Button.ContextMenu></Button></ContentControl>
+                    <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><Button Content="右键这里" Width="200" HorizontalAlignment="Left"><Button.ContextMenu><ContextMenu><MenuItem Header="复制" /><MenuItem Header="粘贴" /><Separator /><MenuItem Header="属性" /></ContextMenu></Button.ContextMenu></Button></ContentControl>
+                    </Grid>
+                    <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="ToolTip" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                    <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><Border Width="200" HorizontalAlignment="Left" Padding="8,6" Background="{DynamicResource SecondaryRegionBrush}" ToolTip="ToolTip 提示文字：悬停查看"><TextBlock Text="鼠标悬停看 ToolTip" /></Border></ContentControl>
+                    <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><Border Width="200" HorizontalAlignment="Left" Padding="8,6" Background="{DynamicResource SecondaryRegionBrush}" ToolTip="ToolTip 提示文字：悬停查看"><TextBlock Text="鼠标悬停看 ToolTip" /></Border></ContentControl>
+                    </Grid>
+                    <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                    <TextBlock Text="菜单与子菜单" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                    <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><Menu HorizontalAlignment="Left"><MenuItem Header="文件"><MenuItem Header="新建" /><MenuItem Header="打开" /><MenuItem Header="最近"><MenuItem Header="配方 A" /><MenuItem Header="配方 B" /></MenuItem></MenuItem></Menu></ContentControl>
+                    <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><Menu HorizontalAlignment="Left"><MenuItem Header="文件"><MenuItem Header="新建" /><MenuItem Header="打开" /><MenuItem Header="最近"><MenuItem Header="配方 A" /><MenuItem Header="配方 B" /></MenuItem></MenuItem></Menu></ContentControl>
+                    </Grid>
+                    <TextBlock Text="Growl：窗口里面拿不到系统模糊，开启后用半透明底和一圈细高光描边" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="340" /><ColumnDefinition Width="340" /></Grid.ColumnDefinitions>
+                    <Button Content="各弹一条" Command="{Binding ShowGalleryGrowlCommand}" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                    <StackPanel Grid.Column="1" pf:PopupMaterial.UseMaterial="False" pf:Growl.Token="gallery-growl-old" MinHeight="90" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="2" pf:PopupMaterial.UseMaterial="True" pf:Growl.Token="gallery-growl-new" MinHeight="90" VerticalAlignment="Top" />
+                    </Grid>
+                    <TextBlock Text="对话框遮罩（DialogOverlay）跟随全局开关：开启后打开“对话框”页的示例，遮罩从黑色半透明变成浅色雾面" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                        </StackPanel>
+                    </Border>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </ScrollViewer>
 

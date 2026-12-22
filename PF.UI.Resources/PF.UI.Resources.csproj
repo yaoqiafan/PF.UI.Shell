@@ -76,6 +76,9 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 切页、校验提示等 TransitioningContentControl 动画 0.8 秒 → 0.25 秒；Windows 关闭“动画效果”时不播放，
   抽屉、对话框、通知等用 AnimationHelper 创建的动画时长变为 0（新增 AnimationHelper.IsAnimationEnabled / AdjustDuration）。
 - 标题栏最小化、最大化按钮悬停由 50%/70% 黑色遮罩改为淡色叠层 TitleButtonHoverBrush；关闭按钮红色放进色板 CloseButtonHoverBrush。
+[弹出层材质（PopupMaterial，默认关闭）]
+- 新增 FloatingTintBrush、FloatingHighlightBrush、FloatingScrimBrush；Growl 模板在 pf:PopupMaterial.IsActive 为 True 时改用半透明底和细高光描边。
+- 47 个模板里的 Popup 加上 pf:PopupMaterial.Attach，开关关闭时没有任何变化。
 [修复]
 - Button、ToggleButton、RepeatButton、RadioButton（按钮样式）、SplitButton、ProgressButton 的模板改用 ElasticPadding，
   设了较小 Height / Width 或较大字号时内边距自动收缩，文字不再被裁掉。

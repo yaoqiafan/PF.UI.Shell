@@ -150,6 +150,7 @@
                             </Grid>
 
                             <Popup
+                                pf:PopupMaterial.Attach="True"
                                 x:Name="PART_PopStart"
                                 AllowsTransparency="True"
                                 Placement="Bottom"
@@ -163,6 +164,7 @@
                             </Popup>
 
                             <Popup
+                                pf:PopupMaterial.Attach="True"
                                 x:Name="PART_PopEnd"
                                 AllowsTransparency="True"
                                 Placement="Bottom"
@@ -297,6 +299,7 @@
                             </Border>
 
                             <Popup
+                                pf:PopupMaterial.Attach="True"
                                 x:Name="PART_PopStart"
                                 AllowsTransparency="True"
                                 Placement="Bottom"
@@ -310,6 +313,7 @@
                             </Popup>
 
                             <Popup
+                                pf:PopupMaterial.Attach="True"
                                 x:Name="PART_PopEnd"
                                 AllowsTransparency="True"
                                 Placement="Bottom"
@@ -557,6 +561,7 @@
                             </Border>
 
                             <Popup
+                                pf:PopupMaterial.Attach="True"
                                 x:Name="PART_PopStart"
                                 AllowsTransparency="True"
                                 Placement="Bottom"
@@ -570,6 +575,7 @@
                             </Popup>
 
                             <Popup
+                                pf:PopupMaterial.Attach="True"
                                 x:Name="PART_PopEnd"
                                 AllowsTransparency="True"
                                 Placement="Bottom"

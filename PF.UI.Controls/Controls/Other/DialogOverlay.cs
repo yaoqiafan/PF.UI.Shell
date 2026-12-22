@@ -225,8 +225,21 @@ public class DialogOverlay : ContentControl
         var dur = new Duration(TimeSpan.FromMilliseconds(AnimationHelper.AdjustDuration(280)));
         var ease = new SineEase { EasingMode = EasingMode.EaseOut };
 
+        // 弹出层材质开启时遮罩换成浅色雾面（窗口内拿不到系统模糊，用半透明着色代替），否则用 OverlayBackground
+        var scrim = PopupMaterial.ShouldUse(this) ? TryFindResource("FloatingScrimBrush") as Brush : null;
+        var frosted = scrim != null;
+        if (frosted)
+        {
+            _overlayBorder.SetCurrentValue(Border.BackgroundProperty, scrim);
+        }
+        else
+        {
+            _overlayBorder.InvalidateProperty(Border.BackgroundProperty);
+        }
+        PopupMaterial.SetIsActive(this, frosted);
+
         _overlayBorder.BeginAnimation(OpacityProperty,
-            new DoubleAnimation(0, 0.56, dur) { EasingFunction = ease });
+            new DoubleAnimation(0, frosted ? 1 : 0.56, dur) { EasingFunction = ease });
         _cardHost.BeginAnimation(OpacityProperty,
             new DoubleAnimation(0, 1, dur) { EasingFunction = ease });
         _cardScale.BeginAnimation(ScaleTransform.ScaleXProperty,

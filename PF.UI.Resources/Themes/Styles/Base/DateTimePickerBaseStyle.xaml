@@ -52,6 +52,7 @@
                             Focusable="{TemplateBinding Focusable}"
                             Foreground="{TemplateBinding Foreground}" />
                         <Popup
+                            pf:PopupMaterial.Attach="True"
                             x:Name="PART_Popup"
                             Grid.Column="0"
                             AllowsTransparency="True"
@@ -157,6 +158,7 @@
                     Foreground="{TemplateBinding Foreground}"
                     Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"
@@ -261,6 +263,7 @@
                     Foreground="{TemplateBinding Foreground}"
                     Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"
@@ -400,6 +403,7 @@
                     Foreground="{TemplateBinding Foreground}"
                     Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"
@@ -531,6 +535,7 @@
                     Foreground="{TemplateBinding Foreground}"
                     Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     x:Name="PART_Popup"
                     Grid.Column="0"
                     AllowsTransparency="True"

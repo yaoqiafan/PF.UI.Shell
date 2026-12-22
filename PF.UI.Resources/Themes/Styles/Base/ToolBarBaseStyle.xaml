@@ -202,6 +202,7 @@
                     IsEnabled="{TemplateBinding HasOverflowItems}"
                     Style="{StaticResource ToolBarOverflowButtonStyle}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     AllowsTransparency="true"
                     Focusable="false"
                     IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}"
@@ -285,6 +286,7 @@
                     IsEnabled="{TemplateBinding HasOverflowItems}"
                     Style="{StaticResource ToolBarOverflowButtonStyle}" />
                 <Popup
+                    pf:PopupMaterial.Attach="True"
                     AllowsTransparency="true"
                     Focusable="false"
                     IsOpen="{Binding IsOverflowOpen, RelativeSource={RelativeSource TemplatedParent}}"

@@ -70,6 +70,7 @@
                             </Grid>
                         </Border>
                         <Popup
+                            pf:PopupMaterial.Attach="True"
                             Margin="1"
                             AllowsTransparency="true"
                             IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
