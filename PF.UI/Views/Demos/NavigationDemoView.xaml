@@ -26,7 +26,7 @@
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="导航控件 Navigation" FontSize="20" FontWeight="Bold"
                            Foreground="{DynamicResource PrimaryTextBrush}" />
-                <TextBlock Text="StepBar · SideMenu · TabControl · Drawer · Ribbon"
+                <TextBlock Text="StepBar · SideMenu · TabControl · pf:TabControl · Drawer · Ribbon"
                            FontSize="12" Margin="0,4,0,0"
                            Foreground="{DynamicResource SecondaryTextBrush}" />
             </StackPanel>
@@ -249,10 +249,62 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- ═══════════ 4. Drawer ═══════════ -->
+                    <!-- ═══════════ 4. pf:TabControl 增强标签页 ═══════════ -->
+                    <Border x:Name="Section_TabControlPlus" Padding="0,4,0,4">
+                        <StackPanel>
+                            <TextBlock Text="4. pf:TabControl 增强标签页" FontSize="16" FontWeight="Bold"
+                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                    Padding="16,14" Margin="0,0,0,14"
+                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                <StackPanel>
+                                    <TextBlock Text="pf:TabControl 在原生 TabControl 上加了关闭按钮、右键菜单、拖动排序、中键关闭、滚动和溢出菜单。勾选下面的选项看效果。"
+                                               TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                    <WrapPanel Margin="0,0,0,8">
+                                        <CheckBox x:Name="TabOptClose" Content="关闭按钮 ShowCloseButton" IsChecked="True" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptMenu" Content="右键菜单 ShowContextMenu" IsChecked="True" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptDrag" Content="拖动排序 IsDraggable" IsChecked="True" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptMiddle" Content="中键关闭 CanBeClosedByMiddleButton" IsChecked="True" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptScroll" Content="可滚动 IsScrollable" IsChecked="True" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptOverflow" Content="溢出菜单 ShowOverflowButton" IsChecked="True" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptScrollBtn" Content="滚动按钮 ShowScrollButton" IsChecked="False" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptFill" Content="等分宽度 IsTabFillEnabled" IsChecked="False" Margin="0,0,16,6" />
+                                        <CheckBox x:Name="TabOptAnim" Content="拖动动画 IsAnimationEnabled" IsChecked="False" Margin="0,0,16,6" />
+                                    </WrapPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <Button Content="新增标签页" Command="{Binding AddTabCommand}" Margin="0,0,10,0" />
+                                        <Button Content="恢复默认标签页" Command="{Binding ResetTabsCommand}" Margin="0,0,10,0" />
+                                        <TextBlock Text="{Binding TabStatus}" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                                    </StackPanel>
+                                    <pf:TabControl ItemsSource="{Binding Tabs}" Height="140" TabItemWidth="120"
+                                                   ShowCloseButton="{Binding IsChecked, ElementName=TabOptClose}"
+                                                   ShowContextMenu="{Binding IsChecked, ElementName=TabOptMenu}"
+                                                   IsDraggable="{Binding IsChecked, ElementName=TabOptDrag}"
+                                                   CanBeClosedByMiddleButton="{Binding IsChecked, ElementName=TabOptMiddle}"
+                                                   IsScrollable="{Binding IsChecked, ElementName=TabOptScroll}"
+                                                   ShowOverflowButton="{Binding IsChecked, ElementName=TabOptOverflow}"
+                                                   ShowScrollButton="{Binding IsChecked, ElementName=TabOptScrollBtn}"
+                                                   IsTabFillEnabled="{Binding IsChecked, ElementName=TabOptFill}"
+                                                   IsAnimationEnabled="{Binding IsChecked, ElementName=TabOptAnim}">
+                                        <pf:TabControl.ContentTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding StringFormat={}{0} 的内容}" Margin="12"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" />
+                                            </DataTemplate>
+                                        </pf:TabControl.ContentTemplate>
+                                    </pf:TabControl>
+                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                        Code="{x:Static vm:NavigationDemoViewModel.XamlTabControlPlus}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- ═══════════ 5. Drawer ═══════════ -->
                     <Border x:Name="Section_Drawer" Padding="0,4,0,4">
                         <StackPanel>
-                            <TextBlock Text="4. Drawer" FontSize="16" FontWeight="Bold"
+                            <TextBlock Text="5. Drawer" FontSize="16" FontWeight="Bold"
                                        Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
 
                             <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
@@ -400,10 +452,10 @@
                         </StackPanel>
                     </Border>
 
-                    <!-- ═══════════ 5. Ribbon ═══════════ -->
+                    <!-- ═══════════ 6. Ribbon ═══════════ -->
                     <Border x:Name="Section_Ribbon" Padding="0,4,0,4">
                         <StackPanel>
-                            <TextBlock Text="5. Ribbon" FontSize="16" FontWeight="Bold"
+                            <TextBlock Text="6. Ribbon" FontSize="16" FontWeight="Bold"
                                        Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
 
                             <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"

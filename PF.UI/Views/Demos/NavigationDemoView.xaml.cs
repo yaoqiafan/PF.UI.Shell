@@ -27,6 +27,7 @@ namespace PF.UI.Views.Demos
                 ["StepBar"]    = Section_StepBar,
                 ["SideMenu"]   = Section_SideMenu,
                 ["TabControl"] = Section_TabControl,
+                ["TabControlPlus"] = Section_TabControlPlus,
                 ["Drawer"]     = Section_Drawer,
                 ["Ribbon"]     = Section_Ribbon,
             };

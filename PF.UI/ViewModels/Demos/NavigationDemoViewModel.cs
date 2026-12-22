@@ -12,6 +12,7 @@ namespace PF.UI.ViewModels.Demos
             new DemoTocItem { Anchor = "StepBar",    Title = "StepBar",    Sub = "步骤条 / 水平 / 垂直" },
             new DemoTocItem { Anchor = "SideMenu",   Title = "SideMenu",   Sub = "展开模式 / 多级菜单" },
             new DemoTocItem { Anchor = "TabControl", Title = "TabControl", Sub = "默认 / Capsule / Sliding" },
+            new DemoTocItem { Anchor = "TabControlPlus", Title = "pf:TabControl", Sub = "关闭 / 拖动 / 溢出菜单" },
             new DemoTocItem { Anchor = "Drawer",     Title = "Drawer",     Sub = "四方向 / Cover/Push/Press" },
             new DemoTocItem { Anchor = "Ribbon",     Title = "Ribbon",     Sub = "Tab / Group 工具栏" },
         };
@@ -81,6 +82,10 @@ namespace PF.UI.ViewModels.Demos
 
         public NavigationDemoViewModel()
         {
+            ResetTabs();
+            Tabs.CollectionChanged += (_, _) => RaisePropertyChanged(nameof(TabStatus));
+            AddTabCommand = new DelegateCommand(() => Tabs.Add($"工位 {++_tabSeed}"));
+            ResetTabsCommand = new DelegateCommand(ResetTabs);
             NextStepCommand  = new DelegateCommand(() => { if (StepIndex  < 3) StepIndex++;  });
             PrevStepCommand  = new DelegateCommand(() => { if (StepIndex  > 0) StepIndex--;  });
             NextStepVCommand = new DelegateCommand(() => { if (StepIndexV < 3) StepIndexV++; });
@@ -126,6 +131,37 @@ namespace PF.UI.ViewModels.Demos
         <pf:SideMenuItem Header=""A-2"" />
     </pf:SideMenuItem>
 </pf:SideMenu>";
+
+        // ─── pf:TabControl ───────────────────────────────────────────────
+
+        private int _tabSeed;
+
+        /// <summary>pf:TabControl 绑定的标签页；点关闭按钮、中键或右键菜单关闭时，控件会直接从这个集合里移除。</summary>
+        public ObservableCollection<string> Tabs { get; } = new();
+
+        public string TabStatus => $"共 {Tabs.Count} 个标签页，关闭后集合同步减少";
+
+        public ICommand AddTabCommand { get; }
+        public ICommand ResetTabsCommand { get; }
+
+        private void ResetTabs()
+        {
+            Tabs.Clear();
+            for (_tabSeed = 1; _tabSeed <= 8; _tabSeed++) Tabs.Add($"工位 {_tabSeed}");
+            _tabSeed--;
+        }
+
+        public const string XamlTabControlPlus = @"<!-- pf:TabControl：关闭按钮、右键菜单、拖动排序、中键关闭、滚动与溢出菜单 -->
+<pf:TabControl ItemsSource=""{Binding Tabs}"" TabItemWidth=""120""
+               ShowCloseButton=""True""
+               ShowContextMenu=""True""
+               IsDraggable=""True""
+               CanBeClosedByMiddleButton=""True""
+               IsScrollable=""True""
+               ShowOverflowButton=""True"" />
+<!-- 绑定 ObservableCollection 时，关闭标签页会直接从集合里移除。
+     需要拦截关闭：处理 pf:TabItem.Closing 事件并设 e.Cancel = true（参数类型 CancelRoutedEventArgs）。
+     IsAnimationEnabled 默认关闭（拖动排序时的移动动画有额外开销）。 -->";
 
         public const string XamlTabControl = @"<!-- 默认 TabControl -->
 <TabControl>

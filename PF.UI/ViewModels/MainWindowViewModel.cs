@@ -68,6 +68,13 @@ namespace PF.UI.ViewModels
                         Description = "发版前逐项点检清单 + 本批改动的现场样例",
                         ViewName = nameof(RegressionCheckView),
                         Icon = PackIconKind.ClipboardCheckOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "样式变体",
+                        Description = "其他页没出现过的样式变体（含全部 .Small）和属性",
+                        ViewName = nameof(StyleGalleryDemoView),
+                        Icon = PackIconKind.Palette
                     }
                 }
             });
