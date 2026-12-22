@@ -352,7 +352,9 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
   2.x 原样的外观留作 `DateTimeSelectorLegacyStyle` 等三个 Legacy 样式
 - `Range`：一体化区间框，框里直接逐段键入；弹层里有快捷列表、双月区间日历（可跨月）、时分秒，点“确定”才生效
 - `Compact`：32 px 胶囊，适合筛选工具栏；弹层里点快捷按钮立即生效
-- `Shift`、`Touch`：第 3 步加入，现在显示 Split 外观
+- `Shift`：按日期和班次选，7 天日期条 + 班次按钮 + 时间轴（两端拖动，5 分钟一档，松手生效），没有弹层
+- `Touch`：给没有键盘的面板机，两个 52 px 大字段，弹层里是年月日时分滚轮，“下一步 / 确定”；
+  Split 模式设 `UseWheelPopup="True"` 也能把弹层换成滚轮
 
 常用属性：`ShowSeconds`（不显示秒时开始取 :00、结束取 :59）、`MaxSpan`（最长区间，超过时提示且不生效，默认不限）、
 `MinDate` / `MaxDate`、`HasError` / `ErrorText`、`ActivePreset`（当前快捷区间，手动改时间后为 null）。

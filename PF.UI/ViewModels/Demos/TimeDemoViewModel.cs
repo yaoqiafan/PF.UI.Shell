@@ -93,6 +93,50 @@ namespace PF.UI.ViewModels.Demos
             }
         }
 
+        private DateTime _shiftStart = DateTime.Today;
+        public DateTime ShiftStart
+        {
+            get => _shiftStart;
+            set
+            {
+                if (SetProperty(ref _shiftStart, value))
+                    LastResult = $"Shift 模式: {value:MM-dd HH:mm} → {_shiftEnd:MM-dd HH:mm}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        private DateTime _shiftEnd = DateTime.Today.AddDays(1).AddSeconds(-1);
+        public DateTime ShiftEnd
+        {
+            get => _shiftEnd;
+            set
+            {
+                if (SetProperty(ref _shiftEnd, value))
+                    LastResult = $"Shift 模式: {_shiftStart:MM-dd HH:mm} → {value:MM-dd HH:mm}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        private DateTime _touchStart = DateTime.Today;
+        public DateTime TouchStart
+        {
+            get => _touchStart;
+            set
+            {
+                if (SetProperty(ref _touchStart, value))
+                    LastResult = $"Touch 模式: {value:MM-dd HH:mm} → {_touchEnd:MM-dd HH:mm}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
+        private DateTime _touchEnd = DateTime.Today.AddDays(1).AddSeconds(-1);
+        public DateTime TouchEnd
+        {
+            get => _touchEnd;
+            set
+            {
+                if (SetProperty(ref _touchEnd, value))
+                    LastResult = $"Touch 模式: {_touchStart:MM-dd HH:mm} → {value:MM-dd HH:mm}  ({DateTime.Now:HH:mm:ss})";
+            }
+        }
+
         private bool _limitRangeSpan;
         /// <summary>演示 MaxSpan：勾选后 Range 模式最长 7 天，超过时提示并且不生效。</summary>
         public bool LimitRangeSpan
@@ -139,6 +183,17 @@ namespace PF.UI.ViewModels.Demos
 
 <!-- 方案 D：紧凑胶囊，适合筛选工具栏 -->
 <pf:DateTimeSelector Mode=""Compact"" ShowSeconds=""False"" />
+
+<!-- 方案 C：班次时间轴（班次也可以在程序启动时设 DateTimeSelector.DefaultShifts，所有页面共用） -->
+<pf:DateTimeSelector Mode=""Shift"">
+    <pf:DateTimeSelector.Shifts>
+        <pf:ShiftDefinition Key=""A"" Name=""早班"" Start=""08:00:00"" End=""20:00:00"" />
+        <pf:ShiftDefinition Key=""N"" Name=""夜班"" Start=""20:00:00"" End=""08:00:00"" />
+    </pf:DateTimeSelector.Shifts>
+</pf:DateTimeSelector>
+
+<!-- 方案 E：触摸滚轮；Split 也可以 UseWheelPopup=""True"" 改用滚轮弹层 -->
+<pf:DateTimeSelector Mode=""Touch"" />
 
 // 后台代码：查询前让“近 7 天”这类快捷区间跟上当前时间
 selector.RefreshPreset();

@@ -11,8 +11,13 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
   没有单独发布，下面各段的改动都包含在 3.0.0 里。
+[DateTimeSelector 3.0 第 3 步：Shift + Touch]
+- Mode=Shift：新控件 ShiftRangePicker（7 天日期条、班次按钮、时间轴，5 分钟一档，松手生效）；跨午夜的夜班算在开始那天。
+- Mode=Touch：新控件 WheelPicker（滚轮，44 px 一行，惯性后吸附）、DateTimeWheel（年月日时分秒）；大字段 + 弹层“下一步 / 确定”。
+- 新增 UseWheelPopup（Split 的弹层改用滚轮）、EditRange、IsEditingEnd、OpenDropDownCommand、NextFieldCommand；
+  EffectiveShifts 改为只读依赖属性。
 [DateTimeSelector 3.0 第 1 步：内核 + Range + Compact]
-- 一个内核、多套外观：新增 Mode（Split 默认 / Range / Compact；Shift、Touch 第 3 步加入，现在显示 Split）。
+- 一个内核、多套外观：新增 Mode（Split 默认 / Range / Compact / Shift / Touch）。
   原有属性、事件、样式键和 PART_ 部件名全部保留。
 - 修复：起止默认值停在程序启动那一刻（改为构造时取今天整天）；点“近一周 / 近一月”TimeRangeChanged 连发两次、
   第一次可能结束早于开始（改为一次写入只发一次）；看不出当前用的哪个快捷区间（新增 ActivePreset，旧单选跟着走）。
