@@ -58,18 +58,6 @@ public class InfoElement : TitleElement
         => (double) element.GetValue(MinContentHeightProperty);
 
     /// <summary>
-    ///     最大内容高度
-    /// </summary>
-    public static readonly DependencyProperty MaxContentHeightProperty = DependencyProperty.RegisterAttached(
-        "MaxContentHeight", typeof(double), typeof(InfoElement), new PropertyMetadata(double.PositiveInfinity));
-
-    public static void SetMaxContentHeight(DependencyObject element, double value)
-        => element.SetValue(MaxContentHeightProperty, value);
-
-    public static double GetMaxContentHeight(DependencyObject element)
-        => (double) element.GetValue(MaxContentHeightProperty);
-
-    /// <summary>
     ///     正则表达式
     /// </summary>
     public static readonly DependencyProperty RegexPatternProperty = DependencyProperty.RegisterAttached(

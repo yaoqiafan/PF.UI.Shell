@@ -12,27 +12,6 @@ public class EdgeElement
 
     public static object GetLeftContent(DependencyObject element) => element.GetValue(LeftContentProperty);
 
-    public static readonly DependencyProperty TopContentProperty = DependencyProperty.RegisterAttached(
-        "TopContent", typeof(object), typeof(EdgeElement), new PropertyMetadata(default(object), OnEdgeContentChanged));
-
-    public static void SetTopContent(DependencyObject element, object value) => element.SetValue(TopContentProperty, value);
-
-    public static object GetTopContent(DependencyObject element) => element.GetValue(TopContentProperty);
-
-    public static readonly DependencyProperty RightContentProperty = DependencyProperty.RegisterAttached(
-        "RightContent", typeof(object), typeof(EdgeElement), new PropertyMetadata(default(object), OnEdgeContentChanged));
-
-    public static void SetRightContent(DependencyObject element, object value) => element.SetValue(RightContentProperty, value);
-
-    public static object GetRightContent(DependencyObject element) => element.GetValue(RightContentProperty);
-
-    public static readonly DependencyProperty BottomContentProperty = DependencyProperty.RegisterAttached(
-        "BottomContent", typeof(object), typeof(EdgeElement), new PropertyMetadata(default(object), OnEdgeContentChanged));
-
-    public static void SetBottomContent(DependencyObject element, object value) => element.SetValue(BottomContentProperty, value);
-
-    public static object GetBottomContent(DependencyObject element) => element.GetValue(BottomContentProperty);
-
     public static readonly DependencyProperty ShowEdgeContentProperty = DependencyProperty.RegisterAttached(
         "ShowEdgeContent", typeof(bool), typeof(EdgeElement), new PropertyMetadata(ValueBoxes.FalseBox));
 
@@ -40,7 +19,7 @@ public class EdgeElement
 
     public static bool GetShowEdgeContent(DependencyObject element) => (bool) element.GetValue(ShowEdgeContentProperty);
 
+    // 3.0：只有 LeftContent 有模板显示，Top / Right / Bottom 三个属性已删除（设置后看不到，还会让列表项多出左侧空位）
     private static void OnEdgeContentChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) =>
-        SetShowEdgeContent(d, !(GetLeftContent(d) == null && GetTopContent(d) == null &&
-                                GetRightContent(d) == null && GetBottomContent(d) == null));
+        SetShowEdgeContent(d, GetLeftContent(d) != null);
 }

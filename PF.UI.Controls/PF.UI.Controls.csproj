@@ -13,6 +13,9 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   没有单独发布，下面各段的改动都包含在 3.0.0 里。
 [删除（不兼容）]
 - Chip（改用 Tag）、PopupWindow（改用 Prism 对话框或 pf:Window）、pf:NotifyIcon（系统托盘改用 WinForms NotifyIcon）。
+- 零引用的移植残留：ISingleOpen、SingleOpenHelper、SpeTextBlock（TimeBar 从未移植）。
+- 半成品附加属性：EdgeElement.TopContent / RightContent / BottomContent（没有模板显示，只设其中一个还会让列表项多出左侧空位）、
+  IconElement.Image、InfoElement.MaxContentHeight（都没有任何模板或代码使用）。
 [修复]
 - 新增 ElasticPadding（可收缩内边距）：空间不够时先按比例缩小内边距再裁剪内容。按钮类模板改用它，
   设了较小 Height / Width 或较大字号后文字不再被内边距挤掉一半；默认尺寸下外观不变。

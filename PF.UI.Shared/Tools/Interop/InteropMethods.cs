@@ -22,22 +22,6 @@ public class InteropMethods
     public static readonly IntPtr HRGN_NONE = new(-1);
 
     [DllImport(InteropValues.ExternDll.User32, CharSet = CharSet.Auto)]
-    [ResourceExposure(ResourceScope.None)]
-    public static extern int RegisterWindowMessage(string msg);
-
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true, CharSet = CharSet.Auto)]
-    public static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, out InteropValues.TBBUTTON lpBuffer,
-        int dwSize, out int lpNumberOfBytesRead);
-
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true)]
-    public static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, out InteropValues.RECT lpBuffer,
-        int dwSize, out int lpNumberOfBytesRead);
-
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true)]
-    public static extern bool ReadProcessMemory(IntPtr hProcess, IntPtr lpBaseAddress, out InteropValues.TRAYDATA lpBuffer,
-        int dwSize, out int lpNumberOfBytesRead);
-
-    [DllImport(InteropValues.ExternDll.User32, CharSet = CharSet.Auto)]
     public static extern uint SendMessage(IntPtr hWnd, uint Msg, uint wParam, IntPtr lParam);
 
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true, CharSet = CharSet.Auto)]
@@ -51,27 +35,6 @@ public class InteropMethods
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true, CharSet = CharSet.Auto)]
     public static extern IntPtr GetForegroundWindow();
 
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true, CharSet = CharSet.Auto)]
-    public static extern IntPtr OpenProcess(InteropValues.ProcessAccess dwDesiredAccess,
-        [MarshalAs(UnmanagedType.Bool)] bool bInheritHandle, uint dwProcessId);
-
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true, CharSet = CharSet.Auto)]
-    public static extern IntPtr VirtualAllocEx(IntPtr hProcess, IntPtr lpAddress, int dwSize,
-        InteropValues.AllocationType flAllocationType, InteropValues.MemoryProtection flProtect);
-
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true, CharSet = CharSet.Auto)]
-    public static extern int CloseHandle(IntPtr hObject);
-
-    [DllImport(InteropValues.ExternDll.Kernel32, SetLastError = true, CharSet = CharSet.Auto)]
-    public static extern bool VirtualFreeEx(IntPtr hProcess, IntPtr lpAddress, int dwSize, InteropValues.FreeType dwFreeType);
-
-    [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
-    public static extern IntPtr FindWindow(string lpClassName, string lpWindowName);
-
-    [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
-    public static extern IntPtr FindWindowEx(IntPtr hwndParent, IntPtr hwndChildAfter, string lpszClass,
-        string lpszWindow);
-
     [DllImport(InteropValues.ExternDll.User32)]
     public static extern bool GetWindowRect(IntPtr hwnd, out InteropValues.RECT lpRect);
 
@@ -80,23 +43,6 @@ public class InteropMethods
 
     [DllImport(InteropValues.ExternDll.User32)]
     public static extern IntPtr GetDesktopWindow();
-
-    [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool AddClipboardFormatListener(IntPtr hwnd);
-
-    [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    public static extern bool RemoveClipboardFormatListener(IntPtr hwnd);
-
-    [DllImport(InteropValues.ExternDll.User32)]
-    public static extern IntPtr GetSystemMenu(IntPtr hWnd, bool bRevert);
-
-    [DllImport(InteropValues.ExternDll.User32)]
-    public static extern bool EnableMenuItem(IntPtr hMenu, int UIDEnabledItem, int uEnable);
-
-    [DllImport(InteropValues.ExternDll.User32)]
-    public static extern bool InsertMenu(IntPtr hMenu, int wPosition, int wFlags, int wIDNewItem, string lpNewItem);
 
     [DllImport(InteropValues.ExternDll.User32, ExactSpelling = true, EntryPoint = "DestroyMenu", CharSet = CharSet.Auto)]
     [ResourceExposure(ResourceScope.None)]
@@ -238,15 +184,6 @@ public class InteropMethods
     }
 
     [SecurityCritical]
-    [SuppressUnmanagedCodeSecurity]
-    [DllImport(InteropValues.ExternDll.Shell32, CharSet = CharSet.Auto, BestFitMapping = false, ThrowOnUnmappableChar = true)]
-    public static extern int ExtractIconEx(string szExeFileName, int nIconIndex, out IconHandle phiconLarge,
-        out IconHandle phiconSmall, int nIcons);
-
-    [DllImport(InteropValues.ExternDll.Shell32, CharSet = CharSet.Auto)]
-    public static extern int Shell_NotifyIcon(int message, InteropValues.NOTIFYICONDATA pnid);
-
-    [SecurityCritical]
     [SuppressMessage("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true, CharSet = CharSet.Unicode, EntryPoint = "CreateWindowExW")]
     public static extern IntPtr CreateWindowEx(
@@ -271,9 +208,6 @@ public class InteropMethods
     [DllImport(InteropValues.ExternDll.User32, CharSet = CharSet.Auto)]
     public static extern IntPtr DefWindowProc(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
 
-    [DllImport(InteropValues.ExternDll.User32, ExactSpelling = true, CharSet = CharSet.Auto)]
-    public static extern bool SetForegroundWindow(IntPtr hWnd);
-
     [DllImport(InteropValues.ExternDll.User32, CharSet = CharSet.Auto, SetLastError = true)]
     public static extern IntPtr CallNextHookEx(IntPtr hhk, int nCode, IntPtr wParam, IntPtr lParam);
 
@@ -288,9 +222,6 @@ public class InteropMethods
 
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
     public static extern IntPtr GetWindowDC(IntPtr window);
-
-    [DllImport(InteropValues.ExternDll.Gdi32, SetLastError = true)]
-    public static extern uint GetPixel(IntPtr dc, int x, int y);
 
     [DllImport(InteropValues.ExternDll.User32, SetLastError = true)]
     public static extern int ReleaseDC(IntPtr window, IntPtr dc);
@@ -486,10 +417,6 @@ public class InteropMethods
     [DllImport(InteropValues.ExternDll.Shell32, CallingConvention = CallingConvention.StdCall)]
     public static extern uint SHAppBarMessage(int dwMessage, ref InteropValues.APPBARDATA pData);
 
-    [SecurityCritical]
-    [DllImport(InteropValues.ExternDll.DwmApi, EntryPoint = "DwmGetColorizationColor", PreserveSig = true)]
-    public static extern int DwmGetColorizationColor(out uint pcrColorization, out bool pfOpaqueBlend);
-
     [DllImport(InteropValues.ExternDll.DwmApi, ExactSpelling = true, SetLastError = true)]
     public static extern int DwmSetWindowAttribute(IntPtr hwnd, InteropValues.DwmWindowAttribute dwAttribute,
         in int pvAttribute, uint cbAttribute);
@@ -630,10 +557,6 @@ public class InteropMethods
             Thread.SetData(slot, null);
         }
 
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipImageGetFrameDimensionsCount(HandleRef image, out int count);
-
         public static Exception StatusException(int status)
         {
             return status switch
@@ -662,38 +585,6 @@ public class InteropMethods
             };
         }
 
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipImageGetFrameDimensionsList(HandleRef image, IntPtr buffer, int count);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipImageGetFrameCount(HandleRef image, ref Guid dimensionId, int[] count);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetPropertyItemSize(HandleRef image, int propid, out int size);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetPropertyItem(HandleRef image, int propid, int size, IntPtr buffer);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.Machine)]
-        public static extern int GdipCreateHBITMAPFromBitmap(HandleRef nativeBitmap, out IntPtr hbitmap, int argbBackground);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipImageSelectActiveFrame(HandleRef image, ref Guid dimensionId, int frameIndex);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.Machine)]
-        public static extern int GdipCreateBitmapFromFile(string filename, out IntPtr bitmap);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipImageForceValidation(HandleRef image);
-
         [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, EntryPoint = "GdipDisposeImage", CharSet = CharSet.Unicode)]
         [ResourceExposure(ResourceScope.None)]
         private static extern int IntGdipDisposeImage(HandleRef image);
@@ -709,40 +600,8 @@ public class InteropMethods
         [ResourceExposure(ResourceScope.Process)]
         private static extern int GdiplusStartup(out IntPtr token, ref StartupInput input, out StartupOutput output);
 
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetImageRawFormat(HandleRef image, ref Guid format);
-
         [DllImport(InteropValues.ExternDll.User32)]
         public static extern int SetWindowCompositionAttribute(IntPtr hwnd, ref InteropValues.WINCOMPATTRDATA data);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.Machine)]
-        public static extern int GdipCreateBitmapFromStream(InteropValues.IStream stream, out IntPtr bitmap);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.Machine)]
-        public static extern int GdipCreateBitmapFromHBITMAP(HandleRef hbitmap, HandleRef hpalette, out IntPtr bitmap);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetImageEncodersSize(out int numEncoders, out int size);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetImageDecodersSize(out int numDecoders, out int size);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetImageDecoders(int numDecoders, int size, IntPtr decoders);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipGetImageEncoders(int numEncoders, int size, IntPtr encoders);
-
-        [DllImport(InteropValues.ExternDll.GdiPlus, SetLastError = true, ExactSpelling = true, CharSet = CharSet.Unicode)]
-        [ResourceExposure(ResourceScope.None)]
-        public static extern int GdipSaveImageToStream(HandleRef image, InteropValues.IStream stream, ref Guid classId, HandleRef encoderParams);
 
         [DllImport(InteropValues.ExternDll.NTdll)]
         public static extern int RtlGetVersion(out InteropValues.RTL_OSVERSIONINFOEX lpVersionInformation);

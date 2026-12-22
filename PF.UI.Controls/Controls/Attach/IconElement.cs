@@ -14,19 +14,6 @@ public class IconElement
     public static Geometry GetGeometry(DependencyObject element)
         => (Geometry)element.GetValue(GeometryProperty);
 
-
-
-    public static readonly DependencyProperty ImageProperty = DependencyProperty.RegisterAttached(
-        "Image", typeof(ImageSource), typeof(IconElement), new PropertyMetadata(default(ImageSource)));
-
-    public static void SetImage(DependencyObject element, ImageSource value)
-        => element.SetValue(ImageProperty, value);
-
-    public static ImageSource GetImage(DependencyObject element)
-        => (ImageSource)element.GetValue(ImageProperty);
-
-
-
     public static readonly DependencyProperty WidthProperty = DependencyProperty.RegisterAttached(
         "Width", typeof(double), typeof(IconElement), new PropertyMetadata(double.NaN));
 

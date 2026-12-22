@@ -13,6 +13,17 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [删除（不兼容）]
 - MaterialColors 调色板（PF.UI.Shared.Data.MaterialColors，19 套色板）移到演示程序；NotifyIconInfoType 枚举；
   NullableToVisibilityConverter、BrushRoundConverter。
+- 移植残留、库内和下游都没有使用的类型：MessageBoxInfo；OperationResult、OperationResult&lt;T&gt;、ResultType；ColorRange；
+  HatchBrushGenerator、HatchStyle；ImageCodecInfo、ImageCodecFlags；ComparerGenerator、DateTimeRangeComparer；
+  IconHelper、SecurityHelper；InputClickHelper、SplashScreenHelper；GlobalShortcut、KeyboardHook、KeyboardHookEventArgs、
+  ClipboardHook、SystemMenuHook（全局键盘钩子容易被安全软件误报，需要全局热键时请用 RegisterHotKey）。
+- InteropValues：托盘用的 NOTIFYICONDATA、TRAYDATA、TBBUTTON 与 NIF_* / NIM_* / NIIF_* / TB_GETBUTTON / TB_BUTTONCOUNT 常量，
+  ProcessAccess、AllocationType、MemoryProtection、FreeType、IStream、StreamConsts、ImageCodecInfoPrivate、ComStreamFromDataStream。
+- InteropMethods：没有调用方的 37 个 P/Invoke，包括托盘与跨进程读内存（Shell_NotifyIcon、FindWindow / FindWindowEx、OpenProcess、
+  VirtualAllocEx / VirtualFreeEx、ReadProcessMemory、CloseHandle、RegisterWindowMessage、SetForegroundWindow）、
+  17 个 Gdip* 图像函数、DwmGetColorizationColor、EnableMenuItem、GetPixel、ExtractIconEx，以及只给已删钩子用的
+  AddClipboardFormatListener / RemoveClipboardFormatListener、GetSystemMenu、InsertMenu。
+  保留：ConfigHelper（框架在用）、HsbExtensions（ColorPicker 在用）、RegexPatterns、MouseHook（截图在用）。
 [命名空间（不兼容，下游未使用）]
 - FullScreenHelper 从 PF.Controls 移到 PF.UI.Shared.Tools.Helper。
 v1.2.0 — 主题管理（次版本），同时提供 net8.0-windows 与 net10.0-windows 两套程序集

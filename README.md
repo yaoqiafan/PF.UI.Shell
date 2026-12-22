@@ -250,6 +250,11 @@ PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.
 - 资源键：`06_DrawingImages.xaml` 的全部键、`05_Geometries.xaml` 中 44 个图标几何（`ConfigGeometry` 保留）、`PathBaseStyle` 等 17 个路径样式
 - 类型：`PF.UI.Shared.Data.MaterialColors`（已移到演示程序）；`FullScreenHelper` 改在 `PF.UI.Shared.Tools.Helper`；
   `GlowEdge` 等 5 个 GlowWindow 内部类型改在 `PF.UI.Controls`
+- 移植残留（已删）：`MessageBoxInfo`、`OperationResult`、`ResultType`、`ColorRange`、`HatchBrushGenerator`、`HatchStyle`、
+  `ImageCodecInfo`、`ImageCodecFlags`、`ComparerGenerator`、`DateTimeRangeComparer`、`IconHelper`、`SecurityHelper`、
+  `InputClickHelper`、`SplashScreenHelper`、`GlobalShortcut`、`KeyboardHook`、`ClipboardHook`、`SystemMenuHook`、
+  `ISingleOpen`、`SingleOpenHelper`、`SpeTextBlock`，以及 `InteropMethods` / `InteropValues` 里托盘、跨进程读内存和 GDI+ 相关的成员
+- 附加属性（已删）：`EdgeElement.TopContent` / `RightContent` / `BottomContent`、`IconElement.Image`、`InfoElement.MaxContentHeight`
 - 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
 
 启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，能用时改为半透明磨砂（系统窗口，尺寸 788×448），
