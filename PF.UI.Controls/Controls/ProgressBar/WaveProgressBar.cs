@@ -24,7 +24,6 @@ public class WaveProgressBar : RangeBase
 
     private double _translateTransformYRange;
 
-    private TranslateTransform _translateTransform;
 
     static WaveProgressBar()
     {
@@ -44,11 +43,21 @@ public class WaveProgressBar : RangeBase
 
     private void UpdateWave(double value)
     {
-        if (_translateTransform == null || MathHelper.IsVerySmall(Maximum)) return;
+        if (_waveElement == null || MathHelper.IsVerySmall(Maximum)) return;
+
+        // 每次从元素上取：波浪动画启动时若变换被冻结会被克隆替换，缓存的旧实例改了也不生效
+        var translateTransform = GetWaveTranslateTransform();
+        if (translateTransform == null) return;
+
         var scale = 1 - value / Maximum;
         var y = _translateTransformYRange * scale + TranslateTransformMinY;
-        _translateTransform.Y = y;
+        translateTransform.Y = y;
     }
+
+    private TranslateTransform GetWaveTranslateTransform() =>
+        _waveElement.RenderTransform is TransformGroup { Children.Count: > 0 } group
+            ? group.Children[0] as TranslateTransform
+            : null;
 
     public override void OnApplyTemplate()
     {
@@ -60,16 +69,17 @@ public class WaveProgressBar : RangeBase
         if (_waveElement != null && clipElement != null)
         {
             var clipElementHeight = clipElement.Height;
-
-            _translateTransform = new TranslateTransform
-            {
-                Y = clipElementHeight
-            };
             _translateTransformYRange = clipElementHeight - TranslateTransformMinY;
-            _waveElement.RenderTransform = new TransformGroup
+
+            // 模板里已声明 TransformGroup（波浪动画在模板应用时就会启动，早于这里），
+            // 只有自定义模板没写时才补一个；不能整体替换，否则正在运行的动画失去目标
+            if (GetWaveTranslateTransform() == null)
             {
-                Children = { _translateTransform }
-            };
+                _waveElement.RenderTransform = new TransformGroup
+                {
+                    Children = { new TranslateTransform { Y = clipElementHeight } }
+                };
+            }
 
             UpdateWave(Value);
         }

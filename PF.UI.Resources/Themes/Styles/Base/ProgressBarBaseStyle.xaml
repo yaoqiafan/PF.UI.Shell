@@ -401,6 +401,13 @@
                                         Stroke="{TemplateBinding WaveStroke}"
                                         StrokeThickness="{TemplateBinding WaveThickness}"
                                         UseLayoutRounding="False">
+                                        <!--  变换必须写在模板里：可见触发器在模板应用时就启动动画，早于 OnApplyTemplate；
+                                              Children[0] 的 X 给波浪动画，Y 由 WaveProgressBar 按进度设置  -->
+                                        <Path.RenderTransform>
+                                            <TransformGroup>
+                                                <TranslateTransform Y="200" />
+                                            </TransformGroup>
+                                        </Path.RenderTransform>
                                         <Path.Data>
                                             <PathGeometry>
                                                 <PathFigure StartPoint="0,1">
