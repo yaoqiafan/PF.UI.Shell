@@ -253,17 +253,53 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "数据控件",
-                        Description = "DataGrid / ListBox / ListView / TreeView / PropertyGrid",
-                        ViewName = nameof(DataDemoView),
+                        Title = "表格",
+                        Description = "DataGrid：行涟漪、可编辑、三态排序、.Small",
+                        ViewName = nameof(DataGridDemoView),
                         Icon = PackIconKind.GridLarge
                     },
                     new NavItem
                     {
+                        Title = "列表",
+                        Description = "ListBox / ListView，含自定义模板和排列方式",
+                        ViewName = nameof(ListDemoView),
+                        Icon = PackIconKind.FormatListBulleted
+                    },
+                    new NavItem
+                    {
+                        Title = "树",
+                        Description = "TreeView，含 .Small",
+                        ViewName = nameof(TreeViewDemoView),
+                        Icon = PackIconKind.FileTree
+                    },
+                    new NavItem
+                    {
+                        Title = "属性表",
+                        Description = "PropertyGrid，含日期、时间编辑器",
+                        ViewName = nameof(PropertyGridDemoView),
+                        Icon = PackIconKind.FormatListChecks
+                    },
+                    new NavItem
+                    {
+                        Title = "分页",
+                        Description = "Pagination：AutoHiding、页码间隔",
+                        ViewName = nameof(PaginationDemoView),
+                        Icon = PackIconKind.PageNext
+                    },
+                    new NavItem
+                    {
                         Title = "封面展示",
-                        Description = "CoverView / CoverFlow",
+                        Description = "CoverView / CoverFlow / 图片画廊",
                         ViewName = nameof(MediaDemoView),
                         Icon = PackIconKind.ImageAlbum
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "数据控件（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(DataDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -277,10 +313,46 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "面板演示",
-                        Description = "FlexPanel / HoneycombPanel / CirclePanel / WaterfallPanel ...",
+                        Title = "弹性面板",
+                        Description = "FlexPanel：方向、换行、对齐、Order、FlexBasis",
+                        ViewName = nameof(FlexPanelDemoView),
+                        Icon = PackIconKind.ViewColumn
+                    },
+                    new NavItem
+                    {
+                        Title = "间距与栅格",
+                        Description = "UniformSpacingPanel / SimpleStackPanel / Row / Col",
+                        ViewName = nameof(SpacingPanelDemoView),
+                        Icon = PackIconKind.ViewGrid
+                    },
+                    new NavItem
+                    {
+                        Title = "瀑布流与相对面板",
+                        Description = "WaterfallPanel / RelativePanel",
+                        ViewName = nameof(WaterfallPanelDemoView),
+                        Icon = PackIconKind.ViewQuilt
+                    },
+                    new NavItem
+                    {
+                        Title = "环形、蜂窝与坐标面板",
+                        Description = "CirclePanel / HoneycombPanel / AxleCanvas",
+                        ViewName = nameof(ShapePanelDemoView),
+                        Icon = PackIconKind.Hexagon
+                    },
+                    new NavItem
+                    {
+                        Title = "容器",
+                        Description = "GroupBox / Expander / ElementGroup",
+                        ViewName = nameof(ContainerDemoView),
+                        Icon = PackIconKind.CardOutline
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "面板演示（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
                         ViewName = nameof(PanelsDemoView),
-                        Icon = PackIconKind.Grid
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -294,10 +366,46 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "导航控件",
-                        Description = "SideMenu / StepBar / TabControl / Ribbon / Drawer",
-                        ViewName = nameof(NavigationDemoView),
+                        Title = "侧边菜单",
+                        Description = "SideMenu：ShowOne / Freedom / 手风琴样式",
+                        ViewName = nameof(SideMenuDemoView),
+                        Icon = PackIconKind.DockLeft
+                    },
+                    new NavItem
+                    {
+                        Title = "选项卡",
+                        Description = "TabControl 各样式与 pf:TabControl 增强标签页",
+                        ViewName = nameof(TabControlDemoView),
+                        Icon = PackIconKind.Tab
+                    },
+                    new NavItem
+                    {
+                        Title = "菜单与 Ribbon",
+                        Description = "Ribbon / Menu / ContextMenu",
+                        ViewName = nameof(RibbonDemoView),
+                        Icon = PackIconKind.DockTop
+                    },
+                    new NavItem
+                    {
+                        Title = "步骤条",
+                        Description = "StepBar 水平与垂直",
+                        ViewName = nameof(StepBarDemoView),
+                        Icon = PackIconKind.StepForward
+                    },
+                    new NavItem
+                    {
+                        Title = "抽屉",
+                        Description = "Drawer：四个方向、Cover / Push / Press",
+                        ViewName = nameof(DrawerDemoView),
                         Icon = PackIconKind.DockRight
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "导航控件（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(NavigationDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });

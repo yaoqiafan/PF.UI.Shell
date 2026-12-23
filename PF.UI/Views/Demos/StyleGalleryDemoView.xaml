@@ -1098,7 +1098,7 @@
                             <Border Background="{DynamicResource RegionBrush}" CornerRadius="10" Padding="16,14" Margin="0,0,0,14"
                                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                 <StackPanel>
-                            <TextBlock Text="TabControl 风格以外：pf:TabControl 的拖动、关闭、溢出菜单见“导航控件”页第 4 节" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                            <TextBlock Text="TabControl 风格以外：pf:TabControl 的拖动、关闭、溢出菜单见“选项卡”页" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
                             <TextBlock Text="按钮设了较小高度或较大字号时，内边距自动收缩，文字不再被裁掉（3.0 修复）" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
                             <pf:DeferredContent PlaceholderHeight="60">
                                 <DataTemplate>

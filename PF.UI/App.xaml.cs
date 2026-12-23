@@ -100,6 +100,21 @@ namespace PF.UI
                 {
                     typeof(DateTimeSelectorDemoView), typeof(DateTimePickerDemoView), typeof(ClockDemoView)
                 }),
+                (typeof(DataDemoViewModel), new[]
+                {
+                    typeof(DataGridDemoView), typeof(ListDemoView), typeof(TreeViewDemoView),
+                    typeof(PropertyGridDemoView), typeof(PaginationDemoView)
+                }),
+                (typeof(PanelsDemoViewModel), new[]
+                {
+                    typeof(FlexPanelDemoView), typeof(SpacingPanelDemoView), typeof(WaterfallPanelDemoView),
+                    typeof(ShapePanelDemoView), typeof(ContainerDemoView)
+                }),
+                (typeof(NavigationDemoViewModel), new[]
+                {
+                    typeof(SideMenuDemoView), typeof(TabControlDemoView), typeof(RibbonDemoView),
+                    typeof(StepBarDemoView), typeof(DrawerDemoView)
+                }),
             };
 
             foreach (var (viewModel, views) in shared)

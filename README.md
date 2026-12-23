@@ -401,7 +401,7 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 
 ## 演示页面列表
 
-3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮、输入、时间三组已拆完，其余分组照旧）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
+3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮、输入、时间、数据展示、布局、导航六组已拆完，其余分组照旧）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
 
 | 分组 | 页面 | 覆盖控件 |
 |------|------|---------|
@@ -421,9 +421,22 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 | 输入 | SearchComboBoxDemoView | SearchComboBox、AutoCompleteTextBox |
 | 输入 | ImageSelectorDemoView | ImageSelector |
 | 输入 | ValidationDemoView | RegexRule、NoBlankTextRule、RegexJudgment |
-| 数据 | DataDemoView | DataGrid、ListBox、ListView、TreeView、PropertyGrid、Pagination |
-| 布局 | PanelsDemoView | FlexPanel、HoneycombPanel、CirclePanel、WaterfallPanel、ClipGrid、Col/Row |
-| 导航 | NavigationDemoView | SideMenu、StepBar、TabControl、pf:TabControl、SlidingTabContainer、Drawer |
+| 数据 | DataGridDemoView | DataGrid、DataGrid.Small、三态排序 |
+| 数据 | ListDemoView | ListBox、ListView、排列方式 |
+| 数据 | TreeViewDemoView | TreeView |
+| 数据 | PropertyGridDemoView | PropertyGrid、DatePropertyEditor、TimePropertyEditor |
+| 数据 | PaginationDemoView | Pagination |
+| 数据 | MediaDemoView | CoverView、CoverFlow、图片画廊 |
+| 布局 | FlexPanelDemoView | FlexPanel |
+| 布局 | SpacingPanelDemoView | UniformSpacingPanel、SimpleStackPanel、Col/Row、ClipGrid |
+| 布局 | WaterfallPanelDemoView | WaterfallPanel、RelativePanel |
+| 布局 | ShapePanelDemoView | CirclePanel、HoneycombPanel、AxleCanvas |
+| 布局 | ContainerDemoView | GroupBox、Expander、ElementGroup |
+| 导航 | SideMenuDemoView | SideMenu、SideMenuAccordion |
+| 导航 | TabControlDemoView | TabControl、pf:TabControl |
+| 导航 | RibbonDemoView | Ribbon、Menu、ContextMenu |
+| 导航 | StepBarDemoView | StepBar |
+| 导航 | DrawerDemoView | Drawer |
 | 反馈 | GrowlNotificationView | Growl、Notification、Badge、Card、Poptip、ChatBubble |
 | 反馈 | StatusIndicatorView | Empty、Divider、Shield、Magnifier |
 | 反馈 | ProgressLoadingView | LoadingCircle、LoadingLine、CircleProgressBar、WaveProgressBar、ConfettiCannon |

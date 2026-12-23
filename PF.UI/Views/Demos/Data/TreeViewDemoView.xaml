@@ -1,0 +1,84 @@
+<UserControl x:Class="PF.UI.Views.Demos.TreeViewDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             mc:Ignorable="d"
+             d:DesignWidth="820"
+             d:DataContext="{d:DesignInstance vm:DataDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+
+    <controls:DemoPage Title="树 TreeView"
+                       Subtitle="TreeView · TreeView.Small">
+        <controls:DemoPage.HeaderExtra>
+            <Border MinWidth="220" MaxWidth="340" CornerRadius="8" Padding="12,8"
+                    Background="{DynamicResource SecondaryRegionBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <pf:PackIcon Kind="Console" Width="14" Height="14"
+                                 Foreground="{DynamicResource ThirdlyTextBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding LastResult}" FontSize="11.5" FontFamily="Consolas"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </controls:DemoPage.HeaderExtra>
+        <StackPanel>
+            <TextBlock Text="树" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+
+
+                                                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                        Padding="16,14" Margin="0,0,0,14"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel>
+                                                        <TextBlock Text="HierarchicalDataTemplate 递归绑定树形数据；点击节点名回显到日志"
+                                                                   FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                                        <TreeView ItemsSource="{Binding TreeRoots}"
+                                                                  MaxHeight="260"
+                                                                  SelectedItemChanged="TreeView_SelectedItemChanged"
+                                                                  Margin="0,0,0,4">
+                                                            <TreeView.ItemTemplate>
+                                                                <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                                                    <StackPanel Orientation="Horizontal">
+                                                                        <pf:PackIcon Kind="FolderOutline" Width="14" Height="14"
+                                                                                     Foreground="{DynamicResource PrimaryBrush}"
+                                                                                     VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                                        <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                                                    </StackPanel>
+                                                                </HierarchicalDataTemplate>
+                                                            </TreeView.ItemTemplate>
+                                                        </TreeView>
+
+                                                        <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                            Code="{x:Static vm:DataDemoViewModel.XamlTreeView}" />
+                                                    </StackPanel>
+                                                </Border>
+
+            <TextBlock Text="样式变体" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="160">
+                <DataTemplate>
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                            Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="紧凑尺寸 .Small" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8" Width="150">
+                                <TreeView Style="{StaticResource TreeView.Small}" Height="96"><TreeViewItem Header="产线 A" IsExpanded="True"><TreeViewItem Header="工位 1" /><TreeViewItem Header="工位 2" /></TreeViewItem></TreeView>
+                                <TextBlock Text="TreeView.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </pf:DeferredContent>
+        </StackPanel>
+    </controls:DemoPage>
+</UserControl>
