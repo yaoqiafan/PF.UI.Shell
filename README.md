@@ -1,468 +1,429 @@
+<div align="center">
+
+<img src="docs/images/banner.jpg" alt="PF.UI 3.0 Enterprise WPF Component Library" width="100%" />
+
+<br />
+
 # PF.UI
 
-企业级 WPF UI 组件库，同时面向 .NET 8 与 .NET 10（net8.0-windows / net10.0-windows）。提供 90+ 自定义控件、完整深色/浅色主题、7400+ Material Design 图标、思源黑体七字重嵌入字体，以及配套的值转换器、附加属性、交互行为工具集。
+**面向现代桌面与工业上位机的企业级 WPF UI 组件库**
 
-## 项目结构
+[![Version](https://img.shields.io/badge/version-3.0.0-02AD8B?style=flat-square)](./Directory.Build.props)
+[![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-512BD4?style=flat-square)](./Common.Desktop.props)
+[![Platform](https://img.shields.io/badge/platform-WPF%20%7C%20Windows-0078D4?style=flat-square)](#运行演示应用)
+[![Dependencies](https://img.shields.io/badge/runtime%20deps-0%20third--party-10893E?style=flat-square)](#架构与分包体系)
+[![License](https://img.shields.io/badge/license-MIT-3D3D3D?style=flat-square)](./LICENSE)
 
-```
-PF.UI.slnx
-├── PF.UI                   → 演示应用（Prism 9 Bootstrapper + 26 个演示页）
-├── PF.UI.Infrastructure    → Prism 基础设施（行为、导航、对话框基类）
-├── PF.UI.Controls          → 自定义控件库（NuGet 打包）
-├── PF.UI.Resources         → 主题资源字典（NuGet 打包）
-└── PF.UI.Shared            → 共享工具（转换器、帮助类、Interop，NuGet 打包）
-```
+<p>
+  <a href="#3-分钟快速上手">快速上手</a> ·
+  <a href="#核心亮点">核心亮点</a> ·
+  <a href="#架构与分包体系">架构与分包</a> ·
+  <a href="#主题字体与多语言">主题与多语言</a> ·
+  <a href="#特色能力速览">特色能力</a> ·
+  <a href="#完整控件与资源清单">控件清单</a> ·
+  <a href="#从-2x-升级到-30">升级指南</a>
+</p>
 
-依赖链（严格单向）：
+</div>
 
-```
-PF.UI
-  └── PF.UI.Infrastructure
-        └── PF.UI.Resources
-              └── PF.UI.Controls
-                    └── PF.UI.Shared
-```
+---
 
-## 技术栈
+**PF.UI** 是由 **聚力智能（PowerFocus）** 维护的企业级 WPF 组件库，同时提供 `net8.0-windows` 与 `net10.0-windows` 双目标程序集。核心库包含 **90+ 自定义控件**、**32 个原生控件样式重写**、**28+ 附加属性类**、**33 个值转换器**与 **7400+ Material Design 图标**，原生内置浅色/深色冻结色板、运行时多语言热切换、Win11/Win10 半透明材质以及面向产线与工控机的大图查看、班次/触控时间区间选择和性能降级机制。
 
-| 依赖 | 版本 |
-|------|------|
-| .NET | 8.0 / 10.0（net8.0-windows、net10.0-windows 双目标，由 `PFDotNet` 选择）|
-| WPF | 内置 |
-| Prism.DryIoc | 9.0.537 |
-| DryIoc | 6.x |
-| XAMLTools.MSBuild | 1.0.0-alpha（主题合并）|
+<p align="center">
+  <img src="docs/images/preview-overview.png" alt="PF.UI 演示程序深浅主题对比" width="100%" />
+</p>
 
-NuGet 版本统一管理：`Directory.Packages.props`
+---
 
-## 快速开始
+## 核心亮点
 
-### 安装 NuGet 包
+| 能力维度 | 关键特性 |
+| :--- | :--- |
+| **工控与桌面双场景打磨** | `DateTimeSelector 3.0`（支持分栏 / 区间 / 紧凑 / 班次 / 触控滚轮 5 种模式）、7 态工控 `StatusCapsule`、`ImageViewer` 百兆大图后台降采样与矩阵缩放、`Splash 3.0` 仿 Mica 启动屏 |
+| **即时主题与多语言** | 冻结色板原地切换（`Light` / `Dark` / `System`），无需重载样式字典；`LanguageManager` 中文地板兜底 + 运行时热切换与区域性同步 |
+| **现代窗口与微交互** | Win11 系统圆角 / Mica / Acrylic、Win10 仿 Mica `WallpaperBackdrop`、`PopupMaterial` 弹出层材质、`FocusEffect` 统一输入焦点、`SlidingIndicator` 滑动指示条、`Skeleton` 骨架屏 |
+| **性能与弱显卡友好** | `DeferredContent` 空闲/可见分批加载、`DataGrid` / `PropertyGrid` 虚拟化与延迟编辑器、`PackIcon` 冻结几何复用、`AnimationAssist` 在关闭系统动画或远程桌面时自动降级 |
+| **零第三方运行时依赖** | `PF.UI.Shared` / `PF.UI.Controls` / `PF.UI.Resources` 严格单向分层、零第三方运行时依赖，不绑定特定 MVVM 框架，同时无缝适配 Prism 9 |
+| **按需扩展的字体谱系** | 默认零配置使用系统字体（`Microsoft YaHei UI, Segoe UI`），提供思源黑体 / 思源宋体 / 霞鹜文楷三套独立 NuGet 字体包，单行覆写 `GlobalFontFamily` |
+
+---
+
+## 架构与分包体系
+
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="PF.UI 3.0 架构与分包依赖图" width="100%" />
+</p>
+
+### 解决方案与 NuGet 分包
+
+| 项目 / NuGet 包 | 版本策略 | 说明 | 文档 |
+| :--- | :---: | :--- | :---: |
+| **`PF.UI.Shared`** | `3.0.0`（核心锁定） | 底层工具集：33 个转换器、`ThemeManager`、`LanguageManager`、`AnimationAssist`、颜色/DPI/视觉树帮助类、Win32 Interop | [文档](./PF.UI.Shared/README.md) |
+| **`PF.UI.Controls`** | `3.0.0`（核心锁定） | 自定义控件层：90+ 控件、28+ 附加属性、窗口材质、交互行为与命令（不含视觉模板） | [文档](./PF.UI.Controls/README.md) |
+| **`PF.UI.Resources`** | `3.0.0`（核心锁定） | 主题资源层：深浅色板、全部样式与 `ControlTemplate`、`GlobalFontFamily`、内置中英文文案、启动屏 `Splash` | [文档](./PF.UI.Resources/README.md) |
+| **`PF.UI.Fonts.SourceHan`** | 独立版本（可选） | 思源黑体 SC（无衬线 · 7 字重 · ~111 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.SourceHan/README.md) |
+| **`PF.UI.Fonts.SourceHanSerif`** | 独立版本（可选） | 思源宋体 SC（衬线 · 7 字重 · ~162 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.SourceHanSerif/README.md) |
+| **`PF.UI.Fonts.LXGW`** | 独立版本（可选） | 霞鹜文楷（楷体 · 3 字重 · ~76 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.LXGW/README.md) |
+| **`PF.UI`** | 不打包 | Prism 9 + DryIoc 演示应用，包含 65 个演示页与发版「回归点检」页 | [文档](./PF.UI/README.md) |
+
+> **精确版本锁定（v3.0 起）**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 的代码与 XAML 模板强绑定，三包共享 `Directory.Build.props` 中的 `PFUIVersion`，打包时自动写入精确版本依赖（`[3.0.0]`），防止只升级单个包导致运行时模板错配。
+
+---
+
+## 3 分钟快速上手
+
+### 1. 安装核心 NuGet 包
 
 ```powershell
-dotnet add package PF.UI.Controls
-dotnet add package PF.UI.Resources
-dotnet add package PF.UI.Shared
+dotnet add package PF.UI.Controls --version 3.0.0
+dotnet add package PF.UI.Resources --version 3.0.0
+dotnet add package PF.UI.Shared --version 3.0.0
+
+# 可选：按需安装一套开源嵌入式字体（黑 / 宋 / 楷三选一，不装则零配置使用系统字体）
+# dotnet add package PF.UI.Fonts.SourceHan
 ```
 
-### 引入主题（App.xaml）
+### 2. 在 `App.xaml` 中引入主题字典
 
 ```xml
 <Application.Resources>
     <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries>
-            <!-- 控件模板 + 所有附加属性/转换器预注册 -->
-            <ResourceDictionary Source="/PF.UI.Resources;component/Themes/Default.xaml"/>
-            <!-- 浅色配色（替换为 Colors/Dark.xaml 启用深色主题）-->
-            <ResourceDictionary Source="/PF.UI.Resources;component/Colors/Default.xaml"/>
+            <!-- ① 配色方案：Colors/Default.xaml（浅色）或 Colors/Dark.xaml（深色） -->
+            <ResourceDictionary Source="pack://application:,,,/PF.UI.Resources;component/Colors/Default.xaml" />
+            <!-- ② 控件模板、全部内置样式、附加属性与转换器预注册 -->
+            <ResourceDictionary Source="pack://application:,,,/PF.UI.Resources;component/Themes/Default.xaml" />
+            <!-- ③ 可选字体覆盖（必须放在 Themes/Default.xaml 之后） -->
+            <!-- <ResourceDictionary Source="pack://application:,,,/PF.UI.Fonts.SourceHan;component/Fonts/SourceHan.xaml" /> -->
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
 </Application.Resources>
 ```
 
-### 使用控件
+### 3. 在 XAML 中使用统一命名空间
 
-推荐用统一命名空间，一个 `pf` 前缀即可引用控件、转换器和样式选择器（原 `clr-namespace` 写法照常可用）：
+引入单一 URI `xmlns:pf="https://powerfocus.com.cn/pf/ui"` 即可访问全部控件、转换器、交互行为与样式选择器（原 `clr-namespace` 写法完全兼容）：
 
 ```xml
-<Window xmlns:pf="https://powerfocus.com.cn/pf/ui">
-    <StackPanel>
-        <pf:PackIcon Kind="Heart" Width="32" Height="32"
-                     Foreground="{DynamicResource PrimaryBrush}" />
-        <pf:Growl.GrowlPanel />
-        <pf:Badge Content="99+" Status="Error" />
-        <pf:Tag Content="可删除" ShowCloseButton="True" />
-        <pf:RangeSlider ValueStart="20" ValueEnd="80" />
+<pf:Window
+    x:Class="MyApp.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pf="https://powerfocus.com.cn/pf/ui"
+    Title="PF.UI 示例"
+    Width="960"
+    Height="600">
+
+    <StackPanel Margin="24">
+        <!-- 图标、状态胶囊、标签与主按钮 -->
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <pf:PackIcon Kind="CheckCircleOutline" Width="24" Height="24"
+                         Foreground="{DynamicResource AccentTextBrush}" VerticalAlignment="Center" />
+            <Label Margin="12,0,0,0" Style="{StaticResource StatusCapsule.Run}" Content="运行中" />
+            <pf:Tag Margin="12,0,0,0" Content="可关闭标签" ShowCloseButton="True" />
+            <Button Margin="12,0,0,0" Style="{StaticResource ButtonPrimary}" Content="保存配置" />
+        </StackPanel>
+
+        <!-- 时间区间选择器（5 种模式共享同一内核） -->
+        <pf:DateTimeSelector Mode="Range" Margin="0,0,0,16" />
+
+        <!-- 双向范围滑块与徽章 -->
+        <pf:RangeSlider ValueStart="20" ValueEnd="80" Maximum="100" Margin="0,0,0,16" />
+        <pf:Badge Status="Processing" ShowBadge="True" Background="{DynamicResource WarningBrush}"
+                  HorizontalAlignment="Left">
+            <TextBlock Text="设备监控" Padding="4,2" />
+        </pf:Badge>
     </StackPanel>
-</Window>
+</pf:Window>
 ```
 
-## 运行演示应用
+---
 
-```powershell
-cd source\repos\PF.UI
-dotnet restore
-dotnet run --project PF.UI -f net8.0-windows    # 或 -f net10.0-windows
-```
+## 主题、字体与多语言
 
-目标框架由 `Directory.Build.props` 里的 `PFDotNet` 决定：`all`（默认，net8 与 net10 都编）、`8`、`10`。
-只装了 .NET 8 SDK 的机器用 `dotnet build -p:PFDotNet=8`。
+### 深浅主题与表面色阶
 
-发版前打开演示程序的「回归点检」页逐项点检（net8、net10 和深浅两套主题各走一遍）。
+<p align="center">
+  <img src="docs/images/theme-palette.svg" alt="PF.UI 3.0 浅色与深色主题色板及表面色阶" width="100%" />
+</p>
 
-演示应用包含 **26 个页面**，覆盖全部控件、附加属性、转换器和交互行为。
-
-## 控件清单
-
-### 自定义控件（90+）
-
-| 分类 | 控件 |
-|------|------|
-| **按钮** | `ProgressButton` `SplitButton` `ButtonGroup` `ContextMenuButton` `Shield` |
-| **文本输入** | `WatermarkTextBox` `SearchBar` `PasswordBox` `PinBox` |
-| **选择器** | `AutoCompleteTextBox` `CheckComboBox` `SearchComboBox` `NumericUpDown` `DateTimePicker` `TimePicker` `ColorPicker` `ImageSelector` |
-| **布局面板** | `FlexPanel` `HoneycombPanel` `CirclePanel` `UniformSpacingPanel` `WaterfallPanel` `ClipGrid` `Col` `Row` `ElementGroup` |
-| **导航** | `SideMenu` `StepBar` `Drawer` `DrawerContainer` `Pagination` `Ribbon` `SlidingTabContainer` |
-| **反馈** | `Badge` `Card` `Growl` `Notification` `Poptip` `Divider` `Empty` `Magnifier` `ConfettiCannon` |
-| **对话框** | `DialogOverlay` `DialogFrame` |
-| **加载/进度** | `LoadingCircle` `LoadingLine` `CircleProgressBar` `WaveProgressBar` |
-| **图标** | `PackIcon`（700+ Material Design 图标）|
-| **动画** | `Ripple` `TransitioningContentControl` `AnimationPath` `Sprite` `RunningBlock` `ToggleBlock` |
-| **标签** | `Tag` `TagContainer` |
-| **评分** | `Rate` `RateItem` |
-| **滑块** | `PreviewSlider` `RangeSlider` `CompareSlider` |
-| **时间** | `FlipClock` `Clock` `ListClock` `CalendarWithClock` `DateTimeSelector` |
-| **属性网格** | `PropertyGrid`（12 种 Editor）|
-| **窗口** | `Window` `BlurWindow` `GlowWindow` |
-| **截图** | `Screenshot` `ScreenshotWindow` |
-| **文本** | `HighlightTextBlock` `OutlineText` `SimpleText` |
-| **其他** | `DashedBorder` `BlendEffectBox` `GotoTop` `Watermark` `ChatBubble` |
-
-### 原生控件样式重写（32 个）
-
-Button、ToggleButton、RepeatButton、CheckBox、RadioButton、TextBox、PasswordBox、ComboBox、ListBox、ListView、DataGrid、TreeView、Menu、ContextMenu、ToolBar、StatusBar、TabControl、Expander、GroupBox、Label、TextBlock、Slider、ProgressBar、ScrollViewer、ToolTip、Separator、DatePicker、Calendar、RichTextBox、GridSplitter、Frame
-
-### 附加属性（28 个类）
-
-| 最常用 | 功能 |
-|--------|------|
-| `InfoElement` / `TitleElement` | 为输入控件附加标题、占位符、必填标记（支持继承）|
-| `BorderElement` | `CornerRadius` 继承链、`Circular` 自动正圆 |
-| `WindowAttach` | `IsDragElement` 拖窗、`IgnoreAltF4`、`HideWhenClosing` |
-| `ScrollViewerAttach` | `AutoHide`、`Orientation` 横向滚轮、`IsDisabled` 防穿透 |
-| `IconElement` | 向控件模板注入自定义 Geometry 图标 |
-| `RippleAssist` | Ripple 涟漪行为控制 |
-
-### 值转换器（33 个）
-
-`Boolean2BooleanReConverter` · `Boolean2StringConverter` · `Boolean2VisibilityReConverter` · `BooleanArr2BooleanConverter` · `BooleanArr2VisibilityConverter` · `Object2BooleanConverter` · `Object2BooleanReConverter` · `Object2VisibilityConverter` · `Object2VisibilityReConverter` · `Object2StringConverter` · `String2VisibilityConverter` · `String2VisibilityReConverter` · `Int2StringConverter` · `Long2FileSizeConverter` · `Number2PercentageConverter` · `DoubleMinConverter` · `Double2GridLengthConverter` · `DateTimeToStringConverter` · `Color2HexStringConverter` · `Color2ChannelAConverter` · `HsbToColorConverter` · `HsbLinearGradientConverter` 等
-
-引入主题后已全部以 `StaticResource` 预注册，无需重复声明。
-
-### 交互行为
-
-| 类 | 功能 |
-|----|------|
-| `EventToCommand` | 任意 CLR 事件 → ViewModel 命令（支持 `PassEventArgsToCommand`、`MustToggleIsEnabled`）|
-| `RoutedEventTrigger` | 支持冒泡/隧道 RoutedEvent 的触发器 |
-| `MouseDragElementBehavior` | 鼠标拖拽任意 FrameworkElement（支持限制在父容器范围）|
-| `FluidMoveBehavior` | Panel 子元素位移时平滑动画（独立 X/Y 缓动函数）|
-| `ControlCommands` | 30+ 预置 RoutedCommand + 5 个全局 ICommand（CloseWindow / ShutdownApp / OpenLink 等）|
-
-> **该用哪套 `Interaction.Triggers`**：本库自带一套 Interactivity（`pf:Interaction`，库内样式在用，不依赖 Prism）。
-> 用 Prism 的程序还会通过 Prism.Wpf 间接引用 Microsoft.Xaml.Behaviors.Wpf（`http://schemas.microsoft.com/xaml/behaviors`）。
-> 两套互相独立、互不识别，同一个元素上建议只用其中一套，避免维护时混淆。配合本库控件使用时优先用 `pf:` 这套。
-
-## 主题系统
-
-```
-PF.UI.Resources/
-├── Themes/
-│   ├── Basic/
-│   │   ├── 01_Brushes.xaml
-│   │   ├── 02_Converters.xaml     ← 转换器预注册
-│   │   ├── 03_Effects.xaml
-│   │   ├── 04_Fonts.xaml          ← 思源黑体 SC 7字重
-│   │   ├── 05_Geometries.xaml
-│   │   ├── 09_Sizes.xaml
-│   │   ├── 10_Behaviors.xaml
-│   │   └── 11_ControlBaseStyle.xaml
-│   └── Default.xaml               ← XAMLTools 构建时自动合并所有 Themes/**/*.xaml
-└── Colors/
-    ├── Color/ColorDefault.xaml    ← 浅色颜色值（改颜色改这里）
-    ├── Color/ColorDark.xaml       ← 深色颜色值
-    ├── Default.xaml               ← 浅色色板：颜色 + 全部与主题相关的画刷（脚本生成）
-    └── Dark.xaml                  ← 深色色板
-```
-
-> **注意**：不要直接编辑 `Themes/Default.xaml`，该文件由 `XAMLTools.MSBuild` 在构建时自动生成。请编辑 `Themes/` 子目录下的各分类文件。
-> 色板里的画刷（`Colors/Default.xaml`、`Colors/Dark.xaml`）也不要手改：改了 `Colors/Color/` 下的颜色后，在仓库根目录运行
-> `python3 tools/generate-palette.py` 重新生成，两份色板的画刷键一一对应。
-
-### 切换深浅主题
+运行时切换主题只需调用一行代码，**仅原地替换色板字典，不重载 `Themes/Default.xaml`**，切换无卡顿：
 
 ```csharp
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools;
 
-ThemeManager.ApplyTheme(ThemeMode.Dark);    // 深色
-ThemeManager.ApplyTheme(ThemeMode.Light);   // 浅色
-ThemeManager.ApplyTheme(ThemeMode.System);  // 跟随 Windows 的深浅设置，系统切换时自动跟着变
+ThemeManager.ApplyTheme(ThemeMode.Dark);    // 深色主题（柔灰炭黑）
+ThemeManager.ApplyTheme(ThemeMode.Light);   // 浅色主题
+ThemeManager.ApplyTheme(ThemeMode.System);  // 跟随 Windows 系统深浅设置并自动响应变更
 ```
 
-`ApplyTheme` 只替换色板字典，不重载 `Themes/Default.xaml`，切换是即时的。上面 App.xaml 的两层写法不用改：
-它会找到已合并的色板并原地替换。原先“替换色板 + 重新加载 Themes/Default.xaml”的写法仍然可用，只是慢。
-
-切换时播放涟漪扩散（新主题从点击的按钮处以圆形扩散到整个窗口，含标题栏）：
+需要过渡动画时改用 `ThemeTransition`：新主题从指定元素处以圆形扩散到整个窗口（默认 0.5 秒），系统关闭动画时自动直接切换：
 
 ```csharp
 using PF.UI.Controls;
 
-ThemeTransition.Apply(ThemeMode.Dark, themeButton);             // 换主题 + 扩散
-ThemeTransition.Run(themeButton, () => { /* 换主题、换图标… */ });  // 切换时还要一起改别的内容
+ThemeTransition.Apply(ThemeMode.Dark, ThemeButton);  // ThemeButton：触发切换的按钮
 ```
 
-第三个参数是时长，默认 500 ms。关闭动画（AnimationAssist）时直接切换；只对按钮所在的窗口播放。
+#### 主题自定义工作流
 
-色板从 1.4 / 2.4 起新增这些键（原有键含义不变）：
+```text
+PF.UI.Resources/
+├── Colors/
+│   ├── Color/ColorDefault.xaml   ← 浅色原始色值（改配色只改这里）
+│   ├── Color/ColorDark.xaml      ← 深色原始色值
+│   ├── Default.xaml              ← 浅色冻结画刷字典（由脚本自动生成，勿手改）
+│   └── Dark.xaml                 ← 深色冻结画刷字典（由脚本自动生成，勿手改）
+└── Themes/
+    ├── Basic/                    ← 原子资源：Brushes / Converters / Effects / Fonts / Geometries / Sizes / Strings
+    ├── Styles/Base & Custom/     ← 控件基础样式与定制样式（改模板只改这里）
+    └── Default.xaml              ← XAMLTools.MSBuild 构建期自动合并产物（勿手改）
+```
 
-- `Surface0Brush`～`Surface3Brush`：表面色阶（画布 → 卡片 → 分区 / 表头 / 悬停）
-- `OnPrimaryBrush`、`OnSuccessBrush`、`OnInfoBrush`、`OnWarningBrush`、`OnDangerBrush`：彩色填充上的前景色
-- `PrimarySolidBrush`、`SuccessSolidBrush`、`InfoSolidBrush`、`WarningSolidBrush`、`DangerSolidBrush`：纯色填充
-- `FocusBrush`：键盘焦点描边
+修改 `Colors/Color/*.xaml` 后，在仓库根目录执行以下命令同步生成两套一一对应的冻结画刷字典（缺键会自动报错）：
 
-### Win11 窗口
+```powershell
+python tools/generate-palette.py
+```
 
-`pf:Window` 在 Win11 上默认使用系统圆角，深色标题栏跟随主题（影响 DWM 描边和 Alt+空格 系统菜单）。可调属性：
-`CornerPreference`（设为 `DoNotRound` 改回直角）、`UseDarkTitleBar`（null 跟随主题，true / false 固定）、
-`BackdropType`（Mica 等材质，默认 None，需 Win11 22H2）、`IsSnapLayoutEnabled`（悬停最大化按钮弹出贴靠布局，默认关闭）。
-Win10 及更早系统上这些属性自动无效。
+### 可选字体包（黑 / 宋 / 楷）
 
-## Prism 对话框集成
+所有内置样式均绑定 `{DynamicResource GlobalFontFamily}`。三套可选字体包互斥，按需择一即可：
 
-PF.UI 提供两种对话框模式：
+| 字体包 | 字体族 | 字重数量 | 字体大小 | 适用风格 |
+| :--- | :--- | :---: | :---: | :--- |
+| 默认（不装字体包） | `Microsoft YaHei UI, Segoe UI` | 系统自带 | 0 MB | 零配置轻量部署 |
+| `PF.UI.Fonts.SourceHan` | 思源黑体 SC | 7 字重（250~900） | ~111 MB | 现代中性，工控/企业首选 |
+| `PF.UI.Fonts.SourceHanSerif` | 思源宋体 SC | 7 字重（250~900） | ~162 MB | 正式衬线，报表与阅读界面 |
+| `PF.UI.Fonts.LXGW` | 霞鹜文楷 | 3 字重（300~500） | ~76 MB | 温润书卷感，轻量展示应用 |
+
+> 表中是单个目标框架的字体原始大小。NuGet 包同时内含 net8 与 net10 两份，压缩后分别约为 190 MB / 279 MB / 80 MB。
+
+### 运行时多语言（`LanguageManager`）
+
+控件库内置文案（`Lang.*`）以简体中文作为「地板」烘入 `Themes/Default.xaml`，并随包提供 `Languages/en-US.xaml`。缺失的翻译键自动回落到基准语言，不会出现空白：
 
 ```csharp
-// 模式 1：DialogOverlay 页内遮罩（同页面视觉树，await 等待结果）
-var frame = new DialogFrame { Header = "确认", Content = ... };
-var result = await DialogOverlay.Show(frame, "MyToken");
+using PF.UI.Shared.Tools;
 
-// 模式 2：Prism IDialogService 独立窗口（继承 pf:Window）
-// App.xaml.cs 注册：
-containerRegistry.RegisterDialogWindow<PFDialogWindow>();
-containerRegistry.RegisterDialog<MyDialogView, MyDialogViewModel>("MyDialog");
+// 启动时注册业务侧语言包（同语言可注册多份，后注册者优先）
+LanguageManager.Register("en-US", new Uri("pack://application:,,,/MyApp;component/Languages/en-US.xaml"));
 
-// ViewModel 注入使用：
-_dialogService.ShowDialog("MyDialog", parameters, result => { ... });
+// 运行时热切换；syncCulture: true 时同步 CultureInfo，使日历/日期控件的年月与星期一并更新
+LanguageManager.Apply("en-US", syncCulture: true);
+
+// C# 侧取文案（与 XAML 共用同一份字典）
+string confirmText = LanguageManager.GetString("Lang.Confirm", "确认");
 ```
 
-## NuGet 打包
+---
 
-`Release` 构建自动生成 NuGet 包（三个可打包项目）：
+## 特色能力速览
+
+### 1. 时间区间选择器 `DateTimeSelector 3.0`
+
+<p align="center">
+  <img src="docs/images/datetime-modes.svg" alt="DateTimeSelector 3.0 五种交互模式" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/images/preview-datetime.png" alt="DateTimeSelector 3.0 实拍效果" width="100%" />
+</p>
+
+- **统一内核**：起止时间、9 个内置快捷区间（`Presets`）、当前选中快捷项（`ActivePreset`）、范围与最大跨度校验（`MinDate` / `MaxDate` / `MaxSpan` / `HasError` / `ErrorText`）、是否含秒（`ShowSeconds`）仅维护一套状态。
+- **跨午夜产线班次**：在应用启动时配置一次即可全项目生效，跨午夜夜班自动归属开班日期：
+  ```csharp
+  DateTimeSelector.DefaultShifts.Add(
+      new ShiftDefinition("N", "夜班", TimeSpan.FromHours(20), TimeSpan.FromHours(8)));
+  ```
+- **快捷区间刷新**：选中快捷区间后记录具体起止点，查询前可调用 `RefreshPreset()` 按当前时刻重算；`Split` 模式设置 `UseWheelPopup="True"` 也可启用触控滚轮弹层。
+
+### 2. 现代化窗口、半透明材质与启动屏 `Splash 3.0`
+
+<p align="center">
+  <img src="docs/images/preview-window-splash.png" alt="Splash 3.0 与半透明窗口效果" width="100%" />
+</p>
+
+| 能力 | 用法与说明 |
+| :--- | :--- |
+| **Win11 原生特性** | `pf:Window` 默认启用系统圆角与跟随主题的深色标题栏，提供 `CornerPreference`、`UseDarkTitleBar`、`IsSnapLayoutEnabled`（Win10 及更早系统自动安全忽略） |
+| **半透明窗口材质** | 设置 `BackdropType="Acrylic"` 或 `"Mica"`，通过 `MaterialOpacity`（默认 `0.3`）控制主题着色浓度；Win11 22H2+ 用系统材质与原生圆角阴影，Win10 1809+ 自动降级为系统模糊；远程桌面/关闭透明效果/软件渲染时自动回到实底，页面透明底色应监听 `IsMaterialActive` 同步切换 |
+| **Win10 可用的仿 Mica** | `WallpaperBackdrop.Attach(window, tintOpacity)` 读取桌面壁纸缩略模糊一次，按窗口屏幕坐标裁切并叠加主题色；不依赖系统模糊、永不发黑，在 Win10 / 远程桌面 / 软渲染下表现一致 |
+| **弹出层材质** | `PopupMaterial.IsEnabled = true` 全局开启（默认关），为右键菜单、ToolTip、下拉框、Growl 与对话框遮罩启用半透明材质；单控件可用 `pf:PopupMaterial.UseMaterial` 局部覆盖 |
+| **启动屏 `Splash 3.0`** | 默认 `WindowMode="Auto"`（Win11 22H2+ 优先半透明磨砂，Win10 与受限环境自动切仿 Mica `Wallpaper`，亦可选 `MaterialCard` / `SystemSolid`）；内置 `LogoSource`、`Progress` 与 5 项独立动效开关（入场、LOGO 扫光、背景流光、状态过渡、退场） |
+
+### 3. 微交互、骨架屏与工控性能工具箱
+
+| 功能 | XAML / C# 用法 | 说明 |
+| :--- | :--- | :--- |
+| **统一输入焦点** | `pf:FocusEffect.Mode="Underline \| Border \| None"` | 可继承；覆盖全部输入控件，默认底部 2px 主色线由中心展开，`BorderElement.IsFocusAnimationEnabled="False"` 可关闭动画 |
+| **平滑选中指示** | `pf:SlidingIndicator.IsAnimated="True \| False"` | `TabControl`、`SideMenu`（含跨分组）、单选 `ButtonGroup` 选中指示平滑滑动与圆角插值 |
+| **展开 / 入场 / 滚动数字** | `pf:ExpandAnimation.IsEnabled` · `pf:EntranceAnimation.IsEnabled` · `pf:NumberRoll.Value` | Expander/TreeView/PropertyGrid 展开箭头旋转与内容滑入；面板首屏子项依次入场；数值跳变平滑滚动 |
+| **骨架屏** | `<pf:SkeletonPanel IsLoading="{Binding IsBusy}" PlaceholderTemplate="{StaticResource SkeletonTableTemplate}">` | 全局共享单时钟扫光，支持预设表格/卡片模板及自定义 `pf:Skeleton`（`Text` / `Rect` / `Circle`） |
+| **按需分批加载** | `<pf:DeferredContent Mode="Idle \| WhenVisible"><DataTemplate>...</DataTemplate></pf:DeferredContent>` | 将大页面按章节拆分，在 UI 线程空闲或滚入视口附近时分批（约 8ms/批）构建，消除切页卡顿；支持 `LoadNow()` |
+| **大图查看模式** | `<pf:ImageViewer DecodeMaxSide="4096" />` | 后台降采样解码不锁原图文件、LRU 内存缓存可控（`DecodeCacheBudgetBytes` / `TrimDecodeCache`），缩放平移走 `MatrixTransform` 零重排 |
+| **动画降级与限帧** | `AnimationAssist.ForceDisabled = true` · `ConfigHelper.Instance.SetTimelineFrameRate(30)` | 自动检测 Windows「动画效果」开关与远程桌面会话；工控机可在启动前统一限帧 30 FPS |
+| **空状态与列表增强** | `pf:Empty.ShowEmpty="True"` · `pf:DataGridAttach.IsRowRippleEnabled` · `pf:ProgressBarAttach.SmoothValue` | 列表/表格无数据时居中淡入空状态；可选进度平滑与新增行淡入（高频日志表建议保持关闭） |
+
+### 4. Prism 9 对话框与区域切页
+
+```csharp
+// 模式 1：DialogOverlay 页内遮罩（同视觉树，支持 BackdropMode="Blur" 静态模糊背景）
+var frame = new DialogFrame { Header = "确认操作", Content = ... };
+var result = await DialogOverlay.Show(frame, "MainOverlayToken");
+
+// 模式 2：Prism IDialogService 独立窗口（继承 pf:Window）
+containerRegistry.RegisterDialogWindow<PFDialogWindow>();
+containerRegistry.RegisterDialog<MyDialogView, MyDialogViewModel>("MyDialog");
+_dialogService.ShowDialog("MyDialog", parameters, r => { /* ... */ });
+```
+
+```xml
+<!-- Prism 区域切页：支持 FadeSlideUp（淡入上移 12px），自动遵循 AnimationAssist -->
+<pf:TransitioningContentControl
+    TransitionMode="FadeSlideUp"
+    prism:RegionManager.RegionName="MainRegion" />
+```
+
+---
+
+## 完整控件与资源清单
+
+<p align="center">
+  <img src="docs/images/preview-controls-gallery.png" alt="PF.UI 控件画廊" width="100%" />
+</p>
+
+<details>
+<summary><strong>点击展开：90+ 自定义控件、32 个原生样式、28+ 附加属性、33 个转换器与交互行为</strong></summary>
+
+### 自定义控件（90+）
+
+| 分类 | 控件列表 |
+| :--- | :--- |
+| **按钮** | `ProgressButton` `SplitButton` `ButtonGroup` `ContextMenuButton` `ContextMenuToggleButton` `Shield` |
+| **文本输入** | `TextBox` `WatermarkTextBox` `SearchBar` `PasswordBox` `PinBox` `DateTimeSegmentBox` |
+| **选择器** | `ComboBox` `AutoCompleteTextBox` `CheckComboBox` `SearchComboBox` `NumericUpDown` `DatePicker` `DateTimePicker` `TimePicker` `ColorPicker` `ImageSelector` |
+| **时间与工控区间** | `DateTimeSelector` `RangeCalendar` `ShiftRangePicker` `WheelPicker` `Clock` `ListClock` `FlipClock` `CalendarWithClock` `CalendarWithListClock` |
+| **布局面板** | `FlexPanel` `HoneycombPanel` `CirclePanel` `UniformSpacingPanel` `WaterfallPanel` `RelativePanel` `SimplePanel` `SimpleStackPanel` `ClipGrid` `ElasticPadding` `Col` `Row` `ElementGroup` |
+| **导航** | `SideMenu` `StepBar` `Drawer` `DrawerContainer` `Pagination` `Ribbon` `TabControl` `SlidingTabContainer` `SlidingIndicator` |
+| **反馈与浮层** | `Badge` `Card` `Growl` `Notification` `Poptip` `Divider` `Empty` `Magnifier` `ConfettiCannon` `ChatBubble` `DialogOverlay` `DialogFrame` |
+| **加载、进度与骨架** | `LoadingCircle` `LoadingLine` `CircleProgressBar` `WaveProgressBar` `Skeleton` `SkeletonPanel` `DeferredContent` |
+| **图像与媒体** | `ImageViewer` `CoverFlow` `CoverView` `Screenshot` `ScreenshotWindow` |
+| **图标与动画** | `PackIcon`（7400+ 图标）`Ripple` `TransitioningContentControl` `AnimationPath` `Sprite` `RunningBlock` `ToggleBlock` |
+| **标签、评分与滑块** | `Tag` `TagContainer` `Rate` `RateItem` `PreviewSlider` `RangeSlider` `CompareSlider` |
+| **属性与窗口** | `PropertyGrid`（11 种内置延迟编辑器）`Window` `BlurWindow` `GlowWindow` `Splash` |
+| **文本与装饰** | `HighlightTextBlock` `OutlineText` `SimpleText` `DashedBorder` `BlendEffectBox` `GotoTop` `Watermark` `ScrollViewer` |
+
+### 原生控件样式重写（32 个）与工控状态样式
+
+`Button` `ToggleButton` `RepeatButton` `CheckBox` `RadioButton` `TextBox` `PasswordBox` `ComboBox` `ListBox` `ListView` `DataGrid` `TreeView` `Menu` `ContextMenu` `ToolBar` `StatusBar` `TabControl` `Expander` `GroupBox` `Label` `TextBlock` `Slider` `ProgressBar` `ScrollViewer` `ToolTip` `Separator` `DatePicker` `Calendar` `RichTextBox` `GridSplitter` `Frame` `Window`
+
+- **工控状态胶囊**（用于 `Label`）：`StatusCapsule.Run` / `Standby` / `Pause` / `Alarm` / `OK` / `NG` / `Offline`
+
+### 常用附加属性（28+ 类）
+
+| 类名 | 典型功能 |
+| :--- | :--- |
+| `InfoElement` / `TitleElement` | 输入控件标题、占位符、必填标记、清除按钮（支持继承） |
+| `BorderElement` | `CornerRadius` 继承链、`Circular` 正圆、`IsFocusAnimationEnabled` |
+| `FocusEffect` | 统一输入焦点效果（`Underline` / `Border` / `None`） |
+| `WindowAttach` / `PopupMaterial` | 拖窗区域 `IsDragElement`、`IgnoreAltF4`、`HideWhenClosing`、弹出层材质开关 |
+| `ScrollViewerAttach` | `AutoHide`、`Orientation` 横向滚轮、`IsDisabled` 防穿透 |
+| `DataGridAttach` / `ListBoxAttach` | `IsRowRippleEnabled`、`FadeInNewRows`、`FadeInNewItems`、`SelectionUnit` |
+| `IconElement` / `RippleAssist` | 模板矢量图标注入、涟漪扩散与松手铺满时长控制 |
+| `ExpandAnimation` / `EntranceAnimation` / `NumberRoll` | 展开过渡、子项依次入场、数字滚动 |
+
+### 值转换器（33 个，其中 31 个预注册）
+
+引入主题后，下列转换器已注册为 `StaticResource`，可直接使用：
+`Boolean2BooleanReConverter` · `Boolean2StringConverter` · `Boolean2VisibilityConverter` · `Boolean2VisibilityReConverter` · `BooleanArr2BooleanConverter` · `BooleanArr2VisibilityConverter` · `Object2BooleanConverter` · `Object2BooleanReConverter` · `Object2VisibilityConverter` · `Object2VisibilityReConverter` · `Object2StringConverter` · `String2VisibilityConverter` · `String2VisibilityReConverter` · `Int2StringConverter` · `Long2FileSizeConverter` · `Number2PercentageConverter` · `DoubleMinConverter` · `Double2GridLengthConverter` · `DateTimeToStringConverter` · `Color2HexStringConverter` · `HsbToColorConverter` · `HsbLinearGradientConverter` · `BorderClipConverter` · `BorderCircularConverter` · `BorderCircularClipConverter` · `CornerRadiusSplitConverter` · `ThicknessSplitConverter` · `TreeViewItemMarginConverter` · `RectangleCircularConverter` · `MenuScrollingVisibilityConverter` · `DataGridSelectAllButtonVisibilityConverter`。
+
+其余转换器（如 `Color2ChannelAConverter`）没有预注册，使用时需自行在资源中声明。
+
+### 交互行为与内置命令
+
+- `EventToCommand`（弱事件订阅）、`RoutedEventTrigger`、`MouseDragElementBehavior`、`FluidMoveBehavior`
+- `ControlCommands`（30+ 路由命令 + `CloseWindow` / `ShutdownApp` / `OpenLink` / `PushMainWindow2Top` / `StartScreenshot`）
+
+> **关于 `Interaction.Triggers` 的选用**：本库内置零依赖的 `pf:Interaction`（供内置模板使用），而 Prism.Wpf 会间接引入 `Microsoft.Xaml.Behaviors.Wpf`。两套行为系统互不识别，**同一个元素上请只使用其中一套**；配合本库控件时推荐优先使用 `pf:` 命名空间。
+
+</details>
+
+---
+
+## 运行演示应用与本地打包
+
+### 运行演示应用
+
+解决方案文件为 [`PF.UI.slnx`](./PF.UI.slnx)（需 Visual Studio 2022 17.13+ 或 JetBrains Rider）。目标框架由 `Directory.Build.props` 中的 `PFDotNet` 控制（`all` 默认同时编译 net8 与 net10；也可传 `8` 或 `10`）：
+
+```powershell
+# 还原与构建（仅装了 .NET 8 SDK 的机器追加 -p:PFDotNet=8）
+dotnet restore
+dotnet build
+
+# 启动演示程序（涵盖 65 个演示页与发版前「回归点检」页）
+dotnet run --project PF.UI -f net8.0-windows
+# 或在 .NET 10 环境下运行
+dotnet run --project PF.UI -f net10.0-windows
+```
+
+> 发版前请打开演示程序的 **「回归点检」** 页面，在 `net8.0-windows` / `net10.0-windows` 与浅色/深色两套主题下逐项验证。
+
+### 构建 NuGet 包
+
+`Release` 配置会自动打包全部可发布项目，并将 `.nupkg` 统一输出到仓库根目录的 `nupkg/`：
 
 ```powershell
 dotnet build -c Release
-# 输出：
-# PF.UI.Controls/bin/Release/*.nupkg
-# PF.UI.Resources/bin/Release/*.nupkg
-# PF.UI.Shared/bin/Release/*.nupkg
+# 生成产物（默认同时内含 lib/net8.0-windows 与 lib/net10.0-windows）：
+#   nupkg/PF.UI.Shared.3.0.0.nupkg
+#   nupkg/PF.UI.Controls.3.0.0.nupkg
+#   nupkg/PF.UI.Resources.3.0.0.nupkg
+#   nupkg/PF.UI.Fonts.*.nupkg
 ```
 
-默认 `PFDotNet=all`，每个 nupkg 同时带 `lib\net8.0-windows` 与 `lib\net10.0-windows`。
-PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 的模板与代码强绑定：3.0 起三包用同一个版本号（`Directory.Build.props` 的 `PFUIVersion`），
-包之间是精确依赖，只升级其中一个包时 NuGet 会直接报错。
+---
 
-### 从 2.x 升级到 3.0
+## 从 2.x 升级到 3.0
 
-3.0 删除了下游没有使用的控件与资源，升级前请在项目里搜一遍下面这些名字：
+<details>
+<summary><strong>点击展开：3.0 破坏性变更与完整迁移检查清单</strong></summary>
 
-- 控件：`pf:Chip`（改用 `pf:Tag`）、`PopupWindow`（改用 Prism 对话框或 `pf:Window`）、`pf:NotifyIcon`（改用 WinForms NotifyIcon）
-- 转换器：`NullableToVisibilityConverter`、`NullableToVisibilityReConverter`、`BrushRoundConverter`
-- 资源键：`06_DrawingImages.xaml` 的全部键、`05_Geometries.xaml` 中 44 个图标几何（`ConfigGeometry` 保留）、`PathBaseStyle` 等 17 个路径样式
-- 类型：`PF.UI.Shared.Data.MaterialColors`（已移到演示程序）；`FullScreenHelper` 改在 `PF.UI.Shared.Tools.Helper`；
-  `GlowEdge` 等 5 个 GlowWindow 内部类型改在 `PF.UI.Controls`
-- 移植残留（已删）：`MessageBoxInfo`、`OperationResult`、`ResultType`、`ColorRange`、`HatchBrushGenerator`、`HatchStyle`、
-  `ImageCodecInfo`、`ImageCodecFlags`、`ComparerGenerator`、`DateTimeRangeComparer`、`IconHelper`、`SecurityHelper`、
-  `InputClickHelper`、`SplashScreenHelper`、`GlobalShortcut`、`KeyboardHook`、`ClipboardHook`、`SystemMenuHook`、
-  `ISingleOpen`、`SingleOpenHelper`、`SpeTextBlock`，以及 `InteropMethods` / `InteropValues` 里托盘、跨进程读内存和 GDI+ 相关的成员
-- 附加属性（已删）：`EdgeElement.TopContent` / `RightContent` / `BottomContent`、`IconElement.Image`、`InfoElement.MaxContentHeight`
-- 图片：`PF.UI.Resources` 包里的 `Images/PNG/1.png`～`11.png`、`DevOps-*.png`
+### 1. 版本号与依赖策略
+- `PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 统一为 `3.0.0` 且采用精确依赖 `[3.0.0]`，必须三包同步升级。
 
-`DateTimeSelector` 默认换了新外观（结构不变，开始、结束两栏，高度约多 20 px），升级前在下游搜：
+### 2. 已移除的控件、资源与类型（升级前请全局检索）
+- **控件**：`pf:Chip`（改用 `pf:Tag`）、`PopupWindow`（改用 Prism 对话框或 `pf:Window`）、`pf:NotifyIcon`（改用 WinForms `NotifyIcon`）。
+- **转换器**：`NullableToVisibilityConverter`、`NullableToVisibilityReConverter`、`BrushRoundConverter`。
+- **资源键与图片**：`06_DrawingImages.xaml` 全部键、`05_Geometries.xaml` 中 44 个未用几何（保留 `ConfigGeometry`）、`07_Paths.xaml` 中 17 个路径样式（保留 `ClosePathStyle`）、资源包中 16 张旧演示图（`Images/PNG/1.png~11.png`、`DevOps-*.png`）。应用图标请统一用 `pf:PackIcon`。
+- **附加属性**：`EdgeElement.TopContent` / `RightContent` / `BottomContent`、`IconElement.Image`、`InfoElement.MaxContentHeight`。
+- **命名空间与移植残留**：
+  - `MaterialColors` 移至演示程序；`FullScreenHelper` 移至 `PF.UI.Shared.Tools.Helper`；`GlowEdge` 等 5 个 `GlowWindow` 内部类型移至 `PF.UI.Controls`。
+  - 移除零引用残留：`MessageBoxInfo`、`OperationResult`、`ResultType`、`ColorRange`、`HatchBrushGenerator`、`HatchStyle`、`ImageCodecInfo`、`ComparerGenerator`、`DateTimeRangeComparer`、`IconHelper`、`SecurityHelper`、`InputClickHelper`、`SplashScreenHelper`、`GlobalShortcut`、`KeyboardHook`、`ClipboardHook`、`SystemMenuHook`、`ISingleOpen`、`SingleOpenHelper`、`SpeTextBlock` 及对应 Win32 P/Invoke。
 
-- `DateTimeSelectorBaseStyle` / `DateTimeSelectorCardStyle` / `DateTimeSelectorCardHorizontalStyle`：外观换新；
-  要和 2.x 完全一样，改用 `DateTimeSelectorLegacyStyle` / `DateTimeSelectorLegacyCardStyle` / `DateTimeSelectorLegacyCardHorizontalStyle`
-- 默认样式不再有 `Margin="8,0"`（2.x 模板里又用了一次，实际左右各空 16 px），需要时在页面上自己设
-- 自定义的 `ControlTemplate TargetType="pf:DateTimeSelector"`：旧的 `PART_` 名都保留，照常工作，但没有键入和校验
-- `CheckBoxHeight`：只对 Legacy 样式有效
-- 没绑定 `StartTime` / `EndTime`、依赖“默认等于程序启动时刻”的代码：现在默认是控件创建时的当天整天
-- `TimeRangeChanged`：点快捷区间时只收到一次（2.x 是两次）
+### 3. 外观与默认行为变更
+- **色板**：深色底色由纯黑改为深灰 `#181A1D`；`PrimaryBrush` 等状态画刷与 `TitleBrush` 由渐变改为纯色；新增 `Surface0~3Brush`、`FloatingSurfaceBrush`、`BorderStrongBrush`、`On*Brush`、`*TextBrush`、`FocusBrush`。
+- **`DateTimeSelector`**：默认样式换新（高度约增加 20px，移除默认 `Margin="8,0"`）；如需 2.x 原外观请使用 `DateTimeSelectorLegacyStyle` / `DateTimeSelectorLegacyCardStyle` / `DateTimeSelectorLegacyCardHorizontalStyle`；起止时间默认改为控件创建时的当天整天；点击快捷区间时 `TimeRangeChanged` 只触发一次。
+- **`Splash`**：默认 `WindowMode="Auto"`、`MessageType` 默认由 `Success` 改为 `Info`；开启 `EnableExitAnimation` 时 `ShowDialog` 晚约 0.3s 返回。
+- **`SideMenu`**：点击后立即触发选中与导航，不等涟漪动画；需要等涟漪铺满再导航时设置 `SideMenu.SelectionDelay="150"`（毫秒）。选中仍不是在点击事件内同步完成，依赖“点击后立即同步读 `IsSelected`”的代码请改为订阅 `Selected` / `SelectionChanged`。
+- **`PropertyGrid`**：编辑器改为首次显示时延迟创建，该项显示前 `PropertyItem.EditorElement` 为 `null`。
+- **`DataGrid`**：行高 44 → 36（Small 24 → 28）、选中改为浅主色底 + 左侧 3px 主色条；`IsRowRippleEnabled` 恢复默认开启。
+- **输入控件**：默认边框 `InputBorderBrush` 是渐变画刷（底边更深），在代码中把 `BorderBrush` 强转为 `SolidColorBrush` 会抛异常。
+- **状态 `Label` 与 `StatusCapsule`**：由实底改为状态色浅底 + 同色文字；叠在图片或彩色背景上时请自行设置实底 `Background`。
+- **`Tag` 与开关**：`Tag` 高度 30 → 26，`ToggleButtonSwitch` 高度 24 → 20；`Tag` 的 `Header` 徽章随文字变宽，不再固定为圆形。
+- **浅色主题**：文字与边框改为冷灰色系；新增 `*TintBrush`、`InputBorderBrush`、`ControlElevationBorderBrush`、`FloatingBorderBrush`。
+- **内置几何图标**：10 个常用几何（箭头、对勾、关闭等）换成与 `PackIcon` 同一套图形，直接引用这些资源键的页面外观会随之变化。
+- **`FlexPanel`**：不换行时，交叉轴的靠下与居中改为按整个面板的高度对齐。
 
-3.0 的配色有几处键名不变、外观会变：`PrimaryBrush` 等 5 个状态画刷和 `TitleBrush` 由渐变改为纯色；
-悬停边框改用新键 `BorderStrongBrush`；状态色当文字用时改用新键 `AccentTextBrush` / `DangerTextBrush` 等（对比度够 4.5:1）。
+</details>
 
-启动屏 `Splash` 原有接口不变，外观有两处会变：默认 `WindowMode = Auto`，按系统版本选：Win10 一律用仿 Mica（`Wallpaper`，读桌面壁纸自己画，不依赖系统模糊），
-Win11 22H2 起能用时改为半透明磨砂（系统窗口，尺寸 788×448），不能用时也用仿 Mica；
-要固定样式可设 `WindowMode = SplashWindowMode.MaterialCard / SystemSolid`；`MessageType` 默认值由 `Success` 改为 `Info`，初始状态文字不再是绿色。
+---
 
-启动屏默认带五项动效，各有开关（`ShowDialog` 前设置）：`EnableEntranceAnimation` 入场、`EnableLogoShine` LOGO 扫光、
-`EnableAmbientGlow` 背景流光、`EnableStatusTransition` 状态文字与进度过渡、`EnableExitAnimation` 退场。
-Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` 晚约 0.3 秒返回；加载代码同步占住 UI 线程时动画会停住，不影响加载结果。
+## 许可证与版权
 
-### 半透明窗口
+本项目基于 [MIT License](./LICENSE) 开源发布。内嵌字体包遵循各自的 **SIL Open Font License 1.1**（见各字体包内 `LICENSE-OFL.txt`）。
 
-`pf:Window` 设 `BackdropType="Acrylic"`（或 `Mica`）即为半透明，`MaterialOpacity`（0～1，默认 0.3）是叠在材质上的主题背景色浓度：
-
-- Win11 22H2 起用系统材质，带系统圆角和阴影；Win10 1809 起用系统模糊（方角），Mica 在 Win10 上也换成模糊
-- 远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底；`WindowMaterial.IsTranslucencyAvailable` 可查询当前能否用
-- 页面里的实底控件会挡住材质。常用做法是材质生效时在窗口资源里把 `BackgroundBrush` 换成透明，页面底色透出材质，
-  卡片、输入框等用 `RegionBrush` 的控件保持实底（演示程序“窗口 > 主窗口半透明”就是这样做的）
-- 盖在页面上的抽屉、浮层保持实底，否则下面的页面会透出来和它叠在一起
-- 材质可能在运行中被系统收回或恢复（关闭透明效果、远程桌面）。改透明背景要跟着 `IsMaterialActive` 变化
-  （如 `DependencyPropertyDescriptor.AddValueChanged`），材质没了就恢复实底：窗口底层是透明的，留着透明背景会显示成黑色
-- Win11 上材质生效时窗口不画自己的 1px 描边，边框和阴影由系统画；Win10 系统模糊是方角，保留描边
-- 材质生效时去掉窗口的 `WS_SYSMENU`，否则系统会在透明标题栏下面再画一组最小化 / 最大化 / 关闭按钮（看起来像重影）。
-  自绘按钮、Alt+F4、点标题栏图标弹出的系统菜单不受影响，Alt+空格不再弹出系统菜单
-- 半透明是系统合成器画的，程序只负责打开。有些电脑上系统本身不出模糊（任务栏、开始菜单也是实色），
-  常见于装了远程控制软件的虚拟显示器、显卡驱动异常等，这时窗口看到的是系统给的实色底，程序侧无法判断
-
-### 动画开关（AnimationAssist）
-
-库里的动画统一读 `AnimationAssist.IsEnabled`（`PF.UI.Shared.Tools`）= Windows「动画效果」打开 且 不在远程桌面 且 程序没有设 `AnimationAssist.ForceDisabled`。
-关闭时切页、对话框、通知、焦点效果、启动屏等一次性动画直接显示终点，不确定进度条、波浪进度、Badge 扩散、加载圈、跑马灯、路径动画等循环动画停住；
-悬停变色这类短过渡不受影响。运行中切换立即生效。工控机想再省一点，可在启动时（任何动画创建之前）调用
-`ConfigHelper.Instance.SetTimelineFrameRate(30)` 把全程序动画限制在 30 帧。
-自定义模板里的循环动画想跟随开关：触发器改成 `MultiDataTrigger`，加条件
-`<Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />`
-（`xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared"`）。
-
-### 展开折叠、切页、空状态
-
-- Expander、TreeView、PropertyGrid 分组展开时箭头旋转、内容淡入滑入（0.2 秒），默认开；`pf:ExpandAnimation.IsEnabled="False"` 关闭，可继承，设在窗口上整窗关闭。
-- 切页：`<pf:TransitioningContentControl TransitionMode="FadeSlideUp" prism:RegionManager.RegionName="MainRegion" />`
-  可以直接作为 Prism 区域使用，切换时淡入并上移 12 px。
-- 空状态：DataGrid、ListView、ListBox、TreeView 设 `pf:Empty.ShowEmpty="True"`，没有数据时在列表区域中间显示 Empty（淡入）。
-
-### 选中指示、数字滚动、依次入场
-
-- 选中项变化时指示滑到新位置，默认开：默认 TabControl、`TabControlInLine` 的选中线；侧边菜单（默认样式与 `SideMenuAccordion`）左侧色条，跨分组也滑；
-  单选按钮组的选中描边，首尾圆角一起过渡（填充型 `ButtonGroupSolid` 不滑，选中照旧整块切换）。
-  `pf:SlidingIndicator.IsAnimated="False"`（设在 TabControl / SideMenu / ButtonGroup 上，可继承）关闭，回到每项自己画；`pf:TabIndicator.IsAnimated` 是同一个属性。
-- 数字滚动（默认不用）：`<TextBlock pf:NumberRoll.Value="{Binding Output}" pf:NumberRoll.Format="N0" />`，不要再绑定 `Text`；刷新比时长（默认 0.4 秒）快时显示会略落后。
-- 依次入场（默认关）：Panel 上加 `pf:EntranceAnimation.IsEnabled="True"`，第一次加载时前 12 个子元素依次淡入上移；Prism 页面每次导航都重建时每次都会播，想手动再播一次用 `EntranceAnimation.Replay(panel)`。
-
-### 骨架屏、对话框背景模糊、进度平滑、新增行淡入
-
-- 骨架屏：`<pf:SkeletonPanel IsLoading="{Binding IsBusy}" PlaceholderTemplate="{StaticResource SkeletonTableTemplate}">真实内容</pf:SkeletonPanel>`；
-  预设还有 `SkeletonCardTemplate`，也可以自己用 `pf:Skeleton`（Shape = Text / Rect / Circle）拼。整页大表格在弱显卡上可设 `pf:Skeleton.ShimmerEnabled="False"` 只留灰块。
-- 对话框背景：`<pf:DialogOverlay BackdropMode="Blur">`，打开时把下面页面拍一张模糊一次（静止）；默认 `Default` 与原来一样。拍不到 WinForms 控件、相机画面等 HwndHost 内容。
-- 默认关闭的两项：`pf:ProgressBarAttach.SmoothValue="True"`（进度平滑）；`pf:DataGridAttach.FadeInNewRows="True"`、`pf:ListBoxAttach.FadeInNewItems="True"`（新增项淡入，日志类频繁插入的表格不要开）。
-
-### 按需加载（DeferredContent）
-
-控件很多的页面一次性构建时，XAML 解析、套模板、排版都在 UI 线程上，这段时间界面不响应、动画全部停住（切页时最明显）。
-把页面按章节放进 `DeferredContent`，页面先只建框架，其余内容在空闲时分批构建，每批之间界面照常响应：
-
-```xml
-<Border x:Name="Section_报表">          <!-- 后台代码要引用的元素放在模板外 -->
-    <pf:DeferredContent>               <!-- Mode="WhenVisible"：滚到附近才建 -->
-        <DataTemplate>
-            <StackPanel> …这一节的内容… </StackPanel>
-        </DataTemplate>
-    </pf:DeferredContent>
-</Border>
-```
-
-第一屏的内容不要放进去（否则页面刚打开时是空的）。模板里的 `x:Name` 不生成后台字段；DataContext 继承自外面。
-构建前占 `PlaceholderHeight`（默认 200）高度；要在跳转前确保建好可调 `LoadNow()`。
-### 输入控件焦点效果
-
-文本框、密码框、下拉框、数字框、日期 / 时间选择器、搜索框等获得焦点或打开下拉时显示同一种效果，用 `pf:FocusEffect.Mode` 选择：
-`Underline`（默认，底部主色线从中间展开）、`Border`（整圈主色边框从中心放大，2.x 的效果）、`None`（不显示）。
-它是可继承的附加属性，设在窗口上即整个窗口生效，例如在 App.xaml 的窗口样式里加
-`<Setter Property="pf:FocusEffect.Mode" Value="Border" />`；也可以单独设在某个控件或容器上。
-`pf:BorderElement.IsFocusAnimationEnabled="False"` 时不播放动画，直接显示整圈主色边框。
-自定义输入控件模板想用同样的效果：在获得焦点的触发器里设 `pf:FocusEffect.IsActive="True"`，并把输入框边框命名为 `border`。
-
-### 仿 Mica（Win10 可用）
-
-`WallpaperBackdrop.Attach(window, tintOpacity)` 给任意窗口套上仿 Mica 背景：不用系统模糊，读桌面壁纸缩小、模糊一次，
-按窗口在屏幕上的位置取对应一块做背景，再叠主题色（`TintOpacity`，建议 0.6 以上）。Win10 / Win11、远程桌面、软件渲染下都一样，
-不会因为系统模糊失效而发黑；拖动、缩放时只改取图范围，开销只有套用时处理一次小图。和系统 Mica 的区别：失去焦点后不变实色；
-壁纸是纯色或没有壁纸时就是一层主题色。演示程序“窗口 > 仿 Mica”和启动屏第 5 节 `Wallpaper` 模式可以看效果。
-
-### 时间区间选择（DateTimeSelector 3.0）
-
-同一个控件用 `Mode` 换外观，起止时间、快捷区间、班次、校验逻辑只有一份：
-
-- `Split`（默认）：开始、结束两栏，每栏可直接逐段键入，右侧日历按钮打开单月日历和时分秒列表；快捷区间是一排胶囊。
-  三个样式键：竖排 `DateTimeSelectorBaseStyle`（默认）、卡片 `DateTimeSelectorCardStyle`、横排卡片 `DateTimeSelectorCardHorizontalStyle`；
-  2.x 原样的外观留作 `DateTimeSelectorLegacyStyle` 等三个 Legacy 样式
-- `Range`：一体化区间框，框里直接逐段键入；弹层里有快捷列表、双月区间日历（可跨月）、时分秒，点“确定”才生效
-- `Compact`：32 px 胶囊，适合筛选工具栏；弹层里点快捷按钮立即生效
-- `Shift`：按日期和班次选，7 天日期条 + 班次按钮 + 时间轴（两端拖动，5 分钟一档，松手生效），没有弹层
-- `Touch`：给没有键盘的面板机，两个 52 px 大字段，弹层里是年月日时分滚轮，“下一步 / 确定”；
-  Split 模式设 `UseWheelPopup="True"` 也能把弹层换成滚轮
-
-常用属性：`ShowSeconds`（不显示秒时开始取 :00、结束取 :59）、`MaxSpan`（最长区间，超过时提示且不生效，默认不限）、
-`MinDate` / `MaxDate`、`HasError` / `ErrorText`、`ActivePreset`（当前快捷区间，手动改时间后为 null）。
-快捷区间点了就记下具体起止，不会随时间自动变；查询前可调用 `RefreshPreset()` 按当前时间重算。
-班次在程序启动时配一次：`DateTimeSelector.DefaultShifts.Add(new ShiftDefinition("N", "夜班", TimeSpan.FromHours(20), TimeSpan.FromHours(8)))`，
-跨午夜的夜班算在开始那天。
-
-两处行为变化：起止默认值改为控件创建时的当天整天（原来是程序启动那一刻）；点“近一周 / 近一月”时 `TimeRangeChanged`
-只触发一次（原来两次）。
-
-### 弹出层材质
-
-`PopupMaterial.IsEnabled = true` 全局开启（默认关闭），右键菜单、ToolTip、下拉框、子菜单用系统模糊加半透明底（方角，去掉自绘阴影），
-Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。单个控件或一片区域可设 `pf:PopupMaterial.UseMaterial="True/False"` 覆盖。
-不满足半透明条件（同上）时保持实底。演示程序“窗口 > 窗口材质”页有新旧对比。
-
-## 演示页面列表
-
-3.0 起演示程序按“每个控件一页”组织：原来按分组放在一起的大页面拆成了一个控件（或一组相关的小控件）一页，原“样式变体”总览页取消，各样式变体放到对应控件页最下面的“样式变体”小节，滚到附近才加载。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文）；同一组的几个页面共用原来那一页的 ViewModel（见 `App.xaml.cs` 的 `ConfigureViewModelLocator`）；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
-
-| 分组 | 页面 | 覆盖控件 |
-|------|------|---------|
-| 概览 | OverviewDemoView | 快速开始、项目架构、控件统计 |
-| 按钮 | ButtonDemoView | Button 全样式、ButtonIcon、ContextMenuButton、Shield |
-| 按钮 | ToggleButtonDemoView | ToggleButton、Switch、Flip、Loading、ContextMenuToggleButton |
-| 按钮 | RadioButtonDemoView | RadioButton、ButtonGroup |
-| 按钮 | RepeatButtonDemoView | RepeatButton |
-| 按钮 | ProgressButtonDemoView | ProgressButton |
-| 按钮 | SplitButtonDemoView | SplitButton |
-| 输入 | TextBoxDemoView | TextBox、TextBoxExtend、TextBoxPlus、多行 |
-| 输入 | PasswordBoxDemoView | PasswordBox、PinBox |
-| 输入 | SearchBarDemoView | SearchBar |
-| 输入 | NumericUpDownDemoView | NumericUpDown |
-| 输入 | ComboBoxDemoView | ComboBox、ComboBoxCapsule、EnumDataProvider |
-| 输入 | CheckComboBoxDemoView | CheckComboBox |
-| 输入 | SearchComboBoxDemoView | SearchComboBox、AutoCompleteTextBox |
-| 输入 | ImageSelectorDemoView | ImageSelector |
-| 输入 | ValidationDemoView | RegexRule、NoBlankTextRule、RegexJudgment |
-| 数据 | DataGridDemoView | DataGrid、DataGrid.Small、三态排序 |
-| 数据 | ListDemoView | ListBox、ListView、排列方式 |
-| 数据 | TreeViewDemoView | TreeView |
-| 数据 | PropertyGridDemoView | PropertyGrid、DatePropertyEditor、TimePropertyEditor |
-| 数据 | PaginationDemoView | Pagination |
-| 数据 | MediaDemoView | CoverView、CoverFlow、图片画廊 |
-| 布局 | FlexPanelDemoView | FlexPanel |
-| 布局 | SpacingPanelDemoView | UniformSpacingPanel、SimpleStackPanel、Col/Row、ClipGrid |
-| 布局 | WaterfallPanelDemoView | WaterfallPanel、RelativePanel |
-| 布局 | ShapePanelDemoView | CirclePanel、HoneycombPanel、AxleCanvas |
-| 布局 | ContainerDemoView | GroupBox、Expander、ElementGroup |
-| 导航 | SideMenuDemoView | SideMenu、SideMenuAccordion |
-| 导航 | TabControlDemoView | TabControl、pf:TabControl |
-| 导航 | RibbonDemoView | Ribbon、Menu、ContextMenu |
-| 导航 | StepBarDemoView | StepBar |
-| 导航 | DrawerDemoView | Drawer |
-| 反馈 | GrowlDemoView | Growl |
-| 反馈 | NotificationDemoView | Notification、Poptip |
-| 反馈 | StatusMarkDemoView | Badge、StatusCapsule、BorderTip、Label |
-| 反馈 | CardDividerDemoView | Card、Divider、Empty |
-| 反馈 | LoadingDemoView | LoadingCircle、LoadingLine、ConfettiCannon |
-| 反馈 | ProgressBarDemoView | ProgressBar、CircleProgressBar、WaveProgressBar |
-| 动画 | AnimationDemoView | Ripple、TransitioningContentControl、AnimationPath、Sprite、RunningBlock |
-| 对话框 | DialogDemoView | DialogOverlay（6种）+ Prism IDialogService |
-| 图标 | PackIconDemoView | PackIcon 700+ 图标搜索 |
-| 涟漪 | RippleDemoView | RippleAssist 全属性 |
-| 颜色 | ColorPickerDemoView | ColorPicker |
-| 颜色 | ColorManipulationDemoView | 颜色操作工具 |
-| 颜色 | ColorPaletteDemoView | Material Design 19×14 调色板 |
-| 颜色与文字 | TypographyDemoView | TextBlock 各级字号、颜色和用途样式 |
-| 标签评分 | TagDemoView | Tag、TagContainer |
-| 标签评分 | RateDemoView | Rate |
-| 滑块 | SliderDemoView | Slider、PreviewSlider、CompareSlider |
-| 滑块 | RangeSliderDemoView | RangeSlider |
-| 时间 | DateTimeSelectorDemoView | DateTimeSelector 五种模式、卡片样式、Legacy |
-| 时间 | DateTimePickerDemoView | DatePicker、DateTimePicker、TimePicker |
-| 时间 | ClockDemoView | FlipClock、Clock、ListClock、CalendarWithClock、CalendarWithListClock |
-| 附加属性 | AttachedDemoView | InfoElement/TitleElement、IconElement、BorderElement、WindowAttach、ScrollViewerAttach |
-| 转换器 | ConvertersDemoView | 全部 33 个转换器说明与用法 |
-| 交互 | InteractivityDemoView | EventToCommand、ControlCommands、MouseDragElementBehavior、FluidMoveBehavior |
-| 窗口 | WindowDemoView | pf:Window、Screenshot、Sprite |
-| 窗口 | WindowMaterialDemoView | BlurWindow、GlowWindow、弹出层材质 |
-| 杂项 | WatermarkDemoView | Watermark、DashedBorder、辅助样式 |
-| 杂项 | BlendEffectDemoView | BlendEffectBox、Magnifier |
-| 杂项 | GotoTopDemoView | GotoTop、ChatBubble |
+Copyright © 2025 **聚力智能（PowerFocus）** · 仓库地址：[Gitee / pf.-ui.-shell](https://gitee.com/PowerFocus/pf.-ui.-shell.git)

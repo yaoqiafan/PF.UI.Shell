@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 530" width="1120" height="530" role="img" aria-label="PF.UI 3.0 浅色与深色主题色板及表面色阶">
+  <defs>
+    <filter id="cardShadowLight" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.08" />
+    </filter>
+    <filter id="cardShadowDark" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="1120" height="530" rx="16" fill="#0F1215" />
+
+  <!-- LEFT HALF: LIGHT THEME -->
+  <g>
+    <rect x="16" y="16" width="536" height="498" rx="12" fill="#F3F4F6" />
+    <text x="38" y="50" fill="#11181C" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="16" font-weight="700">Light 浅色主题</text>
+    <text x="168" y="50" fill="#4E5969" font-family="Consolas, monospace" font-size="12">Colors/Default.xaml</text>
+    <rect x="444" y="32" width="88" height="24" rx="12" fill="#01856A" />
+    <text x="488" y="48" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600">AA ≥ 4.5:1</text>
+
+    <!-- Surface Elevation Stack (Light) -->
+    <text x="38" y="82" fill="#4E5969" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="12" font-weight="600">表面色阶（画布 → 卡片 → 分区 → 悬停 → 浮层）</text>
+    <g transform="translate(38, 92)">
+      <rect x="0" y="0" width="92" height="58" rx="8" fill="#F3F4F6" stroke="#D3D8DF" />
+      <text x="10" y="22" fill="#11181C" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface0</text>
+      <text x="10" y="38" fill="#626A76" font-family="Consolas, monospace" font-size="10">#F3F4F6</text>
+      <text x="10" y="51" fill="#626A76" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">窗口画布</text>
+
+      <rect x="100" y="0" width="92" height="58" rx="8" fill="#FFFFFF" stroke="#D3D8DF" filter="url(#cardShadowLight)" />
+      <text x="110" y="22" fill="#11181C" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface1</text>
+      <text x="110" y="38" fill="#626A76" font-family="Consolas, monospace" font-size="10">#FFFFFF</text>
+      <text x="110" y="51" fill="#626A76" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">内容卡片</text>
+
+      <rect x="200" y="0" width="92" height="58" rx="8" fill="#F7F8FA" stroke="#D3D8DF" />
+      <text x="210" y="22" fill="#11181C" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface2</text>
+      <text x="210" y="38" fill="#626A76" font-family="Consolas, monospace" font-size="10">#F7F8FA</text>
+      <text x="210" y="51" fill="#626A76" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">表头/分区</text>
+
+      <rect x="300" y="0" width="92" height="58" rx="8" fill="#EBEDF0" stroke="#D3D8DF" />
+      <text x="310" y="22" fill="#11181C" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface3</text>
+      <text x="310" y="38" fill="#626A76" font-family="Consolas, monospace" font-size="10">#EBEDF0</text>
+      <text x="310" y="51" fill="#626A76" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">悬停态</text>
+
+      <rect x="400" y="0" width="94" height="58" rx="8" fill="#FFFFFF" stroke="#848B96" filter="url(#cardShadowLight)" />
+      <text x="410" y="22" fill="#11181C" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Floating</text>
+      <text x="410" y="38" fill="#626A76" font-family="Consolas, monospace" font-size="10">#FFFFFF</text>
+      <text x="410" y="51" fill="#626A76" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">弹出浮层</text>
+    </g>
+
+    <!-- Brand & Status Buttons (Light) -->
+    <text x="38" y="180" fill="#4E5969" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="12" font-weight="600">状态填充与前景色（On*Brush）</text>
+    <g transform="translate(38, 190)">
+      <rect x="0" y="0" width="92" height="36" rx="6" fill="#01856A" />
+      <text x="46" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Primary</text>
+
+      <rect x="100" y="0" width="92" height="36" rx="6" fill="#10893E" />
+      <text x="146" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Success</text>
+
+      <rect x="200" y="0" width="92" height="36" rx="6" fill="#0078D4" />
+      <text x="246" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Info</text>
+
+      <rect x="300" y="0" width="92" height="36" rx="6" fill="#FFB900" />
+      <text x="346" y="22" text-anchor="middle" fill="#0A0A0A" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Warning</text>
+
+      <rect x="400" y="0" width="94" height="36" rx="6" fill="#E81123" />
+      <text x="447" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Danger</text>
+    </g>
+
+    <!-- Text Status Brushes & Borders (Light) -->
+    <rect x="38" y="242" width="494" height="84" rx="10" fill="#FFFFFF" stroke="#D3D8DF" filter="url(#cardShadowLight)" />
+    <text x="54" y="266" fill="#11181C" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">文字状态色（*TextBrush）与焦点/强边框</text>
+    <text x="54" y="292" fill="#01745D" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● AccentText #01745D</text>
+    <text x="216" y="292" fill="#0D7432" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Success #0D7432</text>
+    <text x="372" y="292" fill="#005A9E" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Info #005A9E</text>
+    <text x="54" y="314" fill="#8A6100" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Warning #8A6100</text>
+    <text x="216" y="314" fill="#C00F1E" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Danger #C00F1E</text>
+    <rect x="372" y="299" width="144" height="20" rx="4" fill="#F7F7F7" stroke="#01856A" stroke-width="2" />
+    <text x="444" y="313" text-anchor="middle" fill="#01856A" font-family="Consolas, monospace" font-size="10.5">Focus #01856A</text>
+
+    <!-- Industrial Status Capsules (Light) -->
+    <rect x="38" y="342" width="494" height="154" rx="10" fill="#FFFFFF" stroke="#D3D8DF" filter="url(#cardShadowLight)" />
+    <text x="54" y="366" fill="#11181C" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">工控状态胶囊（StatusCapsule）&amp; 输入焦点示意</text>
+    <g transform="translate(54, 380)">
+      <rect x="0" y="0" width="58" height="24" rx="12" fill="#10893E" fill-opacity="0.13" /><circle cx="12" cy="12" r="4" fill="#10893E"/><text x="22" y="16" fill="#0D7432" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">运行</text>
+      <rect x="66" y="0" width="58" height="24" rx="12" fill="#0078D4" fill-opacity="0.13" /><circle cx="78" cy="12" r="4" fill="#0078D4"/><text x="88" y="16" fill="#005A9E" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">待机</text>
+      <rect x="132" y="0" width="58" height="24" rx="12" fill="#FFB900" fill-opacity="0.13" /><circle cx="144" cy="12" r="4" fill="#FFB900"/><text x="154" y="16" fill="#8A6100" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">暂停</text>
+      <rect x="198" y="0" width="58" height="24" rx="12" fill="#E81123" fill-opacity="0.13" /><circle cx="210" cy="12" r="4" fill="#E81123"/><text x="220" y="16" fill="#C00F1E" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">报警</text>
+      <rect x="264" y="0" width="52" height="24" rx="12" fill="#10893E" fill-opacity="0.13" /><circle cx="276" cy="12" r="4" fill="#10893E"/><text x="286" y="16" fill="#0D7432" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">OK</text>
+      <rect x="324" y="0" width="52" height="24" rx="12" fill="#E81123" fill-opacity="0.13" /><circle cx="336" cy="12" r="4" fill="#E81123"/><text x="346" y="16" fill="#C00F1E" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">NG</text>
+      <rect x="384" y="0" width="58" height="24" rx="12" fill="#F0F0F0" /><circle cx="396" cy="12" r="4" fill="#4E5969"/><text x="406" y="16" fill="#4E5969" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">离线</text>
+    </g>
+    <!-- Input focus mock -->
+    <g transform="translate(54, 422)">
+      <rect x="0" y="0" width="220" height="34" rx="4" fill="#F7F7F7" stroke="#848B96" />
+      <rect x="0" y="32" width="220" height="2" rx="1" fill="#02AD8B" />
+      <text x="12" y="21" fill="#11181C" font-family="'Microsoft YaHei UI', sans-serif" font-size="12">FocusEffect = Underline（默认）</text>
+
+      <rect x="238" y="0" width="224" height="34" rx="4" fill="#F7F7F7" stroke="#02AD8B" stroke-width="1.5" />
+      <text x="250" y="21" fill="#11181C" font-family="'Microsoft YaHei UI', sans-serif" font-size="12">FocusEffect = Border（整圈）</text>
+    </g>
+    <text x="54" y="480" fill="#626A76" font-family="'Microsoft YaHei UI', sans-serif" font-size="11">悬停边框 BorderStrong #848B96 · 底部 2px 主色线由中心平滑展开</text>
+  </g>
+
+  <!-- RIGHT HALF: DARK THEME -->
+  <g>
+    <rect x="568" y="16" width="536" height="498" rx="12" fill="#181A1D" stroke="#2C2F33" />
+    <text x="590" y="50" fill="#E6E7E8" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="16" font-weight="700">Dark 深色主题</text>
+    <text x="724" y="50" fill="#B4B7BB" font-family="Consolas, monospace" font-size="12">Colors/Dark.xaml</text>
+    <rect x="980" y="32" width="104" height="24" rx="12" fill="#04231D" stroke="#3BD9B6" stroke-opacity="0.5" />
+    <text x="1032" y="48" text-anchor="middle" fill="#3BD9B6" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="600">柔灰护眼 3.0</text>
+
+    <!-- Surface Elevation Stack (Dark) -->
+    <text x="590" y="82" fill="#B4B7BB" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="12" font-weight="600">表面色阶（越浮越亮 + 细描边表达层次）</text>
+    <g transform="translate(590, 92)">
+      <rect x="0" y="0" width="92" height="58" rx="8" fill="#181A1D" stroke="#3A3D42" />
+      <text x="10" y="22" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface0</text>
+      <text x="10" y="38" fill="#888888" font-family="Consolas, monospace" font-size="10">#181A1D</text>
+      <text x="10" y="51" fill="#888888" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">窗口画布</text>
+
+      <rect x="100" y="0" width="92" height="58" rx="8" fill="#202326" stroke="#3A3D42" filter="url(#cardShadowDark)" />
+      <text x="110" y="22" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface1</text>
+      <text x="110" y="38" fill="#888888" font-family="Consolas, monospace" font-size="10">#202326</text>
+      <text x="110" y="51" fill="#888888" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">内容卡片</text>
+
+      <rect x="200" y="0" width="92" height="58" rx="8" fill="#282B2F" stroke="#3A3D42" />
+      <text x="210" y="22" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface2</text>
+      <text x="210" y="38" fill="#888888" font-family="Consolas, monospace" font-size="10">#282B2F</text>
+      <text x="210" y="51" fill="#888888" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">表头/分区</text>
+
+      <rect x="300" y="0" width="92" height="58" rx="8" fill="#313439" stroke="#3A3D42" />
+      <text x="310" y="22" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Surface3</text>
+      <text x="310" y="38" fill="#888888" font-family="Consolas, monospace" font-size="10">#313439</text>
+      <text x="310" y="51" fill="#888888" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">悬停态</text>
+
+      <rect x="400" y="0" width="94" height="58" rx="8" fill="#282B2F" stroke="#6B7078" filter="url(#cardShadowDark)" />
+      <text x="410" y="22" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Floating</text>
+      <text x="410" y="38" fill="#888888" font-family="Consolas, monospace" font-size="10">#282B2F</text>
+      <text x="410" y="51" fill="#888888" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">弹出浮层</text>
+    </g>
+
+    <!-- Brand & Status Buttons (Dark) -->
+    <text x="590" y="180" fill="#B4B7BB" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="12" font-weight="600">状态填充与前景色（On*Brush）</text>
+    <g transform="translate(590, 190)">
+      <rect x="0" y="0" width="92" height="36" rx="6" fill="#01856A" />
+      <text x="46" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Primary</text>
+
+      <rect x="100" y="0" width="92" height="36" rx="6" fill="#10893E" />
+      <text x="146" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Success</text>
+
+      <rect x="200" y="0" width="92" height="36" rx="6" fill="#0078D4" />
+      <text x="246" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Info</text>
+
+      <rect x="300" y="0" width="92" height="36" rx="6" fill="#FFB900" />
+      <text x="346" y="22" text-anchor="middle" fill="#0A0A0A" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Warning</text>
+
+      <rect x="400" y="0" width="94" height="36" rx="6" fill="#E81123" />
+      <text x="447" y="22" text-anchor="middle" fill="#FFFFFF" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">Danger</text>
+    </g>
+
+    <!-- Text Status Brushes & Borders (Dark) -->
+    <rect x="590" y="242" width="494" height="84" rx="10" fill="#202326" stroke="#3A3D42" filter="url(#cardShadowDark)" />
+    <text x="606" y="266" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">暗底高对比文字色（*TextBrush）与焦点描边</text>
+    <text x="606" y="292" fill="#3BD9B6" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● AccentText #3BD9B6</text>
+    <text x="768" y="292" fill="#3CCB6E" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Success #3CCB6E</text>
+    <text x="924" y="292" fill="#4CA3F0" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Info #4CA3F0</text>
+    <text x="606" y="314" fill="#FFB900" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Warning #FFB900</text>
+    <text x="768" y="314" fill="#FF6B6B" font-family="'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600">● Danger #FF6B6B</text>
+    <rect x="924" y="299" width="144" height="20" rx="4" fill="#282B2F" stroke="#3BD9B6" stroke-width="2" />
+    <text x="996" y="313" text-anchor="middle" fill="#3BD9B6" font-family="Consolas, monospace" font-size="10.5">Focus #3BD9B6</text>
+
+    <!-- Industrial Status Capsules (Dark) -->
+    <rect x="590" y="342" width="494" height="154" rx="10" fill="#202326" stroke="#3A3D42" filter="url(#cardShadowDark)" />
+    <text x="606" y="366" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">工控状态胶囊（StatusCapsule）&amp; 输入焦点示意</text>
+    <g transform="translate(606, 380)">
+      <rect x="0" y="0" width="58" height="24" rx="12" fill="#10893E" fill-opacity="0.13" /><circle cx="12" cy="12" r="4" fill="#10893E"/><text x="22" y="16" fill="#3CCB6E" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">运行</text>
+      <rect x="66" y="0" width="58" height="24" rx="12" fill="#0078D4" fill-opacity="0.13" /><circle cx="78" cy="12" r="4" fill="#0078D4"/><text x="88" y="16" fill="#4CA3F0" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">待机</text>
+      <rect x="132" y="0" width="58" height="24" rx="12" fill="#FFB900" fill-opacity="0.13" /><circle cx="144" cy="12" r="4" fill="#FFB900"/><text x="154" y="16" fill="#FFB900" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">暂停</text>
+      <rect x="198" y="0" width="58" height="24" rx="12" fill="#E81123" fill-opacity="0.13" /><circle cx="210" cy="12" r="4" fill="#E81123"/><text x="220" y="16" fill="#FF6B6B" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">报警</text>
+      <rect x="264" y="0" width="52" height="24" rx="12" fill="#10893E" fill-opacity="0.13" /><circle cx="276" cy="12" r="4" fill="#10893E"/><text x="286" y="16" fill="#3CCB6E" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">OK</text>
+      <rect x="324" y="0" width="52" height="24" rx="12" fill="#E81123" fill-opacity="0.13" /><circle cx="336" cy="12" r="4" fill="#E81123"/><text x="346" y="16" fill="#FF6B6B" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="700">NG</text>
+      <rect x="384" y="0" width="58" height="24" rx="12" fill="#282B2F" /><circle cx="396" cy="12" r="4" fill="#B4B7BB"/><text x="406" y="16" fill="#B4B7BB" font-family="'Microsoft YaHei UI', sans-serif" font-size="11.5">离线</text>
+    </g>
+    <!-- Input focus mock -->
+    <g transform="translate(606, 422)">
+      <rect x="0" y="0" width="220" height="34" rx="4" fill="#202326" stroke="#6B7078" />
+      <rect x="0" y="32" width="220" height="2" rx="1" fill="#02AD8B" />
+      <text x="12" y="21" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12">FocusEffect = Underline（默认）</text>
+
+      <rect x="238" y="0" width="224" height="34" rx="4" fill="#202326" stroke="#3BD9B6" stroke-width="1.5" />
+      <text x="250" y="21" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12">FocusEffect = Border（整圈）</text>
+    </g>
+    <text x="606" y="480" fill="#888888" font-family="'Microsoft YaHei UI', sans-serif" font-size="11">正文柔化 #E6E7E8 避免纯白刺眼 · ThemeManager.ApplyTheme 即时切换</text>
+  </g>
+</svg>

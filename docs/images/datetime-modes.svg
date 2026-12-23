@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" width="1120" height="310" role="img" aria-label="DateTimeSelector 3.0 五种交互模式示意图">
+  <rect x="0" y="0" width="1120" height="310" rx="16" fill="#16191D" stroke="#2C3138" />
+  <text x="32" y="40" fill="#E6E7E8" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="17" font-weight="700">DateTimeSelector 3.0 — 一套内核，五种场景外观</text>
+  <text x="32" y="62" fill="#8B949E" font-family="'Microsoft YaHei UI', 'Segoe UI', sans-serif" font-size="12">共享同一份起止时间、9 个快捷区间、跨午夜班次与范围校验逻辑，仅通过 Mode 属性切换形态</text>
+
+  <!-- Card 1: Split -->
+  <g transform="translate(32, 82)">
+    <rect x="0" y="0" width="200" height="200" rx="10" fill="#202326" stroke="#02AD8B" stroke-opacity="0.7" />
+    <rect x="14" y="14" width="66" height="20" rx="10" fill="#01856A" />
+    <text x="47" y="28" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Split 默认</text>
+    <!-- Wireframe -->
+    <rect x="14" y="48" width="172" height="24" rx="4" fill="#282B2F" stroke="#3A3D42" />
+    <text x="22" y="64" fill="#B4B7BB" font-family="Consolas, monospace" font-size="10">2026-12-22 00:00</text>
+    <rect x="14" y="78" width="172" height="24" rx="4" fill="#282B2F" stroke="#3A3D42" />
+    <text x="22" y="94" fill="#B4B7BB" font-family="Consolas, monospace" font-size="10">2026-12-22 23:59</text>
+    <rect x="14" y="110" width="52" height="18" rx="9" fill="#04231D" stroke="#02AD8B" />
+    <text x="40" y="122" text-anchor="middle" fill="#3BD9B6" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">当天</text>
+    <rect x="72" y="110" width="54" height="18" rx="9" fill="#282B2F" />
+    <text x="99" y="122" text-anchor="middle" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">近一周</text>
+    <rect x="132" y="110" width="54" height="18" rx="9" fill="#282B2F" />
+    <text x="159" y="122" text-anchor="middle" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="9.5">近一月</text>
+    <text x="14" y="154" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">起止双栏 + 快捷胶囊</text>
+    <text x="14" y="172" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">支持逐段键入与竖/卡片样式</text>
+    <text x="14" y="187" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">保留 Legacy 样式平滑兼容</text>
+  </g>
+
+  <!-- Card 2: Range -->
+  <g transform="translate(246, 82)">
+    <rect x="0" y="0" width="200" height="200" rx="10" fill="#202326" stroke="#3A3D42" />
+    <rect x="14" y="14" width="54" height="20" rx="10" fill="#282B2F" stroke="#3A3D42" />
+    <text x="41" y="28" text-anchor="middle" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Range</text>
+    <!-- Wireframe -->
+    <rect x="14" y="48" width="172" height="26" rx="4" fill="#282B2F" stroke="#02AD8B" />
+    <text x="22" y="65" fill="#E6E7E8" font-family="Consolas, monospace" font-size="9.5">12-01 → 12-22</text>
+    <rect x="14" y="80" width="172" height="50" rx="5" fill="#282B2F" stroke="#3A3D42" />
+    <rect x="22" y="88" width="70" height="34" rx="3" fill="#202326" />
+    <rect x="98" y="88" width="80" height="34" rx="3" fill="#202326" />
+    <rect x="42" y="100" width="90" height="10" rx="3" fill="#02AD8B" opacity="0.45" />
+    <text x="14" y="154" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">一体化区间 + 双月日历</text>
+    <text x="14" y="172" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">支持跨月选择与悬停预览</text>
+    <text x="14" y="187" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">点击「确定」后统一提交</text>
+  </g>
+
+  <!-- Card 3: Compact -->
+  <g transform="translate(460, 82)">
+    <rect x="0" y="0" width="200" height="200" rx="10" fill="#202326" stroke="#3A3D42" />
+    <rect x="14" y="14" width="66" height="20" rx="10" fill="#282B2F" stroke="#3A3D42" />
+    <text x="47" y="28" text-anchor="middle" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Compact</text>
+    <!-- Wireframe -->
+    <rect x="14" y="54" width="172" height="28" rx="14" fill="#282B2F" stroke="#6B7078" />
+    <circle cx="30" cy="68" r="5" fill="#3BD9B6" />
+    <text x="42" y="72" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">近一周 · 12/15 - 22</text>
+    <rect x="14" y="92" width="82" height="24" rx="4" fill="#282B2F" />
+    <rect x="104" y="92" width="82" height="24" rx="4" fill="#282B2F" />
+    <text x="55" y="108" text-anchor="middle" fill="#B4B7BB" font-family="'Microsoft YaHei UI', sans-serif" font-size="10">快捷瓦片</text>
+    <text x="145" y="108" text-anchor="middle" fill="#B4B7BB" font-family="'Microsoft YaHei UI', sans-serif" font-size="10">一点即生效</text>
+    <text x="14" y="154" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">32px 工具栏紧凑胶囊</text>
+    <text x="14" y="172" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">专为报表筛选条设计</text>
+    <text x="14" y="187" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">大号快捷按钮兼顾触控</text>
+  </g>
+
+  <!-- Card 4: Shift -->
+  <g transform="translate(674, 82)">
+    <rect x="0" y="0" width="200" height="200" rx="10" fill="#202326" stroke="#3A3D42" />
+    <rect x="14" y="14" width="52" height="20" rx="10" fill="#282B2F" stroke="#3A3D42" />
+    <text x="40" y="28" text-anchor="middle" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Shift</text>
+    <!-- Wireframe -->
+    <g transform="translate(14, 48)">
+      <rect x="0" y="0" width="38" height="20" rx="4" fill="#282B2F"/><text x="19" y="13" text-anchor="middle" fill="#8B949E" font-size="9" font-family="'Segoe UI'">12/20</text>
+      <rect x="44" y="0" width="38" height="20" rx="4" fill="#282B2F"/><text x="63" y="13" text-anchor="middle" fill="#8B949E" font-size="9" font-family="'Segoe UI'">12/21</text>
+      <rect x="88" y="0" width="38" height="20" rx="4" fill="#01856A"/><text x="107" y="13" text-anchor="middle" fill="#FFFFFF" font-size="9" font-family="'Segoe UI'">12/22</text>
+      <rect x="132" y="0" width="40" height="20" rx="4" fill="#282B2F"/><text x="152" y="13" text-anchor="middle" fill="#8B949E" font-size="9" font-family="'Segoe UI'">夜班</text>
+    </g>
+    <!-- Timeline bar -->
+    <rect x="14" y="92" width="172" height="8" rx="4" fill="#282B2F" />
+    <rect x="46" y="92" width="108" height="8" rx="4" fill="#02AD8B" />
+    <circle cx="46" cy="96" r="6" fill="#E6E7E8" stroke="#02AD8B" stroke-width="2" />
+    <circle cx="154" cy="96" r="6" fill="#E6E7E8" stroke="#02AD8B" stroke-width="2" />
+    <text x="14" y="120" fill="#8B949E" font-family="Consolas, monospace" font-size="9.5">20:00 ──── 08:00 (+1d)</text>
+    <text x="14" y="154" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">产线班次 + 拖拽时间轴</text>
+    <text x="14" y="172" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">无弹层，5 分钟步进微调</text>
+    <text x="14" y="187" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">跨午夜夜班自动归属开班日</text>
+  </g>
+
+  <!-- Card 5: Touch -->
+  <g transform="translate(888, 82)">
+    <rect x="0" y="0" width="200" height="200" rx="10" fill="#202326" stroke="#3A3D42" />
+    <rect x="14" y="14" width="56" height="20" rx="10" fill="#282B2F" stroke="#3A3D42" />
+    <text x="42" y="28" text-anchor="middle" fill="#E6E7E8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700">Touch</text>
+    <!-- Wireframe Wheel -->
+    <rect x="14" y="48" width="172" height="30" rx="6" fill="#282B2F" stroke="#3A3D42" />
+    <text x="100" y="67" text-anchor="middle" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="11">52px 大尺寸触控字段</text>
+    <rect x="14" y="84" width="172" height="44" rx="6" fill="#1B1E22" stroke="#3A3D42" />
+    <rect x="20" y="99" width="160" height="15" rx="3" fill="#04231D" stroke="#02AD8B" stroke-opacity="0.6" />
+    <text x="100" y="110" text-anchor="middle" fill="#3BD9B6" font-family="Consolas, monospace" font-size="10">2026  ·  12  ·  22  ·  08:30</text>
+    <text x="14" y="154" fill="#E6E7E8" font-family="'Microsoft YaHei UI', sans-serif" font-size="12" font-weight="600">工控面板机滚轮交互</text>
+    <text x="14" y="172" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">44px 惯性吸附滚轮（WheelPicker）</text>
+    <text x="14" y="187" fill="#8B949E" font-family="'Microsoft YaHei UI', sans-serif" font-size="10.5">无键鼠场景「下一步 / 确定」</text>
+  </g>
+</svg>

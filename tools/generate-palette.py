@@ -9,7 +9,7 @@
 切换主题只需替换色板字典（ThemeManager.ApplyTheme），样式里的 {DynamicResource XxxBrush} 原地更新。
 
 用法：改了颜色或下方 BRUSHES 后，在仓库根目录运行
-    python3 tools/generate-palette.py
+    python tools/generate-palette.py
 两份色板的画刷键由同一份 BRUSHES 生成，保证一一对应；缺颜色键会直接报错。
 """
 import pathlib
