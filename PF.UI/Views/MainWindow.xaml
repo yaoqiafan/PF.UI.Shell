@@ -172,12 +172,6 @@
                                 TransitionMode="FadeSlideUp"
                                 prism:RegionManager.RegionName="DemoRegion" />
 
-                <!-- 主题切换全屏覆盖层（扩散涟漪揭示）-->
-                <Rectangle x:Name="ThemeOverlay"
-                           Grid.RowSpan="2"
-                           Visibility="Collapsed"
-                           IsHitTestVisible="False"
-                           Panel.ZIndex="100" />
             </Grid>
         </Grid>
     </pf:DrawerContainer>

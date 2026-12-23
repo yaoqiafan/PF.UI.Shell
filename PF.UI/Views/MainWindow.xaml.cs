@@ -47,12 +47,17 @@ namespace PF.UI.Views
 
         private void ToggleThemeBtn_Click(object sender, RoutedEventArgs e)
         {
-            // 色板画刷写死并冻结后，切换只替换色板字典、原地更新，不再需要截图遮罩掩盖重载过程
+            PF.UI.Diagnostics.PerfLog.SetPhase("切换主题");
             _isDarkTheme = !_isDarkTheme;
             var name = _isDarkTheme ? "Dark" : "Default";
-            ((App)Application.Current).UpdateSkin(name);
+
+            // 新主题从按钮处以圆形扩散到整个窗口；关闭动画时直接切换
+            ThemeTransition.Run(ThemeBtn, () =>
+            {
+                ((App)Application.Current).UpdateSkin(name);
+                ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
+            });
             SaveTheme(name);
-            ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
         }
 
         // ─── 语言切换 ─────────────────────────────────────────────────────

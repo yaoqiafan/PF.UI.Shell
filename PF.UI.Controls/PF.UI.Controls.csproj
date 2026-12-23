@@ -69,6 +69,10 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
   行为变化：鼠标抬起返回时 IsSelected 还没变；依赖“点击后立即读 IsSelected”的代码要改为订阅 Selected / SelectionChanged。
 - SlidingIndicator（侧边菜单、TabControl、按钮组的指示）排版时只重新取已缓存选中项的位置，不再每次遍历宿主的可视树；
   SideMenu 由 ViewModel 设置 SelectedItem 时色条也跟着走。
+[主题切换过渡 ThemeTransition]
+- 新增 ThemeTransition.Apply(mode, 按钮) / Run(按钮, 切换动作)：新主题从按钮处以圆形扩散到整个窗口（含标题栏），默认 500 ms。
+  旧画面直接从屏幕抓取、盖在窗口内容最上层，换好主题并画完一帧后才开始扩散；不用透明窗口，动画期间不重新排版。
+  没放完又切换时从当前画面接着扩散；跟随 AnimationAssist，关闭动画时直接切换。
 [按需加载 DeferredContent]
 - 新增 DeferredContent：内容写成 DataTemplate，页面先只建框架，模板内容在 UI 线程空闲时分批构建（Background 优先级，每批约 8 ms），
   批与批之间界面照常响应、动画不停。Mode = Idle（默认，按顺序空闲时建）/ WhenVisible（滚到可见区域上下一屏内才建）；

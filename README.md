@@ -193,6 +193,17 @@ ThemeManager.ApplyTheme(ThemeMode.System);  // 跟随 Windows 的深浅设置，
 `ApplyTheme` 只替换色板字典，不重载 `Themes/Default.xaml`，切换是即时的。上面 App.xaml 的两层写法不用改：
 它会找到已合并的色板并原地替换。原先“替换色板 + 重新加载 Themes/Default.xaml”的写法仍然可用，只是慢。
 
+切换时播放涟漪扩散（新主题从点击的按钮处以圆形扩散到整个窗口，含标题栏）：
+
+```csharp
+using PF.UI.Controls;
+
+ThemeTransition.Apply(ThemeMode.Dark, themeButton);             // 换主题 + 扩散
+ThemeTransition.Run(themeButton, () => { /* 换主题、换图标… */ });  // 切换时还要一起改别的内容
+```
+
+第三个参数是时长，默认 500 ms。关闭动画（AnimationAssist）时直接切换；只对按钮所在的窗口播放。
+
 色板从 1.4 / 2.4 起新增这些键（原有键含义不变）：
 
 - `Surface0Brush`～`Surface3Brush`：表面色阶（画布 → 卡片 → 分区 / 表头 / 悬停）
