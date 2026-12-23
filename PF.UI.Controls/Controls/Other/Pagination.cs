@@ -78,7 +78,11 @@ public class Pagination : Control
         CommandBindings.Add(new CommandBinding(ControlCommands.Prev, ButtonPrev_OnClick));
         CommandBindings.Add(new CommandBinding(ControlCommands.Next, ButtonNext_OnClick));
         CommandBindings.Add(new CommandBinding(ControlCommands.Selected, ToggleButton_OnChecked));
-        CommandBindings.Add(new CommandBinding(ControlCommands.Jump, (s, e) => PageIndex = (int) _jumpNumericUpDown.Value));
+        CommandBindings.Add(new CommandBinding(ControlCommands.Jump, (s, e) =>
+        {
+            // 跳页输入框不是模板必需的部件
+            if (_jumpNumericUpDown != null) PageIndex = (int) _jumpNumericUpDown.Value;
+        }));
 
         OnAutoHidingChanged(AutoHiding);
         Update();
@@ -289,8 +293,8 @@ public class Pagination : Control
 
         CheckNull();
 
-        _buttonFirst.GroupName = _groupName;
-        _buttonLast.GroupName = _groupName;
+        _buttonFirst!.GroupName = _groupName;
+        _buttonLast!.GroupName = _groupName;
 
         _appliedTemplate = true;
         Update();

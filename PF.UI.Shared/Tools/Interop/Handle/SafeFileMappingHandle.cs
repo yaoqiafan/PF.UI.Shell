@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 using System.Security;
-using System.Security.Permissions;
 using Microsoft.Win32.SafeHandles;
 
 namespace PF.UI.Shared.Tools.Interop;
@@ -28,15 +27,7 @@ public sealed class SafeFileMappingHandle : SafeHandleZeroOrMinusOneIsInvalid
     [SecurityCritical, SecuritySafeCritical]
     protected override bool ReleaseHandle()
     {
-        new SecurityPermission(SecurityPermissionFlag.UnmanagedCode).Assert();
-        try
-        {
-            return CloseHandleNoThrow(new HandleRef(null, handle));
-        }
-        finally
-        {
-            CodeAccessPermission.RevertAssert();
-        }
+        return CloseHandleNoThrow(new HandleRef(null, handle));
     }
 
     [SecurityCritical]

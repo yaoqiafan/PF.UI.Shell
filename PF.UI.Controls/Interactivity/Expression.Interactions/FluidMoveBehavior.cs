@@ -313,7 +313,7 @@ public sealed class FluidMoveBehavior : FluidMoveBehaviorBase
         var usingBeforeLoaded = false;
         var initialIdentityTag = GetInitialIdentityTag(child);
         var flag3 = TagDictionary.TryGetValue(tag, out var data);
-        if (flag3 && data.InitialTag != initialIdentityTag)
+        if (flag3 && data!.InitialTag != initialIdentityTag)
         {
             flag3 = false;
             TagDictionary.Remove(tag);
@@ -343,7 +343,7 @@ public sealed class FluidMoveBehavior : FluidMoveBehaviorBase
             };
             TagDictionary.Add(tag, data);
         }
-        else if (!Equals(data.Parent, VisualTreeHelper.GetParent(child)))
+        else if (!Equals(data!.Parent, VisualTreeHelper.GetParent(child)))
         {
             empty = TranslateRect(data.AppRect, root, newTagData.Parent);
             flag = true;

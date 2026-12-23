@@ -183,7 +183,7 @@ public class GlowEdge : HwndWrapper
             if (msg == 6) return IntPtr.Zero;
             if (msg == 70)
             {
-                var windowpos = (InteropValues.WINDOWPOS) Marshal.PtrToStructure(lParam, typeof(InteropValues.WINDOWPOS));
+                var windowpos = (InteropValues.WINDOWPOS) Marshal.PtrToStructure(lParam, typeof(InteropValues.WINDOWPOS))!;
                 windowpos.flags |= 16u;
                 Marshal.StructureToPtr(windowpos, lParam, true);
             }

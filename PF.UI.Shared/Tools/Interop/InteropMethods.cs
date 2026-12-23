@@ -3,11 +3,9 @@ using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Runtime.CompilerServices;
-using System.Runtime.ConstrainedExecution;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
 using System.Security;
-using System.Security.Permissions;
 using System.Text;
 using System.Threading;
 
@@ -407,11 +405,8 @@ public class InteropMethods
     [DllImport(InteropValues.ExternDll.User32)]
     public static extern bool ShowWindow(IntPtr hwnd, InteropValues.SW nCmdShow);
 
-    [ReflectionPermission(SecurityAction.Assert, Unrestricted = true), SecurityPermission(SecurityAction.Assert, Flags = SecurityPermissionFlag.UnmanagedCode)]
     public static object PtrToStructure(IntPtr lparam, Type cls) => Marshal.PtrToStructure(lparam, cls);
 
-    [ReflectionPermission(SecurityAction.Assert, Unrestricted = true),
-     SecurityPermission(SecurityAction.Assert, Flags = SecurityPermissionFlag.UnmanagedCode)]
     public static void PtrToStructure(IntPtr lparam, object data) => Marshal.PtrToStructure(lparam, data);
 
     [DllImport(InteropValues.ExternDll.Shell32, CallingConvention = CallingConvention.StdCall)]
@@ -527,7 +522,6 @@ public class InteropMethods
             }
         }
 
-        [PrePrepareMethod]
         [ResourceExposure(ResourceScope.AppDomain)]
         [ResourceConsumption(ResourceScope.AppDomain)]
         private static void OnProcessExit(object sender, EventArgs e) => Shutdown();

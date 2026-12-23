@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Interop;
@@ -169,9 +168,7 @@ public static class FullScreenHelper
 
     /// <summary>
     /// 确保窗口全屏的Hook
-    /// 使用HandleProcessCorruptedStateExceptions，防止访问内存过程中因为一些致命异常导致程序崩溃
     /// </summary>
-    [HandleProcessCorruptedStateExceptions]
     private static IntPtr KeepFullScreenHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
     {
         //处理WM_WINDOWPOSCHANGING消息
@@ -181,7 +178,7 @@ public static class FullScreenHelper
             try
             {
                 //得到WINDOWPOS结构体
-                var pos = (InteropValues.WindowPosition) Marshal.PtrToStructure(lParam, typeof(InteropValues.WindowPosition));
+                var pos = (InteropValues.WindowPosition) Marshal.PtrToStructure(lParam, typeof(InteropValues.WindowPosition))!;
 
                 if ((pos.Flags & InteropValues.WindowPositionFlags.SWP_NOMOVE) != 0 &&
                     (pos.Flags & InteropValues.WindowPositionFlags.SWP_NOSIZE) != 0)

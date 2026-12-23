@@ -36,7 +36,7 @@ public class TabItemCapsuleStyleSelector : StyleSelector
                     : ResourceToken.TabItemCapsuleDefault);
         }
 
-        return null;
+        return null!; // WPF 约定：返回 null 表示用默认样式
     }
 }
 

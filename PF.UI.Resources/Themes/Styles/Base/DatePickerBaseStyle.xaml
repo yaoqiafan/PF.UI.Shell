@@ -55,7 +55,7 @@
                             x:Name="border"
                             Grid.ColumnSpan="2"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderBrush="{DynamicResource InputBorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                         <Button
@@ -70,7 +70,7 @@
                             pf:IconElement.Geometry="{StaticResource CalendarGeometry}"
                             pf:IconElement.Width="14"
                             Focusable="False"
-                            Foreground="{Binding BorderBrush, ElementName=border}"
+                            Foreground="{DynamicResource SecondaryTextBrush}"
                             Style="{StaticResource ButtonIcon}" />
                         <DatePickerTextBox
                             x:Name="PART_TextBox"
@@ -158,7 +158,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="2"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -173,7 +173,7 @@
                     pf:IconElement.Geometry="{StaticResource CalendarGeometry}"
                     pf:IconElement.Width="14"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
                 <DatePickerTextBox
                     x:Name="PART_TextBox"
@@ -260,7 +260,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="2"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -275,7 +275,7 @@
                     pf:IconElement.Geometry="{StaticResource CalendarGeometry}"
                     pf:IconElement.Width="14"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
                 <DatePickerTextBox
                     x:Name="PART_TextBox"
@@ -380,7 +380,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="3"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -396,7 +396,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
                 <Button
@@ -412,7 +412,7 @@
                     pf:IconElement.Geometry="{StaticResource CalendarGeometry}"
                     pf:IconElement.Width="14"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
                 <DatePickerTextBox
                     x:Name="PART_TextBox"
@@ -509,7 +509,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="3"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderBrush="{DynamicResource InputBorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -525,7 +525,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
                 <Button
@@ -541,7 +541,7 @@
                     pf:IconElement.Geometry="{StaticResource CalendarGeometry}"
                     pf:IconElement.Width="14"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
                 <DatePickerTextBox
                     x:Name="PART_TextBox"

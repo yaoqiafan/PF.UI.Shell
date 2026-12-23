@@ -22,6 +22,16 @@
       字体包（PF.UI.Fonts.*）与模板无关，版本号仍在各自 .csproj 中独立声明。
     -->
     <PFUIVersion>3.0.0</PFUIVersion>
+
+    <!-- NU1507：本机配置了多个包源（nuget.org + 公司源）时的提示，不影响还原结果 -->
+    <NoWarn>$(NoWarn);NU1507</NoWarn>
+
+    <!--
+      ===== PF.UI.Controls、PF.UI.Shared 屏蔽的可空警告 =====
+      两个库里大量代码移植自没有可空标注的老项目，这些代码只涉及“声明、赋值、签名没标注”，
+      逐个标注会改动公开 API 的签名。真正可能抛空引用的 CS8602、CS8605、CS8629 不屏蔽，出现就要修。
+    -->
+    <PFLegacyNullableNoWarn>CS8600;CS8601;CS8603;CS8604;CS8612;CS8618;CS8619;CS8621;CS8622;CS8625;CS8631;CS8765;CS8767</PFLegacyNullableNoWarn>
   </PropertyGroup>
 
   <!--

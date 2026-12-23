@@ -16,59 +16,53 @@
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满（与 SideMenu.SelectionDelay 默认 150 配合）  -->
+        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满；切页不等涟漪（SideMenu.SelectionDelay 默认 0）  -->
         <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenuItem">
-                    <Border Name="BorderRoot" Background="{TemplateBinding Background}" ClipToBounds="True">
-                        <Grid>
-                            <pf:Ripple>
-                                <pf:SimplePanel>
-                                    <Rectangle
-                                        Width="4"
-                                        HorizontalAlignment="Left"
-                                        Fill="{TemplateBinding BorderBrush}" />
-                                    <ContentControl Margin="4,0,0,0">
-                                        <DockPanel Margin="{TemplateBinding Padding}">
-                                            <ContentControl Name="PresenterIcon" Width="40">
-                                                <ContentPresenter
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center"
-                                                    ContentSource="Icon" />
-                                            </ContentControl>
-                                            <ContentPresenter
-                                                Name="PresenterHeader"
-                                                Margin="6,0,0,0"
-                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                ContentSource="Header" />
-                                        </DockPanel>
+                    <Grid Background="Transparent">
+                        <Border Name="BorderRoot" Margin="6,1" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <pf:Ripple CornerRadius="6">
+                                <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                    <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
                                     </ContentControl>
-                                </pf:SimplePanel>
+                                    <ContentPresenter
+                                        Name="PresenterHeader"
+                                        Margin="6,0,0,0"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        ContentSource="Header" />
+                                </DockPanel>
                             </pf:Ripple>
-                        </Grid>
-                    </Border>
+                        </Border>
+                        <!--  侧边菜单有共享色条时（3.0）由 SideMenuIndicator 画，这里只在 IsAnimated=False 时显示  -->
+                        <Border
+                            x:Name="Bar"
+                            Width="3"
+                            Height="16"
+                            Margin="6,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource PrimaryBrush}"
+                            CornerRadius="1.5"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=pf:SideMenuItem}}" Value="True">
-                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-                        </DataTrigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
-                        </Trigger>                        <!--  侧边菜单有共享色条时（3.0）选中项只留灰色轨道，主色条由 SideMenuIndicator 画  -->
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
-                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-                        </MultiDataTrigger>
-
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True">
+                            <Setter TargetName="Bar" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                         </Trigger>
@@ -86,54 +80,48 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenuItem">
-                    <Border Name="BorderRoot" Background="{TemplateBinding Background}" ClipToBounds="True">
-                        <Grid>
-                            <pf:Ripple>
-                                <pf:SimplePanel>
-                                    <Rectangle
-                                        Width="4"
-                                        HorizontalAlignment="Left"
-                                        Fill="{TemplateBinding BorderBrush}" />
-                                    <ContentControl Margin="4,0,0,0">
-                                        <DockPanel Margin="{TemplateBinding Padding}">
-                                            <ContentControl Name="PresenterIcon" Width="40">
-                                                <ContentPresenter
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center"
-                                                    ContentSource="Icon" />
-                                            </ContentControl>
-                                            <ContentPresenter
-                                                Name="PresenterHeader"
-                                                Margin="6,0,0,0"
-                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                ContentSource="Header" />
-                                        </DockPanel>
+                    <Grid Background="Transparent">
+                        <Border Name="BorderRoot" Margin="6,1" Background="{TemplateBinding Background}" CornerRadius="6">
+                            <pf:Ripple CornerRadius="6">
+                                <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                    <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
                                     </ContentControl>
-                                </pf:SimplePanel>
+                                    <ContentPresenter
+                                        Name="PresenterHeader"
+                                        Margin="6,0,0,0"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        ContentSource="Header" />
+                                </DockPanel>
                             </pf:Ripple>
-                        </Grid>
-                    </Border>
+                        </Border>
+                        <!--  侧边菜单有共享色条时（3.0）由 SideMenuIndicator 画，这里只在 IsAnimated=False 时显示  -->
+                        <Border
+                            x:Name="Bar"
+                            Width="3"
+                            Height="16"
+                            Margin="6,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource PrimaryBrush}"
+                            CornerRadius="1.5"
+                            IsHitTestVisible="False"
+                            Visibility="Collapsed" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=pf:SideMenuItem}}" Value="True">
-                            <Setter Property="BorderBrush" Value="Transparent" />
-                        </DataTrigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
-                        </Trigger>                        <!--  侧边菜单有共享色条时（3.0）主色条由 SideMenuIndicator 画  -->
-                        <MultiDataTrigger>
-                            <MultiDataTrigger.Conditions>
-                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
-                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
-                            </MultiDataTrigger.Conditions>
-                            <Setter Property="BorderBrush" Value="Transparent" />
-                        </MultiDataTrigger>
-
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True">
+                            <Setter TargetName="Bar" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="true">
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                         </Trigger>
@@ -154,7 +142,7 @@
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemBaseStyle}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满（与 SideMenu.SelectionDelay 默认 150 配合）  -->
+        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满；切页不等涟漪（SideMenu.SelectionDelay 默认 0）  -->
         <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
         <Setter Property="Template">
             <Setter.Value>
@@ -165,27 +153,20 @@
                                 <RowDefinition MinHeight="48" />
                                 <RowDefinition />
                             </Grid.RowDefinitions>
-                            <Border Name="BorderBack" Background="{TemplateBinding Background}" />
-                            <Border Grid.Row="0" ClipToBounds="True">
-                                <pf:Ripple Margin="4,0,0,0">
-                                    <DockPanel
-                                        Name="PanelHeader"
-                                        Margin="{TemplateBinding Padding}"
-                                        Background="Transparent">
-                                        <ContentControl Name="PresenterIcon" Width="40">
-                                            <ContentPresenter
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                ContentSource="Icon" />
-                                        </ContentControl>
-                                        <ContentPresenter
-                                            Name="PresenterHeader"
-                                            Margin="6,0,0,0"
-                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                            ContentSource="Header" />
-                                    </DockPanel>
-                                </pf:Ripple>
+                            <Border Name="BorderBack" Margin="6,2" CornerRadius="6">
+                            <pf:Ripple CornerRadius="6">
+                                <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                    <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
+                                    </ContentControl>
+                                    <ContentPresenter
+                                        Name="PresenterHeader"
+                                        Margin="6,0,0,0"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        ContentSource="Header" />
+                                </DockPanel>
+                            </pf:Ripple>
                             </Border>
                             <StackPanel
                                 x:Name="PART_Panel"
@@ -197,10 +178,9 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="BorderBack" Property="BorderThickness" Value="4,0,0,0" />
-                            <Setter TargetName="BorderBack" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
                         </Trigger>
                         <Trigger SourceName="PanelHeader" Property="IsMouseOver" Value="true">
@@ -227,27 +207,20 @@
                                 <RowDefinition MinHeight="48" />
                                 <RowDefinition />
                             </Grid.RowDefinitions>
-                            <Border Name="BorderBack" Background="{TemplateBinding Background}" />
-                            <Border Grid.Row="0" ClipToBounds="True">
-                                <pf:Ripple Margin="4,0,0,0">
-                                    <DockPanel
-                                        Name="PanelHeader"
-                                        Margin="{TemplateBinding Padding}"
-                                        Background="Transparent">
-                                        <ContentControl Name="PresenterIcon" Width="40">
-                                            <ContentPresenter
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center"
-                                                ContentSource="Icon" />
-                                        </ContentControl>
-                                        <ContentPresenter
-                                            Name="PresenterHeader"
-                                            Margin="6,0,0,0"
-                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                            ContentSource="Header" />
-                                    </DockPanel>
-                                </pf:Ripple>
+                            <Border Name="BorderBack" Margin="6,2" CornerRadius="6">
+                            <pf:Ripple CornerRadius="6">
+                                <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                    <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
+                                    </ContentControl>
+                                    <ContentPresenter
+                                        Name="PresenterHeader"
+                                        Margin="6,0,0,0"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        ContentSource="Header" />
+                                </DockPanel>
+                            </pf:Ripple>
                             </Border>
                             <ScrollViewer
                                 Grid.Row="1"
@@ -260,10 +233,9 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="BorderBack" Property="BorderThickness" Value="4,0,0,0" />
-                            <Setter TargetName="BorderBack" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
                         </Trigger>
                         <Trigger SourceName="PanelHeader" Property="IsMouseOver" Value="true">

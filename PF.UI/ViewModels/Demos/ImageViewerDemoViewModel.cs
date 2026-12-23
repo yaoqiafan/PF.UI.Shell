@@ -28,8 +28,8 @@ namespace PF.UI.ViewModels.Demos
             Filter = "图片文件|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tiff;*.webp|所有文件|*.*"
         };
 
-        private Uri _imageUri;
-        public Uri ImageUri
+        private Uri? _imageUri;
+        public Uri? ImageUri
         {
             get => _imageUri;
             set => SetProperty(ref _imageUri, value);

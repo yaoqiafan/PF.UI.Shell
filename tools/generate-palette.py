@@ -22,6 +22,7 @@ COLORS = ROOT / "PF.UI.Resources" / "Colors"
 # (画刷键, 类型, 参数)
 #   S: 纯色，参数为颜色键
 #   G: 线性渐变，参数为 (StartPoint, EndPoint, [(Offset, 颜色键), ...])
+#   E: 单边强调的 1 px 边框，参数为 (Top 或 Bottom, 这条边的颜色键, 其余边的颜色键)；用绝对坐标，与控件高度无关
 H = ("0,0", "1,0")   # 水平
 V = ("0,1", "0,0")   # 自下而上
 BRUSHES = [
@@ -94,6 +95,15 @@ BRUSHES = [
     ("FloatingHighlightBrush", "S", "FloatingHighlightColor"),
     ("FloatingScrimBrush", "S", "FloatingScrimColor"),
     ("FloatingSurfaceBrush", "S", "FloatingSurfaceColor"),
+    ("PrimaryTintBrush", "S", "PrimaryTintColor"),
+    ("SuccessTintBrush", "S", "SuccessTintColor"),
+    ("InfoTintBrush", "S", "InfoTintColor"),
+    ("WarningTintBrush", "S", "WarningTintColor"),
+    ("DangerTintBrush", "S", "DangerTintColor"),
+    ("ControlElevationBorderBrush", "S", "ControlElevationBorderColor"),
+    # 输入框边框：三边默认色，底边 1 px 用强边框色；浮层边框：顶边 1 px 提亮
+    ("InputBorderBrush", "E", ("Bottom", "BorderStrongColor", "BorderColor")),
+    ("FloatingBorderBrush", "E", ("Top", "FloatingBorderTopColor", "BorderColor")),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"
@@ -112,6 +122,19 @@ def render(colors, src):
             if arg not in colors:
                 sys.exit(f"{src.name} 缺少颜色键 {arg}（画刷 {key}）")
             out.append(f'    <SolidColorBrush x:Key="{key}" o:Freeze="True" Color="{colors[arg]}" />')
+        elif kind == "E":
+            side, edge, rest = arg
+            for ckey in (edge, rest):
+                if ckey not in colors:
+                    sys.exit(f"{src.name} 缺少颜色键 {ckey}（画刷 {key}）")
+            out.append(f'    <LinearGradientBrush x:Key="{key}" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">')
+            if side == "Bottom":
+                out.append("        <LinearGradientBrush.RelativeTransform>")
+                out.append('            <ScaleTransform CenterY="0.5" ScaleY="-1" />')
+                out.append("        </LinearGradientBrush.RelativeTransform>")
+            out.append(f'        <GradientStop Offset="0.5" Color="{colors[edge]}" />')
+            out.append(f'        <GradientStop Offset="1" Color="{colors[rest]}" />')
+            out.append("    </LinearGradientBrush>")
         else:
             start, end, stops = arg
             out.append(f'    <LinearGradientBrush x:Key="{key}" o:Freeze="True" StartPoint="{start}" EndPoint="{end}">')
@@ -145,7 +168,7 @@ def write(palette, color_file):
     {END}
 </ResourceDictionary>
 """
-    (COLORS / palette).write_text(content.replace("\n", "\r\n"), encoding="utf-8")
+    (COLORS / palette).write_text(content.replace("\n", "\r\n"), encoding="utf-8", newline="")
     print(f"{palette}: {len(BRUSHES)} 个画刷")
 
 

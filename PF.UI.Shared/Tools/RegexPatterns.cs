@@ -146,5 +146,6 @@ public sealed class RegexPatterns
     /// </summary>
     /// <param name="propertyName"></param>
     /// <returns></returns>
-    public object GetValue(string propertyName) => GetType().GetField(propertyName).GetValue(null);
+    public object GetValue(string propertyName) =>
+        (GetType().GetField(propertyName) ?? throw new ArgumentException($"RegexPatterns 里没有 {propertyName}", nameof(propertyName))).GetValue(null);
 }

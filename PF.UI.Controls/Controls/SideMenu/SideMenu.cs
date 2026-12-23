@@ -326,13 +326,13 @@ namespace PF.UI.Controls
         }
 
         /// <summary>
-        ///     点击菜单项后多久才执行选中（以及由它引起的导航、建页面），毫秒，默认 150；可继承。
-        ///     涟漪先在这段时间里铺满，UI 线程忙着建新页面时就不会停在半路。
-        ///     0 = 界面先画出一帧就执行；关闭动画（AnimationAssist）时总是按 0。
+        ///     点击菜单项后多久才执行选中（以及由它引起的导航、建页面），毫秒，默认 0；可继承。
+        ///     0 = 不等动画，界面先画出一帧就执行。
+        ///     页面构建很慢、想让涟漪先铺满再切页时可设为 150；关闭动画（AnimationAssist）时总是按 0。
         /// </summary>
         public static readonly DependencyProperty SelectionDelayProperty = DependencyProperty.Register(
             nameof(SelectionDelay), typeof(double), typeof(SideMenu),
-            new FrameworkPropertyMetadata(150.0, FrameworkPropertyMetadataOptions.Inherits));
+            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.Inherits));
 
         public double SelectionDelay
         {

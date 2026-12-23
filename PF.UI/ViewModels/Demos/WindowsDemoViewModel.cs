@@ -137,7 +137,7 @@ namespace PF.UI.ViewModels.Demos
 
         /// <summary>
         ///     材质生效时，画布层让位给材质：主窗口范围内把画布色（Surface0Brush，以及页面里用的 BackgroundBrush）换成透明，
-        ///     页面底色透出材质，顶栏也透明；卡片、输入框等用 Surface1Brush / RegionBrush 的控件保持实底，文字看得清。
+        ///     页面底色透出材质（标题栏由窗口模板自己变透明）；卡片、输入框等用 Surface1Brush / RegionBrush 的控件保持实底，文字看得清。
         ///     侧边菜单是盖在页面上面的抽屉（Cover），必须保持实底，否则下面的页面会透出来和菜单项叠在一起。
         ///     材质没有生效（或被系统收回）时全部恢复实底：窗口底层是透明的，留着透明背景会显示成黑色。
         /// </summary>
@@ -152,18 +152,6 @@ namespace PF.UI.ViewModels.Demos
             {
                 main.Resources.Remove("BackgroundBrush");
                 main.Resources.Remove("Surface0Brush");
-            }
-
-            if (main.FindName("TopBar") is Border topBar)
-            {
-                if (main.IsMaterialActive)
-                {
-                    topBar.Background = Brushes.Transparent;
-                }
-                else
-                {
-                    topBar.SetResourceReference(Border.BackgroundProperty, "Surface1Brush");
-                }
             }
         }
 
@@ -240,7 +228,7 @@ namespace PF.UI.ViewModels.Demos
 
         // ─── Sprite ───────────────────────────────────────────────────────
 
-        private PF.UI.Controls.Sprite _sprite;
+        private PF.UI.Controls.Sprite? _sprite;
 
         /// <summary>Sprite.Show(content) 在屏幕工作区右上角弹出无边框浮窗，返回窗口实例，自己负责 Close。</summary>
         public DelegateCommand ShowSpriteCommand => new(() =>
@@ -323,7 +311,7 @@ namespace PF.UI.ViewModels.Demos
             LastResult = $"ScreenshotWindow 已打开，框选区域后释放鼠标...";
         });
 
-        private void OnSnapped(object sender, FunctionEventArgs<ImageSource> e)
+        private void OnSnapped(object? sender, FunctionEventArgs<ImageSource> e)
         {
             Application.Current.Dispatcher.Invoke(() =>
                 LastResult = $"截图完成：{(e.Info as BitmapSource)?.PixelWidth ?? 0} × {(e.Info as BitmapSource)?.PixelHeight ?? 0} px  ({DateTime.Now:HH:mm:ss})");

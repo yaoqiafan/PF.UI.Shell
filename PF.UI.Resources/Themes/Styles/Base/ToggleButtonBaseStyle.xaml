@@ -14,6 +14,7 @@
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
@@ -55,12 +56,14 @@
                                 </pf:ElasticPadding>
                             </pf:Ripple>
                         </Border>
+                        <!--  选中：内缩一圈 1 px 描边，颜色由 VisualElement.HighlightBorderBrush 决定；默认样式改用浅底，把它设成透明  -->
                         <Border
                             x:Name="BorderChecked"
-                            Margin="-1"
-                            BorderBrush="{DynamicResource DarkMaskBrush}"
-                            BorderThickness="4"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Margin="2"
+                            BorderBrush="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            IsHitTestVisible="False"
                             Visibility="Collapsed" />
                     </pf:SimplePanel>
                     <ControlTemplate.Triggers>
@@ -115,7 +118,6 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <!--  BorderChecked 覆盖层无外溢（Margin=0），不需要外层 Clip；圆角裁剪由 Ripple.Clip 完成  -->
                     <pf:SimplePanel>
                         <Border
                             Background="{TemplateBinding Background}"
@@ -141,12 +143,6 @@
                                 </pf:ElasticPadding>
                             </pf:Ripple>
                         </Border>
-                        <Border
-                            x:Name="BorderChecked"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="4"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Visibility="Collapsed" />
                     </pf:SimplePanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsChecked" Value="True">
@@ -173,6 +169,215 @@
         </Style.Triggers>
     </Style>
 
+    <!--  开关：20 高的画法是 40×20，16 高（.Small）是 32×16，两档都按整像素画；外层 Viewbox 只在自定义高度时缩放  -->
+    <ControlTemplate x:Key="ToggleButtonSwitchTemplate" TargetType="ToggleButton">
+        <ControlTemplate.Resources>
+            <Storyboard x:Key="StoryboardChecked">
+                <DoubleAnimation Storyboard.TargetName="thumb" Storyboard.TargetProperty="RenderTransform.X" To="20" Duration="0:0:0.15">
+                    <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+                <DoubleAnimation Storyboard.TargetName="lightBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+            </Storyboard>
+            <Storyboard x:Key="StoryboardUnChecked">
+                <DoubleAnimation Storyboard.TargetName="thumb" Storyboard.TargetProperty="RenderTransform.X" To="0" Duration="0:0:0.15">
+                    <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+                <DoubleAnimation Storyboard.TargetName="lightBorder" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+            </Storyboard>
+        </ControlTemplate.Resources>
+        <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Viewbox>
+                <Grid Width="40" Height="20">
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="10" />
+                    <Ellipse
+                        x:Name="labelOff"
+                        Width="6"
+                        Height="6"
+                        Margin="0,0,7,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}"
+                        StrokeThickness="1"
+                        Visibility="Collapsed" />
+                    <Border
+                        x:Name="lightBorder"
+                        Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="10"
+                        Opacity="0">
+                        <Rectangle
+                            x:Name="labelOn"
+                            Width="1"
+                            Height="6"
+                            Margin="10,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource OnPrimaryBrush}"
+                            Visibility="Collapsed" />
+                    </Border>
+                    <Ellipse
+                        x:Name="thumb"
+                        Width="12"
+                        Height="12"
+                        Margin="4,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Fill="{DynamicResource SecondaryTextBrush}">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Grid>
+            </Viewbox>
+            <ContentPresenter
+                x:Name="contentPresenter"
+                Grid.Column="1"
+                Margin="{TemplateBinding Padding}"
+                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                Focusable="False"
+                RecognizesAccessKey="True"
+                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                Visibility="Collapsed" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="HasContent" Value="true">
+                <Setter TargetName="contentPresenter" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="pf:ToggleButtonAttach.ShowLabel" Value="True">
+                <Setter TargetName="labelOff" Property="Visibility" Value="Visible" />
+                <Setter TargetName="labelOn" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="true">
+                <Setter TargetName="thumb" Property="Fill" Value="{DynamicResource OnPrimaryBrush}" />
+                <Trigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource StoryboardChecked}" />
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard Storyboard="{StaticResource StoryboardUnChecked}" />
+                </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.4" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="ToggleButtonSwitchSmallTemplate" TargetType="ToggleButton">
+        <ControlTemplate.Resources>
+            <Storyboard x:Key="StoryboardChecked">
+                <DoubleAnimation Storyboard.TargetName="thumb" Storyboard.TargetProperty="RenderTransform.X" To="16" Duration="0:0:0.15">
+                    <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+                <DoubleAnimation Storyboard.TargetName="lightBorder" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.15" />
+            </Storyboard>
+            <Storyboard x:Key="StoryboardUnChecked">
+                <DoubleAnimation Storyboard.TargetName="thumb" Storyboard.TargetProperty="RenderTransform.X" To="0" Duration="0:0:0.15">
+                    <DoubleAnimation.EasingFunction>
+                        <CubicEase EasingMode="EaseOut" />
+                    </DoubleAnimation.EasingFunction>
+                </DoubleAnimation>
+                <DoubleAnimation Storyboard.TargetName="lightBorder" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+            </Storyboard>
+        </ControlTemplate.Resources>
+        <Grid x:Name="templateRoot" Background="Transparent" SnapsToDevicePixels="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Viewbox>
+                <Grid Width="32" Height="16">
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="8" />
+                    <Ellipse
+                        x:Name="labelOff"
+                        Width="4"
+                        Height="4"
+                        Margin="0,0,6,0"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}"
+                        StrokeThickness="1"
+                        Visibility="Collapsed" />
+                    <Border
+                        x:Name="lightBorder"
+                        Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="8"
+                        Opacity="0">
+                        <Rectangle
+                            x:Name="labelOn"
+                            Width="1"
+                            Height="4"
+                            Margin="9,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Fill="{DynamicResource OnPrimaryBrush}"
+                            Visibility="Collapsed" />
+                    </Border>
+                    <Ellipse
+                        x:Name="thumb"
+                        Width="10"
+                        Height="10"
+                        Margin="3,0,0,0"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Fill="{DynamicResource SecondaryTextBrush}">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform />
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Grid>
+            </Viewbox>
+            <ContentPresenter
+                x:Name="contentPresenter"
+                Grid.Column="1"
+                Margin="{TemplateBinding Padding}"
+                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                Focusable="False"
+                RecognizesAccessKey="True"
+                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
+                Visibility="Collapsed" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <Trigger Property="HasContent" Value="true">
+                <Setter TargetName="contentPresenter" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="pf:ToggleButtonAttach.ShowLabel" Value="True">
+                <Setter TargetName="labelOff" Property="Visibility" Value="Visible" />
+                <Setter TargetName="labelOn" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="true">
+                <Setter TargetName="thumb" Property="Fill" Value="{DynamicResource OnPrimaryBrush}" />
+                <Trigger.EnterActions>
+                    <BeginStoryboard Storyboard="{StaticResource StoryboardChecked}" />
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                    <BeginStoryboard Storyboard="{StaticResource StoryboardUnChecked}" />
+                </Trigger.ExitActions>
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.4" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <Style
         x:Key="ToggleButtonSwitchBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
@@ -191,147 +396,15 @@
                 </Style>
             </Setter.Value>
         </Setter>
-        <Setter Property="pf:VisualElement.HighlightBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource SecondaryBorderBrush}" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="pf:VisualElement.HighlightBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Padding" Value="6,0,0,0" />
-        <Setter Property="Height" Value="24" />
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="ToggleButton">
-                    <ControlTemplate.Resources>
-                        <Storyboard x:Key="StoryboardChecked">
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(TranslateTransform.X)">
-                                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="32">
-                                    <EasingDoubleKeyFrame.EasingFunction>
-                                        <CubicEase EasingMode="EaseInOut" />
-                                    </EasingDoubleKeyFrame.EasingFunction>
-                                </EasingDoubleKeyFrame>
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="lightBorder" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1" />
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="innerBorder" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                        <Storyboard x:Key="StoryboardUnChecked">
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="thumb" Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[0].(TranslateTransform.X)">
-                                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0">
-                                    <EasingDoubleKeyFrame.EasingFunction>
-                                        <CubicEase EasingMode="EaseInOut" />
-                                    </EasingDoubleKeyFrame.EasingFunction>
-                                </EasingDoubleKeyFrame>
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="lightBorder" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0" />
-                            </DoubleAnimationUsingKeyFrames>
-                            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="innerBorder" Storyboard.TargetProperty="Opacity">
-                                <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="1" />
-                            </DoubleAnimationUsingKeyFrames>
-                        </Storyboard>
-                    </ControlTemplate.Resources>
-                    <Grid
-                        x:Name="templateRoot"
-                        Background="Transparent"
-                        SnapsToDevicePixels="True">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition />
-                        </Grid.ColumnDefinitions>
-                        <Viewbox>
-                            <pf:SimplePanel Width="80" Height="48">
-                                <Border
-                                    Name="innerBorder"
-                                    Background="{TemplateBinding Background}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="24">
-                                    <pf:ToggleBlock
-                                        Margin="0,0,12,0"
-                                        HorizontalAlignment="Right"
-                                        IsChecked="{Binding Path=(pf:ToggleButtonAttach.ShowLabel), RelativeSource={RelativeSource TemplatedParent}}">
-                                        <pf:ToggleBlock.CheckedContent>
-                                            <Ellipse
-                                                Width="16"
-                                                Height="16"
-                                                Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}"
-                                                StrokeThickness="2" />
-                                        </pf:ToggleBlock.CheckedContent>
-                                    </pf:ToggleBlock>
-                                </Border>
-                                <Border
-                                    x:Name="lightBorder"
-                                    Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}"
-                                    BorderBrush="{TemplateBinding BorderBrush}"
-                                    BorderThickness="{TemplateBinding BorderThickness}"
-                                    CornerRadius="24"
-                                    Opacity="0">
-                                    <pf:ToggleBlock
-                                        Margin="18,0,0,0"
-                                        HorizontalAlignment="Left"
-                                        IsChecked="{Binding Path=(pf:ToggleButtonAttach.ShowLabel), RelativeSource={RelativeSource TemplatedParent}}">
-                                        <pf:ToggleBlock.CheckedContent>
-                                            <Rectangle
-                                                Width="3"
-                                                Height="16"
-                                                Fill="{DynamicResource TextIconBrush}"
-                                                RadiusX="1.5"
-                                                RadiusY="1.5" />
-                                        </pf:ToggleBlock.CheckedContent>
-                                    </pf:ToggleBlock>
-                                </Border>
-                                <Border
-                                    Name="thumb"
-                                    Width="44"
-                                    Height="44"
-                                    Margin="2"
-                                    HorizontalAlignment="Left"
-                                    Background="White"
-                                    CornerRadius="22"
-                                    Effect="{StaticResource EffectShadow2}"
-                                    RenderTransformOrigin="0.5,0.5">
-                                    <Border.RenderTransform>
-                                        <TransformGroup>
-                                            <TranslateTransform />
-                                        </TransformGroup>
-                                    </Border.RenderTransform>
-                                </Border>
-                            </pf:SimplePanel>
-                        </Viewbox>
-                        <ContentPresenter
-                            x:Name="contentPresenter"
-                            Grid.Column="1"
-                            Margin="{TemplateBinding Padding}"
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            Focusable="False"
-                            RecognizesAccessKey="True"
-                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"
-                            Visibility="Collapsed" />
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="HasContent" Value="true">
-                            <Setter TargetName="contentPresenter" Property="Visibility" Value="Visible" />
-                        </Trigger>
-                        <Trigger Property="IsChecked" Value="true">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard Storyboard="{StaticResource StoryboardChecked}" />
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <BeginStoryboard Storyboard="{StaticResource StoryboardUnChecked}" />
-                            </Trigger.ExitActions>
-                        </Trigger>
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter Property="Opacity" Value="0.4" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Template" Value="{StaticResource ToggleButtonSwitchTemplate}" />
     </Style>
 
     <Style

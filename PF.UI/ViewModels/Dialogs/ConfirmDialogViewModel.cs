@@ -43,10 +43,10 @@ namespace PF.UI.ViewModels.Dialogs
 
         public void OnDialogOpened(IDialogParameters parameters)
         {
-            if (parameters.TryGetValue("title",   out string title))   DialogTitle = title;
-            if (parameters.TryGetValue("message", out string message)) Message = message;
+            if (parameters.TryGetValue("title",   out string? title)   && title != null)   DialogTitle = title;
+            if (parameters.TryGetValue("message", out string? message) && message != null) Message = message;
             if (parameters.TryGetValue("icon",    out PackIconKind icon)) IconKind = icon;
-            if (parameters.TryGetValue("color",   out string hex))
+            if (parameters.TryGetValue("color",   out string? hex)     && hex != null)
             {
                 try { IconBackground = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex)); }
                 catch { /* ignore invalid color */ }

@@ -116,7 +116,7 @@ public class CalendarWithClock : Control
         ctl._clock.DisplayTimeChanged -= ctl.Clock_DisplayTimeChanged;
         ctl._clock = null;
         ctl.EnsureParts();
-        ctl._clock.SelectedTime = time;
+        ctl._clock!.SelectedTime = time;
         if (ctl._clockPresenter != null)
         {
             ctl._clockPresenter.Content = ctl._clock;
@@ -224,8 +224,8 @@ public class CalendarWithClock : Control
         CheckNull();
         EnsureParts();
 
-        _clockPresenter.Content = _clock;
-        _calendarPresenter.Content = _calendar;
+        _clockPresenter!.Content = _clock;
+        _calendarPresenter!.Content = _calendar;
 
         // 列表样式的模板没有确认按钮
         if (_buttonConfirm != null)

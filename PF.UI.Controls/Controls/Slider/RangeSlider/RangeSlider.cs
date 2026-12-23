@@ -556,7 +556,7 @@ public class RangeSlider : TwoWayRangeBase
 
             var thumb = isStart ? _track.ThumbStart : _track.ThumbEnd;
 
-            if (!Equals(thumb.ToolTip, toolTip))
+            if (!Equals(thumb!.ToolTip, toolTip))
             {
                 thumb.ToolTip = toolTip;
             }

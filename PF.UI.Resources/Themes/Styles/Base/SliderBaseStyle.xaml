@@ -6,6 +6,12 @@
     
     <!--  regionCommon  -->
 
+    <!--  数值提示：浮在内容上面，用实底保证看得清  -->
+    <Style x:Key="SliderTipLabelStyle" BasedOn="{StaticResource LabelBaseStyle}" TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+    </Style>
+
     <Style x:Key="SliderRepeatButtonHorizontalStyle" TargetType="RepeatButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="OverridesDefaultStyle" Value="true" />
@@ -20,7 +26,7 @@
                         Height="{TemplateBinding Height}"
                         Background="Transparent">
                         <Rectangle
-                            Height="2"
+                            Height="4" RadiusX="2" RadiusY="2"
                             Fill="{TemplateBinding Background}"
                             StrokeThickness="0" />
                     </Border>
@@ -43,7 +49,7 @@
                         Height="{TemplateBinding Height}"
                         Background="Transparent">
                         <Rectangle
-                            Width="2"
+                            Width="4" RadiusX="2" RadiusY="2"
                             Fill="{TemplateBinding Background}"
                             StrokeThickness="0" />
                     </Border>
@@ -59,42 +65,18 @@
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -107,49 +89,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -162,49 +120,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -217,49 +151,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -272,49 +182,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -344,14 +230,14 @@
             <Border
                 x:Name="TrackBackground"
                 Grid.Row="1"
-                Height="2"
+                Height="4"
                 Margin="9,0"
                 VerticalAlignment="center"
-                Background="{TemplateBinding Background}">
+                Background="{TemplateBinding Background}" CornerRadius="2">
                 <Canvas x:Name="Canvas_SelectionRange" Visibility="Hidden">
                     <Rectangle
                         x:Name="PART_SelectionRange"
-                        Height="2"
+                        Height="4" RadiusX="2" RadiusY="2"
                         Fill="{DynamicResource AccentBrush}" />
                 </Canvas>
             </Border>
@@ -439,14 +325,14 @@
             <Border
                 x:Name="TrackBackground"
                 Grid.Column="1"
-                Width="2"
+                Width="4"
                 Margin="0,9"
                 HorizontalAlignment="center"
-                Background="{TemplateBinding Background}">
+                Background="{TemplateBinding Background}" CornerRadius="2">
                 <Canvas x:Name="Canvas_SelectionRange" Visibility="Hidden">
                     <Rectangle
                         x:Name="PART_SelectionRange"
-                        Width="2"
+                        Width="4" RadiusX="2" RadiusY="2"
                         Fill="{DynamicResource AccentBrush}" />
                 </Canvas>
             </Border>
@@ -513,7 +399,7 @@
         TargetType="Slider">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="Template" Value="{StaticResource SliderHorizontal}" />
@@ -876,7 +762,7 @@
                         Width="{TemplateBinding Width}"
                         Height="{TemplateBinding Height}"
                         Background="Transparent">
-                        <Rectangle Height="2" Fill="{TemplateBinding Background}" />
+                        <Rectangle Height="4" RadiusX="2" RadiusY="2" Fill="{TemplateBinding Background}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -896,7 +782,7 @@
                         Width="{TemplateBinding Width}"
                         Height="{TemplateBinding Height}"
                         Background="Transparent">
-                        <Rectangle Width="2" Fill="{TemplateBinding Background}" />
+                        <Rectangle Width="4" RadiusX="2" RadiusY="2" Fill="{TemplateBinding Background}" />
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
@@ -908,41 +794,17 @@
             Name="BorderDot"
             Width="18"
             Height="18"
-            Background="White"
+            Background="{DynamicResource Surface1Brush}"
             BorderBrush="{DynamicResource PrimaryBrush}"
-            BorderThickness="0"
-            CornerRadius="9"
-            Effect="{StaticResource EffectShadow1}" />
+            BorderThickness="2"
+            CornerRadius="9" />
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -950,10 +812,10 @@
         <pf:SimplePanel>
             <Border
                 x:Name="TrackBackground"
-                Height="2"
+                Height="4"
                 Margin="9,0"
                 VerticalAlignment="center"
-                Background="{TemplateBinding Background}" />
+                Background="{TemplateBinding Background}" CornerRadius="2" />
             <Track
                 x:Name="PART_Track"
                 Margin="9,0"
@@ -986,10 +848,10 @@
         <pf:SimplePanel>
             <Border
                 x:Name="TrackBackground"
-                Width="2"
+                Width="4"
                 Margin="0,9"
                 HorizontalAlignment="center"
-                Background="{TemplateBinding Background}" />
+                Background="{TemplateBinding Background}" CornerRadius="2" />
             <Track
                 x:Name="PART_Track"
                 Margin="0,9"
@@ -1022,7 +884,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
         <Setter Property="IsMoveToPointEnabled" Value="True" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Template" Value="{StaticResource PreviewSliderHorizontal}" />
         <Style.Triggers>
@@ -1044,41 +906,17 @@
             Name="BorderDot"
             Width="18"
             Height="18"
-            Background="White"
+            Background="{DynamicResource Surface1Brush}"
             BorderBrush="{DynamicResource PrimaryBrush}"
-            BorderThickness="0"
-            CornerRadius="9"
-            Effect="{StaticResource EffectShadow1}" />
+            BorderThickness="2"
+            CornerRadius="9" />
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1091,49 +929,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=pf:RangeSlider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1146,49 +960,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=pf:RangeSlider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1201,49 +991,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=pf:RangeSlider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1256,49 +1022,25 @@
                 ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=pf:RangeSlider}}"
                 IsHitTestVisible="False"
                 Opacity="0"
-                Style="{StaticResource LabelPrimary}" />
+                Style="{StaticResource SliderTipLabelStyle}" />
             <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="White"
+                Background="{DynamicResource Surface1Brush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
-                BorderThickness="0"
-                CornerRadius="9"
-                Effect="{StaticResource EffectShadow1}" />
+                BorderThickness="2"
+                CornerRadius="9" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="BorderDot" Property="Effect" Value="{StaticResource EffectShadow2}" />
+                <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
             </Trigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonDown">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="2"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
-            <EventTrigger RoutedEvent="PreviewMouseLeftButtonUp">
-                <EventTrigger.Actions>
-                    <BeginStoryboard>
-                        <Storyboard>
-                            <ThicknessAnimation
-                                Storyboard.TargetName="BorderDot"
-                                Storyboard.TargetProperty="BorderThickness"
-                                To="0"
-                                Duration="0:0:.1" />
-                        </Storyboard>
-                    </BeginStoryboard>
-                </EventTrigger.Actions>
-            </EventTrigger>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1340,10 +1082,10 @@
             <Border
                 x:Name="TrackBackground"
                 Grid.Row="1"
-                Height="2"
+                Height="4"
                 Margin="9,0"
                 VerticalAlignment="center"
-                Background="{TemplateBinding Background}" />
+                Background="{TemplateBinding Background}" CornerRadius="2" />
             <pf:RangeTrack
                 x:Name="PART_Track"
                 Grid.Row="1"
@@ -1472,10 +1214,10 @@
             <Border
                 x:Name="TrackBackground"
                 Grid.Column="1"
-                Width="2"
+                Width="4"
                 Margin="0,9"
                 HorizontalAlignment="center"
-                Background="{TemplateBinding Background}" />
+                Background="{TemplateBinding Background}" CornerRadius="2" />
             <pf:RangeTrack
                 x:Name="PART_Track"
                 Grid.Column="1"
@@ -1570,7 +1312,7 @@
         TargetType="pf:RangeSlider">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="Template" Value="{StaticResource RangeSliderHorizontal}" />

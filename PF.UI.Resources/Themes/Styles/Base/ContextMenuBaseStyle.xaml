@@ -21,7 +21,7 @@
                         MaxHeight="{TemplateBinding MaxHeight}"
                         Margin="8"
                         Background="{TemplateBinding Background}"
-                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderBrush="{DynamicResource FloatingBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         Effect="{StaticResource EffectShadow2}">

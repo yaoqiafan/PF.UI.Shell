@@ -79,7 +79,7 @@ public abstract class AttachableCollection<T> : FreezableCollection<T>, IAttache
         switch (e.Action)
         {
             case NotifyCollectionChangedAction.Add:
-                var enumerator1 = e.NewItems.GetEnumerator();
+                var enumerator1 = e.NewItems!.GetEnumerator();
                 try
                 {
                     while (enumerator1.MoveNext())
@@ -103,7 +103,7 @@ public abstract class AttachableCollection<T> : FreezableCollection<T>, IAttache
                         disposable.Dispose();
                 }
             case NotifyCollectionChangedAction.Remove:
-                var enumerator2 = e.OldItems.GetEnumerator();
+                var enumerator2 = e.OldItems!.GetEnumerator();
                 try
                 {
                     while (enumerator2.MoveNext())
@@ -120,12 +120,12 @@ public abstract class AttachableCollection<T> : FreezableCollection<T>, IAttache
                         disposable.Dispose();
                 }
             case NotifyCollectionChangedAction.Replace:
-                foreach (T oldItem in e.OldItems)
+                foreach (T oldItem in e.OldItems!)
                 {
                     ItemRemoved(oldItem);
                     _snapshot.Remove(oldItem);
                 }
-                var enumerator3 = e.NewItems.GetEnumerator();
+                var enumerator3 = e.NewItems!.GetEnumerator();
                 try
                 {
                     while (enumerator3.MoveNext())

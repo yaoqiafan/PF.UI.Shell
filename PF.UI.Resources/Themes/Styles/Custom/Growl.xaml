@@ -25,7 +25,7 @@
         <!-- 3.0：灰底换成浮层表面色 + 细描边，左侧 3 px 状态色条（颜色同图标），圆角中档 -->
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource CornerRadius.Medium}" />
         <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FloatingBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Template">
             <Setter.Value>

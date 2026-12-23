@@ -203,7 +203,7 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
     /// <summary>同 <see cref="SideMenu.SelectionDelay" />（从所属 SideMenu 继承）。</summary>
     public static readonly DependencyProperty SelectionDelayProperty =
         SideMenu.SelectionDelayProperty.AddOwner(typeof(SideMenuItem),
-            new FrameworkPropertyMetadata(150.0, FrameworkPropertyMetadataOptions.Inherits));
+            new FrameworkPropertyMetadata(0.0, FrameworkPropertyMetadataOptions.Inherits));
 
     public double SelectionDelay
     {

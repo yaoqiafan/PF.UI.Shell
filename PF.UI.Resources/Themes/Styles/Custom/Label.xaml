@@ -30,8 +30,8 @@
         BasedOn="{StaticResource LabelBaseStyle}"
         TargetType="Label">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PrimaryTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
     </Style>
 
     <Style
@@ -48,8 +48,8 @@
         BasedOn="{StaticResource LabelBaseStyle}"
         TargetType="Label">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnSuccessBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SuccessTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
     </Style>
 
     <Style
@@ -66,8 +66,8 @@
         BasedOn="{StaticResource LabelBaseStyle}"
         TargetType="Label">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnInfoBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InfoTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoTextBrush}" />
     </Style>
 
     <Style
@@ -84,8 +84,8 @@
         BasedOn="{StaticResource LabelBaseStyle}"
         TargetType="Label">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnWarningBrush}" />
+        <Setter Property="Background" Value="{DynamicResource WarningTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
     </Style>
 
     <Style
@@ -102,8 +102,8 @@
         BasedOn="{StaticResource LabelBaseStyle}"
         TargetType="Label">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DangerTintBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
     </Style>
 
     <Style

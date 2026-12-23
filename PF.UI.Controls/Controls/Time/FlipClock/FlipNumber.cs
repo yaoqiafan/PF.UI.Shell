@@ -110,7 +110,7 @@ public class FlipNumber : Viewport3D
             _isLoaded = true;
             InitNumber();
             var transform3D = new RotateTransform3D(_pageRotation3D);
-            _page2.Transform = transform3D;
+            _page2!.Transform = transform3D;
         };
     }
 

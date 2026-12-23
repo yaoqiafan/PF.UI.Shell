@@ -26,7 +26,6 @@ public class SearchComboBox : ListBox
     private System.Windows.Controls.TextBox _searchBox;
 
     private bool _isInternalAction;
-    private bool _isPopupClosing;
 
     // 过滤只作用于本控件私有的视图，不改 ItemsSource 的共享默认视图
     // （同一集合绑在别的列表上时，那边不会被一起过滤）
@@ -65,15 +64,8 @@ public class SearchComboBox : ListBox
 
         if (!(bool)e.NewValue)
         {
-            // 标记正在执行 Popup 的自动关闭逻辑
-            ctl._isPopupClosing = true;
-
-            ctl.Dispatcher.BeginInvoke(new Action(() =>
-            {
-                Mouse.Capture(null);
-                // 鼠标事件消化完毕后，恢复标志位
-                ctl._isPopupClosing = false;
-            }), DispatcherPriority.Input); // 注意这里优先级可以用 Input
+            // 等本次鼠标事件处理完再释放捕获
+            ctl.Dispatcher.BeginInvoke(new Action(() => Mouse.Capture(null)), DispatcherPriority.Input);
 
             ctl._isInternalAction = true;
             ctl.SetCurrentValue(SearchTextProperty, string.Empty);

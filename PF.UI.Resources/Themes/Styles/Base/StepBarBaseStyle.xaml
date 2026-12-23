@@ -21,6 +21,43 @@
         </Style.Triggers>
     </Style>
 
+    <!--  节点：已完成的是实底对勾，其余是描边加序号  -->
+    <ControlTemplate x:Key="StepBarNodeTemplate" TargetType="ContentControl">
+        <Border
+            x:Name="Node"
+            Height="24"
+            MinWidth="24"
+            Background="{DynamicResource RegionBrush}"
+            BorderBrush="{TemplateBinding Foreground}"
+            BorderThickness="2"
+            CornerRadius="12">
+            <Grid>
+                <TextBlock
+                    x:Name="Number"
+                    Foreground="{TemplateBinding Foreground}"
+                    Style="{StaticResource TextBlockDefaultThiLight}"
+                    Text="{Binding Index, RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" />
+                <pf:PackIcon
+                    x:Name="Done"
+                    Width="14"
+                    Height="14"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Foreground="{DynamicResource OnPrimaryBrush}"
+                    Kind="Check"
+                    Visibility="Collapsed" />
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Status, RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" Value="Complete">
+                <Setter TargetName="Node" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter TargetName="Number" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="Done" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <Style
         x:Key="StepBarItemHorizontalTop"
         BasedOn="{StaticResource StepBarItemBaseStyle}"
@@ -32,19 +69,7 @@
                 <ControlTemplate TargetType="pf:StepBarItem">
                     <Border Background="Transparent">
                         <StackPanel>
-                            <Border
-                                Height="24"
-                                MinWidth="24"
-                                HorizontalAlignment="Center"
-                                Background="{DynamicResource RegionBrush}"
-                                BorderBrush="{TemplateBinding Foreground}"
-                                BorderThickness="2"
-                                CornerRadius="12">
-                                <TextBlock
-                                    Foreground="{TemplateBinding Foreground}"
-                                    Style="{StaticResource TextBlockDefaultThiLight}"
-                                    Text="{Binding Index, RelativeSource={RelativeSource TemplatedParent}}" />
-                            </Border>
+                            <ContentControl HorizontalAlignment="Center" Focusable="False" Foreground="{TemplateBinding Foreground}" Template="{StaticResource StepBarNodeTemplate}" />
                             <ContentPresenter
                                 Margin="0,4,0,0"
                                 HorizontalAlignment="Center"
@@ -72,19 +97,7 @@
                             HorizontalAlignment="Center"
                             ContentTemplate="{Binding ItemTemplate, RelativeSource={RelativeSource AncestorType=pf:StepBar}}"
                             TextElement.Foreground="{TemplateBinding Foreground}" />
-                        <Border
-                            Height="24"
-                            MinWidth="24"
-                            HorizontalAlignment="Center"
-                            Background="{DynamicResource RegionBrush}"
-                            BorderBrush="{TemplateBinding Foreground}"
-                            BorderThickness="2"
-                            CornerRadius="12">
-                            <TextBlock
-                                Foreground="{TemplateBinding Foreground}"
-                                Style="{StaticResource TextBlockDefaultThiLight}"
-                                Text="{Binding Index, RelativeSource={RelativeSource TemplatedParent}}" />
-                        </Border>
+                        <ContentControl HorizontalAlignment="Center" Focusable="False" Foreground="{TemplateBinding Foreground}" Template="{StaticResource StepBarNodeTemplate}" />
                     </StackPanel>
                 </ControlTemplate>
             </Setter.Value>
@@ -101,19 +114,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="pf:StepBarItem">
                     <StackPanel Orientation="Horizontal">
-                        <Border
-                            Height="24"
-                            MinWidth="24"
-                            HorizontalAlignment="Center"
-                            Background="{DynamicResource RegionBrush}"
-                            BorderBrush="{TemplateBinding Foreground}"
-                            BorderThickness="2"
-                            CornerRadius="12">
-                            <TextBlock
-                                Foreground="{TemplateBinding Foreground}"
-                                Style="{StaticResource TextBlockDefaultThiLight}"
-                                Text="{Binding Index, RelativeSource={RelativeSource TemplatedParent}}" />
-                        </Border>
+                        <ContentControl HorizontalAlignment="Center" Focusable="False" Foreground="{TemplateBinding Foreground}" Template="{StaticResource StepBarNodeTemplate}" />
                         <ContentPresenter
                             Margin="10,4,0,0"
                             HorizontalAlignment="Left"
@@ -129,10 +130,11 @@
         <pf:SimplePanel>
             <ProgressBar
                 Name="PART_ProgressBarBack"
-                Margin="0,10,0,0"
+                Height="2"
+                Margin="0,11,0,0"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Top"
-                Background="{DynamicResource ThirdlyTextBrush}"
+                Background="{DynamicResource BorderBrush}"
                 Style="{StaticResource ProgressBarFlat}" />
             <ItemsPresenter />
         </pf:SimplePanel>
@@ -142,10 +144,11 @@
         <pf:SimplePanel>
             <ProgressBar
                 Name="PART_ProgressBarBack"
-                Margin="0,0,0,10"
+                Height="2"
+                Margin="0,0,0,11"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Bottom"
-                Background="{DynamicResource ThirdlyTextBrush}"
+                Background="{DynamicResource BorderBrush}"
                 Style="{StaticResource ProgressBarFlat}" />
             <ItemsPresenter VerticalAlignment="Bottom" />
         </pf:SimplePanel>
@@ -155,11 +158,11 @@
         <pf:SimplePanel>
             <ProgressBar
                 Name="PART_ProgressBarBack"
-                Width="4"
-                Margin="10,0,0,0"
+                Width="2"
+                Margin="11,0,0,0"
                 HorizontalAlignment="Left"
                 VerticalAlignment="Center"
-                Background="{DynamicResource ThirdlyTextBrush}"
+                Background="{DynamicResource BorderBrush}"
                 Orientation="Vertical"
                 RenderTransformOrigin="0.5,0.5"
                 Style="{StaticResource ProgressBarFlat}">

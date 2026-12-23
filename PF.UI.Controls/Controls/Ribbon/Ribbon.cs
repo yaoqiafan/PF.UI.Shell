@@ -132,14 +132,14 @@ namespace PF.UI.Controls
             _rootPanel = GetTemplateChild(RootPanel) as Panel;
             _contentPanel = GetTemplateChild(ContentPanel) as Panel;
 
-            if (IsMinimized)
+            if (IsMinimized && _rootPanel != null && _tabHeaderItemsControl != null)
             {
                 _rootPanel.SetCurrentValue(HeightProperty, _tabHeaderItemsControl.ActualHeight);
             }
 
             if (!IsDropDownOpen)
             {
-                _contentPanel.SetCurrentValue(HeightProperty, .0);
+                _contentPanel?.SetCurrentValue(HeightProperty, .0);
             }
         }
 

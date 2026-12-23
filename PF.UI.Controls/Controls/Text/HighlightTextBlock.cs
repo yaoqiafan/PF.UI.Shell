@@ -145,7 +145,7 @@ public class HighlightTextBlock : TextBlock
 
     private static List<Range> MergeIntervals(List<Range> intervals)
     {
-        if (!intervals?.Any() ?? true) return new List<Range>();
+        if (intervals == null || intervals.Count == 0) return new List<Range>();
 
         intervals.Sort((x, y) => x.Start != y.Start ? x.Start - y.Start : x.End - y.End);
 

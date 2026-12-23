@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.ConstrainedExecution;
 using System.Security;
 
 namespace PF.UI.Shared.Tools.Interop;
@@ -12,7 +11,6 @@ public sealed class IconHandle : WpfSafeHandle
     }
 
     [SecurityCritical]
-    [ReliabilityContract(Consistency.WillNotCorruptState, Cer.MayFail)]
     protected override bool ReleaseHandle()
     {
         return InteropMethods.DestroyIcon(handle);

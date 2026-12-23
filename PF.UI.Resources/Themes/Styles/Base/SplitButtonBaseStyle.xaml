@@ -82,7 +82,7 @@
                                 MinWidth="{Binding ActualWidth, ElementName=templateRoot}"
                                 MaxHeight="{TemplateBinding MaxDropDownHeight}"
                                 Background="{DynamicResource FloatingSurfaceBrush}"
-                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
                                 BorderThickness="1"
                                 CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                 <ScrollViewer x:Name="DropDownScrollViewer" Margin="0,4">

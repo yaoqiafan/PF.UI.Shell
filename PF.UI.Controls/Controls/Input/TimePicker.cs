@@ -83,7 +83,8 @@ public class TimePicker : Control
         {
             SetCurrentValue(SelectedTimeProperty, null);
             SetCurrentValue(TextProperty, "");
-            _textBox.Text = string.Empty;
+            // 模板还没加载时没有输入框
+            if (_textBox != null) _textBox.Text = string.Empty;
         }));
     }
 
@@ -370,12 +371,12 @@ public class TimePicker : Control
 
         CheckNull();
 
-        _popup.PreviewMouseLeftButtonDown += PopupPreviewMouseLeftButtonDown;
+        _popup!.PreviewMouseLeftButtonDown += PopupPreviewMouseLeftButtonDown;
         _popup.Opened += PopupOpened;
         _popup.Closed += PopupClosed;
         _popup.Child = Clock;
 
-        _dropDownButton.Click += DropDownButton_Click;
+        _dropDownButton!.Click += DropDownButton_Click;
         _dropDownButton.MouseLeave += DropDownButton_MouseLeave;
 
         var selectedTime = SelectedTime;

@@ -33,6 +33,6 @@ public class ComboBoxItemCapsuleStyleSelector : StyleSelector
                     : ResourceToken.ComboBoxItemCapsuleDefault);
         }
 
-        return null;
+        return null!; // WPF 约定：返回 null 表示用默认样式
     }
 }

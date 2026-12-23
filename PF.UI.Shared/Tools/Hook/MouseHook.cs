@@ -55,7 +55,7 @@ public class MouseHook
     private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
         if (nCode < 0) return InteropMethods.CallNextHookEx(HookId, nCode, wParam, lParam);
-        var hookStruct = (InteropValues.MOUSEHOOKSTRUCT) Marshal.PtrToStructure(lParam, typeof(InteropValues.MOUSEHOOKSTRUCT));
+        var hookStruct = (InteropValues.MOUSEHOOKSTRUCT) Marshal.PtrToStructure(lParam, typeof(InteropValues.MOUSEHOOKSTRUCT))!;
         StatusChanged?.Invoke(null, new MouseHookEventArgs
         {
             MessageType = (MouseHookMessageType) wParam,

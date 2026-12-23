@@ -48,7 +48,7 @@
                                 pf:IconElement.Width="14"
                                 Command="pf:ControlCommands.Search"
                                 Focusable="False"
-                                Foreground="{TemplateBinding BorderBrush}"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
                                 Style="{StaticResource ButtonIcon}" />
                         </Grid>
                     </pf:SimplePanel>
@@ -133,7 +133,7 @@
                     pf:IconElement.Geometry="{StaticResource SearchGeometry}"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Search"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
             </Grid>
         </Grid>
@@ -218,7 +218,7 @@
                     pf:IconElement.Geometry="{StaticResource SearchGeometry}"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Search"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
             </Grid>
         </Grid>
@@ -306,7 +306,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
                 <Button
@@ -322,7 +322,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Search"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
                 <TextBlock
                     Grid.Row="0"
@@ -420,7 +420,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
                 <Button
@@ -436,7 +436,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Search"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
                 <TextBlock
                     Grid.Row="0"

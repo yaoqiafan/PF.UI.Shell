@@ -28,5 +28,6 @@ public class OpenLinkCommand : ICommand
         }
     }
 
-    public event EventHandler CanExecuteChanged;
+    /// <summary>始终可执行，不会触发。</summary>
+    public event EventHandler CanExecuteChanged { add { } remove { } }
 }

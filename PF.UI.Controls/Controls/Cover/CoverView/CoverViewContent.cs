@@ -68,7 +68,7 @@ public class CoverViewContent : ContentControl
         _triangle = GetTemplateChild(ElementTriangle) as FrameworkElement;
         _content = GetTemplateChild(ElementContent) as FrameworkElement;
 
-        if (WaitForUpdate)
+        if (WaitForUpdate && _triangle != null)
         {
             _triangle.BeginAnimation(MarginProperty, AnimationHelper.CreateAnimation(new Thickness((_index % _groups + .5) * _itemWidth - _triangle.Width / 2, 0, 0, 0)));
             OpenSwitch(_isOpen);

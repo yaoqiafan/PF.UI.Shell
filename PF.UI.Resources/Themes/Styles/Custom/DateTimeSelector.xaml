@@ -184,7 +184,7 @@
     <Style x:Key="DateTimeSelectorDropDownBorderStyle" TargetType="Border">
         <Setter Property="Margin" Value="8,4,8,12" />
         <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FloatingBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource CornerRadius.Medium}" />
         <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
@@ -264,7 +264,7 @@
                 Height="36"
                 VerticalAlignment="Center"
                 Background="{DynamicResource RegionBrush}"
-                BorderBrush="{DynamicResource BorderBrush}"
+                BorderBrush="{DynamicResource InputBorderBrush}"
                 BorderThickness="1"
                 CornerRadius="{DynamicResource DefaultCornerRadius}"
                 ToolTip="{TemplateBinding ErrorText}"
@@ -467,7 +467,7 @@
                 x:Name="border"
                 Height="32"
                 Background="{DynamicResource RegionBrush}"
-                BorderBrush="{DynamicResource BorderBrush}"
+                BorderBrush="{DynamicResource InputBorderBrush}"
                 BorderThickness="1"
                 CornerRadius="16">
                 <ToggleButton
@@ -1291,7 +1291,7 @@
     <!--  输入框外框：聚焦时自己显示焦点效果（两个框各管各的）  -->
     <Style x:Key="DateTimeSelectorFieldStyle" TargetType="Border">
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource DefaultCornerRadius}" />
         <Style.Triggers>
@@ -1912,7 +1912,7 @@
                     <Border
                         x:Name="Chip"
                         Background="{DynamicResource RegionBrush}"
-                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderBrush="{DynamicResource InputBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{DynamicResource CornerRadius.Medium}">
                         <ContentPresenter VerticalAlignment="Center" />

@@ -37,7 +37,6 @@ namespace PF.UI.ViewModels.Demos
             }
         }
         public string ContentA => ContentToggle ? "这是新的视图内容  B" : "这是初始视图内容  A";
-        private int _modeIndex;
         public string CurrentModeName { get; private set; } = "Right2Left";
         public ICommand NextModeCommand { get; }
 

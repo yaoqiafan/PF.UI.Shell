@@ -12,6 +12,12 @@
              d:DataContext="{d:DesignInstance vm:TagsRateDemoViewModel, IsDesignTimeCreatable=False}"
              prism:ViewModelLocator.AutoWireViewModel="True">
 
+    <UserControl.Resources>
+        <Style x:Key="SpacedTag" BasedOn="{StaticResource TagBaseStyle}" TargetType="pf:Tag">
+            <Setter Property="Margin" Value="4" />
+        </Style>
+    </UserControl.Resources>
+
     <controls:DemoPage Title="标签 Tag"
                        Subtitle="Tag · TagContainer">
         <controls:DemoPage.HeaderExtra>
@@ -43,7 +49,7 @@
                                                 <WrapPanel Margin="0,0,0,14">
                                                     <pf:Tag Content="基础标签" Margin="0,0,8,6" />
                                                     <pf:Tag Content="主色标签" Margin="0,0,8,6"
-                                                            Background="{DynamicResource PrimaryBrush}" Foreground="White" />
+                                                            Background="{DynamicResource DarkPrimaryBrush}" Foreground="White" />
                                                     <pf:Tag Content="成功标签" Margin="0,0,8,6"
                                                             Background="{DynamicResource DarkSuccessBrush}" Foreground="White" />
                                                     <pf:Tag Content="无关闭按钮" ShowCloseButton="False" Margin="0,0,0,6" />
@@ -52,7 +58,8 @@
                                                 <TextBlock Text="Header 前缀徽章" FontSize="12" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
                                                 <WrapPanel Margin="0,0,0,14">
-                                                    <pf:Tag Header="NEW" Content="新功能" Margin="0,0,8,6" />
+                                                    <pf:Tag Header="NEW" Content="新功能" Margin="0,0,8,6"
+                                                            pf:TitleElement.Background="{DynamicResource DarkPrimaryBrush}" />
                                                     <pf:Tag Header="HOT" Content="热门内容" Margin="0,0,8,6"
                                                             Background="{DynamicResource DangerBrush}" Foreground="White" />
                                                     <pf:Tag Header="v2.0" Content="最新版本" Margin="0,0,0,6"
@@ -84,10 +91,8 @@
 
                                                 <TextBlock Text="内联子项（点击 × 自动移除）" FontSize="12" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
-                                                <Border Padding="10" CornerRadius="8"
-                                                        Background="{DynamicResource SecondaryRegionBrush}"
-                                                        Margin="0,0,0,14">
-                                                    <pf:TagContainer>
+                                                <Border Margin="0,0,0,14">
+                                                    <pf:TagContainer Padding="4" ItemContainerStyle="{StaticResource SpacedTag}">
                                                         <pf:Tag Content="WPF" />
                                                         <pf:Tag Content=".NET 8" />
                                                         <pf:Tag Content="MVVM" />
@@ -99,10 +104,8 @@
 
                                                 <TextBlock Text="ShowCloseButton=False — 全局隐藏关闭按钮" FontSize="12" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
-                                                <Border Padding="10" CornerRadius="8"
-                                                        Background="{DynamicResource SecondaryRegionBrush}"
-                                                        Margin="0,0,0,14">
-                                                    <pf:TagContainer pf:TagContainer.ShowCloseButton="False">
+                                                <Border Margin="0,0,0,14">
+                                                    <pf:TagContainer Padding="4" ItemContainerStyle="{StaticResource SpacedTag}" pf:TagContainer.ShowCloseButton="False">
                                                         <pf:Tag Content="只读标签 A" />
                                                         <pf:Tag Content="只读标签 B" />
                                                         <pf:Tag Content="只读标签 C" />
@@ -111,10 +114,8 @@
 
                                                 <TextBlock Text="ItemsSource 绑定（关闭时从集合移除数据项）" FontSize="12" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
-                                                <Border Padding="10" CornerRadius="8"
-                                                        Background="{DynamicResource SecondaryRegionBrush}"
-                                                        Margin="0,0,0,6">
-                                                    <pf:TagContainer ItemsSource="{Binding TagItems}" />
+                                                <Border Margin="0,0,0,6">
+                                                    <pf:TagContainer Padding="4" ItemContainerStyle="{StaticResource SpacedTag}" ItemsSource="{Binding TagItems}" />
                                                 </Border>
 
                                                 <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"

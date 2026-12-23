@@ -97,8 +97,8 @@ public class PolylineData
     private double ComputeTotalLength()
     {
         ComputeAccumulatedLength();
-        // ReSharper disable once PossibleInvalidOperationException
-        return _totalLength.Value;
+        // ComputeAccumulatedLength 一定会给 _totalLength 赋值
+        return _totalLength!.Value;
     }
 
     public Vector Difference(int index)

@@ -160,7 +160,7 @@
                         MaxHeight="{TemplateBinding MaxDropDownHeight}"
                         Margin="0,0,0,8"
                         Background="{DynamicResource FloatingSurfaceBrush}"
-                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderBrush="{DynamicResource FloatingBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         Effect="{StaticResource EffectShadow2}">
@@ -336,7 +336,7 @@
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
@@ -500,7 +500,7 @@
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
@@ -694,7 +694,7 @@
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
@@ -896,7 +896,7 @@
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
                             BorderThickness="1"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">

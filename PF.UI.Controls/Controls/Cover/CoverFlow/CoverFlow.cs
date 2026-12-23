@@ -143,6 +143,7 @@ public class CoverFlow : Control
 
         UpdateShowRange();
 
+        if (_camera == null) return;
         _point3DAnimation = new Point3DAnimation(new Point3D(CoverFlowItem.Interval * PageIndex, _camera.Position.Y, _camera.Position.Z), new Duration(TimeSpan.FromMilliseconds(200)));
         _camera.BeginAnimation(ProjectionCamera.PositionProperty, _point3DAnimation);
     }

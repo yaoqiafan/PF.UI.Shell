@@ -75,12 +75,18 @@
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="Transparent" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
                 <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -212,7 +218,7 @@
                     StaysOpen="false">
                     <Border
                         Background="{DynamicResource FloatingSurfaceBrush}"
-                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderBrush="{DynamicResource FloatingBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         RenderOptions.ClearTypeHint="Enabled">
@@ -296,7 +302,7 @@
                     StaysOpen="false">
                     <Border
                         Background="{DynamicResource FloatingSurfaceBrush}"
-                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderBrush="{DynamicResource FloatingBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         RenderOptions.ClearTypeHint="Enabled">

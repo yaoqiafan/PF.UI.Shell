@@ -79,5 +79,22 @@
     <SolidColorBrush x:Key="FloatingHighlightBrush" o:Freeze="True" Color="#1FFFFFFF" />
     <SolidColorBrush x:Key="FloatingScrimBrush" o:Freeze="True" Color="#99101214" />
     <SolidColorBrush x:Key="FloatingSurfaceBrush" o:Freeze="True" Color="#282B2F" />
+    <SolidColorBrush x:Key="PrimaryTintBrush" o:Freeze="True" Color="#2102AD8B" />
+    <SolidColorBrush x:Key="SuccessTintBrush" o:Freeze="True" Color="#2110893E" />
+    <SolidColorBrush x:Key="InfoTintBrush" o:Freeze="True" Color="#210078D4" />
+    <SolidColorBrush x:Key="WarningTintBrush" o:Freeze="True" Color="#21FFB900" />
+    <SolidColorBrush x:Key="DangerTintBrush" o:Freeze="True" Color="#21E81123" />
+    <SolidColorBrush x:Key="ControlElevationBorderBrush" o:Freeze="True" Color="#38FFFFFF" />
+    <LinearGradientBrush x:Key="InputBorderBrush" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
+        <LinearGradientBrush.RelativeTransform>
+            <ScaleTransform CenterY="0.5" ScaleY="-1" />
+        </LinearGradientBrush.RelativeTransform>
+        <GradientStop Offset="0.5" Color="#6B7078" />
+        <GradientStop Offset="1" Color="#3A3D42" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="FloatingBorderBrush" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
+        <GradientStop Offset="0.5" Color="#65686C" />
+        <GradientStop Offset="1" Color="#3A3D42" />
+    </LinearGradientBrush>
     <!--#endregion 画刷-->
 </ResourceDictionary>

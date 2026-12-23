@@ -62,10 +62,9 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 按主屏工作区的右下角定位（以前用宽高，任务栏在左边或上边时位置偏）。
 - 同时开着多条时新的叠在上面，不再重叠在同一位置；中间一条关掉后，上面的依次回落补上空位（0.25 秒）。
 [SideMenu 点击卡顿]
-- SideMenuItem 点击后的选中（以及由它引起的 SelectedItem 变化、Command、导航）延后 SideMenu.SelectionDelay（默认 150 ms，可继承；
-  0 = 先画出一帧就执行，关闭动画时总按 0）再执行，不再在鼠标抬起里同步执行：WPF 动画在 UI 线程上计算，以前新页面构建期间涟漪停在半路。
-  现在侧边菜单项的涟漪 0.15 秒内铺满（新增 RippleAssist.ReleaseFillDuration，松开后铺满的最长用时，默认 300 ms 与原来一样），
-  铺满后才开始建页面。UI 繁忙时连续点击只执行最后一次，不再逐个排队导航。
+- SideMenuItem 点击后的选中（以及由它引起的 SelectedItem 变化、Command、导航）不再在鼠标抬起里同步执行，改为界面先画出一帧就执行，不等动画。
+  想让涟漪铺满后再切页，可设 SideMenu.SelectionDelay（毫秒，默认 0，可继承；关闭动画时总按 0），例如 150。
+  现在侧边菜单项的涟漪 0.15 秒内铺满（新增 RippleAssist.ReleaseFillDuration，松开后铺满的最长用时，默认 300 ms 与原来一样）。UI 繁忙时连续点击只执行最后一次，不再逐个排队导航。
   行为变化：鼠标抬起返回时 IsSelected 还没变；依赖“点击后立即读 IsSelected”的代码要改为订阅 Selected / SelectionChanged。
 - SlidingIndicator（侧边菜单、TabControl、按钮组的指示）排版时只重新取已缓存选中项的位置，不再每次遍历宿主的可视树；
   SideMenu 由 ViewModel 设置 SelectedItem 时色条也跟着走。
@@ -91,6 +90,17 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 [性能]
 - 滚动条滑块悬停改用缩放动画，不再每帧重新排版；模板里的圆角绑定改为 TemplateBinding；几处渐变和缓动冻结；SlidingTabContainer 滑块去掉阴影。
 - SideMenuItem 去掉选中高亮的延迟遮罩（ListBox、TreeView 不变）。
+[外观调整]
+- Label 状态样式、状态胶囊改为 13% 状态色浅底配同色文字；Tag 高 30 改 26，文字上下居中，选中改为主色浅底；Header 徽章随文字变宽，不再截断。要实底的 Label 自己设 Background 和 Foreground。
+- 切换按钮选中改为主色浅底、主色边和主色字，彩色样式选中时内缩一圈细描边；开关重画为 40×20（.Small 32×16），默认高度 24 改 20，自定义高度时仍按比例缩放。
+- 滑块、区间滑块、预览滑块：轨道 4 px 圆头，圆钮是 2 px 主色圆环，去掉阴影；步骤条连接线 2 px，已完成节点是实底对勾。
+- 侧边菜单选中项改为圆角块加 3×16 短色条，SideMenuIndicator.BarWidth 默认 4 改 3。
+- 输入框底边比其余三边深（新画刷 InputBorderBrush）；按钮、卡片、对话框和弹层加顶缘高光（ControlElevationBorderBrush、FloatingBorderBrush）。
+  注意：输入控件默认 BorderBrush 现在是渐变画刷，代码里强转 SolidColorBrush 或对它做 ColorAnimation 的要改。
+- 浅色主题的文字和边框改为冷灰，辅助文字加深到 4.5:1 以上；主色、成功、危险文字色略加深。深色主题的已有颜色不变。
+- Up / Down / Left / Right / Close / Calendar / Clock / Search / EyeOpen / EyeClose 这 10 个几何换成与 PackIcon 同一套图形，键名不变；窗口关闭按钮改用 WindowCloseGeometry，外观不变。
+- 新增画刷键 PrimaryTintBrush、SuccessTintBrush、InfoTintBrush、WarningTintBrush、DangerTintBrush。
+- 修复：浅色主题下时钟表头、选中的钟点、翻页时钟是绿底黑字，改为白字。
 [按需加载 DeferredContent]
 - 新增 DeferredContent：内容写成 DataTemplate，页面先只建框架，模板内容在 UI 线程空闲时分批构建（Background 优先级，每批约 8 ms），
   批与批之间界面照常响应、动画不停。Mode = Idle（默认，按顺序空闲时建）/ WhenVisible（滚到可见区域上下一屏内才建）；
@@ -235,7 +245,7 @@ v1.0.0 - 初始版本
     </PackageReleaseNotes>
     <Description>WPF 自定义控件库：Growl、Drawer、Steps 等高颜值控件</Description>
     <GeneratePackageOnBuild Condition="'$(Configuration)' == 'Release'">true</GeneratePackageOnBuild>
-    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <NoWarn>$(NoWarn);CS1591;$(PFLegacyNullableNoWarn)</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>

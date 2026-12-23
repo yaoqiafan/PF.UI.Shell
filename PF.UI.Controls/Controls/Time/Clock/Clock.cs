@@ -135,17 +135,17 @@ public class Clock : ClockBase
 
         if (!CheckNull()) return;
 
-        _buttonAm.Click += ButtonAm_OnClick;
-        _buttonPm.Click += ButtonPm_OnClick;
-        ButtonConfirm.Click += ButtonConfirm_OnClick;
-        _borderTitle.MouseWheel += BorderTitle_OnMouseWheel;
+        _buttonAm!.Click += ButtonAm_OnClick;
+        _buttonPm!.Click += ButtonPm_OnClick;
+        ButtonConfirm!.Click += ButtonConfirm_OnClick;
+        _borderTitle!.MouseWheel += BorderTitle_OnMouseWheel;
 
-        _canvas.MouseWheel += Canvas_OnMouseWheel;
+        _canvas!.MouseWheel += Canvas_OnMouseWheel;
         _canvas.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler(Canvas_OnClick));
         _canvas.MouseMove += Canvas_OnMouseMove;
 
         _rotateTransformClock = new RotateTransform();
-        _borderClock.RenderTransform = _rotateTransformClock;
+        _borderClock!.RenderTransform = _rotateTransformClock;
 
         _radioButtonList = new List<ClockRadioButton>();
         for (var i = 0; i < 12; i++)
@@ -158,7 +158,7 @@ public class Clock : ClockBase
             };
             button.SetBinding(StyleProperty, new Binding(ClockRadioButtonStyleProperty.Name) { Source = this });
             _radioButtonList.Add(button);
-            _circlePanel.Children.Add(button);
+            _circlePanel!.Children.Add(button);
         }
 
         AppliedTemplate = true;

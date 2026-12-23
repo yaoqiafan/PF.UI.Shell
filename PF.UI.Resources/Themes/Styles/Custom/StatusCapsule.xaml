@@ -6,16 +6,16 @@
     <!--
         工控状态胶囊：圆点 + 文字，用于设备/工站/检测结果状态显示。纯新增样式，按需使用：
         <Label Style="{StaticResource StatusCapsule.Run}" Content="运行" />
-        圆点和描边取状态色（BorderBrush），文字用主文字色，深浅主题下都清晰可读。
+        圆点取状态色（BorderBrush），底色是同色 13% 的浅底，文字用对应的 *TextBrush，深浅主题下都清晰可读。
         可选键：StatusCapsule.Run / Standby / Pause / Alarm / OK / NG / Offline
     -->
     <Style x:Key="StatusCapsuleBaseStyle" TargetType="Label">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FontSize" Value="12" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SecondaryTextBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Height" Value="24" />
         <Setter Property="Padding" Value="8,0,10,0" />
         <Setter Property="HorizontalAlignment" Value="Left" />
@@ -57,7 +57,9 @@
         x:Key="StatusCapsule.Run"
         BasedOn="{StaticResource StatusCapsuleBaseStyle}"
         TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource SuccessTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
     </Style>
 
     <!--  待机  -->
@@ -65,7 +67,9 @@
         x:Key="StatusCapsule.Standby"
         BasedOn="{StaticResource StatusCapsuleBaseStyle}"
         TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource InfoTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoTextBrush}" />
     </Style>
 
     <!--  暂停  -->
@@ -73,7 +77,9 @@
         x:Key="StatusCapsule.Pause"
         BasedOn="{StaticResource StatusCapsuleBaseStyle}"
         TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource WarningTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
     </Style>
 
     <!--  报警  -->
@@ -81,7 +87,9 @@
         x:Key="StatusCapsule.Alarm"
         BasedOn="{StaticResource StatusCapsuleBaseStyle}"
         TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource DangerTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
     </Style>
 
     <!--  OK  -->
@@ -89,7 +97,9 @@
         x:Key="StatusCapsule.OK"
         BasedOn="{StaticResource StatusCapsuleBaseStyle}"
         TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource SuccessTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 
@@ -98,7 +108,9 @@
         x:Key="StatusCapsule.NG"
         BasedOn="{StaticResource StatusCapsuleBaseStyle}"
         TargetType="Label">
+        <Setter Property="Background" Value="{DynamicResource DangerTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 

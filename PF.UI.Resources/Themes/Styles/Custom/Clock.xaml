@@ -63,7 +63,7 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsChecked" Value="True">
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -112,7 +112,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     FontSize="20"
-                                    Foreground="{DynamicResource TextIconBrush}" />
+                                    Foreground="{DynamicResource OnPrimaryBrush}" />
                             </Border>
                             <Canvas
                                 Name="PART_Canvas"
@@ -161,7 +161,7 @@
                                 Margin="16,0,0,16"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Bottom"
-                                Background="{DynamicResource PrimaryBrush}"
+                                Background="{DynamicResource DarkPrimaryBrush}"
                                 Content="AM"
                                 IsChecked="True"
                                 Style="{StaticResource ClockRadioButtonStyle}" />
@@ -174,7 +174,7 @@
                                 Margin="0,0,16,16"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
-                                Background="{DynamicResource PrimaryBrush}"
+                                Background="{DynamicResource DarkPrimaryBrush}"
                                 Content="PM"
                                 Style="{StaticResource ClockRadioButtonStyle}" />
                             <Button
@@ -213,8 +213,8 @@
                 <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="true">
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />

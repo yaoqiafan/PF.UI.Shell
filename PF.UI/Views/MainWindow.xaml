@@ -9,7 +9,83 @@
            MinHeight="500" MinWidth="800"
            WindowStartupLocation="CenterScreen"
            ShowNonClientArea="True"
+           ShowTitle="False"
+           NonClientAreaHeight="48"
+           NonClientAreaBackground="{DynamicResource Surface1Brush}"
            Background="{DynamicResource Surface0Brush}">
+
+    <!-- ===== 一体化标题栏：汉堡按钮 + 标题 + 语言 / 主题切换，空白处可拖动窗口 =====
+         容器不设背景、标题不参与命中测试，否则这些位置拖不动窗口 -->
+    <pf:Window.NonClientAreaContent>
+        <Grid>
+            <!-- 汉堡按钮 -->
+            <Button x:Name="HamburgerBtn"
+                    Width="40" Height="40"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Margin="8,0,0,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="HamburgerBtn_Click"
+                    ToolTip="展开/折叠侧边栏">
+                <pf:PackIcon x:Name="HamburgerIcon"
+                             Kind="Menu"
+                             Width="20" Height="20"
+                             Foreground="{DynamicResource PrimaryTextBrush}" />
+            </Button>
+
+            <!-- 标题 -->
+            <TextBlock Text="PF.UI 控件演示"
+                       FontSize="14" FontWeight="SemiBold"
+                       Foreground="{DynamicResource PrimaryTextBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       IsHitTestVisible="False" />
+
+            <!-- 语言切换按钮：zh-CN ↔ en-US 热切换 -->
+            <Button x:Name="LangBtn"
+                    Width="36" Height="36"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,52,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="ToggleLanguageBtn_Click"
+                    ToolTip="切换界面语言（中文 / English）">
+                <pf:Ripple pf:RippleAssist.IsCentered="True"
+                           HorizontalContentAlignment="Center"
+                           VerticalContentAlignment="Center">
+                    <TextBlock x:Name="LangText"
+                               Text="中"
+                               FontSize="14" FontWeight="SemiBold"
+                               Foreground="{DynamicResource PrimaryTextBrush}" />
+                </pf:Ripple>
+            </Button>
+
+            <!-- 主题切换按钮（涟漪按钮 + 扩散全屏）-->
+            <Button x:Name="ThemeBtn"
+                    Width="36" Height="36"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,8,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="ToggleThemeBtn_Click"
+                    ToolTip="切换深色/浅色主题">
+                <pf:Ripple pf:RippleAssist.IsCentered="True"
+                           HorizontalContentAlignment="Center"
+                           VerticalContentAlignment="Center">
+                    <pf:PackIcon x:Name="ThemeIcon"
+                                 Kind="WeatherNight"
+                                 Width="20" Height="20"
+                                 Foreground="{DynamicResource PrimaryTextBrush}" />
+                </pf:Ripple>
+            </Button>
+        </Grid>
+    </pf:Window.NonClientAreaContent>
 
     <pf:DrawerContainer>
         <Grid>
@@ -86,93 +162,14 @@
             </pf:Drawer>
 
                 <!-- ===== 主内容区 ===== -->
-            <Grid x:Name="RootGrid">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto" />
-                    <RowDefinition Height="*" />
-                </Grid.RowDefinitions>
-
-                <!-- 顶栏：汉堡按钮 + 标题 + 主题切换 -->
-                <Border x:Name="TopBar" Grid.Row="0" Height="48"
-                        Background="{DynamicResource Surface1Brush}"
-                        BorderBrush="{DynamicResource BorderBrush}"
-                        BorderThickness="0,0,0,1">
-                    <Grid>
-                        <!-- 汉堡按钮 -->
-                        <Button x:Name="HamburgerBtn"
-                                Width="40" Height="40"
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="Center"
-                                Margin="8,0,0,0"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                Cursor="Hand"
-                                Click="HamburgerBtn_Click"
-                                ToolTip="展开/折叠侧边栏">
-                            <pf:PackIcon x:Name="HamburgerIcon"
-                                         Kind="Menu"
-                                         Width="20" Height="20"
-                                         Foreground="{DynamicResource PrimaryTextBrush}" />
-                        </Button>
-
-                        <!-- 标题 -->
-                        <TextBlock Text="PF.UI 控件演示"
-                                   FontSize="14" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource PrimaryTextBrush}"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center" />
-
-                        <!-- 语言切换按钮：zh-CN ↔ en-US 热切换 -->
-                        <Button x:Name="LangBtn"
-                                Width="36" Height="36"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center"
-                                Margin="0,0,52,0"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                Cursor="Hand"
-                                Click="ToggleLanguageBtn_Click"
-                                ToolTip="切换界面语言（中文 / English）">
-                            <pf:Ripple pf:RippleAssist.IsCentered="True"
-                                       HorizontalContentAlignment="Center"
-                                       VerticalContentAlignment="Center">
-                                <TextBlock x:Name="LangText"
-                                           Text="中"
-                                           FontSize="14" FontWeight="SemiBold"
-                                           Foreground="{DynamicResource PrimaryTextBrush}" />
-                            </pf:Ripple>
-                        </Button>
-
-                        <!-- 主题切换按钮（涟漪按钮 + 扩散全屏）-->
-                        <Button x:Name="ThemeBtn"
-                                Width="36" Height="36"
-                                HorizontalAlignment="Right"
-                                VerticalAlignment="Center"
-                                Margin="0,0,8,0"
-                                Background="Transparent"
-                                BorderThickness="0"
-                                Cursor="Hand"
-                                Click="ToggleThemeBtn_Click"
-                                ToolTip="切换深色/浅色主题">
-                            <pf:Ripple pf:RippleAssist.IsCentered="True"
-                                       HorizontalContentAlignment="Center"
-                                       VerticalContentAlignment="Center">
-                                <pf:PackIcon x:Name="ThemeIcon"
-                                             Kind="WeatherNight"
-                                             Width="20" Height="20"
-                                             Foreground="{DynamicResource PrimaryTextBrush}" />
-                            </pf:Ripple>
-                        </Button>
-                    </Grid>
-                </Border>
-
+            <Border x:Name="RootGrid"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="0,1,0,0">
                 <!-- Prism Region -->
                 <!--  切页过渡（3.0）：淡入 + 上移 12 px，跟随 AnimationAssist  -->
-                <pf:TransitioningContentControl Grid.Row="1"
-                                TransitionMode="FadeSlideUp"
+                <pf:TransitioningContentControl TransitionMode="FadeSlideUp"
                                 prism:RegionManager.RegionName="DemoRegion" />
-
-            </Grid>
+            </Border>
         </Grid>
     </pf:DrawerContainer>
 </pf:Window>

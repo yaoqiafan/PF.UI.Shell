@@ -303,7 +303,7 @@ public class GlowWindow : Window
 
     private void WmWindowPosChanging(IntPtr lParam)
     {
-        var windowpos = (InteropValues.WINDOWPOS) Marshal.PtrToStructure(lParam, typeof(InteropValues.WINDOWPOS));
+        var windowpos = (InteropValues.WINDOWPOS) Marshal.PtrToStructure(lParam, typeof(InteropValues.WINDOWPOS))!;
         if ((windowpos.flags & 2u) == 0u && (windowpos.flags & 1u) == 0u && windowpos.cx > 0 && windowpos.cy > 0)
         {
             var rect = new Rect(windowpos.x, windowpos.y, windowpos.cx, windowpos.cy);
@@ -364,7 +364,7 @@ public class GlowWindow : Window
     {
         try
         {
-            var windowpos = (InteropValues.WINDOWPOS) Marshal.PtrToStructure(lParam, typeof(InteropValues.WINDOWPOS));
+            var windowpos = (InteropValues.WINDOWPOS) Marshal.PtrToStructure(lParam, typeof(InteropValues.WINDOWPOS))!;
 
             UpdateGlowWindowPositions((windowpos.flags & 64u) == 0u);
             UpdateZOrderOfThisAndOwner();

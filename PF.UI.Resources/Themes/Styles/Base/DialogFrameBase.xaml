@@ -72,6 +72,8 @@
                                 <ContentPresenter Content="{TemplateBinding FooterContent}"
                                                   HorizontalAlignment="Right" />
                             </Border>
+                            <!--  顶缘高光  -->
+                            <Border x:Name="TopHighlight" Grid.RowSpan="3" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="0" IsHitTestVisible="False" />
                         </Grid>
                     </Border>
                 </ControlTemplate>

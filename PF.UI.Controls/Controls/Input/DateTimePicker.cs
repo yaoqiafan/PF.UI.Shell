@@ -87,7 +87,8 @@ public class DateTimePicker : Control
         {
             SetCurrentValue(SelectedDateTimeProperty, null);
             SetCurrentValue(TextProperty, "");
-            _textBox.Text = string.Empty;
+            // 模板还没加载时没有输入框
+            if (_textBox != null) _textBox.Text = string.Empty;
         }));
     }
 
@@ -324,12 +325,12 @@ public class DateTimePicker : Control
 
         CheckNull();
 
-        _popup.PreviewMouseLeftButtonDown += PopupPreviewMouseLeftButtonDown;
+        _popup!.PreviewMouseLeftButtonDown += PopupPreviewMouseLeftButtonDown;
         _popup.Opened += PopupOpened;
         _popup.Closed += PopupClosed;
         _popup.Child = _calendarWithClock;
 
-        _dropDownButton.Click += DropDownButton_Click;
+        _dropDownButton!.Click += DropDownButton_Click;
         _dropDownButton.MouseLeave += DropDownButton_MouseLeave;
 
         var selectedDateTime = SelectedDateTime;
@@ -408,7 +409,7 @@ public class DateTimePicker : Control
         if (_calendarWithClock != null) return _calendarWithClock;
 
         InitCalendarWithClock();
-        _calendarWithClock.DisplayDateTime = DisplayDateTime;
+        _calendarWithClock!.DisplayDateTime = DisplayDateTime;
         _calendarWithClock.SelectedDateTime = SelectedDateTime;
 
         if (_popup != null)

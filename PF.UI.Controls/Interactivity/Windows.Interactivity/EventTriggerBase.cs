@@ -91,7 +91,7 @@ public abstract class EventTriggerBase : TriggerBase
         var eventHandlerType = eventInfo.EventHandlerType;
         if (!typeof(Delegate).IsAssignableFrom(eventInfo.EventHandlerType))
             return false;
-        var parameters = eventHandlerType.GetMethod("Invoke")?.GetParameters();
+        var parameters = eventHandlerType!.GetMethod("Invoke")?.GetParameters();
         return parameters != null && parameters.Length == 2 && typeof(object).IsAssignableFrom(parameters[0].ParameterType) && typeof(EventArgs).IsAssignableFrom(parameters[1].ParameterType);
     }
 
@@ -286,7 +286,7 @@ public abstract class EventTriggerBase : TriggerBase
         if (_eventHandlerMethodInfo != null)
         {
             var info = type.GetEvent(eventName);
-            info.RemoveEventHandler(obj,
+            info!.RemoveEventHandler(obj,
                 Delegate.CreateDelegate(info.EventHandlerType, this, _eventHandlerMethodInfo));
             _eventHandlerMethodInfo = null;
         }

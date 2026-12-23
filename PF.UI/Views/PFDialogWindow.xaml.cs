@@ -6,11 +6,12 @@ namespace PF.UI.Views
     {
         public IDialogAware ViewModel
         {
-            get => DataContext as IDialogAware;
+            get => (DataContext as IDialogAware)!;
             set => DataContext = value;
         }
 
-        public IDialogResult Result { get; set; }
+        /// <summary>由 Prism 在关闭时赋值。</summary>
+        public IDialogResult Result { get; set; } = null!;
 
         public PFDialogWindow()
         {

@@ -94,14 +94,9 @@
                                                         <TextBlock Text="日历与圆形表盘组合成一个面板，一次选定日期与时刻；表头的年月、星期名跟随当前语言"
                                                                    FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" TextWrapping="Wrap" />
 
-                                                        <Grid HorizontalAlignment="Left">
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" />
-                                                                <ColumnDefinition Width="28" />
-                                                                <ColumnDefinition Width="Auto" />
-                                                            </Grid.ColumnDefinitions>
-
-                                                            <StackPanel Grid.Column="0">
+                                                        <!--  一行只放一个控件，窄窗口下也显示完整  -->
+                                                        <StackPanel>
+                                                            <StackPanel>
                                                                 <TextBlock Text="带确认按钮（双向绑定 SelectedDateTime）" FontSize="12" FontWeight="SemiBold"
                                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
                                                                 <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
@@ -120,7 +115,7 @@
                                                             </StackPanel>
 
                                                             <!--  3.0 起与 CalendarWithListClock 合并：ClockMode="List" 换成三列列表时钟  -->
-                                                            <StackPanel Grid.Column="2">
+                                                            <StackPanel Margin="0,20,0,0">
                                                                 <TextBlock Text="ClockMode=&quot;List&quot;（列表时钟，3.0 新增）" FontSize="12" FontWeight="SemiBold"
                                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
                                                                 <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
@@ -128,7 +123,7 @@
                                                                     <pf:CalendarWithClock ClockMode="List" ShowConfirmButton="True" />
                                                                 </Border>
                                                             </StackPanel>
-                                                        </Grid>
+                                                        </StackPanel>
 
                                                         <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,14,0,0"
                                                             Code="{x:Static vm:TimeDemoViewModel.XamlCalendarWithClock}" />
@@ -145,16 +140,9 @@
                                                         <TextBlock Text="CalendarWithListClock — 日历 + 列表式时钟（无需表盘，更紧凑）；与 CalendarWithClock 共享 DisplayDateTime 接口"
                                                                    FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,14" TextWrapping="Wrap" />
 
-                                                        <Grid>
-                                                            <Grid.ColumnDefinitions>
-                                                                <ColumnDefinition Width="Auto" />
-                                                                <ColumnDefinition Width="32" />
-                                                                <ColumnDefinition Width="Auto" />
-                                                            </Grid.ColumnDefinitions>
-
-
-
-                                                            <StackPanel Grid.Column="2">
+                                                        <!--  一行只放一个控件，窄窗口下也显示完整  -->
+                                                        <StackPanel>
+                                                            <StackPanel>
                                                                 <TextBlock Text="CalendarWithListClock（列表滚动）" FontSize="12" FontWeight="SemiBold"
                                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
                                                                 <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
@@ -162,7 +150,7 @@
                                                                     <pf:CalendarWithListClock />
                                                                 </Border>
                                                             </StackPanel>
-                                                        </Grid>
+                                                        </StackPanel>
 
                                                         <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,14,0,0"
                                                             Code="{x:Static vm:TimeDemoViewModel.XamlListClock}" />

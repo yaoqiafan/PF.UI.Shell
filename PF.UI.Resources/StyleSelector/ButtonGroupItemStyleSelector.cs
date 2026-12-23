@@ -56,7 +56,7 @@ public class ButtonGroupItemStyleSelector : StyleSelector
             }
         }
 
-        return null;
+        return null!; // WPF 约定：返回 null 表示用默认样式
     }
 
     private static int GetVisibleButtonsCount(ButtonGroup buttonGroup)

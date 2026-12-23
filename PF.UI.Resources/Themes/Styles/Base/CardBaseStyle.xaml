@@ -18,6 +18,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:Card">
+                    <Grid>
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -55,6 +56,21 @@
                             </Border>
                         </Grid>
                     </Border>
+                    <!--  顶缘高光  -->
+                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!--  透明底或没有边框的不画高光  -->
+                        <Trigger Property="Background" Value="Transparent">
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="Background" Value="{x:Null}">
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="BorderThickness" Value="0">
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

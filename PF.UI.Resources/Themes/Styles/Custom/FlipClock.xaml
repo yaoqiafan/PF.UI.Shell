@@ -5,7 +5,7 @@
   
     <Style TargetType="pf:FlipNumber">
         <Setter Property="FontSize" Value="70" />
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
         <Setter Property="Background" Value="{DynamicResource TitleBrush}" />
         <Setter Property="Width" Value="120" />
         <Setter Property="Height" Value="180" />
