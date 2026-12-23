@@ -14,7 +14,7 @@
         BasedOn="{StaticResource LoadingLineBaseStyle}"
         TargetType="pf:LoadingLine">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
     <Style
@@ -30,7 +30,7 @@
         BasedOn="{StaticResource LoadingLineLarge}"
         TargetType="pf:LoadingLine">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
     <!--  圆形加载条默认样式  -->
@@ -43,7 +43,7 @@
         BasedOn="{StaticResource LoadingCircleBaseStyle}"
         TargetType="pf:LoadingCircle">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
     <Style
@@ -64,7 +64,7 @@
         BasedOn="{StaticResource LoadingCircleLarge}"
         TargetType="pf:LoadingCircle">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
 </ResourceDictionary>

@@ -23,11 +23,6 @@
                 <ControlTemplate TargetType="pf:SideMenuItem">
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}" ClipToBounds="True">
                         <Grid>
-                            <Border
-                                x:Name="DelayOverlay"
-                                Background="{DynamicResource RegionBrush}"
-                                IsHitTestVisible="False"
-                                Opacity="0" />
                             <pf:Ripple>
                                 <pf:SimplePanel>
                                     <Rectangle
@@ -62,26 +57,6 @@
                             <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
                         </DataTrigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard x:Name="SelectionDelaySB">
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="DelayOverlay"
-                                            Storyboard.TargetProperty="Opacity">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                                            <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                                                <EasingDoubleKeyFrame.EasingFunction>
-                                                    <SineEase EasingMode="EaseOut" />
-                                                </EasingDoubleKeyFrame.EasingFunction>
-                                            </EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                            </Trigger.ExitActions>
                             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
@@ -113,11 +88,6 @@
                 <ControlTemplate TargetType="pf:SideMenuItem">
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}" ClipToBounds="True">
                         <Grid>
-                            <Border
-                                x:Name="DelayOverlay"
-                                Background="{DynamicResource RegionBrush}"
-                                IsHitTestVisible="False"
-                                Opacity="0" />
                             <pf:Ripple>
                                 <pf:SimplePanel>
                                     <Rectangle
@@ -152,26 +122,6 @@
                             <Setter Property="BorderBrush" Value="Transparent" />
                         </DataTrigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard x:Name="SelectionDelaySB">
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="DelayOverlay"
-                                            Storyboard.TargetProperty="Opacity">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                                            <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                                                <EasingDoubleKeyFrame.EasingFunction>
-                                                    <SineEase EasingMode="EaseOut" />
-                                                </EasingDoubleKeyFrame.EasingFunction>
-                                            </EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                            </Trigger.ExitActions>
                             <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />

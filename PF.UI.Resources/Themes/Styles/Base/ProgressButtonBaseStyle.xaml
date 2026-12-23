@@ -17,7 +17,7 @@
                             <Border
                                 x:Name="Indicator"
                                 Background="{TemplateBinding Foreground}"
-                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                         </Decorator>
                     </Border>
                 </ControlTemplate>
@@ -40,7 +40,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <pf:SimplePanel>
                             <ProgressBar
                                 x:Name="ProgressBar"

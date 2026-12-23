@@ -252,7 +252,7 @@
                                 Grid.ColumnSpan="3"
                                 Margin="4"
                                 Background="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}"
-                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                             <Button
                                 x:Name="PART_PreviousButton"
                                 Grid.Row="0"
@@ -381,7 +381,7 @@
         <Setter Property="CalendarDayButtonStyle" Value="{StaticResource CalendarDayButtonStyle}" />
         <Setter Property="CalendarButtonStyle" Value="{StaticResource CalendarButtonStyle}" />
         <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnPrimaryBrush}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -394,7 +394,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}" />
                         <CalendarItem x:Name="PART_CalendarItem" Margin="{TemplateBinding BorderThickness}" />
                     </pf:SimplePanel>

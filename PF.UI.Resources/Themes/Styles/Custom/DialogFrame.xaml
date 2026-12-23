@@ -34,6 +34,7 @@
         <Setter Property="Padding" Value="20,16" />
         <Setter Property="IconKind" Value="AlertOutline" />
         <Setter Property="IconBackground" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="IconForeground" Value="{DynamicResource OnWarningBrush}" />
     </Style>
 
     <!-- 危险/错误样式（红色图标） -->
@@ -61,7 +62,7 @@
         <Setter Property="Padding" Value="20,24" />
         <Setter Property="ShowFooter" Value="False" />
         <Setter Property="IconKind" Value="TimerSandEmpty" />
-        <Setter Property="IconBackground" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="IconBackground" Value="{DynamicResource DarkPrimaryBrush}" />
     </Style>
 
 </ResourceDictionary>

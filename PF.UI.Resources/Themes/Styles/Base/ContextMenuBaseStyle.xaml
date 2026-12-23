@@ -23,7 +23,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         Effect="{StaticResource EffectShadow2}">
                         <ScrollViewer Margin="{TemplateBinding Padding}" Style="{StaticResource ScrollViewerUpDown}">
                             <ItemsPresenter />

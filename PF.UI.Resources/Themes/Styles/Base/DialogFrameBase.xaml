@@ -6,8 +6,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="IconBackground" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="IconForeground" Value="White" />
+        <Setter Property="IconBackground" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="IconForeground" Value="{DynamicResource OnPrimaryBrush}" />
         <Setter Property="MinWidth" Value="360" />
         <Setter Property="Template">
             <Setter.Value>

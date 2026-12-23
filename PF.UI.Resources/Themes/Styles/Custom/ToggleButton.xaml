@@ -45,8 +45,9 @@
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
@@ -66,6 +67,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -86,6 +88,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnInfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -106,6 +109,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnWarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -126,6 +130,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -177,8 +182,9 @@
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
 
@@ -198,6 +204,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSuccessBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -218,6 +225,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnInfoBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -238,6 +246,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnWarningBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -258,6 +267,7 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="White" />
     </Style>
@@ -433,6 +443,8 @@
                                 </Border.RenderTransform>
                                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                     <ContentPresenter
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
                                         RecognizesAccessKey="True"
                                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                 </pf:ElasticPadding>
@@ -452,6 +464,8 @@
                                 </Border.RenderTransform>
                                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                     <ContentPresenter
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
                                         Content="{Binding Path=(pf:StatusSwitchElement.CheckedElement), RelativeSource={RelativeSource TemplatedParent}}"
                                         RecognizesAccessKey="True"
                                         SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -514,7 +528,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true">
                         <pf:SimplePanel>
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
@@ -628,7 +642,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
                             <pf:SimplePanel>
                                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">

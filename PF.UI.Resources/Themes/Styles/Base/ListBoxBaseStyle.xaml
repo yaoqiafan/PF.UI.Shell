@@ -30,7 +30,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true"
                         ClipToBounds="True">
                         <Grid>
@@ -83,8 +83,8 @@
                 <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="true">
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -183,7 +183,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true">
                         <pf:ToggleBlock
                             HorizontalContentAlignment="Stretch"

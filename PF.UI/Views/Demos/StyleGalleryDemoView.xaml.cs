@@ -29,6 +29,9 @@ namespace PF.UI.Views.Demos
                 ["Containers"] = Section_Containers,
                 ["Text"]       = Section_Text,
                 ["Props"]      = Section_Props,
+                ["DataRules"]     = Section_DataRules,
+                ["PopupMaterial"] = Section_PopupMaterial,
+                ["Design52"]      = Section_Design52,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
             if (DataContext is StyleGalleryDemoViewModel vm)
@@ -47,11 +50,12 @@ namespace PF.UI.Views.Demos
                 && _anchors != null && _anchors.TryGetValue(toc.Anchor, out var target))
             {
                 _navigating = true;
-                target.BringIntoView();
+                DemoTocNavigator.ScrollTo(ContentScroll, _anchors.Values, target);
                 SetActiveToc(toc.Anchor);
+                // 刚建好的控件在 Loaded 之后可能还会变高，等它们排完再对齐一次
                 Dispatcher.BeginInvoke(new System.Action(() =>
-                { ContentScroll.ScrollToVerticalOffset(ContentScroll.VerticalOffset - 8); _navigating = false; }),
-                    System.Windows.Threading.DispatcherPriority.Loaded);
+                { DemoTocNavigator.ScrollTo(ContentScroll, _anchors.Values, target); _navigating = false; }),
+                    System.Windows.Threading.DispatcherPriority.Input);
             }
         }
 

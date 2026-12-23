@@ -27,6 +27,7 @@ namespace PF.UI.Views.Demos
                 ["Clock"]         = Section_Clock,
                 ["Pickers"]       = Section_Pickers,
                 ["DateTimeRange"] = Section_DateTimeRange,
+                ["CalendarWithClock"] = Section_CalendarWithClock,
                 ["ListClock"]     = Section_ListClock,
             };
             _tocMap = new Dictionary<string, DemoTocItem>();
@@ -46,11 +47,12 @@ namespace PF.UI.Views.Demos
                 && _anchors != null && _anchors.TryGetValue(toc.Anchor, out var target))
             {
                 _navigating = true;
-                target.BringIntoView();
+                DemoTocNavigator.ScrollTo(ContentScroll, _anchors.Values, target);
                 SetActiveToc(toc.Anchor);
+                // 刚建好的控件在 Loaded 之后可能还会变高（例如日历），等它们排完再对齐一次
                 Dispatcher.BeginInvoke(new System.Action(() =>
-                { ContentScroll.ScrollToVerticalOffset(ContentScroll.VerticalOffset - 8); _navigating = false; }),
-                    System.Windows.Threading.DispatcherPriority.Loaded);
+                { DemoTocNavigator.ScrollTo(ContentScroll, _anchors.Values, target); _navigating = false; }),
+                    System.Windows.Threading.DispatcherPriority.Input);
             }
         }
 

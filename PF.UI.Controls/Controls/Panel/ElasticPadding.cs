@@ -1,6 +1,7 @@
 using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace PF.UI.Controls;
 
@@ -34,11 +35,49 @@ public class ElasticPadding : Decorator
             return new Size(horizontal, vertical);
         }
 
-        child.Measure(new Size(
+        var available = new Size(
             Math.Max(0, constraint.Width - horizontal),
-            Math.Max(0, constraint.Height - vertical)));
+            Math.Max(0, constraint.Height - vertical));
+        child.Measure(available);
 
-        return new Size(child.DesiredSize.Width + horizontal, child.DesiredSize.Height + vertical);
+        // DesiredSize 会被截到可用高度以内，看不出文字放不下；高度用满时再核对一行文字实际要多高，
+        // 不够就让出上下内边距。只看文字：没设大小的图标会撑满可用高度，不能跟着放大。
+        if (vertical > 0 && child.DesiredSize.Height >= available.Height - 0.01)
+        {
+            var textHeight = Math.Min(constraint.Height, GetTextLineHeight(child));
+            if (textHeight > available.Height)
+            {
+                child.Measure(new Size(available.Width, textHeight));
+            }
+        }
+
+        // 不能超过可用大小：否则 WPF 按期望大小排版再从左上角裁剪，内边距没有机会收缩，文字会偏下
+        return new Size(
+            Math.Min(constraint.Width, child.DesiredSize.Width + horizontal),
+            Math.Min(constraint.Height, child.DesiredSize.Height + vertical));
+    }
+
+    /// <summary>内容里可见文字的最大单行高度，没有文字时为 0。</summary>
+    private static double GetTextLineHeight(DependencyObject element)
+    {
+        if (element is UIElement { Visibility: Visibility.Collapsed })
+        {
+            return 0;
+        }
+
+        if (element is TextBlock text)
+        {
+            var line = double.IsNaN(text.LineHeight) ? text.FontSize * text.FontFamily.LineSpacing : text.LineHeight;
+            return line + text.Padding.Top + text.Padding.Bottom + text.Margin.Top + text.Margin.Bottom;
+        }
+
+        var height = 0d;
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(element); i++)
+        {
+            height = Math.Max(height, GetTextLineHeight(VisualTreeHelper.GetChild(element, i)));
+        }
+
+        return height;
     }
 
     protected override Size ArrangeOverride(Size arrangeSize)

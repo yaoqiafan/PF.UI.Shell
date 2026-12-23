@@ -149,7 +149,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple
                             CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
@@ -303,7 +303,7 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
             </Trigger>
         </Style.Triggers>
@@ -324,7 +324,7 @@
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 
@@ -343,7 +343,7 @@
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource SuccessBrush}" />
     </Style>
@@ -363,7 +363,7 @@
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InfoTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource InfoBrush}" />
     </Style>
@@ -383,7 +383,7 @@
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource WarningBrush}" />
     </Style>
@@ -403,7 +403,7 @@
         BasedOn="{StaticResource ButtonDashedBaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource DangerBrush}" />
     </Style>
@@ -438,7 +438,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true">
                         <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                             <ContentPresenter

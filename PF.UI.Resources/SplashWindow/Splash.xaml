@@ -314,16 +314,16 @@
                                     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                                     <Style.Triggers>
                                         <DataTrigger Binding="{Binding MessageType}" Value="{x:Static data:MsgType.Success}">
-                                            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                            <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding MessageType}" Value="{x:Static data:MsgType.Warning}">
-                                            <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                            <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding MessageType}" Value="{x:Static data:MsgType.Error}">
-                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
                                         </DataTrigger>
                                         <DataTrigger Binding="{Binding MessageType}" Value="{x:Static data:MsgType.Fatal}">
-                                            <Setter Property="Foreground" Value="{DynamicResource DarkDangerBrush}" />
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerTextBrush}" />
                                         </DataTrigger>
                                     </Style.Triggers>
                                 </Style>

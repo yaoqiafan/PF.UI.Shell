@@ -59,7 +59,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             SnapsToDevicePixels="True" />
                         <ScrollViewer
                             x:Name="PART_ContentHost"
@@ -116,7 +116,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                 SnapsToDevicePixels="True" />
             <TextBlock
                 x:Name="Placeholder"
@@ -183,7 +183,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                 SnapsToDevicePixels="True" />
             <TextBlock
                 x:Name="Placeholder"
@@ -200,6 +200,7 @@
                 Grid.Column="1"
                 Margin="-2,0"
                 Padding="{TemplateBinding Padding}"
+                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                 Focusable="false"
                 HorizontalScrollBarVisibility="Hidden"
                 VerticalScrollBarVisibility="Hidden" />
@@ -272,7 +273,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
@@ -303,14 +304,13 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
             </Grid>
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsEnabled" Value="false">
-                <Setter TargetName="border" Property="Opacity" Value="0.4" />
                 <Setter TargetName="root" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger SourceName="root" Property="IsMouseOver" Value="true">
@@ -324,6 +324,18 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="IsReadOnly" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面两条）  -->
+            <Trigger Property="Text" Value="">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
             <Trigger Property="IsFocused" Value="True">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
@@ -366,7 +378,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <TextBlock
                     Margin="{TemplateBinding Padding}"
                     HorizontalAlignment="Stretch"
@@ -397,14 +409,13 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
             </Grid>
         </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsEnabled" Value="false">
-                <Setter TargetName="border" Property="Opacity" Value="0.4" />
                 <Setter TargetName="root" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger SourceName="root" Property="IsMouseOver" Value="true">
@@ -418,6 +429,18 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="IsReadOnly" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面两条）  -->
+            <Trigger Property="Text" Value="">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
             <Trigger Property="IsFocused" Value="True">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>

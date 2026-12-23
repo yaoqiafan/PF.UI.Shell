@@ -15,6 +15,10 @@
     <!-- 控件尺寸 -->
     <system:Double x:Key="DefaultControlHeight">30</system:Double>
     <system:Double x:Key="SmallControlHeight">20</system:Double>
+    <!--  高度三档：只供页面按需引用，控件默认高度仍是上面的 30 / 20  -->
+    <system:Double x:Key="CompactControlHeight">28</system:Double>
+    <system:Double x:Key="RegularControlHeight">32</system:Double>
+    <system:Double x:Key="TouchControlHeight">44</system:Double>
     <Thickness x:Key="DefaultControlPadding">10,5</Thickness>
     <Thickness x:Key="DefaultInputPadding">8,0</Thickness>
     <!--  圆角三档：小档就是 DefaultCornerRadius（4，按钮/输入框/标签/菜单项/复选框/ToolTip）；

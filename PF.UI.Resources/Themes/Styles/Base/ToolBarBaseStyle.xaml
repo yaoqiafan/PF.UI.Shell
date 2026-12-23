@@ -162,7 +162,7 @@
             Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
             <Grid SnapsToDevicePixels="true">
                 <Grid.RowDefinitions>
                     <RowDefinition />
@@ -214,7 +214,7 @@
                         Background="{DynamicResource FloatingSurfaceBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         RenderOptions.ClearTypeHint="Enabled">
                         <ToolBarOverflowPanel
                             x:Name="PART_ToolBarOverflowPanel"
@@ -248,7 +248,7 @@
             Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
             <Grid SnapsToDevicePixels="true">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition />
@@ -298,7 +298,7 @@
                         Background="{DynamicResource FloatingSurfaceBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         RenderOptions.ClearTypeHint="Enabled">
                         <ToolBarOverflowPanel
                             x:Name="PART_ToolBarOverflowPanel"

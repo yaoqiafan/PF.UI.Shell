@@ -380,7 +380,7 @@
                                     <TextBlock Text="ToggleButtonSwitch.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,10,8">
-                                    <ToggleButton Style="{StaticResource ToggleButtonFlip.Small}" Content="翻转" />
+                                    <ToggleButton Style="{StaticResource ToggleButtonFlip.Small}" Content="翻" />
                                     <TextBlock Text="ToggleButtonFlip.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     </WrapPanel>
@@ -832,23 +832,23 @@
                                 <DataTemplate>
                                     <WrapPanel>
                                     <StackPanel Margin="0,0,10,8">
-                                    <ListBox Style="{StaticResource ListBoxCustom}" Width="210" Height="90"><ListBoxItem Content="项 1" /><ListBoxItem Content="项 2" /><ListBoxItem Content="项 3" /><ListBoxItem Content="项 4" /><ListBoxItem Content="项 5" /></ListBox>
+                                    <ListBox Style="{StaticResource ListBoxCustom}" Width="210" Height="90"><ListBoxItem Padding="6,0" Content="项 1" /><ListBoxItem Padding="6,0" Content="项 2" /><ListBoxItem Padding="6,0" Content="项 3" /><ListBoxItem Padding="6,0" Content="项 4" /><ListBoxItem Padding="6,0" Content="项 5" /></ListBox>
                                     <TextBlock Text="ListBoxCustom" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,10,8">
-                                    <ListBox Style="{StaticResource WrapPanelHorizontalListBox}" Width="210" Height="90"><ListBoxItem Content="项 1" /><ListBoxItem Content="项 2" /><ListBoxItem Content="项 3" /><ListBoxItem Content="项 4" /><ListBoxItem Content="项 5" /></ListBox>
+                                    <ListBox Style="{StaticResource WrapPanelHorizontalListBox}" Width="210" Height="90"><ListBoxItem Padding="6,0" Content="项 1" /><ListBoxItem Padding="6,0" Content="项 2" /><ListBoxItem Padding="6,0" Content="项 3" /><ListBoxItem Padding="6,0" Content="项 4" /><ListBoxItem Padding="6,0" Content="项 5" /></ListBox>
                                     <TextBlock Text="WrapPanelHorizontalListBox" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,10,8">
-                                    <ListBox Style="{StaticResource WrapPanelVerticalListBox}" Width="210" Height="90"><ListBoxItem Content="项 1" /><ListBoxItem Content="项 2" /><ListBoxItem Content="项 3" /><ListBoxItem Content="项 4" /><ListBoxItem Content="项 5" /></ListBox>
+                                    <ListBox Style="{StaticResource WrapPanelVerticalListBox}" Width="210" Height="90"><ListBoxItem Padding="6,0" Content="项 1" /><ListBoxItem Padding="6,0" Content="项 2" /><ListBoxItem Padding="6,0" Content="项 3" /><ListBoxItem Padding="6,0" Content="项 4" /><ListBoxItem Padding="6,0" Content="项 5" /></ListBox>
                                     <TextBlock Text="WrapPanelVerticalListBox" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,10,8">
-                                    <ListBox Style="{StaticResource StackPanelHorizontalListBox}" Width="210" Height="90"><ListBoxItem Content="项 1" /><ListBoxItem Content="项 2" /><ListBoxItem Content="项 3" /><ListBoxItem Content="项 4" /><ListBoxItem Content="项 5" /></ListBox>
+                                    <ListBox Style="{StaticResource StackPanelHorizontalListBox}" Width="210" Height="90"><ListBoxItem Padding="6,0" Content="项 1" /><ListBoxItem Padding="6,0" Content="项 2" /><ListBoxItem Padding="6,0" Content="项 3" /><ListBoxItem Padding="6,0" Content="项 4" /><ListBoxItem Padding="6,0" Content="项 5" /></ListBox>
                                     <TextBlock Text="StackPanelHorizontalListBox" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     <StackPanel Margin="0,0,10,8">
-                                    <ListBox Style="{StaticResource StackPanelVerticalListBox}" Width="210" Height="90"><ListBoxItem Content="项 1" /><ListBoxItem Content="项 2" /><ListBoxItem Content="项 3" /><ListBoxItem Content="项 4" /><ListBoxItem Content="项 5" /></ListBox>
+                                    <ListBox Style="{StaticResource StackPanelVerticalListBox}" Width="210" Height="90"><ListBoxItem Padding="6,0" Content="项 1" /><ListBoxItem Padding="6,0" Content="项 2" /><ListBoxItem Padding="6,0" Content="项 3" /><ListBoxItem Padding="6,0" Content="项 4" /><ListBoxItem Padding="6,0" Content="项 5" /></ListBox>
                                     <TextBlock Text="StackPanelVerticalListBox" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                     </StackPanel>
                                     </WrapPanel>
@@ -1142,9 +1142,9 @@
                             <pf:DeferredContent PlaceholderHeight="60">
                                 <DataTemplate>
                                     <pf:RelativePanel Height="90" Width="420" HorizontalAlignment="Left" Background="{DynamicResource SecondaryRegionBrush}">
-                                    <Border x:Name="RelAnchor" Width="120" Height="60" Margin="20,15,0,0" Background="{DynamicResource PrimaryBrush}" pf:RelativePanel.AlignLeftWithPanel="True" pf:RelativePanel.AlignTopWithPanel="True" />
+                                    <Border x:Name="RelAnchor" Width="120" Height="60" Background="{DynamicResource PrimaryBrush}" pf:RelativePanel.AlignLeftWithPanel="True" pf:RelativePanel.AlignVerticalCenterWithPanel="True" />
                                     <Border Width="50" Height="24" Background="{DynamicResource DangerBrush}" pf:RelativePanel.AlignHorizontalCenterWith="{Binding ElementName=RelAnchor}" pf:RelativePanel.AlignVerticalCenterWith="{Binding ElementName=RelAnchor}" />
-                                    <TextBlock Text="红块与蓝块中心对齐" pf:RelativePanel.RightOf="{Binding ElementName=RelAnchor}" pf:RelativePanel.AlignVerticalCenterWith="{Binding ElementName=RelAnchor}" Margin="12,0,0,0" />
+                                    <TextBlock Text="红块与绿块中心对齐" pf:RelativePanel.RightOf="{Binding ElementName=RelAnchor}" pf:RelativePanel.AlignVerticalCenterWith="{Binding ElementName=RelAnchor}" Margin="12,0,0,0" />
                                     </pf:RelativePanel>
                                 </DataTemplate>
                             </pf:DeferredContent>
@@ -1163,7 +1163,7 @@
                             <TextBlock Text="Watermark：MarkWidth / MarkHeight 固定水印单元格，AutoSizeEnabled=False" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
                             <pf:DeferredContent PlaceholderHeight="60">
                                 <DataTemplate>
-                                    <pf:Watermark Mark="PF" MarkWidth="60" MarkHeight="40" AutoSizeEnabled="False" Angle="20" MarkBrush="{DynamicResource ThirdlyTextBrush}" Height="90" Width="420" HorizontalAlignment="Left"><Border Background="{DynamicResource SecondaryRegionBrush}" /></pf:Watermark>
+                                    <Border Background="{DynamicResource SecondaryRegionBrush}" Height="90" Width="420" HorizontalAlignment="Left"><pf:Watermark Mark="PF" MarkWidth="60" MarkHeight="40" AutoSizeEnabled="False" Angle="20" MarkBrush="{DynamicResource ThirdlyTextBrush}"></pf:Watermark></Border>
                                 </DataTemplate>
                             </pf:DeferredContent>
                             <TextBlock Text="Pagination：MaxPageInterval 控制当前页两侧显示几个页码" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />

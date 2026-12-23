@@ -78,7 +78,7 @@
                     <Border Grid.Row="2" Padding="14,8"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0">
-                        <TextBlock Text="v1.0.0 — net8.0-windows"
+                        <TextBlock x:Name="VersionText"
                                    FontSize="9.5"
                                    Foreground="{DynamicResource ThirdlyTextBrush}" />
                     </Border>

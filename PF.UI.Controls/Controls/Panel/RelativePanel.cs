@@ -21,7 +21,7 @@ public class RelativePanel : Panel
     #region Panel alignment
 
     public static readonly DependencyProperty AlignLeftWithPanelProperty = DependencyProperty.RegisterAttached(
-        "AlignLeftWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignLeftWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignLeftWithPanel(DependencyObject element, bool value)
         => element.SetValue(AlignLeftWithPanelProperty, ValueBoxes.BooleanBox(value));
@@ -30,7 +30,7 @@ public class RelativePanel : Panel
         => (bool) element.GetValue(AlignLeftWithPanelProperty);
 
     public static readonly DependencyProperty AlignTopWithPanelProperty = DependencyProperty.RegisterAttached(
-        "AlignTopWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignTopWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignTopWithPanel(DependencyObject element, bool value)
         => element.SetValue(AlignTopWithPanelProperty, ValueBoxes.BooleanBox(value));
@@ -39,7 +39,7 @@ public class RelativePanel : Panel
         => (bool) element.GetValue(AlignTopWithPanelProperty);
 
     public static readonly DependencyProperty AlignRightWithPanelProperty = DependencyProperty.RegisterAttached(
-        "AlignRightWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignRightWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignRightWithPanel(DependencyObject element, bool value)
         => element.SetValue(AlignRightWithPanelProperty, ValueBoxes.BooleanBox(value));
@@ -48,7 +48,7 @@ public class RelativePanel : Panel
         => (bool) element.GetValue(AlignRightWithPanelProperty);
 
     public static readonly DependencyProperty AlignBottomWithPanelProperty = DependencyProperty.RegisterAttached(
-        "AlignBottomWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignBottomWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignBottomWithPanel(DependencyObject element, bool value)
         => element.SetValue(AlignBottomWithPanelProperty, ValueBoxes.BooleanBox(value));
@@ -61,7 +61,7 @@ public class RelativePanel : Panel
     #region Sibling alignment
 
     public static readonly DependencyProperty AlignLeftWithProperty = DependencyProperty.RegisterAttached(
-        "AlignLeftWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignLeftWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignLeftWith(DependencyObject element, UIElement value)
         => element.SetValue(AlignLeftWithProperty, value);
@@ -71,7 +71,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(AlignLeftWithProperty);
 
     public static readonly DependencyProperty AlignTopWithProperty = DependencyProperty.RegisterAttached(
-        "AlignTopWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignTopWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignTopWith(DependencyObject element, UIElement value)
         => element.SetValue(AlignTopWithProperty, value);
@@ -81,7 +81,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(AlignTopWithProperty);
 
     public static readonly DependencyProperty AlignRightWithProperty = DependencyProperty.RegisterAttached(
-        "AlignRightWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignRightWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignRightWith(DependencyObject element, UIElement value)
         => element.SetValue(AlignRightWithProperty, value);
@@ -91,7 +91,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(AlignRightWithProperty);
 
     public static readonly DependencyProperty AlignBottomWithProperty = DependencyProperty.RegisterAttached(
-        "AlignBottomWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignBottomWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignBottomWith(DependencyObject element, UIElement value)
         => element.SetValue(AlignBottomWithProperty, value);
@@ -105,7 +105,7 @@ public class RelativePanel : Panel
     #region Sibling positional
 
     public static readonly DependencyProperty LeftOfProperty = DependencyProperty.RegisterAttached(
-        "LeftOf", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "LeftOf", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetLeftOf(DependencyObject element, UIElement value)
         => element.SetValue(LeftOfProperty, value);
@@ -115,7 +115,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(LeftOfProperty);
 
     public static readonly DependencyProperty AboveProperty = DependencyProperty.RegisterAttached(
-        "Above", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "Above", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAbove(DependencyObject element, UIElement value)
         => element.SetValue(AboveProperty, value);
@@ -125,7 +125,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(AboveProperty);
 
     public static readonly DependencyProperty RightOfProperty = DependencyProperty.RegisterAttached(
-        "RightOf", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "RightOf", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetRightOf(DependencyObject element, UIElement value)
         => element.SetValue(RightOfProperty, value);
@@ -135,7 +135,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(RightOfProperty);
 
     public static readonly DependencyProperty BelowProperty = DependencyProperty.RegisterAttached(
-        "Below", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "Below", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetBelow(DependencyObject element, UIElement value)
         => element.SetValue(BelowProperty, value);
@@ -149,7 +149,7 @@ public class RelativePanel : Panel
     #region Center alignment
 
     public static readonly DependencyProperty AlignHorizontalCenterWithPanelProperty = DependencyProperty.RegisterAttached(
-        "AlignHorizontalCenterWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignHorizontalCenterWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignHorizontalCenterWithPanel(DependencyObject element, bool value)
         => element.SetValue(AlignHorizontalCenterWithPanelProperty, ValueBoxes.BooleanBox(value));
@@ -158,7 +158,7 @@ public class RelativePanel : Panel
         => (bool) element.GetValue(AlignHorizontalCenterWithPanelProperty);
 
     public static readonly DependencyProperty AlignVerticalCenterWithPanelProperty = DependencyProperty.RegisterAttached(
-        "AlignVerticalCenterWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignVerticalCenterWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignVerticalCenterWithPanel(DependencyObject element, bool value)
         => element.SetValue(AlignVerticalCenterWithPanelProperty, ValueBoxes.BooleanBox(value));
@@ -167,7 +167,7 @@ public class RelativePanel : Panel
         => (bool) element.GetValue(AlignVerticalCenterWithPanelProperty);
 
     public static readonly DependencyProperty AlignHorizontalCenterWithProperty = DependencyProperty.RegisterAttached(
-        "AlignHorizontalCenterWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignHorizontalCenterWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignHorizontalCenterWith(DependencyObject element, UIElement value)
         => element.SetValue(AlignHorizontalCenterWithProperty, value);
@@ -177,7 +177,7 @@ public class RelativePanel : Panel
         => (UIElement) element.GetValue(AlignHorizontalCenterWithProperty);
 
     public static readonly DependencyProperty AlignVerticalCenterWithProperty = DependencyProperty.RegisterAttached(
-        "AlignVerticalCenterWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsRender));
+        "AlignVerticalCenterWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
     public static void SetAlignVerticalCenterWith(DependencyObject element, UIElement value)
         => element.SetValue(AlignVerticalCenterWithProperty, value);

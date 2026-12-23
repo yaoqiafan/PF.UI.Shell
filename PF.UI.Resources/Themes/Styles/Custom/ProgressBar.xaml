@@ -17,6 +17,7 @@
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnSuccessBrush}" />
     </Style>
 
     <Style
@@ -25,6 +26,7 @@
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnInfoBrush}" />
     </Style>
 
     <Style
@@ -33,6 +35,7 @@
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnWarningBrush}" />
     </Style>
 
     <Style
@@ -41,6 +44,7 @@
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnDangerBrush}" />
     </Style>
 
     <Style
@@ -48,37 +52,7 @@
         BasedOn="{StaticResource ProgressBarStripeBaseStyle}"
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground">
-            <Setter.Value>
-                <DrawingBrush
-                    Stretch="None"
-                    TileMode="Tile"
-                    Viewport="0,0,20,32"
-                    ViewportUnits="Absolute">
-                    <DrawingBrush.Transform>
-                        <TransformGroup>
-                            <RotateTransform Angle="20" />
-                            <TranslateTransform x:Name="MyTransform" X="0" />
-                        </TransformGroup>
-                    </DrawingBrush.Transform>
-                    <DrawingBrush.Drawing>
-                        <GeometryDrawing>
-                            <GeometryDrawing.Brush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset="0" Color="{DynamicResource DarkPrimaryColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource DarkPrimaryColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource BackgroundColor}" />
-                                    <GradientStop Offset="1" Color="{DynamicResource BackgroundColor}" />
-                                </LinearGradientBrush>
-                            </GeometryDrawing.Brush>
-                            <GeometryDrawing.Geometry>
-                                <RectangleGeometry Rect="0,0,20,32" />
-                            </GeometryDrawing.Geometry>
-                        </GeometryDrawing>
-                    </DrawingBrush.Drawing>
-                </DrawingBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource DarkPrimaryBrush}" />
     </Style>
 
     <Style
@@ -86,37 +60,7 @@
         BasedOn="{StaticResource ProgressBarStripeBaseStyle}"
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground">
-            <Setter.Value>
-                <DrawingBrush
-                    Stretch="None"
-                    TileMode="Tile"
-                    Viewport="0,0,20,32"
-                    ViewportUnits="Absolute">
-                    <DrawingBrush.Transform>
-                        <TransformGroup>
-                            <RotateTransform Angle="20" />
-                            <TranslateTransform x:Name="MyTransform" X="0" />
-                        </TransformGroup>
-                    </DrawingBrush.Transform>
-                    <DrawingBrush.Drawing>
-                        <GeometryDrawing>
-                            <GeometryDrawing.Brush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset="0" Color="{DynamicResource DarkSuccessColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource DarkSuccessColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource BackgroundColor}" />
-                                    <GradientStop Offset="1" Color="{DynamicResource BackgroundColor}" />
-                                </LinearGradientBrush>
-                            </GeometryDrawing.Brush>
-                            <GeometryDrawing.Geometry>
-                                <RectangleGeometry Rect="0,0,20,32" />
-                            </GeometryDrawing.Geometry>
-                        </GeometryDrawing>
-                    </DrawingBrush.Drawing>
-                </DrawingBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource DarkSuccessBrush}" />
     </Style>
 
     <Style
@@ -124,37 +68,7 @@
         BasedOn="{StaticResource ProgressBarStripeBaseStyle}"
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground">
-            <Setter.Value>
-                <DrawingBrush
-                    Stretch="None"
-                    TileMode="Tile"
-                    Viewport="0,0,20,32"
-                    ViewportUnits="Absolute">
-                    <DrawingBrush.Transform>
-                        <TransformGroup>
-                            <RotateTransform Angle="20" />
-                            <TranslateTransform x:Name="MyTransform" X="0" />
-                        </TransformGroup>
-                    </DrawingBrush.Transform>
-                    <DrawingBrush.Drawing>
-                        <GeometryDrawing>
-                            <GeometryDrawing.Brush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset="0" Color="{DynamicResource DarkInfoColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource DarkInfoColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource BackgroundColor}" />
-                                    <GradientStop Offset="1" Color="{DynamicResource BackgroundColor}" />
-                                </LinearGradientBrush>
-                            </GeometryDrawing.Brush>
-                            <GeometryDrawing.Geometry>
-                                <RectangleGeometry Rect="0,0,20,32" />
-                            </GeometryDrawing.Geometry>
-                        </GeometryDrawing>
-                    </DrawingBrush.Drawing>
-                </DrawingBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource DarkInfoBrush}" />
     </Style>
 
     <Style
@@ -162,37 +76,7 @@
         BasedOn="{StaticResource ProgressBarStripeBaseStyle}"
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground">
-            <Setter.Value>
-                <DrawingBrush
-                    Stretch="None"
-                    TileMode="Tile"
-                    Viewport="0,0,20,32"
-                    ViewportUnits="Absolute">
-                    <DrawingBrush.Transform>
-                        <TransformGroup>
-                            <RotateTransform Angle="20" />
-                            <TranslateTransform x:Name="MyTransform" X="0" />
-                        </TransformGroup>
-                    </DrawingBrush.Transform>
-                    <DrawingBrush.Drawing>
-                        <GeometryDrawing>
-                            <GeometryDrawing.Brush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset="0" Color="{DynamicResource DarkWarningColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource DarkWarningColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource BackgroundColor}" />
-                                    <GradientStop Offset="1" Color="{DynamicResource BackgroundColor}" />
-                                </LinearGradientBrush>
-                            </GeometryDrawing.Brush>
-                            <GeometryDrawing.Geometry>
-                                <RectangleGeometry Rect="0,0,20,32" />
-                            </GeometryDrawing.Geometry>
-                        </GeometryDrawing>
-                    </DrawingBrush.Drawing>
-                </DrawingBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource DarkWarningBrush}" />
     </Style>
 
     <Style
@@ -200,37 +84,7 @@
         BasedOn="{StaticResource ProgressBarStripeBaseStyle}"
         TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground">
-            <Setter.Value>
-                <DrawingBrush
-                    Stretch="None"
-                    TileMode="Tile"
-                    Viewport="0,0,20,32"
-                    ViewportUnits="Absolute">
-                    <DrawingBrush.Transform>
-                        <TransformGroup>
-                            <RotateTransform Angle="20" />
-                            <TranslateTransform x:Name="MyTransform" X="0" />
-                        </TransformGroup>
-                    </DrawingBrush.Transform>
-                    <DrawingBrush.Drawing>
-                        <GeometryDrawing>
-                            <GeometryDrawing.Brush>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                    <GradientStop Offset="0" Color="{DynamicResource DarkDangerColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource DarkDangerColor}" />
-                                    <GradientStop Offset="0.5" Color="{DynamicResource BackgroundColor}" />
-                                    <GradientStop Offset="1" Color="{DynamicResource BackgroundColor}" />
-                                </LinearGradientBrush>
-                            </GeometryDrawing.Brush>
-                            <GeometryDrawing.Geometry>
-                                <RectangleGeometry Rect="0,0,20,32" />
-                            </GeometryDrawing.Geometry>
-                        </GeometryDrawing>
-                    </DrawingBrush.Drawing>
-                </DrawingBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Foreground" Value="{DynamicResource DarkDangerBrush}" />
     </Style>
 
     <Style BasedOn="{StaticResource ProgressBarCircleBaseStyle}" TargetType="pf:CircleProgressBar">

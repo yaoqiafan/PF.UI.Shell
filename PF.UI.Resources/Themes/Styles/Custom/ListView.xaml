@@ -46,7 +46,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="True">
                         <ScrollViewer Focusable="false">
                             <ScrollViewer.Template>
@@ -155,7 +155,7 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                                 SnapsToDevicePixels="True">
                                 <pf:Empty
                                     Background="{DynamicResource RegionBrush}"

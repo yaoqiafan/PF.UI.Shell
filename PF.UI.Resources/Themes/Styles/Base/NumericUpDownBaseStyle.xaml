@@ -21,10 +21,11 @@
                 <ControlTemplate TargetType="pf:NumericUpDown">
                     <pf:SimplePanel x:Name="root">
                         <Border
+                            x:Name="border"
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition />
@@ -45,7 +46,7 @@
                                 Foreground="{TemplateBinding Foreground}"
                                 IsReadOnly="{TemplateBinding IsReadOnly}"
                                 Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-                            <Button
+                            <RepeatButton
                                 x:Name="UpButton"
                                 Grid.Row="0"
                                 Grid.Column="1"
@@ -59,13 +60,14 @@
                                 pf:IconElement.Height="6"
                                 pf:IconElement.Width="14"
                                 Command="pf:ControlCommands.Prev"
-                                Foreground="{TemplateBinding BorderBrush}"
+                                Focusable="False"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
                                 IsEnabled="{TemplateBinding IsReadOnly,
                                                             Converter={StaticResource Boolean2BooleanReConverter}}"
-                                Style="{StaticResource ButtonIcon}"
+                                Style="{StaticResource RepeatButtonIcon}"
                                 Visibility="{TemplateBinding ShowUpDownButton,
                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
-                            <Button
+                            <RepeatButton
                                 x:Name="DownButton"
                                 Grid.Row="1"
                                 Grid.Column="1"
@@ -79,10 +81,11 @@
                                 pf:IconElement.Height="6"
                                 pf:IconElement.Width="14"
                                 Command="pf:ControlCommands.Next"
-                                Foreground="{TemplateBinding BorderBrush}"
+                                Focusable="False"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
                                 IsEnabled="{TemplateBinding IsReadOnly,
                                                             Converter={StaticResource Boolean2BooleanReConverter}}"
-                                Style="{StaticResource ButtonIcon}"
+                                Style="{StaticResource RepeatButtonIcon}"
                                 Visibility="{TemplateBinding ShowUpDownButton,
                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
                         </Grid>
@@ -132,7 +135,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                 SnapsToDevicePixels="True" />
             <Grid
                 x:Name="root"
@@ -157,7 +160,7 @@
                     Foreground="{TemplateBinding Foreground}"
                     IsReadOnly="{TemplateBinding IsReadOnly}"
                     Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-                <Button
+                <RepeatButton
                     x:Name="UpButton"
                     Grid.Row="0"
                     Grid.Column="1"
@@ -171,13 +174,14 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Prev"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-                <Button
+                <RepeatButton
                     x:Name="DownButton"
                     Grid.Row="1"
                     Grid.Column="1"
@@ -191,10 +195,11 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Next"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
@@ -247,7 +252,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                 SnapsToDevicePixels="True" />
             <Grid
                 x:Name="root"
@@ -272,7 +277,7 @@
                     Foreground="{TemplateBinding Foreground}"
                     IsReadOnly="{TemplateBinding IsReadOnly}"
                     Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-                <Button
+                <RepeatButton
                     x:Name="UpButton"
                     Grid.Row="0"
                     Grid.Column="1"
@@ -286,13 +291,14 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Prev"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-                <Button
+                <RepeatButton
                     x:Name="DownButton"
                     Grid.Row="1"
                     Grid.Column="1"
@@ -306,10 +312,11 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Next"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
@@ -376,7 +383,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Grid
                 x:Name="root"
                 Grid.Row="1"
@@ -415,10 +422,10 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
-                <Button
+                <RepeatButton
                     x:Name="UpButton"
                     Grid.Row="0"
                     Grid.Column="2"
@@ -433,13 +440,14 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Prev"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-                <Button
+                <RepeatButton
                     x:Name="DownButton"
                     Grid.Row="1"
                     Grid.Column="2"
@@ -454,10 +462,11 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Next"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
@@ -478,6 +487,18 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="IsReadOnly" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面两条）  -->
+            <Trigger SourceName="PART_TextBox" Property="Text" Value="">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
@@ -515,7 +536,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Grid
                 x:Name="root"
                 Grid.Column="1"
@@ -554,10 +575,10 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Collapsed" />
-                <Button
+                <RepeatButton
                     x:Name="UpButton"
                     Grid.Row="0"
                     Grid.Column="2"
@@ -572,13 +593,14 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Prev"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-                <Button
+                <RepeatButton
                     x:Name="DownButton"
                     Grid.Row="1"
                     Grid.Column="2"
@@ -593,10 +615,11 @@
                     pf:IconElement.Height="6"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Next"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Focusable="False"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsEnabled="{TemplateBinding IsReadOnly,
                                                 Converter={StaticResource Boolean2BooleanReConverter}}"
-                    Style="{StaticResource ButtonIcon}"
+                    Style="{StaticResource RepeatButtonIcon}"
                     Visibility="{TemplateBinding ShowUpDownButton,
                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
@@ -617,6 +640,18 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
             </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="IsReadOnly" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面两条）  -->
+            <Trigger SourceName="PART_TextBox" Property="Text" Value="">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
             <Trigger SourceName="PART_TextBox" Property="IsFocused" Value="true">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>

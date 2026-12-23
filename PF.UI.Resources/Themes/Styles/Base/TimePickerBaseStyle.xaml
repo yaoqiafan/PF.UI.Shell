@@ -25,7 +25,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                         <Button
                             x:Name="PART_Button"
                             Grid.Row="0"
@@ -130,7 +130,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
                     x:Name="PART_Button"
                     Grid.Row="0"
@@ -235,7 +235,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
                     x:Name="PART_Button"
                     Grid.Row="0"
@@ -358,7 +358,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
                     Name="ButtonClear"
                     Grid.Column="1"
@@ -490,7 +490,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
                     Name="ButtonClear"
                     Grid.Column="1"

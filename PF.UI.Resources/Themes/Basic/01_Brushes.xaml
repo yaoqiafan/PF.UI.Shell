@@ -11,7 +11,7 @@
         本文件只保留与主题无关的画刷。
     -->
 
-    <LinearGradientBrush x:Key="ControlDefultBrush" StartPoint="0,1" EndPoint="0,0">
+    <LinearGradientBrush x:Key="ControlDefultBrush" o:Freeze="True" StartPoint="0,1" EndPoint="0,0">
         <GradientStop Offset="1" Color="#778EB1" />
         <GradientStop Offset="0" Color="#07254A" />
     </LinearGradientBrush>

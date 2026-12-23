@@ -19,7 +19,7 @@ xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
                         Background="{TemplateBinding Background}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
@@ -71,7 +71,7 @@ xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
                         BorderThickness="{TemplateBinding BorderThickness}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         Background="Transparent"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">

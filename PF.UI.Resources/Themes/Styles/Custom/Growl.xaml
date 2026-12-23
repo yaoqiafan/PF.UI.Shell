@@ -52,7 +52,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}" />
                         <Border
                             Name="StatusBar"
@@ -127,7 +127,7 @@
                                 Style="{StaticResource ButtonCustom}">
                                 <TextBlock
                                     HorizontalAlignment="Center"
-                                    Foreground="{DynamicResource DangerBrush}"
+                                    Foreground="{DynamicResource DangerTextBrush}"
                                     Text="{Binding CancelStr, RelativeSource={RelativeSource TemplatedParent}}" />
                             </Button>
                             <Button
@@ -137,7 +137,7 @@
                                 Style="{StaticResource ButtonCustom}">
                                 <TextBlock
                                     HorizontalAlignment="Center"
-                                    Foreground="{DynamicResource PrimaryBrush}"
+                                    Foreground="{DynamicResource AccentTextBrush}"
                                     Text="{Binding ConfirmStr, RelativeSource={RelativeSource TemplatedParent}}" />
                             </Button>
                         </UniformGrid>

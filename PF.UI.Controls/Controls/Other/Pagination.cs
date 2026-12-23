@@ -48,6 +48,9 @@ public class Pagination : Control
 
     private bool _appliedTemplate;
 
+    /// <summary>每个实例单独一组：同名的单选按钮在整个窗口内互斥，共用组名会让多个分页控件互相取消选中。</summary>
+    private readonly string _groupName = "Pagination_" + Guid.NewGuid().ToString("N");
+
     #endregion Data
 
     #region Public Events
@@ -286,6 +289,9 @@ public class Pagination : Control
 
         CheckNull();
 
+        _buttonFirst.GroupName = _groupName;
+        _buttonLast.GroupName = _groupName;
+
         _appliedTemplate = true;
         Update();
     }
@@ -395,6 +401,7 @@ public class Pagination : Control
         return new()
         {
             Style = PaginationButtonStyle,
+            GroupName = _groupName,
             Content = page.ToString()
         };
     }

@@ -606,6 +606,11 @@ public class FlexPanel : Panel
             var alignSelf = GetAlignSelf(child);
             var alignment = alignSelf == FlexItemAlignment.Auto ? alignItems : (FlexItemsAlignment) alignSelf;
 
+            // 不换行时这一行占满整个面板，靠下、居中要按面板的高度算（与 Stretch 一致）
+            var lineV = flexWrap == FlexWrap.NoWrap
+                ? lineInfo.LineV + Math.Max(0, lineInfo.LineFreeV)
+                : lineInfo.LineV;
+
             switch (alignment)
             {
                 case FlexItemsAlignment.Stretch:
@@ -620,10 +625,10 @@ public class FlexPanel : Panel
 
                     break;
                 case FlexItemsAlignment.FlexEnd:
-                    v += lineInfo.LineV - childSize.V;
+                    v += lineV - childSize.V;
                     break;
                 case FlexItemsAlignment.Center:
-                    v += (lineInfo.LineV - childSize.V) * 0.5;
+                    v += (lineV - childSize.V) * 0.5;
                     break;
             }
 

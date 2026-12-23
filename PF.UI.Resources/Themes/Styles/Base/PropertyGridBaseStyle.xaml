@@ -22,7 +22,7 @@
                         Background="{DynamicResource FloatingSurfaceBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="1"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         Effect="{StaticResource EffectShadow2}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -31,8 +31,8 @@
                             </Grid.RowDefinitions>
                             <ContentPresenter x:Name="Presenter" Margin="0,0,0,10" />
                             <StackPanel Grid.Row="1" Orientation="Horizontal">
-                                <TextBlock FontWeight="Bold" Text="{Binding PropertyTypeName, RelativeSource={RelativeSource AncestorType=pf:PropertyItem}}" />
-                                <TextBlock Margin="6,0,0,0" Text="{Binding PropertyName, RelativeSource={RelativeSource AncestorType=pf:PropertyItem}}" />
+                                <TextBlock FontWeight="Bold" Text="{Binding Path=PlacementTarget.TemplatedParent.PropertyTypeName, RelativeSource={RelativeSource TemplatedParent}}" />
+                                <TextBlock Margin="6,0,0,0" Text="{Binding Path=PlacementTarget.TemplatedParent.PropertyName, RelativeSource={RelativeSource TemplatedParent}}" />
                             </StackPanel>
                         </Grid>
                     </Border>
@@ -168,7 +168,7 @@
                                             Height="16"
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
-                                            Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                            Foreground="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=ContentPresenter}}"
                                             Kind="FormatListGroup" />
                                     </RadioButton>
                                     <RadioButton Command="pf:ControlCommands.SortByName">
@@ -177,7 +177,7 @@
                                             Height="16"
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
-                                            Foreground="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}"
+                                            Foreground="{Binding Path=(TextElement.Foreground), RelativeSource={RelativeSource AncestorType=ContentPresenter}}"
                                             Kind="SortAlphabeticalAscending" />
                                     </RadioButton>
                                 </pf:ButtonGroup>
@@ -185,7 +185,7 @@
                                     x:Name="PART_SearchBar"
                                     pf:InfoElement.ShowClearButton="True"
                                     IsRealTime="True"
-                                    Visibility="{Binding ShowSortButton, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}"
+                                    Visibility="{Binding ShowSearchBar, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}"
                                     Style="{StaticResource SearchBarPlus}" />
                             </DockPanel>
                             <pf:PropertyItemsControl

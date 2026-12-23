@@ -66,11 +66,12 @@
             <pf:TransitioningContentControl
                 Grid.Row="1"
                 ClipToBounds="True"
+                IsHitTestVisible="False"
                 TransitionMode="Top2Bottom">
                 <TextBlock
                     Margin="2,2,0,0"
                     Foreground="{DynamicResource DangerTextBrush}"
-                    Text="{Binding Path=AdornedElement.(Validation.Errors)[0].ErrorContent, ElementName=adornedElementPlaceholder}" />
+                    Text="{Binding Path=AdornedElement.(Validation.Errors)/ErrorContent, ElementName=adornedElementPlaceholder}" />
             </pf:TransitioningContentControl>
         </Grid>
     </ControlTemplate>

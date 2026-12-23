@@ -23,7 +23,7 @@
         x:Key="BorderTipPrimary"
         BasedOn="{StaticResource BorderTipBaseStyle}"
         TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 

@@ -19,7 +19,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             SnapsToDevicePixels="True" />
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -97,7 +97,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Grid
                 x:Name="root"
                 Grid.Row="1"
@@ -181,7 +181,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                 SnapsToDevicePixels="True" />
             <Grid
                 x:Name="root"
@@ -283,7 +283,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Grid
                 x:Name="root"
                 Grid.Row="1"
@@ -397,7 +397,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Grid
                 x:Name="root"
                 Grid.Column="1"

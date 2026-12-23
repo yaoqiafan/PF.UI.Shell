@@ -64,7 +64,7 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             ClipToBounds="True"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             SnapsToDevicePixels="true">
                             <Grid>
                                 <Border
@@ -127,8 +127,8 @@
                             <Trigger.ExitActions>
                                 <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
                             </Trigger.ExitActions>
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -173,7 +173,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true">
                         <pf:ToggleBlock
                             HorizontalContentAlignment="Stretch"

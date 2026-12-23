@@ -28,7 +28,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -46,7 +46,7 @@
                                 Margin="4"
                                 VerticalAlignment="Top"
                                 Background="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}"
-                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                             <ContentPresenter
                                 x:Name="PART_CalendarPresenter"
                                 Grid.Row="0"

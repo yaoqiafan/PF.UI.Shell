@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-PF.UI is a WPF UI component library and application shell repository. It houses the contract layer (`PF.Core`), a custom control library (`PF.UI.Controls`), a theme resource dictionary (`PF.UI.Resources`), shared WPF utilities (`PF.UI.Shared`), and a minimal Prism application entry point (`PF.UI`).
+PF.UI is a WPF UI component library and application shell repository. It houses a custom control library (`PF.UI.Controls`), a theme resource dictionary (`PF.UI.Resources`), shared WPF utilities (`PF.UI.Shared`), and a minimal Prism application entry point (`PF.UI`).
 
 **Solution file**: `PF.UI.slnx` (requires Visual Studio 2022 or JetBrains Rider)
 
@@ -24,19 +24,12 @@ Dependencies flow downward — no cycles:
 
 ```
 PF.UI                → App entry point (Prism bootstrapper + MainWindow with ContentRegion)
-PF.UI.Resources      → Theme dictionaries, fonts, colors; depends on PF.Core + PF.UI.Controls
+PF.UI.Resources      → Theme dictionaries, fonts, colors; depends on PF.UI.Controls
 PF.UI.Controls       → Custom controls (Button, Drawer, Growl, StepBar, etc.); depends on PF.UI.Shared
 PF.UI.Shared         → Converters, helpers, drawing, media, interop utilities (no UI.Controls dep)
-PF.Core              → Interfaces, enums, attributes, entities — zero external deps; NuGet-packaged
 ```
 
 ## Key Architectural Details
-
-### PF.Core
-Contract-only layer shared with `PF.AutoFramework`. Packaged as NuGet on Release builds. Contains:
-- **Interfaces** — grouped by domain: `Alarm/`, `Device/Hardware/`, `Device/Mechanisms/`, `Station/`, `SecsGem/`, `Configuration/`, `Identity/`, `Logging/`, `Production/`
-- **Attributes** — `[AlarmInfo]`, `[MechanismUI]`, `[StationUI]`, `[ModuleNavigation]`, `[ParamView]`
-- **Constants** — `AlarmCodes.cs` (enum + extension pattern), `NavigationConstants.cs`, `LogCategories.cs`
 
 ### PF.UI.Controls
 Custom WPF control library. Controls are grouped in `Controls/` by category: `Attach/` (attached properties), `Base/`, `Block/`, `Button/`, `Drawer/`, `Growl/`, `Input/` (AutoCompleteTextBox, CheckComboBox, SearchComboBox), `Loading/`, `Panel/`, `PropertyGrid/`, `Ribbon/`, `SideMenu/`, `Slider/` (RangeSlider, CompareSlider), `StepBar/`, `TabControl/`, `Time/` (Clock, FlipClock, TimeBar), `Window/` (GlowWindow), and more.
@@ -65,10 +58,10 @@ Pure utility layer (no dependency on `PF.UI.Controls`). Key namespaces:
 
 | File | Purpose |
 |------|---------|
-| `Common.props` | `net8.0`, nullable, implicit usings — for non-WPF projects (PF.Core) |
-| `Common.Desktop.props` | `net8.0-windows`, WPF enabled — for all UI projects |
+| `Directory.Build.props` | `PFDotNet` picks the target frameworks: `net8.0-windows`, `net10.0-windows`, or `all` for both |
+| `Common.Desktop.props` | Applies those target frameworks, WPF enabled — for all UI projects |
 | `Directory.Packages.props` | Central NuGet version management (Prism 9, DryIoc 6, EF Core 9, log4net 3, etc.) |
 
 ## NuGet Packaging
 
-`PF.Core`, `PF.UI.Controls`, `PF.UI.Resources`, and `PF.UI.Shared` are all `<IsPackable>true</IsPackable>` and generate NuGet packages on Release builds. When modifying public APIs in these projects, ensure backwards compatibility with consuming projects in `PF.AutoFramework`.
+`PF.UI.Controls`, `PF.UI.Resources`, and `PF.UI.Shared` are all `<IsPackable>true</IsPackable>` and generate NuGet packages on Release builds. When modifying public APIs in these projects, ensure backwards compatibility with consuming projects in `PF.AutoFramework`.

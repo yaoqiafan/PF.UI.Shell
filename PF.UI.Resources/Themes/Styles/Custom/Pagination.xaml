@@ -30,7 +30,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <StackPanel
                             Margin="{TemplateBinding Padding}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -89,7 +89,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource OnPrimaryBrush}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="PaginationButtonStyle" Value="{StaticResource PaginationButtonStyle}" />
         <Setter Property="Focusable" Value="False" />
@@ -102,7 +102,9 @@
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
                         <Button
                             x:Name="PART_ButtonLeft"
+                            Height="{StaticResource DefaultControlHeight}"
                             MinWidth="30"
+                            pf:IconElement.Height="12"
                             Padding="10,8"
                             pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}"
                             pf:IconElement.Geometry="{StaticResource LeftGeometry}"
@@ -157,7 +159,9 @@
                         </StackPanel>
                         <Button
                             x:Name="PART_ButtonRight"
+                            Height="{StaticResource DefaultControlHeight}"
                             MinWidth="30"
+                            pf:IconElement.Height="12"
                             Margin="-1,0,0,0"
                             Padding="10,8"
                             pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}"

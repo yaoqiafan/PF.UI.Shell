@@ -35,7 +35,7 @@ dotnet add package PF.UI.Resources   # 提供样式，二者需搭配使用
 | `TabControl/` | 增强 TabControl |
 | `Tag/` | 标签/徽章类控件（Tag、Badge） |
 | `Text/` | 文本效果、高亮文本块 |
-| `Time/` | Clock、FlipClock、TimeBar 等时间类控件 |
+| `Time/` | Clock、FlipClock 等时间类控件 |
 | `Window/` | GlowWindow、BlurWindow、自定义 `Window` 基类 |
 
 `Interactivity/` 目录额外提供移植自 Expression.Interactions / Windows.Interactivity 的行为

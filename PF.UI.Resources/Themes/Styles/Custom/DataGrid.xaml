@@ -47,7 +47,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="DG_ScrollViewer" Focusable="false">
                             <ScrollViewer.Template>
@@ -119,6 +119,7 @@
                                             Grid.Row="1"
                                             Grid.Column="2"
                                             Width="4"
+                                            MinWidth="0"
                                             Margin="2"
                                             Maximum="{TemplateBinding ScrollableHeight}"
                                             Opacity="0.8"

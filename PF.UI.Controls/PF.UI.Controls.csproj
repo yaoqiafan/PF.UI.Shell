@@ -73,6 +73,24 @@ v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本
 - 新增 ThemeTransition.Apply(mode, 按钮) / Run(按钮, 切换动作)：新主题从按钮处以圆形扩散到整个窗口（含标题栏），默认 500 ms。
   旧画面直接从屏幕抓取、盖在窗口内容最上层，换好主题并画完一帧后才开始扩散；不用透明窗口，动画期间不重新排版。
   没放完又切换时从当前画面接着扩散；跟随 AnimationAssist，关闭动画时直接切换。
+[样式变体修复]
+- 状态色变体（Badge、Label、ProgressBar、ProgressButton、ToggleButton、RepeatButton、SplitButton、RadioButtonSameAsButton）的文字改用 On* 前景色：
+  浅色主题下不再是彩底黑字，警告色统一配黑字；Primary 变体的底色与 ButtonPrimary 一样改为深一档主色。实心分组按钮、胶囊标签、分页选中项同样改为白字。
+- Pagination：左右箭头在高度不受限的容器里会撑到几百像素，现固定为控件高度；同一窗口里多个 Pagination 不再互相取消选中。
+- 按钮类控件高度较小时文字不再被裁掉或偏下（ElasticPadding）；ListBoxCustom 系列列表项文字跟随主题，并支持 Padding。
+- RelativePanel：附加属性后设或改变时重新排版（原来用 ElementName 绑定时位置不对）。
+  行为变化：FlexPanel 不换行时，FlexEnd / Center 按面板高度对齐，原来只在这一行自身高度内对齐。
+[对比度与模板修复]
+- 列表、树、搜索下拉框的选中行和菜单勾选框改用 DarkPrimaryBrush 底加 OnPrimaryBrush 字；状态色当文字的地方（选项卡、表格排序、虚线按钮、Growl、启动屏日志）改用 *TextBrush。
+- 输入类控件的下拉箭头、微调箭头、清除按钮改用 SecondaryTextBrush，不再随边框变色；三种下拉框的弹层四边都有边线；卡片外框和 Divider 线变淡，Divider 标题改为 12 号次级文字色。
+- 新增 PropertyGrid.ShowSearchBar（默认 true）。行为变化：ShowSortButton=False 不再连搜索栏一起隐藏，两个都要隐藏时另设 ShowSearchBar=False。
+- 行为变化：NumericUpDown 的上下箭头改为 RepeatButton，按住会连续加减、ValueChanged 连续触发，点击时输入框不丢焦点。
+- 输入框为空时不显示清除按钮，正在输入时也会显示（方便触摸屏）；校验错误文字不再挡住下面的控件；禁用的 Plus 输入框边框不再淡到看不见。
+- 行为变化：条纹进度条的条纹画在模板里，Foreground 只管填充色，可以是任意画刷；原来自己写整幅条纹 DrawingBrush 的，改为只设颜色。
+- 新增高度键 CompactControlHeight 28、RegularControlHeight 32、TouchControlHeight 44，控件默认高度不变。
+[性能]
+- 滚动条滑块悬停改用缩放动画，不再每帧重新排版；模板里的圆角绑定改为 TemplateBinding；几处渐变和缓动冻结；SlidingTabContainer 滑块去掉阴影。
+- SideMenuItem 去掉选中高亮的延迟遮罩（ListBox、TreeView 不变）。
 [按需加载 DeferredContent]
 - 新增 DeferredContent：内容写成 DataTemplate，页面先只建框架，模板内容在 UI 线程空闲时分批构建（Background 优先级，每批约 8 ms），
   批与批之间界面照常响应、动画不停。Mode = Idle（默认，按顺序空闲时建）/ WhenVisible（滚到可见区域上下一屏内才建）；

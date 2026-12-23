@@ -20,7 +20,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -79,7 +79,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         SnapsToDevicePixels="true">
                         <CheckBox
                             MinHeight="{TemplateBinding MinHeight}"
@@ -115,7 +115,7 @@
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
-                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <ToggleButton
                 Grid.Column="1"
                 Width="Auto"
@@ -130,7 +130,7 @@
                 BorderThickness="0"
                 ClickMode="Release"
                 Focusable="False"
-                Foreground="{TemplateBinding BorderBrush}"
+                Foreground="{DynamicResource SecondaryTextBrush}"
                 IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                 Style="{StaticResource ToggleButtonIconTransparent}" />
             <Border Grid.Column="0" Margin="-4,0">
@@ -161,8 +161,8 @@
                         Margin="0,0,0,8"
                         Background="{DynamicResource FloatingSurfaceBrush}"
                         BorderBrush="{DynamicResource BorderBrush}"
-                        BorderThickness="0,1,0,0"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                        BorderThickness="1"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         Effect="{StaticResource EffectShadow2}">
                         <pf:ToggleBlock
                             HorizontalContentAlignment="Stretch"
@@ -283,7 +283,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
@@ -306,7 +306,7 @@
                     BorderThickness="0"
                     ClickMode="Release"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     Style="{StaticResource ToggleButtonIconTransparent}" />
                 <Border Grid.Column="0" Margin="-4,0">
@@ -337,8 +337,8 @@
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
                             <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
@@ -447,7 +447,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
@@ -470,7 +470,7 @@
                     BorderThickness="0"
                     ClickMode="Release"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     Style="{StaticResource ToggleButtonIconTransparent}" />
                 <Border Grid.Column="0" Margin="-4,0">
@@ -501,8 +501,8 @@
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
                             <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
@@ -625,7 +625,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
@@ -648,7 +648,7 @@
                     BorderThickness="0"
                     ClickMode="Release"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     Style="{StaticResource ToggleButtonIconTransparent}" />
                 <Border Grid.Column="0" Margin="-4,0">
@@ -674,7 +674,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Hidden" />
                 <Popup
@@ -695,8 +695,8 @@
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
                             <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"
@@ -827,7 +827,7 @@
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
-                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <TextBlock
                     Grid.Column="0"
                     Margin="{TemplateBinding Padding}"
@@ -850,7 +850,7 @@
                     BorderThickness="0"
                     ClickMode="Release"
                     Focusable="False"
-                    Foreground="{TemplateBinding BorderBrush}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
                     Style="{StaticResource ToggleButtonIconTransparent}" />
                 <Border Grid.Column="0" Margin="-4,0">
@@ -876,7 +876,7 @@
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
-                    Foreground="{Binding BorderBrush, ElementName=border}"
+                    Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}"
                     Visibility="Hidden" />
                 <Popup
@@ -897,8 +897,8 @@
                             Margin="0,0,0,8"
                             Background="{DynamicResource FloatingSurfaceBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
-                            BorderThickness="0,1,0,0"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Effect="{StaticResource EffectShadow2}">
                             <pf:ToggleBlock
                                 HorizontalContentAlignment="Stretch"

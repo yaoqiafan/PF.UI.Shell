@@ -205,7 +205,7 @@
                                 Background="{DynamicResource RegionBrush}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                 <Border.Effect>
                                     <DropShadowEffect
                                         BlurRadius="8"

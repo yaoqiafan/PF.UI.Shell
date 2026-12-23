@@ -102,6 +102,18 @@ public class PropertyGrid : Control
         set => SetValue(ShowSortButtonProperty, ValueBoxes.BooleanBox(value));
     }
 
+    public static readonly DependencyProperty ShowSearchBarProperty = DependencyProperty.Register(
+        nameof(ShowSearchBar), typeof(bool), typeof(PropertyGrid), new PropertyMetadata(ValueBoxes.TrueBox));
+
+    /// <summary>
+    ///     是否显示搜索栏（默认显示）。3.0 之前搜索栏跟着 <see cref="ShowSortButton" /> 一起隐藏
+    /// </summary>
+    public bool ShowSearchBar
+    {
+        get => (bool) GetValue(ShowSearchBarProperty);
+        set => SetValue(ShowSearchBarProperty, ValueBoxes.BooleanBox(value));
+    }
+
     public override void OnApplyTemplate()
     {
         if (_searchBar != null)

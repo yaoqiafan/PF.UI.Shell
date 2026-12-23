@@ -82,7 +82,7 @@
                             Panel.ZIndex="0"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <ScrollViewer
                                 x:Name="PART_ContentHost"
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -210,7 +210,7 @@
                             Panel.ZIndex="0"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <AdornerDecorator>
                                 <DocumentPageView
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -387,7 +387,7 @@
                             Panel.ZIndex="0"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             KeyboardNavigation.IsTabStop="False"
                             KeyboardNavigation.TabIndex="1"
                             KeyboardNavigation.TabNavigation="Local" />

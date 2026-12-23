@@ -21,27 +21,7 @@
 
     <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="FocusVisualStyle">
-            <Setter.Value>
-                <Style>
-                    <Setter Property="Control.Template">
-                        <Setter.Value>
-                            <ControlTemplate>
-                                <Rectangle
-                                    Margin="2"
-                                    Opacity=".6"
-                                    RadiusX="4"
-                                    RadiusY="4"
-                                    SnapsToDevicePixels="true"
-                                    Stroke="{DynamicResource SecondaryBorderBrush}"
-                                    StrokeDashArray="1 1"
-                                    StrokeThickness="2" />
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
@@ -330,7 +310,7 @@
                                     VerticalAlignment="Center"
                                     pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                                     pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
-                                    Foreground="{DynamicResource PrimaryBrush}"
+                                    Foreground="{DynamicResource AccentTextBrush}"
                                     IsEnabled="False"
                                     Opacity="1"
                                     Style="{StaticResource ToggleButtonIconTransparent}" />
@@ -361,11 +341,10 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="SortDirection" Value="Ascending">
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
             </Trigger>
             <Trigger Property="SortDirection" Value="Descending">
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>
@@ -479,7 +458,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             SnapsToDevicePixels="True" />
                         <ScrollViewer
                             x:Name="PART_ContentHost"
@@ -574,7 +553,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             SnapsToDevicePixels="True" />
                         <ScrollViewer
                             x:Name="PART_ContentHost"

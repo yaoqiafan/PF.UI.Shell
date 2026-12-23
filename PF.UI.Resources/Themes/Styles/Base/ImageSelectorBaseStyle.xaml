@@ -24,14 +24,14 @@
                         VerticalContentAlignment="Stretch"
                         Command="pf:ControlCommands.Switch"
                         Style="{StaticResource ButtonCustom}">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:DashedBorder
                                 Background="{TemplateBinding PreviewBrush}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
                                 BorderDashArray="{TemplateBinding StrokeDashArray}"
                                 BorderDashThickness="{TemplateBinding StrokeThickness}"
                                 BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                 <Border
                                     Width="30"
                                     Height="30"

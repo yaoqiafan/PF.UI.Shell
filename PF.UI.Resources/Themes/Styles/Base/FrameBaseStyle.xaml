@@ -20,7 +20,7 @@
             Background="{TemplateBinding Background}"
             BorderBrush="{TemplateBinding BorderBrush}"
             BorderThickness="{TemplateBinding BorderThickness}"
-            CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
             <DockPanel LastChildFill="True">
                 <Border
                     Background="{DynamicResource DarkDefaultBrush}"
@@ -81,7 +81,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <ContentPresenter x:Name="PART_FrameCP" SnapsToDevicePixels="True" />
                     </Border>
                 </ControlTemplate>

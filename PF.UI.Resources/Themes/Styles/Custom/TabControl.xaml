@@ -30,7 +30,7 @@
                         Background="{TemplateBinding Background}"
                         BorderBrush="{DynamicResource BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <ContentPresenter
                             x:Name="contentPresenter"
                             Margin="{TemplateBinding Padding}"
@@ -406,7 +406,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pf:TitleElement.BorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
 </ResourceDictionary>

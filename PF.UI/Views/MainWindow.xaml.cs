@@ -6,6 +6,8 @@ using PF.UI.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -32,6 +34,7 @@ namespace PF.UI.Views
 
             InitializeComponent();
             ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
+            VersionText.Text = GetVersionText();
 
             // Prism 自动装配的 DataContext 在 InitializeComponent 期间已设置
             if (DataContext is MainWindowViewModel vm)
@@ -41,6 +44,16 @@ namespace PF.UI.Views
                 if (e.NewValue is MainWindowViewModel newVm)
                     BuildNavMenu(newVm);
             };
+        }
+
+        /// <summary>控件库版本和当前运行的 .NET 版本，例如“v3.0.0 — .NET 8.0.22”。</summary>
+        private static string GetVersionText()
+        {
+            var assembly = typeof(PF.UI.Controls.Window).Assembly;
+            var version = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                          ?? assembly.GetName().Version?.ToString(3);
+            // 去掉编译时附加的“+提交号”
+            return $"v{version?.Split('+')[0]} — {RuntimeInformation.FrameworkDescription}";
         }
 
         // ─── 主题切换 ─────────────────────────────────────────────────────

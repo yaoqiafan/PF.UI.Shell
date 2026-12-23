@@ -15,7 +15,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
         <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource TitleBrush}" />
-        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
 </ResourceDictionary>
