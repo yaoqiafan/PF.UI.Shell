@@ -4755,7 +4755,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -4778,7 +4778,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -4832,7 +4832,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
               <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
               <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
               <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
@@ -5607,20 +5607,20 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
             </DataTrigger>
             <DataTrigger Binding="{Binding IsInRange}" Value="True">
-              <Setter TargetName="Band" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Band" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding IsPreview}" Value="True">
-              <Setter TargetName="Band" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Band" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
               <Setter TargetName="Band" Property="Opacity" Value="0.55" />
             </DataTrigger>
             <DataTrigger Binding="{Binding IsStart}" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource PrimaryBrush}" />
-              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
               <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding IsEnd}" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource PrimaryBrush}" />
-              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
               <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding IsFocused}" Value="True">
@@ -5654,7 +5654,7 @@ Themes\Styles\Custom\Window.xaml
           </Border>
           <ControlTemplate.Triggers>
             <DataTrigger Binding="{Binding IsInRange}" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </DataTrigger>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
@@ -5861,7 +5861,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
             </DataTrigger>
             <DataTrigger Binding="{Binding IsSelected}" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource PrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
               <Setter TargetName="Weekday" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
               <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </DataTrigger>
@@ -5900,7 +5900,7 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </Trigger>
             <DataTrigger Binding="{Binding IsSelected}" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
               <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
               <Setter TargetName="Name" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
               <Setter TargetName="AllDay" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
@@ -17044,10 +17044,10 @@ Themes\Styles\Custom\Window.xaml
               </Grid.ColumnDefinitions>
               <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
               <ToggleButton x:Name="StartFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=StartPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
-              <!--  单月日历 + 时分秒列表；打开时才创建  -->
+              <!--  单月日历 + 时分秒列表；打开时才创建。只能用 ContentPresenter：ContentControl 会把本控件收为逻辑子元素，形成循环而崩溃  -->
               <Popup x:Name="StartPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=StartFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=StartField}" PopupAnimation="Fade" StaysOpen="False">
                 <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
-                  <ContentControl x:Name="StartPopupHost" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" Focusable="False" />
+                  <ContentPresenter x:Name="StartPopupHost" Content="{Binding RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" />
                 </Border>
               </Popup>
             </Grid>
@@ -17061,10 +17061,10 @@ Themes\Styles\Custom\Window.xaml
               </Grid.ColumnDefinitions>
               <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
               <ToggleButton x:Name="EndFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=EndPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
-              <!--  单月日历 + 时分秒列表；打开时才创建  -->
+              <!--  单月日历 + 时分秒列表；打开时才创建。只能用 ContentPresenter：ContentControl 会把本控件收为逻辑子元素，形成循环而崩溃  -->
               <Popup x:Name="EndPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=EndFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=EndField}" PopupAnimation="Fade" StaysOpen="False">
                 <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
-                  <ContentControl x:Name="EndPopupHost" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" Focusable="False" />
+                  <ContentPresenter x:Name="EndPopupHost" Content="{Binding RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" />
                 </Border>
               </Popup>
             </Grid>
@@ -17092,12 +17092,6 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="UseWheelPopup" Value="True">
         <Setter TargetName="StartPopupHost" Property="ContentTemplate" Value="{StaticResource DateTimeSelectorStartTimeWheelTemplate}" />
         <Setter TargetName="EndPopupHost" Property="ContentTemplate" Value="{StaticResource DateTimeSelectorEndTimeWheelTemplate}" />
-      </Trigger>
-      <Trigger SourceName="StartPopup" Property="IsOpen" Value="True">
-        <Setter TargetName="StartPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
-      </Trigger>
-      <Trigger SourceName="EndPopup" Property="IsOpen" Value="True">
-        <Setter TargetName="EndPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -17130,10 +17124,10 @@ Themes\Styles\Custom\Window.xaml
                 </Grid.ColumnDefinitions>
                 <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
                 <ToggleButton x:Name="StartFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=StartPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
-                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <!--  单月日历 + 时分秒列表；打开时才创建。只能用 ContentPresenter：ContentControl 会把本控件收为逻辑子元素，形成循环而崩溃  -->
                 <Popup x:Name="StartPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=StartFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=StartField}" PopupAnimation="Fade" StaysOpen="False">
                   <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
-                    <ContentControl x:Name="StartPopupHost" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" Focusable="False" />
+                    <ContentPresenter x:Name="StartPopupHost" Content="{Binding RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" />
                   </Border>
                 </Popup>
               </Grid>
@@ -17147,10 +17141,10 @@ Themes\Styles\Custom\Window.xaml
                 </Grid.ColumnDefinitions>
                 <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
                 <ToggleButton x:Name="EndFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=EndPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
-                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <!--  单月日历 + 时分秒列表；打开时才创建。只能用 ContentPresenter：ContentControl 会把本控件收为逻辑子元素，形成循环而崩溃  -->
                 <Popup x:Name="EndPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=EndFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=EndField}" PopupAnimation="Fade" StaysOpen="False">
                   <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
-                    <ContentControl x:Name="EndPopupHost" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" Focusable="False" />
+                    <ContentPresenter x:Name="EndPopupHost" Content="{Binding RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" />
                   </Border>
                 </Popup>
               </Grid>
@@ -17191,12 +17185,6 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="UseWheelPopup" Value="True">
         <Setter TargetName="StartPopupHost" Property="ContentTemplate" Value="{StaticResource DateTimeSelectorStartTimeWheelTemplate}" />
         <Setter TargetName="EndPopupHost" Property="ContentTemplate" Value="{StaticResource DateTimeSelectorEndTimeWheelTemplate}" />
-      </Trigger>
-      <Trigger SourceName="StartPopup" Property="IsOpen" Value="True">
-        <Setter TargetName="StartPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
-      </Trigger>
-      <Trigger SourceName="EndPopup" Property="IsOpen" Value="True">
-        <Setter TargetName="EndPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -17226,10 +17214,10 @@ Themes\Styles\Custom\Window.xaml
                 </Grid.ColumnDefinitions>
                 <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditStartTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
                 <ToggleButton x:Name="StartFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=StartPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
-                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <!--  单月日历 + 时分秒列表；打开时才创建。只能用 ContentPresenter：ContentControl 会把本控件收为逻辑子元素，形成循环而崩溃  -->
                 <Popup x:Name="StartPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=StartFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=StartField}" PopupAnimation="Fade" StaysOpen="False">
                   <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
-                    <ContentControl x:Name="StartPopupHost" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" Focusable="False" />
+                    <ContentPresenter x:Name="StartPopupHost" Content="{Binding RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{StaticResource DateTimeSelectorStartTimeCalendarTemplate}" />
                   </Border>
                 </Popup>
               </Grid>
@@ -17243,10 +17231,10 @@ Themes\Styles\Custom\Window.xaml
                 </Grid.ColumnDefinitions>
                 <pf:DateTimeSegmentBox Margin="10,0,0,0" Format="{Binding DateTimeFormat, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource DateTimeSegmentBoxPlainStyle}" Value="{Binding EditEndTime, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
                 <ToggleButton x:Name="EndFieldToggle" Grid.Column="1" IsHitTestVisible="{Binding IsOpen, ElementName=EndPopup, Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorDropDownToggleStyle}" />
-                <!--  单月日历 + 时分秒列表；打开时才创建  -->
+                <!--  单月日历 + 时分秒列表；打开时才创建。只能用 ContentPresenter：ContentControl 会把本控件收为逻辑子元素，形成循环而崩溃  -->
                 <Popup x:Name="EndPopup" pf:PopupMaterial.Attach="True" AllowsTransparency="True" IsOpen="{Binding IsChecked, ElementName=EndFieldToggle, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=EndField}" PopupAnimation="Fade" StaysOpen="False">
                   <Border Style="{StaticResource DateTimeSelectorDropDownBorderStyle}">
-                    <ContentControl x:Name="EndPopupHost" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" Focusable="False" />
+                    <ContentPresenter x:Name="EndPopupHost" Content="{Binding RelativeSource={RelativeSource TemplatedParent}}" ContentTemplate="{StaticResource DateTimeSelectorEndTimeCalendarTemplate}" />
                   </Border>
                 </Popup>
               </Grid>
@@ -17287,12 +17275,6 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="UseWheelPopup" Value="True">
         <Setter TargetName="StartPopupHost" Property="ContentTemplate" Value="{StaticResource DateTimeSelectorStartTimeWheelTemplate}" />
         <Setter TargetName="EndPopupHost" Property="ContentTemplate" Value="{StaticResource DateTimeSelectorEndTimeWheelTemplate}" />
-      </Trigger>
-      <Trigger SourceName="StartPopup" Property="IsOpen" Value="True">
-        <Setter TargetName="StartPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
-      </Trigger>
-      <Trigger SourceName="EndPopup" Property="IsOpen" Value="True">
-        <Setter TargetName="EndPopupHost" Property="Content" Value="{Binding RelativeSource={RelativeSource TemplatedParent}}" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>

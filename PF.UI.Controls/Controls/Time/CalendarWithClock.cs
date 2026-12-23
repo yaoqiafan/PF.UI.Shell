@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using PF.UI.Shared.Data;
@@ -52,6 +53,9 @@ public class CalendarWithClock : Control
 
     private bool _isLoaded;
 
+    /// <summary>正在把 DisplayDateTime 同步给日历和时钟（列表模式）。</summary>
+    private bool _syncingParts;
+
     private IDictionary<DependencyProperty, bool> _isHandlerSuspended;
 
     #endregion Data
@@ -80,6 +84,11 @@ public class CalendarWithClock : Control
         {
             if (_isLoaded) return;
             _isLoaded = true;
+
+            // DisplayDateTime 由外面绑定且已经有值（DateTimeSelector 的弹层）：以它为准，不能改成当前时间再写回去
+            if (SelectedDateTime == null && DisplayDateTime != DateTime.MinValue &&
+                BindingOperations.IsDataBound(this, DisplayDateTimeProperty)) return;
+
             DisplayDateTime = SelectedDateTime ?? DateTime.Now;
         };
     }
@@ -163,8 +172,21 @@ public class CalendarWithClock : Control
         if (ctl.ClockMode == CalendarClockMode.List)
         {
             // 列表模式沿用原 CalendarWithListClock 的行为：用户在日历或列表上改动时也触发 DisplayDateTimeChanged
-            ctl._clock.SelectedTime = v;
-            ctl._calendar.DisplayDate = v;
+            // 日历的选中日期也要跟上：否则打开时没有高亮日期，只改时分秒也不生效。
+            // 同步期间日历、时钟的变化不回写（逐个设置时中间值是旧日期 + 新时间）
+            var syncing = ctl._syncingParts;
+            ctl._syncingParts = true;
+            try
+            {
+                ctl._clock.SelectedTime = v;
+                ctl._calendar.SelectedDate = v == DateTime.MinValue ? null : v.Date;
+                ctl._calendar.DisplayDate = v;
+            }
+            finally
+            {
+                ctl._syncingParts = syncing;
+            }
+
             ctl.OnDisplayDateTimeChanged(new FunctionEventArgs<DateTime>(v));
             return;
         }
@@ -316,6 +338,8 @@ public class CalendarWithClock : Control
 
     private void Calendar_SelectedDatesChanged(object sender, SelectionChangedEventArgs e)
     {
+        // 程序同步时不能释放鼠标捕获，否则 StaysOpen=False 的弹层会立即关闭
+        if (_syncingParts) return;
         Mouse.Capture(null);
         UpdateDisplayTime();
     }
@@ -324,12 +348,16 @@ public class CalendarWithClock : Control
 
     private void UpdateDisplayTime()
     {
-        if (_calendar?.SelectedDate != null && _clock != null)
+        if (!_syncingParts && _calendar?.SelectedDate != null && _clock != null)
         {
             var date = _calendar.SelectedDate.Value;
             var time = _clock.DisplayTime;
 
             var result = new DateTime(date.Year, date.Month, date.Day, time.Hour, time.Minute, time.Second);
+
+            // 只差不到一秒的零头（例如“现在”带毫秒）不算改动，打开弹层时不回写
+            var current = DisplayDateTime;
+            if (ClockMode == CalendarClockMode.List && result == current.AddTicks(-(current.Ticks % TimeSpan.TicksPerSecond))) return;
             SetValueNoCallback(DisplayDateTimeProperty, result);
         }
     }

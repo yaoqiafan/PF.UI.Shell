@@ -1024,6 +1024,8 @@ namespace PF.UI.Controls
             var calendar = new CalendarWithListClock();
             calendar.SetResourceReference(BackgroundProperty, "BorderBrush");
             calendar.SetBinding(ForegroundProperty, new System.Windows.Data.Binding(nameof(Foreground)) { Source = this });
+            // 日历第一次显示时会取 SelectedDateTime，没有就用当前时间；不设的话一打开弹层时间就被改成“现在”
+            calendar.SelectedDateTime = value;
             calendar.UPadtaSelectedDate(value);
             return calendar;
         }

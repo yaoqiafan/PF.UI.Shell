@@ -43,7 +43,7 @@
                             <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter TargetName="Weekday" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
                             <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
                         </DataTrigger>
@@ -103,7 +103,7 @@
                             <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </Trigger>
                         <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
                             <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
                             <Setter TargetName="Name" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
                             <Setter TargetName="AllDay" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />

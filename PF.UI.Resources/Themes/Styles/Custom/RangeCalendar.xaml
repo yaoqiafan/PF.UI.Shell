@@ -52,20 +52,20 @@
                             <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsInRange}" Value="True">
-                            <Setter TargetName="Band" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+                            <Setter TargetName="Band" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsPreview}" Value="True">
-                            <Setter TargetName="Band" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+                            <Setter TargetName="Band" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
                             <Setter TargetName="Band" Property="Opacity" Value="0.55" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsStart}" Value="True">
-                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                            <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsEnd}" Value="True">
-                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                            <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
                         </DataTrigger>
                         <DataTrigger Binding="{Binding IsFocused}" Value="True">
@@ -112,7 +112,7 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding IsInRange}" Value="True">
-                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource LightPrimaryBrush}" />
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
                         </DataTrigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
