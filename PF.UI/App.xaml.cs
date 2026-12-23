@@ -7,7 +7,10 @@ using PF.UI.Views.Dialogs;
 using PF.UI.ViewModels.Dialogs;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools;
+using System.Windows.Controls;
+using PF.UI.ViewModels.Demos;
 using Prism.Ioc;
+using Prism.Mvvm;
 
 namespace PF.UI
 {
@@ -68,6 +71,24 @@ namespace PF.UI
             return window;
         }
 
+        /// <summary>
+        ///     按钮组的六个页面共用 ButtonsDemoViewModel（交互日志、长按计数、进度等），
+        ///     不按命名约定去找各自的 ViewModel。
+        /// </summary>
+        protected override void ConfigureViewModelLocator()
+        {
+            base.ConfigureViewModelLocator();
+
+            foreach (var view in new[]
+                     {
+                         typeof(ButtonDemoView), typeof(ToggleButtonDemoView), typeof(RadioButtonDemoView),
+                         typeof(RepeatButtonDemoView), typeof(ProgressButtonDemoView), typeof(SplitButtonDemoView)
+                     })
+            {
+                ViewModelLocationProvider.Register(view.ToString(), typeof(ButtonsDemoViewModel));
+            }
+        }
+
         protected override void RegisterTypes(IContainerRegistry containerRegistry)
         {
             // 不再在启动时预热全部图标数据：图标在第一次使用时载入（PackIcon.Prewarm 仍保留给确有需要的程序）
@@ -75,80 +96,18 @@ namespace PF.UI
             containerRegistry.RegisterDialogWindow<PFDialogWindow>();
             containerRegistry.RegisterDialog<ConfirmDialogView, ConfirmDialogViewModel>("ConfirmDialog");
 
-            // 已有演示
-            containerRegistry.RegisterForNavigation<PackIconDemoView>();
-            containerRegistry.RegisterForNavigation<RippleDemoView>();
-            containerRegistry.RegisterForNavigation<DialogDemoView>();
-
-            // 颜色系统（合并页）
-            containerRegistry.RegisterForNavigation<ColorDemoView>();
-
-            // 概览
-            containerRegistry.RegisterForNavigation<OverviewDemoView>();
-
-            // 回归点检（发版前逐项人工点检，代替单独的测试项目）
-            containerRegistry.RegisterForNavigation<RegressionCheckView>();
-            containerRegistry.RegisterForNavigation<StyleGalleryDemoView>();
-            containerRegistry.RegisterForNavigation<MotionDemoView>();
-
-            // 按钮
-            containerRegistry.RegisterForNavigation<ButtonsDemoView>();
-
-            // 输入
-            containerRegistry.RegisterForNavigation<TextInputDemoView>();
-            containerRegistry.RegisterForNavigation<SelectorsDemoView>();
-
-            // 数据
-            containerRegistry.RegisterForNavigation<DataDemoView>();
-            containerRegistry.RegisterForNavigation<MediaDemoView>();
-
-            // 布局
-            containerRegistry.RegisterForNavigation<PanelsDemoView>();
-
-            // 导航
-            containerRegistry.RegisterForNavigation<NavigationDemoView>();
-
-            // 反馈（拆分为3页）
-            containerRegistry.RegisterForNavigation<GrowlNotificationView>();
-            containerRegistry.RegisterForNavigation<StatusIndicatorView>();
-            containerRegistry.RegisterForNavigation<ProgressLoadingView>();
-
-            // 文字效果
-            containerRegistry.RegisterForNavigation<TextEffectsDemoView>();
-
-            // 动画
-            containerRegistry.RegisterForNavigation<AnimationDemoView>();
-
-            // 标签 & 评分
-            containerRegistry.RegisterForNavigation<TagsRateDemoView>();
-
-            // 滑块
-            containerRegistry.RegisterForNavigation<SlidersDemoView>();
-
-            // 时间
-            containerRegistry.RegisterForNavigation<TimeDemoView>();
-
-            // 附加属性
-            containerRegistry.RegisterForNavigation<AttachedDemoView>();
-
-            // 转换器
-            containerRegistry.RegisterForNavigation<ConvertersDemoView>();
-
-            // 交互
-            containerRegistry.RegisterForNavigation<InteractivityDemoView>();
-
-            // 窗口
-            containerRegistry.RegisterForNavigation<WindowsDemoView>();
-            containerRegistry.RegisterForNavigation<SplashDemoView>();
-
-            // 图像
-            containerRegistry.RegisterForNavigation<ImageViewerDemoView>();
-
-            // 杂项控件
-            containerRegistry.RegisterForNavigation<MiscDemoView>();
-
-            // 多语言
-            containerRegistry.RegisterForNavigation<I18nDemoView>();
+            // 演示页：PF.UI.Views.Demos 命名空间下以 View 结尾的 UserControl 全部注册，名字就是类名。
+            // 3.0 起演示程序按“每个控件一页”组织，页数变多，加页时不必再回来这里加一行。
+            foreach (var type in typeof(App).Assembly.GetTypes())
+            {
+                if (type.Namespace == "PF.UI.Views.Demos"
+                    && type.Name.EndsWith("View", StringComparison.Ordinal)
+                    && typeof(UserControl).IsAssignableFrom(type)
+                    && !type.IsAbstract)
+                {
+                    containerRegistry.RegisterForNavigation(type, type.Name);
+                }
+            }
         }
     }
 }

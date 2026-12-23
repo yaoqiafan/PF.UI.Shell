@@ -105,10 +105,53 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "按钮演示",
-                        Description = "Button / ProgressButton / SplitButton / Shield ...",
-                        ViewName = nameof(ButtonsDemoView),
+                        Title = "按钮",
+                        Description = "Button / ButtonIcon / Dashed / ContextMenuButton / Shield，含 .Small",
+                        ViewName = nameof(ButtonDemoView),
+                        Icon = PackIconKind.GestureTapButton
+                    },
+                    new NavItem
+                    {
+                        Title = "切换按钮",
+                        Description = "ToggleButton / Switch / Flip / Loading / ContextMenuToggleButton，含 .Small",
+                        ViewName = nameof(ToggleButtonDemoView),
+                        Icon = PackIconKind.ToggleSwitchOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "单选按钮与按钮组",
+                        Description = "RadioButton / ButtonGroup / ButtonGroupSolid，含 .Small",
+                        ViewName = nameof(RadioButtonDemoView),
                         Icon = PackIconKind.RadioboxMarked
+                    },
+                    new NavItem
+                    {
+                        Title = "长按按钮",
+                        Description = "RepeatButton / RepeatButtonIcon，含 .Small",
+                        ViewName = nameof(RepeatButtonDemoView),
+                        Icon = PackIconKind.GestureTapHold
+                    },
+                    new NavItem
+                    {
+                        Title = "进度按钮",
+                        Description = "ProgressButton 状态色",
+                        ViewName = nameof(ProgressButtonDemoView),
+                        Icon = PackIconKind.ProgressUpload
+                    },
+                    new NavItem
+                    {
+                        Title = "分裂按钮",
+                        Description = "SplitButton，含 .Small",
+                        ViewName = nameof(SplitButtonDemoView),
+                        Icon = PackIconKind.ChevronDownBoxOutline
+                    },
+                    // R1 对比用：拆分前的整页，用 PerfLog 比较前后；R5 删除
+                    new NavItem
+                    {
+                        Title = "按钮演示（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(ButtonsDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });

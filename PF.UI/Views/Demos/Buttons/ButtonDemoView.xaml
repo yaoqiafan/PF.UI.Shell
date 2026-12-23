@@ -1,0 +1,320 @@
+<UserControl x:Class="PF.UI.Views.Demos.ButtonDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             mc:Ignorable="d"
+             d:DesignWidth="820"
+             d:DataContext="{d:DesignInstance vm:ButtonsDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+
+    <controls:DemoPage Title="按钮 Button"
+                       Subtitle="ButtonDefault · Primary · Success · Info · Warning · Danger · Dashed · ButtonIcon · ContextMenuButton · Shield">
+        <controls:DemoPage.HeaderExtra>
+            <Border MinWidth="220" MaxWidth="340" CornerRadius="8" Padding="12,8"
+                    Background="{DynamicResource SecondaryRegionBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <pf:PackIcon Kind="Console" Width="14" Height="14"
+                                 Foreground="{DynamicResource ThirdlyTextBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding LastClickResult}" FontSize="11.5" FontFamily="Consolas"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </controls:DemoPage.HeaderExtra>
+        <StackPanel>
+            <TextBlock Text="基础按钮" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+
+
+                                        <!-- 实心 6 色 -->
+                                        <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                Padding="16,14" Margin="0,0,0,14"
+                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="实心按钮 (Solid) — 6 种语义色" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                <TextBlock Text="ButtonDefault / Primary / Success / Info / Warning / Danger"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                                <WrapPanel Margin="0,0,0,8">
+                                                    <Button Style="{StaticResource ButtonDefault}" Content="默认" Margin="0,0,10,8"
+                                                            Command="{Binding ButtonClickCommand}" CommandParameter="默认按钮" />
+                                                    <Button Style="{StaticResource ButtonPrimary}" Content="主要" Margin="0,0,10,8"
+                                                            Command="{Binding ButtonClickCommand}" CommandParameter="主要按钮" />
+                                                    <Button Style="{StaticResource ButtonSuccess}" Content="成功" Margin="0,0,10,8"
+                                                            Command="{Binding ButtonClickCommand}" CommandParameter="成功按钮" />
+                                                    <Button Style="{StaticResource ButtonInfo}" Content="信息" Margin="0,0,10,8"
+                                                            Command="{Binding ButtonClickCommand}" CommandParameter="信息按钮" />
+                                                    <Button Style="{StaticResource ButtonWarning}" Content="警告" Margin="0,0,10,8"
+                                                            Command="{Binding ButtonClickCommand}" CommandParameter="警告按钮" />
+                                                    <Button Style="{StaticResource ButtonDanger}" Content="危险" Margin="0,0,10,8"
+                                                            Command="{Binding ButtonClickCommand}" CommandParameter="危险按钮" />
+                                                </WrapPanel>
+
+                                                <!-- 小号 -->
+                                                <TextBlock Text="小号变体 (.Small)" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <WrapPanel Margin="0,0,0,8">
+                                                    <Button Style="{StaticResource ButtonDefault.Small}" Content="默认" Margin="0,0,8,4" />
+                                                    <Button Style="{StaticResource ButtonPrimary.Small}" Content="主要" Margin="0,0,8,4" />
+                                                    <Button Style="{StaticResource ButtonSuccess.Small}" Content="成功" Margin="0,0,8,4" />
+                                                    <Button Style="{StaticResource ButtonInfo.Small}" Content="信息" Margin="0,0,8,4" />
+                                                    <Button Style="{StaticResource ButtonWarning.Small}" Content="警告" Margin="0,0,8,4" />
+                                                    <Button Style="{StaticResource ButtonDanger.Small}" Content="危险" Margin="0,0,8,4" />
+                                                </WrapPanel>
+
+                                                <controls:DemoCodeBlock CodeLanguage="XAML"
+                                                    Code="{x:Static vm:ButtonsDemoViewModel.XamlButtonSolid}" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- 虚线 6 色 -->
+                                        <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                Padding="16,14" Margin="0,0,0,14"
+                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="虚线按钮 (Dashed) — 6 种语义色" FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                <TextBlock Text="ButtonDashed / DashedPrimary / DashedSuccess / DashedInfo / DashedWarning / DashedDanger"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                                <WrapPanel Margin="0,0,0,6">
+                                                    <Button Style="{StaticResource ButtonDashed}" Content="默认" Margin="0,0,10,6" />
+                                                    <Button Style="{StaticResource ButtonDashedPrimary}" Content="主要" Margin="0,0,10,6" />
+                                                    <Button Style="{StaticResource ButtonDashedSuccess}" Content="成功" Margin="0,0,10,6" />
+                                                    <Button Style="{StaticResource ButtonDashedInfo}" Content="信息" Margin="0,0,10,6" />
+                                                    <Button Style="{StaticResource ButtonDashedWarning}" Content="警告" Margin="0,0,10,6" />
+                                                    <Button Style="{StaticResource ButtonDashedDanger}" Content="危险" Margin="0,0,10,6" />
+                                                </WrapPanel>
+                                                <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,8,0,0"
+                                                    Code="{x:Static vm:ButtonsDemoViewModel.XamlButtonDashed}" />
+                                            </StackPanel>
+                                        </Border>
+
+            <TextBlock Text="图标按钮" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+
+
+                                                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                        Padding="16,14" Margin="0,0,0,14"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel>
+                                                        <TextBlock Text="方形图标 (ButtonIcon) + 圆形图标 (ButtonIconCircular)"
+                                                                   FontSize="13" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" />
+                                                        <WrapPanel Margin="0,0,0,8">
+                                                            <Button Style="{StaticResource ButtonIcon}" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="收藏">
+                                                                <pf:PackIcon Kind="Heart" Width="16" Height="16" />
+                                                            </Button>
+                                                            <Button Style="{StaticResource ButtonIcon}" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="评分">
+                                                                <pf:PackIcon Kind="Star" Width="16" Height="16" />
+                                                            </Button>
+                                                            <Button Style="{StaticResource ButtonIcon}" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="点赞">
+                                                                <pf:PackIcon Kind="ThumbUp" Width="16" Height="16" />
+                                                            </Button>
+                                                            <Button Style="{StaticResource ButtonIcon}" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="分享">
+                                                                <pf:PackIcon Kind="ShareVariant" Width="16" Height="16" />
+                                                            </Button>
+                                                        </WrapPanel>
+
+                                                        <TextBlock Text="圆形 (Circular)" FontSize="11" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                        <WrapPanel Margin="0,0,0,10">
+                                                            <Button Style="{StaticResource ButtonIconCircular}" Width="40" Height="40" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="播放">
+                                                                <pf:PackIcon Kind="Play" Width="18" Height="18" />
+                                                            </Button>
+                                                            <Button Style="{StaticResource ButtonIconCircular}" Width="40" Height="40" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="暂停">
+                                                                <pf:PackIcon Kind="Pause" Width="18" Height="18" />
+                                                            </Button>
+                                                            <Button Style="{StaticResource ButtonIconCircular}" Width="40" Height="40" Margin="0,0,8,8"
+                                                                    Command="{Binding ButtonClickCommand}" CommandParameter="停止">
+                                                                <pf:PackIcon Kind="Stop" Width="18" Height="18" />
+                                                            </Button>
+                                                        </WrapPanel>
+
+                                                        <controls:DemoCodeBlock CodeLanguage="XAML"
+                                                            Code="{x:Static vm:ButtonsDemoViewModel.XamlIconButtons}" />
+                                                    </StackPanel>
+                                                </Border>
+
+            <TextBlock Text="右键菜单按钮" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+
+                                                <!-- ContextMenuButton -->
+                                                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                        Padding="16,14" Margin="0,0,0,14"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel>
+                                                        <TextBlock Text="ContextMenuButton — 点击弹出右键菜单"
+                                                                   FontSize="13" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" />
+                                                        <pf:ContextMenuButton Content="更多操作 ▲" Width="130" Margin="0,0,0,6">
+                                                            <pf:ContextMenuButton.Menu>
+                                                                <ContextMenu>
+                                                                    <MenuItem Header="新建项目" />
+                                                                    <MenuItem Header="导入文件" />
+                                                                    <Separator />
+                                                                    <MenuItem Header="设置" />
+                                                                </ContextMenu>
+                                                            </pf:ContextMenuButton.Menu>
+                                                        </pf:ContextMenuButton>
+                                                        <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,8,0,0"
+                                                            Code="{x:Static vm:ButtonsDemoViewModel.XamlContextMenu}" />
+                                                    </StackPanel>
+                                                </Border>
+
+
+            <TextBlock Text="徽章按钮" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+
+                                                <!-- Shield -->
+                                                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                        Padding="16,14" Margin="0,0,0,14"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel>
+                                                        <TextBlock Text="Shield — 状态徽章按钮" FontSize="13" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" />
+                                                        <WrapPanel Margin="0,0,0,12">
+                                                            <pf:Shield Subject="设备" Status="在线" Color="{DynamicResource DarkSuccessBrush}"
+                                                                       Margin="0,0,10,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: 设备-在线" />
+                                                            <pf:Shield Subject="告警" Status="3条" Color="{DynamicResource DarkWarningBrush}"
+                                                                       Margin="0,0,10,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: 告警" />
+                                                            <pf:Shield Subject="错误" Status="5" Color="{DynamicResource DangerBrush}"
+                                                                       Margin="0,0,10,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: 错误" />
+                                                            <pf:Shield Subject="状态" Status="离线" Color="{DynamicResource SecondaryTextBrush}"
+                                                                       Margin="0,0,10,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: 离线" />
+                                                            <pf:Shield Subject="信息" Status="12" Color="{DynamicResource PrimaryBrush}"
+                                                                       Margin="0,0,10,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: 信息" />
+                                                            <pf:Shield Subject="GitHub" Status="v1.0" Color="#1182C3"
+                                                                       Margin="0,0,10,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: GitHub" />
+                                                            <pf:Shield Subject=".NET" Status="8.0" Color="#512BD4"
+                                                                       Margin="0,0,0,6"
+                                                                       Command="{Binding ButtonClickCommand}" CommandParameter="Shield: .NET" />
+                                                        </WrapPanel>
+                                                        <controls:DemoCodeBlock CodeLanguage="XAML"
+                                                            Code="{x:Static vm:ButtonsDemoViewModel.XamlShield}" />
+                                                    </StackPanel>
+                                                </Border>
+
+
+            <TextBlock Text="样式变体" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="160">
+                <DataTemplate>
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                            Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="紧凑尺寸 .Small" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDefault.Small}" Content="默认" />
+                                <TextBlock Text="ButtonDefault.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonPrimary.Small}" Content="主要" />
+                                <TextBlock Text="ButtonPrimary.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonSuccess.Small}" Content="成功" />
+                                <TextBlock Text="ButtonSuccess.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonInfo.Small}" Content="信息" />
+                                <TextBlock Text="ButtonInfo.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonWarning.Small}" Content="警告" />
+                                <TextBlock Text="ButtonWarning.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDanger.Small}" Content="危险" />
+                                <TextBlock Text="ButtonDanger.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDashed.Small}" Content="虚线" />
+                                <TextBlock Text="ButtonDashed.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDashedPrimary.Small}" Content="虚线" />
+                                <TextBlock Text="ButtonDashedPrimary.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDashedSuccess.Small}" Content="虚线" />
+                                <TextBlock Text="ButtonDashedSuccess.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDashedInfo.Small}" Content="虚线" />
+                                <TextBlock Text="ButtonDashedInfo.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDashedWarning.Small}" Content="虚线" />
+                                <TextBlock Text="ButtonDashedWarning.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonDashedDanger.Small}" Content="虚线" />
+                                <TextBlock Text="ButtonDashedDanger.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonIcon.Small}" pf:IconElement.Geometry="{StaticResource ConfigGeometry}" />
+                                <TextBlock Text="ButtonIcon.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Style="{StaticResource ButtonIconCircular.Small}" pf:IconElement.Geometry="{StaticResource ConfigGeometry}" />
+                                <TextBlock Text="ButtonIconCircular.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                            <TextBlock Text="组合按钮实心样式" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,10,0,6" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <pf:ElementGroup Style="{StaticResource ElementGroupSolid}" Orientation="Horizontal"><Button Content="剪切" /><Button Content="复制" /><Button Content="粘贴" /></pf:ElementGroup>
+                                <TextBlock Text="ElementGroupSolid" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                            <TextBlock Text="空间不够时文字不被裁掉" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,10,0,6" />
+                            <TextBlock Text="按钮设了较小高度或较大字号时，内边距自动收缩（3.0 修复）" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Content="高度 22" Height="22" />
+                                <TextBlock Text="Height=22" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <Button Content="字号 18" FontSize="18" Height="30" Style="{StaticResource ButtonPrimary}" />
+                                <TextBlock Text="FontSize=18, Height=30" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <ToggleButton Content="高度 22" Height="22" Style="{StaticResource ToggleButtonPrimary}" />
+                                <TextBlock Text="ToggleButton Height=22" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <RepeatButton Content="窄 60" Width="60" Height="24" />
+                                <TextBlock Text="Width=60, Height=24" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <pf:SplitButton Content="高度 22" Height="22" Width="110" Style="{StaticResource SplitButtonInfo}" />
+                                <TextBlock Text="SplitButton Height=22" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </pf:DeferredContent>
+        </StackPanel>
+    </controls:DemoPage>
+</UserControl>

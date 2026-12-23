@@ -401,10 +401,17 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 
 ## 演示页面列表
 
+3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮组已拆完，其余分组照旧）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
+
 | 分组 | 页面 | 覆盖控件 |
 |------|------|---------|
 | 概览 | OverviewDemoView | 快速开始、项目架构、控件统计 |
-| 按钮 | ButtonsDemoView | Button 全样式、ProgressButton、SplitButton、ButtonGroup、Shield |
+| 按钮 | ButtonDemoView | Button 全样式、ButtonIcon、ContextMenuButton、Shield |
+| 按钮 | ToggleButtonDemoView | ToggleButton、Switch、Flip、Loading、ContextMenuToggleButton |
+| 按钮 | RadioButtonDemoView | RadioButton、ButtonGroup |
+| 按钮 | RepeatButtonDemoView | RepeatButton |
+| 按钮 | ProgressButtonDemoView | ProgressButton |
+| 按钮 | SplitButtonDemoView | SplitButton |
 | 输入 | TextInputDemoView | TextBox、WatermarkTextBox、SearchBar、PasswordBox、PinBox |
 | 输入 | SelectorsDemoView | ComboBox、CheckComboBox、SearchComboBox、AutoCompleteTextBox、NumericUpDown |
 | 数据 | DataDemoView | DataGrid、ListBox、ListView、TreeView、PropertyGrid、Pagination |
