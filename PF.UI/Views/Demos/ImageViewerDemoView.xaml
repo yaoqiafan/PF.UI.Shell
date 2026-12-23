@@ -85,160 +85,176 @@
 
                     <!-- ═══════════ 2. 隐藏工具栏 ═══════════ -->
                     <Border x:Name="Section_NoToolBar" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="2. 隐藏工具栏 — ShowToolBar=False" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               Margin="0,0,0,12" TextWrapping="Wrap"
-                                               Text="设置 ShowToolBar=False 隐藏底部操作栏，仅保留滚轮缩放与拖拽交互。适合嵌入到面板中作纯查看区域。" />
+                                    <TextBlock Text="2. 隐藏工具栏 — ShowToolBar=False" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       Margin="0,0,0,12" TextWrapping="Wrap"
+                                                       Text="设置 ShowToolBar=False 隐藏底部操作栏，仅保留滚轮缩放与拖拽交互。适合嵌入到面板中作纯查看区域。" />
 
-                                    <pf:ImageViewer Uri="{Binding ImageUri}"
-                                                    Height="280"
-                                                    ShowToolBar="False"
-                                                    Margin="0,0,0,14" />
+                                            <pf:ImageViewer Uri="{Binding ImageUri}"
+                                                            Height="280"
+                                                            ShowToolBar="False"
+                                                            Margin="0,0,0,14" />
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
-                                        Code="{x:Static vm:ImageViewerDemoViewModel.XamlNoToolBar}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
+                                                Code="{x:Static vm:ImageViewerDemoViewModel.XamlNoToolBar}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 3. 缩略图导航 ═══════════ -->
                     <Border x:Name="Section_MiniMap" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="3. 缩略图导航 — ShowImgMap=True" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               Margin="0,0,0,12" TextWrapping="Wrap"
-                                               Text="ShowImgMap=True 且图片放大超出容器后，右下角出现缩略图面板，白框表示当前可视区域。可在缩略图上拖动白框来平移主图。" />
+                                    <TextBlock Text="3. 缩略图导航 — ShowImgMap=True" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       Margin="0,0,0,12" TextWrapping="Wrap"
+                                                       Text="ShowImgMap=True 且图片放大超出容器后，右下角出现缩略图面板，白框表示当前可视区域。可在缩略图上拖动白框来平移主图。" />
 
-                                    <pf:ImageViewer Uri="{Binding ImageUri}"
-                                                    Height="380"
-                                                    ShowImgMap="True"
-                                                    ShowToolBar="True"
-                                                    Margin="0,0,0,14" />
+                                            <pf:ImageViewer Uri="{Binding ImageUri}"
+                                                            Height="380"
+                                                            ShowImgMap="True"
+                                                            ShowToolBar="True"
+                                                            Margin="0,0,0,14" />
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
-                                        Code="{x:Static vm:ImageViewerDemoViewModel.XamlMiniMap}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
+                                                Code="{x:Static vm:ImageViewerDemoViewModel.XamlMiniMap}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 4. 自定义叠层内容 ═══════════ -->
                     <Border x:Name="Section_Tip" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="4. 叠层内容 — TipElement 附加属性" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               Margin="0,0,0,12" TextWrapping="Wrap"
-                                               Text="通过 pf:TipElement.Content 设置叠层内容，pf:TipElement.Placement 控制位置（12个方向），pf:TipElement.Visibility 控制显隐。纯文本内容自动使用半透明背景 + 主题文字颜色；也可传入任意 UIElement 自定义样式。" />
+                                    <TextBlock Text="4. 叠层内容 — TipElement 附加属性" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       Margin="0,0,0,12" TextWrapping="Wrap"
+                                                       Text="通过 pf:TipElement.Content 设置叠层内容，pf:TipElement.Placement 控制位置（12个方向），pf:TipElement.Visibility 控制显隐。纯文本内容自动使用半透明背景 + 主题文字颜色；也可传入任意 UIElement 自定义样式。" />
 
-                                    <!-- 纯文本叠层示例 -->
-                                    <TextBlock Text="纯文本叠层（各位置）" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
-                                    <WrapPanel Margin="0,0,0,14">
-                                        <pf:ImageViewer Uri="{Binding ImageUri}" Height="180" Width="240"
-                                                        Margin="0,0,12,8"
-                                                        pf:TipElement.Content="左上角标题"
-                                                        pf:TipElement.Placement="LeftTop"
-                                                        pf:TipElement.Visibility="Visible" />
-                                        <pf:ImageViewer Uri="{Binding ImageUri}" Height="180" Width="240"
-                                                        Margin="0,0,12,8"
-                                                        pf:TipElement.Content="底部居中说明文字"
-                                                        pf:TipElement.Placement="Bottom"
-                                                        pf:TipElement.Visibility="Visible" />
-                                        <pf:ImageViewer Uri="{Binding ImageUri}" Height="180" Width="240"
-                                                        Margin="0,0,0,8"
-                                                        pf:TipElement.Content="右下角水印"
-                                                        pf:TipElement.Placement="BottomRight"
-                                                        pf:TipElement.Visibility="Visible" />
-                                    </WrapPanel>
+                                            <!-- 纯文本叠层示例 -->
+                                            <TextBlock Text="纯文本叠层（各位置）" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                            <WrapPanel Margin="0,0,0,14">
+                                                <pf:ImageViewer Uri="{Binding ImageUri}" Height="180" Width="240"
+                                                                Margin="0,0,12,8"
+                                                                pf:TipElement.Content="左上角标题"
+                                                                pf:TipElement.Placement="LeftTop"
+                                                                pf:TipElement.Visibility="Visible" />
+                                                <pf:ImageViewer Uri="{Binding ImageUri}" Height="180" Width="240"
+                                                                Margin="0,0,12,8"
+                                                                pf:TipElement.Content="底部居中说明文字"
+                                                                pf:TipElement.Placement="Bottom"
+                                                                pf:TipElement.Visibility="Visible" />
+                                                <pf:ImageViewer Uri="{Binding ImageUri}" Height="180" Width="240"
+                                                                Margin="0,0,0,8"
+                                                                pf:TipElement.Content="右下角水印"
+                                                                pf:TipElement.Placement="BottomRight"
+                                                                pf:TipElement.Visibility="Visible" />
+                                            </WrapPanel>
 
-                                    <!-- 自定义 UIElement 叠层示例 -->
-                                    <TextBlock Text="自定义 UIElement 叠层" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
-                                    <pf:ImageViewer Uri="{Binding ImageUri}" Height="260"
-                                                    Margin="0,0,0,14"
-                                                    pf:TipElement.Placement="TopRight"
-                                                    pf:TipElement.Visibility="Visible">
-                                        <pf:TipElement.Content>
-                                            <StackPanel>
-                                                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                                                    <pf:PackIcon Kind="ImageOutline" Width="14" Height="14"
-                                                                 Foreground="{DynamicResource TextIconBrush}"
-                                                                 VerticalAlignment="Center" Margin="0,0,4,0" />
-                                                    <TextBlock Text="PF.UI 图片查看器" FontSize="12" FontWeight="Bold"
-                                                               Foreground="{DynamicResource TextIconBrush}" />
-                                                </StackPanel>
-                                                <TextBlock Text="支持缩放 · 旋转 · 拖拽" FontSize="10"
-                                                           Foreground="{DynamicResource TextIconBrush}" Opacity="0.75" />
-                                            </StackPanel>
-                                        </pf:TipElement.Content>
-                                    </pf:ImageViewer>
+                                            <!-- 自定义 UIElement 叠层示例 -->
+                                            <TextBlock Text="自定义 UIElement 叠层" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                                            <pf:ImageViewer Uri="{Binding ImageUri}" Height="260"
+                                                            Margin="0,0,0,14"
+                                                            pf:TipElement.Placement="TopRight"
+                                                            pf:TipElement.Visibility="Visible">
+                                                <pf:TipElement.Content>
+                                                    <StackPanel>
+                                                        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                                            <pf:PackIcon Kind="ImageOutline" Width="14" Height="14"
+                                                                         Foreground="{DynamicResource TextIconBrush}"
+                                                                         VerticalAlignment="Center" Margin="0,0,4,0" />
+                                                            <TextBlock Text="PF.UI 图片查看器" FontSize="12" FontWeight="Bold"
+                                                                       Foreground="{DynamicResource TextIconBrush}" />
+                                                        </StackPanel>
+                                                        <TextBlock Text="支持缩放 · 旋转 · 拖拽" FontSize="10"
+                                                                   Foreground="{DynamicResource TextIconBrush}" Opacity="0.75" />
+                                                    </StackPanel>
+                                                </pf:TipElement.Content>
+                                            </pf:ImageViewer>
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
-                                        Code="{x:Static vm:ImageViewerDemoViewModel.XamlTip}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
+                                                Code="{x:Static vm:ImageViewerDemoViewModel.XamlTip}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 5. 大图模式 ═══════════ -->
                     <Border x:Name="Section_Large" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="5. 大图模式 — DecodeMaxSide" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               Margin="0,0,0,12" TextWrapping="Wrap"
-                                               Text="上万像素的图（线扫图等）按原分辨率解码会卡住界面、超出显卡纹理上限后缩放拖动也卡。设 DecodeMaxSide 后在后台按长边上限降采样解码，解码中显示加载动画，最近看过的图缓存在内存。缩放比例与 1:1 仍按原图像素计；「保存」复制原图文件。下拉选 0 可对比旧行为（同步解码，界面会卡住数秒）。" />
+                                    <TextBlock Text="5. 大图模式 — DecodeMaxSide" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       Margin="0,0,0,12" TextWrapping="Wrap"
+                                                       Text="上万像素的图（线扫图等）按原分辨率解码会卡住界面、超出显卡纹理上限后缩放拖动也卡。设 DecodeMaxSide 后在后台按长边上限降采样解码，解码中显示加载动画，最近看过的图缓存在内存。缩放比例与 1:1 仍按原图像素计；「保存」复制原图文件。下拉选 0 可对比旧行为（同步解码，界面会卡住数秒）。" />
 
-                                    <WrapPanel Margin="0,0,0,10">
-                                        <Button Content="生成测试大图（16384×16384）" Command="{Binding GenerateLargeCommand}"
-                                                IsEnabled="{Binding IsGenerating, Converter={StaticResource Boolean2BooleanReConverter}}"
-                                                Style="{StaticResource ButtonPrimary}" Padding="14,6" Margin="0,0,8,0" />
-                                        <Button Content="选择大图..." Command="{Binding BrowseLargeCommand}"
-                                                Padding="14,6" Margin="0,0,8,0" />
-                                        <!--  3.0：大图解码缓存（所有 ImageViewer 共用）可查询和清空  -->
-                                        <Button Content="清空解码缓存" Command="{Binding ClearDecodeCacheCommand}"
-                                                Padding="14,6" Margin="0,0,16,0" />
-                                        <TextBlock Text="DecodeMaxSide：" VerticalAlignment="Center"
-                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
-                                        <ComboBox ItemsSource="{Binding DecodeMaxSideOptions}"
-                                                  SelectedItem="{Binding SelectedDecodeMaxSide}" Width="100" />
-                                    </WrapPanel>
-                                    <TextBlock Text="{Binding LargeStatus}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" />
+                                            <WrapPanel Margin="0,0,0,10">
+                                                <Button Content="生成测试大图（16384×16384）" Command="{Binding GenerateLargeCommand}"
+                                                        IsEnabled="{Binding IsGenerating, Converter={StaticResource Boolean2BooleanReConverter}}"
+                                                        Style="{StaticResource ButtonPrimary}" Padding="14,6" Margin="0,0,8,0" />
+                                                <Button Content="选择大图..." Command="{Binding BrowseLargeCommand}"
+                                                        Padding="14,6" Margin="0,0,8,0" />
+                                                <!--  3.0：大图解码缓存（所有 ImageViewer 共用）可查询和清空  -->
+                                                <Button Content="清空解码缓存" Command="{Binding ClearDecodeCacheCommand}"
+                                                        Padding="14,6" Margin="0,0,16,0" />
+                                                <TextBlock Text="DecodeMaxSide：" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                <ComboBox ItemsSource="{Binding DecodeMaxSideOptions}"
+                                                          SelectedItem="{Binding SelectedDecodeMaxSide}" Width="100" />
+                                            </WrapPanel>
+                                            <TextBlock Text="{Binding LargeStatus}" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,10"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" />
 
-                                    <pf:ImageViewer Uri="{Binding LargeImageUri}"
-                                                    DecodeMaxSide="{Binding SelectedDecodeMaxSide}"
-                                                    Height="480"
-                                                    ShowImgMap="True"
-                                                    ShowToolBar="True"
-                                                    Margin="0,0,0,14" />
+                                            <pf:ImageViewer Uri="{Binding LargeImageUri}"
+                                                            DecodeMaxSide="{Binding SelectedDecodeMaxSide}"
+                                                            Height="480"
+                                                            ShowImgMap="True"
+                                                            ShowToolBar="True"
+                                                            Margin="0,0,0,14" />
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
-                                        Code="{x:Static vm:ImageViewerDemoViewModel.XamlLarge}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,4,0,0"
+                                                Code="{x:Static vm:ImageViewerDemoViewModel.XamlLarge}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
                 </StackPanel>
             </ScrollViewer>

@@ -5250,6 +5250,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="SizeToContent" Value="WidthAndHeight" />
     <Setter Property="ResizeMode" Value="NoResize" />
     <Setter Property="Background" Value="Transparent" />
+    <!--  3.0：留出与屏幕边缘、上一条通知之间的距离，也给内容的阴影留位置  -->
+    <Setter Property="Padding" Value="12,6,12,6" />
     <Setter Property="ShowActivated" Value="False" />
     <Setter Property="ShowInTaskbar" Value="False" />
     <Setter Property="Topmost" Value="True" />
@@ -8083,6 +8085,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="MinHeight" Value="40" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
     <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+    <!--  3.0：点击即切页，涟漪 0.15 秒内铺满（与 SideMenu.SelectionDelay 默认 150 配合）  -->
+    <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:SideMenuItem">
@@ -8227,6 +8231,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemBaseStyle}" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
     <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+    <!--  3.0：点击即切页，涟漪 0.15 秒内铺满（与 SideMenu.SelectionDelay 默认 150 配合）  -->
+    <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:SideMenuItem">
@@ -17101,7 +17107,7 @@ Themes\Styles\Custom\Window.xaml
         <DockPanel Margin="0,0,0,12">
           <StackPanel x:Name="FilterPanel" VerticalAlignment="Center" Orientation="Horizontal">
             <ToggleButton VerticalAlignment="Center" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonSwitch.Small}" />
-            <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold" />
+            <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" TextElement.FontWeight="SemiBold" />
           </StackPanel>
         </DockPanel>
         <StackPanel x:Name="Body">
@@ -17200,7 +17206,7 @@ Themes\Styles\Custom\Window.xaml
         <DockPanel Margin="0,0,0,12">
           <StackPanel x:Name="FilterPanel" VerticalAlignment="Center" Orientation="Horizontal">
             <ToggleButton VerticalAlignment="Center" IsChecked="{Binding IsChecked, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonSwitch.Small}" />
-            <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold" />
+            <ContentPresenter Margin="6,0,0,0" VerticalAlignment="Center" Content="{TemplateBinding FilterLabel}" TextElement.Foreground="{DynamicResource PrimaryTextBrush}" TextElement.FontWeight="SemiBold" />
           </StackPanel>
         </DockPanel>
         <StackPanel x:Name="Body">

@@ -158,135 +158,43 @@
 
                     <!-- ═══════════ 2. ListBox ═══════════ -->
                     <Border x:Name="Section_ListBox" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="2. ListBox" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock Text="SelectionMode — 单选 / 多选 / 扩展多选；支持自定义 ItemTemplate"
-                                               FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                    <TextBlock Text="2. ListBox" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
 
-                                    <UniformGrid Columns="2" Margin="0,0,0,10">
-                                        <!-- 单选 -->
-                                        <StackPanel Margin="0,0,8,0">
-                                            <TextBlock Text="单选 (Single)" FontSize="11" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                            <ListBox ItemsSource="{Binding Stations}"
-                                                     MaxHeight="160"
-                                                     SelectionChanged="ListBox_SelectionChanged" />
-                                        </StackPanel>
-                                        <!-- 多选 -->
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
                                         <StackPanel>
-                                            <TextBlock Text="多选 (Multiple)" FontSize="11" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                            <ListBox ItemsSource="{Binding Stations}"
-                                                     SelectionMode="Multiple"
-                                                     MaxHeight="160" />
-                                        </StackPanel>
-                                    </UniformGrid>
+                                            <TextBlock Text="SelectionMode — 单选 / 多选 / 扩展多选；支持自定义 ItemTemplate"
+                                                       FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
 
-                                    <TextBlock Text="自定义 ItemTemplate（带图标）" FontSize="11" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                    <ListBox ItemsSource="{Binding Stations}" MaxHeight="130"
-                                             Margin="0,0,0,4">
-                                        <ListBox.ItemTemplate>
-                                            <DataTemplate>
-                                                <StackPanel Orientation="Horizontal" Margin="2,2">
-                                                    <pf:PackIcon Kind="Factory" Width="14" Height="14"
-                                                                 Foreground="{DynamicResource PrimaryBrush}"
-                                                                 VerticalAlignment="Center" Margin="0,0,8,0" />
-                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                            <UniformGrid Columns="2" Margin="0,0,0,10">
+                                                <!-- 单选 -->
+                                                <StackPanel Margin="0,0,8,0">
+                                                    <TextBlock Text="单选 (Single)" FontSize="11" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                    <ListBox ItemsSource="{Binding Stations}"
+                                                             MaxHeight="160"
+                                                             SelectionChanged="ListBox_SelectionChanged" />
                                                 </StackPanel>
-                                            </DataTemplate>
-                                        </ListBox.ItemTemplate>
-                                    </ListBox>
+                                                <!-- 多选 -->
+                                                <StackPanel>
+                                                    <TextBlock Text="多选 (Multiple)" FontSize="11" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                    <ListBox ItemsSource="{Binding Stations}"
+                                                             SelectionMode="Multiple"
+                                                             MaxHeight="160" />
+                                                </StackPanel>
+                                            </UniformGrid>
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
-                                        Code="{x:Static vm:DataDemoViewModel.XamlListBox}" />
-                                </StackPanel>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- ═══════════ 3. ListView ═══════════ -->
-                    <Border x:Name="Section_ListView" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="3. ListView" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-
-                            <!-- 3a. 带 GridView -->
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                <StackPanel>
-                                    <TextBlock Text="带 GridView（多列）— 配合 GridView 实现多列列表；列头可点击排序"
-                                               FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
-
-                                    <ListView ItemsSource="{Binding Products}"
-                                              MaxHeight="220"
-                                              SelectionChanged="ListView_SelectionChanged"
-                                              Margin="0,0,0,4">
-                                        <ListView.View>
-                                            <GridView>
-                                                <GridViewColumn Header="名称"
-                                                                DisplayMemberBinding="{Binding Name}"
-                                                                Width="160" />
-                                                <GridViewColumn Header="分类"
-                                                                DisplayMemberBinding="{Binding Category}"
-                                                                Width="80" />
-                                                <GridViewColumn Header="单价"
-                                                                DisplayMemberBinding="{Binding Price, StringFormat=¥{0:N0}}"
-                                                                Width="110" />
-                                                <GridViewColumn Header="库存" Width="60">
-                                                    <GridViewColumn.CellTemplate>
-                                                        <DataTemplate>
-                                                            <TextBlock x:Name="txt" Text="有货"
-                                                                       Foreground="{DynamicResource SuccessBrush}" />
-                                                            <DataTemplate.Triggers>
-                                                                <DataTrigger Binding="{Binding InStock}" Value="False">
-                                                                    <Setter TargetName="txt" Property="Text" Value="缺货" />
-                                                                    <Setter TargetName="txt" Property="Foreground"
-                                                                            Value="{DynamicResource DangerBrush}" />
-                                                                </DataTrigger>
-                                                            </DataTemplate.Triggers>
-                                                        </DataTemplate>
-                                                    </GridViewColumn.CellTemplate>
-                                                </GridViewColumn>
-                                            </GridView>
-                                        </ListView.View>
-                                    </ListView>
-
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
-                                        Code="{x:Static vm:DataDemoViewModel.XamlListView}" />
-                                </StackPanel>
-                            </Border>
-
-                            <!-- 3b. 无 GridView（纯列表） -->
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                <StackPanel>
-                                    <TextBlock Text="不带 GridView（纯列表）— 不设置 View 时退化为纯列表，使用 ListViewItem 容器"
-                                               FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
-
-                                    <UniformGrid Columns="2" Margin="0,0,0,10">
-                                        <!-- 简单字符串列表 -->
-                                        <StackPanel Margin="0,0,8,0">
-                                            <TextBlock Text="字符串列表" FontSize="11" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                            <ListView ItemsSource="{Binding Stations}"
-                                                      MaxHeight="160"
-                                                      SelectionChanged="ListView_Plain_SelectionChanged" />
-                                        </StackPanel>
-                                        <!-- 自定义 ItemTemplate -->
-                                        <StackPanel>
                                             <TextBlock Text="自定义 ItemTemplate（带图标）" FontSize="11" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                            <ListView ItemsSource="{Binding Stations}" MaxHeight="160">
-                                                <ListView.ItemTemplate>
+                                            <ListBox ItemsSource="{Binding Stations}" MaxHeight="130"
+                                                     Margin="0,0,0,4">
+                                                <ListBox.ItemTemplate>
                                                     <DataTemplate>
                                                         <StackPanel Orientation="Horizontal" Margin="2,2">
                                                             <pf:PackIcon Kind="Factory" Width="14" Height="14"
@@ -295,150 +203,262 @@
                                                             <TextBlock Text="{Binding}" VerticalAlignment="Center" />
                                                         </StackPanel>
                                                     </DataTemplate>
-                                                </ListView.ItemTemplate>
-                                            </ListView>
-                                        </StackPanel>
-                                    </UniformGrid>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
-                                        Code="{x:Static vm:DataDemoViewModel.XamlListViewSimple}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                Code="{x:Static vm:DataDemoViewModel.XamlListBox}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
+                    </Border>
+
+                    <!-- ═══════════ 3. ListView ═══════════ -->
+                    <Border x:Name="Section_ListView" Padding="0,4,0,4">
+                        <pf:DeferredContent>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="3. ListView" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+
+                                    <!-- 3a. 带 GridView -->
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="带 GridView（多列）— 配合 GridView 实现多列列表；列头可点击排序"
+                                                       FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                            <ListView ItemsSource="{Binding Products}"
+                                                      MaxHeight="220"
+                                                      SelectionChanged="ListView_SelectionChanged"
+                                                      Margin="0,0,0,4">
+                                                <ListView.View>
+                                                    <GridView>
+                                                        <GridViewColumn Header="名称"
+                                                                        DisplayMemberBinding="{Binding Name}"
+                                                                        Width="160" />
+                                                        <GridViewColumn Header="分类"
+                                                                        DisplayMemberBinding="{Binding Category}"
+                                                                        Width="80" />
+                                                        <GridViewColumn Header="单价"
+                                                                        DisplayMemberBinding="{Binding Price, StringFormat=¥{0:N0}}"
+                                                                        Width="110" />
+                                                        <GridViewColumn Header="库存" Width="60">
+                                                            <GridViewColumn.CellTemplate>
+                                                                <DataTemplate>
+                                                                    <TextBlock x:Name="txt" Text="有货"
+                                                                               Foreground="{DynamicResource SuccessBrush}" />
+                                                                    <DataTemplate.Triggers>
+                                                                        <DataTrigger Binding="{Binding InStock}" Value="False">
+                                                                            <Setter TargetName="txt" Property="Text" Value="缺货" />
+                                                                            <Setter TargetName="txt" Property="Foreground"
+                                                                                    Value="{DynamicResource DangerBrush}" />
+                                                                        </DataTrigger>
+                                                                    </DataTemplate.Triggers>
+                                                                </DataTemplate>
+                                                            </GridViewColumn.CellTemplate>
+                                                        </GridViewColumn>
+                                                    </GridView>
+                                                </ListView.View>
+                                            </ListView>
+
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                Code="{x:Static vm:DataDemoViewModel.XamlListView}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 3b. 无 GridView（纯列表） -->
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="不带 GridView（纯列表）— 不设置 View 时退化为纯列表，使用 ListViewItem 容器"
+                                                       FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                            <UniformGrid Columns="2" Margin="0,0,0,10">
+                                                <!-- 简单字符串列表 -->
+                                                <StackPanel Margin="0,0,8,0">
+                                                    <TextBlock Text="字符串列表" FontSize="11" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                    <ListView ItemsSource="{Binding Stations}"
+                                                              MaxHeight="160"
+                                                              SelectionChanged="ListView_Plain_SelectionChanged" />
+                                                </StackPanel>
+                                                <!-- 自定义 ItemTemplate -->
+                                                <StackPanel>
+                                                    <TextBlock Text="自定义 ItemTemplate（带图标）" FontSize="11" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                    <ListView ItemsSource="{Binding Stations}" MaxHeight="160">
+                                                        <ListView.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal" Margin="2,2">
+                                                                    <pf:PackIcon Kind="Factory" Width="14" Height="14"
+                                                                                 Foreground="{DynamicResource PrimaryBrush}"
+                                                                                 VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                                    <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </ListView.ItemTemplate>
+                                                    </ListView>
+                                                </StackPanel>
+                                            </UniformGrid>
+
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                Code="{x:Static vm:DataDemoViewModel.XamlListViewSimple}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 4. TreeView ═══════════ -->
                     <Border x:Name="Section_TreeView" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="4. TreeView" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock Text="HierarchicalDataTemplate 递归绑定树形数据；点击节点名回显到日志"
-                                               FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                    <TextBlock Text="4. TreeView" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
 
-                                    <TreeView ItemsSource="{Binding TreeRoots}"
-                                              MaxHeight="260"
-                                              SelectedItemChanged="TreeView_SelectedItemChanged"
-                                              Margin="0,0,0,4">
-                                        <TreeView.ItemTemplate>
-                                            <HierarchicalDataTemplate ItemsSource="{Binding Children}">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <pf:PackIcon Kind="FolderOutline" Width="14" Height="14"
-                                                                 Foreground="{DynamicResource PrimaryBrush}"
-                                                                 VerticalAlignment="Center" Margin="0,0,6,0" />
-                                                    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
-                                                </StackPanel>
-                                            </HierarchicalDataTemplate>
-                                        </TreeView.ItemTemplate>
-                                    </TreeView>
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="HierarchicalDataTemplate 递归绑定树形数据；点击节点名回显到日志"
+                                                       FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
-                                        Code="{x:Static vm:DataDemoViewModel.XamlTreeView}" />
+                                            <TreeView ItemsSource="{Binding TreeRoots}"
+                                                      MaxHeight="260"
+                                                      SelectedItemChanged="TreeView_SelectedItemChanged"
+                                                      Margin="0,0,0,4">
+                                                <TreeView.ItemTemplate>
+                                                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <pf:PackIcon Kind="FolderOutline" Width="14" Height="14"
+                                                                         Foreground="{DynamicResource PrimaryBrush}"
+                                                                         VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                                                        </StackPanel>
+                                                    </HierarchicalDataTemplate>
+                                                </TreeView.ItemTemplate>
+                                            </TreeView>
+
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                Code="{x:Static vm:DataDemoViewModel.XamlTreeView}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 5. Pagination ═══════════ -->
                     <Border x:Name="Section_Pagination" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="5. Pagination" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock Text="MaxPageCount — 总条数；DataCountPerPage — 每页条数；IsJumpEnabled — 跳页输入框"
-                                               FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+                                    <TextBlock Text="5. Pagination" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
 
-                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="4"
-                                            Padding="10,8" HorizontalAlignment="Left" Margin="0,0,0,8">
-                                        <TextBlock FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}">
-                                            <Run Text="共 256 条，每页 20 条，当前第 " />
-                                            <Run Text="{Binding PageIndex}" FontWeight="Bold"
-                                                 Foreground="{DynamicResource PrimaryBrush}" />
-                                            <Run Text=" 页" />
-                                        </TextBlock>
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="MaxPageCount — 总条数；DataCountPerPage — 每页条数；IsJumpEnabled — 跳页输入框"
+                                                       FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                            <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="4"
+                                                    Padding="10,8" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                                <TextBlock FontSize="12" Foreground="{DynamicResource SecondaryTextBrush}">
+                                                    <Run Text="共 256 条，每页 20 条，当前第 " />
+                                                    <Run Text="{Binding PageIndex}" FontWeight="Bold"
+                                                         Foreground="{DynamicResource PrimaryBrush}" />
+                                                    <Run Text=" 页" />
+                                                </TextBlock>
+                                            </Border>
+
+                                            <pf:Pagination MaxPageCount="{Binding TotalCount}"
+                                                           DataCountPerPage="{Binding PageSize}"
+                                                           PageIndex="{Binding PageIndex, Mode=TwoWay}"
+                                                           IsJumpEnabled="True"
+                                                           Height="30"
+                                                           Margin="0,0,0,12" />
+
+                                            <TextBlock Text="AutoHiding=True（总页数≤1 时自动隐藏）" FontSize="11" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                            <pf:Pagination MaxPageCount="15"
+                                                           DataCountPerPage="10"
+                                                           IsJumpEnabled="False"
+                                                           AutoHiding="True"
+                                                           Height="30"
+                                                           Margin="0,0,0,4" />
+
+                                            <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                Code="{x:Static vm:DataDemoViewModel.XamlPagination}" />
+                                        </StackPanel>
                                     </Border>
-
-                                    <pf:Pagination MaxPageCount="{Binding TotalCount}"
-                                                   DataCountPerPage="{Binding PageSize}"
-                                                   PageIndex="{Binding PageIndex, Mode=TwoWay}"
-                                                   IsJumpEnabled="True"
-                                                   Height="30"
-                                                   Margin="0,0,0,12" />
-
-                                    <TextBlock Text="AutoHiding=True（总页数≤1 时自动隐藏）" FontSize="11" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                    <pf:Pagination MaxPageCount="15"
-                                                   DataCountPerPage="10"
-                                                   IsJumpEnabled="False"
-                                                   AutoHiding="True"
-                                                   Height="30"
-                                                   Margin="0,0,0,4" />
-
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
-                                        Code="{x:Static vm:DataDemoViewModel.XamlPagination}" />
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 6. PropertyGrid ═══════════ -->
                     <Border x:Name="Section_PropertyGrid" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="6. PropertyGrid" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" TextWrapping="Wrap"
-                                               Text="PropertyGrid 通过反射读取 SelectedObject 的所有可浏览属性，自动匹配 Editor。可用 [Category] / [DisplayName] / [ReadOnly] / [Browsable] 标注控制显示。" />
+                                    <TextBlock Text="6. PropertyGrid" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" TextWrapping="Wrap"
+                                                       Text="PropertyGrid 通过反射读取 SelectedObject 的所有可浏览属性，自动匹配 Editor。可用 [Category] / [DisplayName] / [ReadOnly] / [Browsable] 标注控制显示。" />
 
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="24" />
-                                            <ColumnDefinition Width="240" />
-                                        </Grid.ColumnDefinitions>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="24" />
+                                                    <ColumnDefinition Width="240" />
+                                                </Grid.ColumnDefinitions>
 
-                                        <!-- PropertyGrid 主体 -->
-                                        <pf:PropertyGrid Grid.Column="0"
-                                                         SelectedObject="{Binding DemoObject}"
-                                                         ShowSortButton="True"
-                                                         Height="340"
-                                                         BorderBrush="{DynamicResource BorderBrush}"
-                                                         BorderThickness="1" />
+                                                <!-- PropertyGrid 主体 -->
+                                                <pf:PropertyGrid Grid.Column="0"
+                                                                 SelectedObject="{Binding DemoObject}"
+                                                                 ShowSortButton="True"
+                                                                 Height="340"
+                                                                 BorderBrush="{DynamicResource BorderBrush}"
+                                                                 BorderThickness="1" />
 
-                                        <!-- 右侧说明 -->
-                                        <StackPanel Grid.Column="2" VerticalAlignment="Top">
-                                            <TextBlock Text="已演示属性类型" FontSize="12" FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" />
-                                            <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6" Padding="10,8">
-                                                <StackPanel>
-                                                    <TextBlock FontFamily="Consolas" FontSize="11" LineHeight="22"
-                                                               Foreground="{DynamicResource SecondaryTextBrush}"
-                                                               Text="string  → TextBox&#x0a;bool    → CheckBox&#x0a;int     → NumericUpDown&#x0a;double  → NumericUpDown&#x0a;Enum    → ComboBox&#x0a;&#x0a;[ReadOnly(true)] → 只读&#x0a;[Browsable(false)] → 隐藏&#x0a;[Category(&quot;...&quot;)] → 分组&#x0a;[DisplayName] → 显示名&#x0a;[Editor(typeof(...))] → 自定义编辑器" />
+                                                <!-- 右侧说明 -->
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                                                    <TextBlock Text="已演示属性类型" FontSize="12" FontWeight="SemiBold"
+                                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,10" />
+                                                    <Border Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="6" Padding="10,8">
+                                                        <StackPanel>
+                                                            <TextBlock FontFamily="Consolas" FontSize="11" LineHeight="22"
+                                                                       Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                       Text="string  → TextBox&#x0a;bool    → CheckBox&#x0a;int     → NumericUpDown&#x0a;double  → NumericUpDown&#x0a;Enum    → ComboBox&#x0a;&#x0a;[ReadOnly(true)] → 只读&#x0a;[Browsable(false)] → 隐藏&#x0a;[Category(&quot;...&quot;)] → 分组&#x0a;[DisplayName] → 显示名&#x0a;[Editor(typeof(...))] → 自定义编辑器" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <TextBlock Text="ShowSortButton=True" FontSize="11" FontFamily="Consolas"
+                                                               Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,10,0,4" />
+                                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" TextWrapping="Wrap"
+                                                               Text="点击表头排序图标可在&quot;按分类&quot;和&quot;按字母&quot;两种视图间切换" />
                                                 </StackPanel>
-                                            </Border>
-                                            <TextBlock Text="ShowSortButton=True" FontSize="11" FontFamily="Consolas"
-                                                       Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,10,0,4" />
-                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" TextWrapping="Wrap"
-                                                       Text="点击表头排序图标可在&quot;按分类&quot;和&quot;按字母&quot;两种视图间切换" />
-                                        </StackPanel>
-                                    </Grid>
+                                            </Grid>
 
-                                    <controls:DemoCodeBlock CodeLanguage="C#" Margin="0,14,0,0"
-                                        Code="{x:Static vm:DataDemoViewModel.XamlPropertyGrid}" />
+                                            <controls:DemoCodeBlock CodeLanguage="C#" Margin="0,14,0,0"
+                                                Code="{x:Static vm:DataDemoViewModel.XamlPropertyGrid}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                 </StackPanel>

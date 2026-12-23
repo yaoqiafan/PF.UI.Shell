@@ -16,6 +16,8 @@
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满（与 SideMenu.SelectionDelay 默认 150 配合）  -->
+        <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenuItem">
@@ -202,6 +204,8 @@
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemBaseStyle}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
+        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满（与 SideMenu.SelectionDelay 默认 150 配合）  -->
+        <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenuItem">

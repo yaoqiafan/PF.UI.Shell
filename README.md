@@ -327,6 +327,23 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 - 对话框背景：`<pf:DialogOverlay BackdropMode="Blur">`，打开时把下面页面拍一张模糊一次（静止）；默认 `Default` 与原来一样。拍不到 WinForms 控件、相机画面等 HwndHost 内容。
 - 默认关闭的两项：`pf:ProgressBarAttach.SmoothValue="True"`（进度平滑）；`pf:DataGridAttach.FadeInNewRows="True"`、`pf:ListBoxAttach.FadeInNewItems="True"`（新增项淡入，日志类频繁插入的表格不要开）。
 
+### 按需加载（DeferredContent）
+
+控件很多的页面一次性构建时，XAML 解析、套模板、排版都在 UI 线程上，这段时间界面不响应、动画全部停住（切页时最明显）。
+把页面按章节放进 `DeferredContent`，页面先只建框架，其余内容在空闲时分批构建，每批之间界面照常响应：
+
+```xml
+<Border x:Name="Section_报表">          <!-- 后台代码要引用的元素放在模板外 -->
+    <pf:DeferredContent>               <!-- Mode="WhenVisible"：滚到附近才建 -->
+        <DataTemplate>
+            <StackPanel> …这一节的内容… </StackPanel>
+        </DataTemplate>
+    </pf:DeferredContent>
+</Border>
+```
+
+第一屏的内容不要放进去（否则页面刚打开时是空的）。模板里的 `x:Name` 不生成后台字段；DataContext 继承自外面。
+构建前占 `PlaceholderHeight`（默认 200）高度；要在跳转前确保建好可调 `LoadNow()`。
 ### 输入控件焦点效果
 
 文本框、密码框、下拉框、数字框、日期 / 时间选择器、搜索框等获得焦点或打开下拉时显示同一种效果，用 `pf:FocusEffect.Mode` 选择：

@@ -127,6 +127,7 @@ public abstract class SlidingIndicator : FrameworkElement
 
         LayoutUpdated -= OnLayoutUpdated;
         _host = null;
+        _selected = null;
         _to = Rect.Empty;
     }
 
@@ -143,7 +144,7 @@ public abstract class SlidingIndicator : FrameworkElement
         {
             SetIsActive(_host, true);
             _to = Rect.Empty;
-            Update(false);
+            Update(false, true);
         }
         else
         {
@@ -163,26 +164,50 @@ public abstract class SlidingIndicator : FrameworkElement
         Dispatcher.BeginInvoke(new Action(() =>
         {
             _pending = false;
-            Update(true);
+            Update(true, true);
         }), DispatcherPriority.Loaded);
     }
 
     private void OnLayoutUpdated(object? sender, EventArgs e)
     {
+        // LayoutUpdated 是全局的：窗口里任何地方排一次版都会到这里。只重新取缓存的选中项位置，
+        // 不再每次遍历宿主的可视树（侧边菜单项多时每一帧几百个元素）；选中项还没找到时才重新找
         if (!_pending)
         {
-            Update(false);
+            // 还没找到（容器还没生成、暂时没有选中项）：最多每 250 ms 重新找一次
+            var refind = false;
+            if (_selected == null)
+            {
+                var now = Environment.TickCount64;
+                if (now - _lastFind >= 250)
+                {
+                    _lastFind = now;
+                    refind = true;
+                }
+            }
+
+            Update(false, refind);
         }
     }
 
-    private void Update(bool animate)
+    private long _lastFind;
+
+    /// <summary>上次找到的选中项（选中变化时重新找）。</summary>
+    private FrameworkElement? _selected;
+
+    private void Update(bool animate, bool refind)
     {
         if (_host == null || Visibility != Visibility.Visible)
         {
             return;
         }
 
-        var item = FindSelected(_host);
+        if (refind || _selected is { IsLoaded: false })
+        {
+            _selected = FindSelected(_host);
+        }
+
+        var item = _selected;
         var bounds = item == null ? Rect.Empty : GetBounds(item);
         if (bounds.IsEmpty)
         {

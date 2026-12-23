@@ -29,7 +29,8 @@ namespace PF.UI.ViewModels
                         if (g.Children.Contains(value))
                             g.IsExpanded = true;
                     }
-                    _regionManager.RequestNavigate("DemoRegion", value.ViewName);
+                    PF.UI.Diagnostics.PerfLog.Navigate(value.ViewName,
+                        () => _regionManager.RequestNavigate("DemoRegion", value.ViewName));
                 }
             }
         }
@@ -43,6 +44,15 @@ namespace PF.UI.ViewModels
             // 延迟到窗口 Loaded 后导航首页
             Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Loaded,
                 () => SelectedItem = NavGroups[0].Children[0]);
+
+            // 卡顿诊断的自动巡检（只在 PFUI_PERF=1 且 PFUI_PERF_AUTO=1 时）：按菜单顺序把每个页面切一遍
+            var all = NavGroups.SelectMany(g => g.Children).ToList();
+            PF.UI.Diagnostics.PerfLog.StartTour(i =>
+            {
+                if (i >= all.Count) return false;
+                SelectedItem = all[i];
+                return true;
+            });
         }
 
         private void BuildNavGroups()

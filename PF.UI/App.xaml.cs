@@ -33,6 +33,9 @@ namespace PF.UI
             LanguageManager.Register("ja-JP",
                 new Uri("pack://application:,,,/PF.UI;component/Languages/ja-JP.xaml"));
 
+            // 卡顿诊断：只在环境变量 PFUI_PERF=1 时开启（日志 %TEMP%\PF.UI-perf.log）
+            PF.UI.Diagnostics.PerfLog.Start();
+
             base.OnStartup(e);
         }
 
@@ -55,7 +58,14 @@ namespace PF.UI
 
         protected override Window CreateShell()
         {
-            return Container.Resolve<MainWindow>();
+            var window = Container.Resolve<MainWindow>();
+            if (PF.UI.Diagnostics.PerfLog.IsEnabled)
+            {
+                window.ContentRendered += (_, _) => PF.UI.Diagnostics.PerfLog.OnWindowShown(window);
+                window.LocationChanged += (_, _) => PF.UI.Diagnostics.PerfLog.SetPhase("拖动 / 移动窗口");
+            }
+
+            return window;
         }
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)

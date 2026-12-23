@@ -1518,7 +1518,7 @@
                                     Margin="6,0,0,0"
                                     VerticalAlignment="Center"
                                     Content="{TemplateBinding FilterLabel}"
-                                    TextElement.Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold" />
+                                    TextElement.Foreground="{DynamicResource PrimaryTextBrush}" TextElement.FontWeight="SemiBold" />
                             </StackPanel>
                 </DockPanel>
                 <StackPanel x:Name="Body">
@@ -1701,7 +1701,7 @@
                                     Margin="6,0,0,0"
                                     VerticalAlignment="Center"
                                     Content="{TemplateBinding FilterLabel}"
-                                    TextElement.Foreground="{DynamicResource PrimaryTextBrush}" FontWeight="SemiBold" />
+                                    TextElement.Foreground="{DynamicResource PrimaryTextBrush}" TextElement.FontWeight="SemiBold" />
                             </StackPanel>
                 </DockPanel>
                 <StackPanel x:Name="Body">

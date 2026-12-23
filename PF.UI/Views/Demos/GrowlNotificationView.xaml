@@ -115,7 +115,7 @@
                                                FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
                                     <Button Content="弹出系统通知" Command="{Binding ShowNotificationCommand}"
                                             Style="{StaticResource ButtonPrimary}" HorizontalAlignment="Left" Margin="0,0,0,4" />
-                                    <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                    <controls:DemoCodeBlock CodeLanguage="C#" Margin="0,10,0,0"
                                         Code="{x:Static vm:GrowlNotificationViewModel.XamlNotification}" />
                                 </StackPanel>
                             </Border>

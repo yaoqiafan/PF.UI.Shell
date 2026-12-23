@@ -131,266 +131,286 @@
 
                     <!-- ═══════════ 2. 分步初始化 ═══════════ -->
                     <Border x:Name="Section_Steps" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="2. 分步初始化 — UpdateMessage" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               TextWrapping="Wrap" Margin="0,0,0,14"
-                                               Text="在 LoadingAction 内调用 splash.UpdateMessage(text, MsgType) 逐步更新底部状态文字。MsgType 枚举决定文字颜色：Info=白色，Success=绿色，Error=红色，Fatal=深红色。返回 false 代表初始化失败。" />
+                                    <TextBlock Text="2. 分步初始化 — UpdateMessage" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,0,0,14"
+                                                       Text="在 LoadingAction 内调用 splash.UpdateMessage(text, MsgType) 逐步更新底部状态文字。MsgType 枚举决定文字颜色：Info=白色，Success=绿色，Error=红色，Fatal=深红色。返回 false 代表初始化失败。" />
 
-                                    <!-- 步骤说明 -->
-                                    <WrapPanel Margin="0,0,0,14">
-                                        <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
-                                                Background="{DynamicResource SecondaryRegionBrush}"
-                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
-                                                        Background="White" VerticalAlignment="Center" />
-                                                <TextBlock Text="Info — 白色" FontSize="11"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
-                                                Background="{DynamicResource SecondaryRegionBrush}"
-                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
-                                                        Background="#4CAF50" VerticalAlignment="Center" />
-                                                <TextBlock Text="Success — 绿色" FontSize="11"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
-                                                Background="{DynamicResource SecondaryRegionBrush}"
-                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
-                                                        Background="#F44336" VerticalAlignment="Center" />
-                                                <TextBlock Text="Error — 红色" FontSize="11"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
-                                                Background="{DynamicResource SecondaryRegionBrush}"
-                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
-                                                        Background="#B71C1C" VerticalAlignment="Center" />
-                                                <TextBlock Text="Fatal — 深红色" FontSize="11"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </WrapPanel>
+                                            <!-- 步骤说明 -->
+                                            <WrapPanel Margin="0,0,0,14">
+                                                <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
+                                                        Background="{DynamicResource SecondaryRegionBrush}"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
+                                                                Background="White" VerticalAlignment="Center" />
+                                                        <TextBlock Text="Info — 白色" FontSize="11"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
+                                                        Background="{DynamicResource SecondaryRegionBrush}"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
+                                                                Background="#4CAF50" VerticalAlignment="Center" />
+                                                        <TextBlock Text="Success — 绿色" FontSize="11"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
+                                                        Background="{DynamicResource SecondaryRegionBrush}"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
+                                                                Background="#F44336" VerticalAlignment="Center" />
+                                                        <TextBlock Text="Error — 红色" FontSize="11"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Margin="0,0,8,8" Padding="8,5" CornerRadius="4"
+                                                        Background="{DynamicResource SecondaryRegionBrush}"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0"
+                                                                Background="#B71C1C" VerticalAlignment="Center" />
+                                                        <TextBlock Text="Fatal — 深红色" FontSize="11"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </WrapPanel>
 
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                                        <Button Content="模拟成功初始化（6步）"
-                                                Command="{Binding OpenStepsSplashCommand}"
-                                                Style="{StaticResource ButtonPrimary}"
-                                                Padding="18,8" Margin="0,0,12,0" />
-                                        <Button Content="模拟初始化失败"
-                                                Command="{Binding OpenFailSplashCommand}"
-                                                Style="{StaticResource ButtonDanger}"
-                                                Padding="18,8" />
-                                    </StackPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                                <Button Content="模拟成功初始化（6步）"
+                                                        Command="{Binding OpenStepsSplashCommand}"
+                                                        Style="{StaticResource ButtonPrimary}"
+                                                        Padding="18,8" Margin="0,0,12,0" />
+                                                <Button Content="模拟初始化失败"
+                                                        Command="{Binding OpenFailSplashCommand}"
+                                                        Style="{StaticResource ButtonDanger}"
+                                                        Padding="18,8" />
+                                            </StackPanel>
 
-                                    <controls:DemoCodeBlock CodeLanguage="CSharp" Margin="0,4,0,0"
-                                        Code="{x:Static vm:SplashDemoViewModel.CsSteps}" />
+                                            <controls:DemoCodeBlock CodeLanguage="CSharp" Margin="0,4,0,0"
+                                                Code="{x:Static vm:SplashDemoViewModel.CsSteps}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 3. 集成说明 ═══════════ -->
                     <Border x:Name="Section_Integrate" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="3. 在 App 中集成" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               TextWrapping="Wrap" Margin="0,0,0,8"
-                                               Text="在 App.xaml.cs 的 OnStartup 方法中显示 Splash，将真实初始化逻辑（容器构建、模块加载、硬件连接）放入 LoadingAction。LoadingAction 返回 false 时中止程序启动；返回 true 时正常显示主窗口。" />
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               TextWrapping="Wrap" Margin="0,0,0,14"
-                                               Text="注意：移除 App.xaml 中的 StartupUri 属性，改为在 OnStartup 中手动 Show() 主窗口，否则主窗口会与启动屏同时弹出。" />
+                                    <TextBlock Text="3. 在 App 中集成" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,0,0,8"
+                                                       Text="在 App.xaml.cs 的 OnStartup 方法中显示 Splash，将真实初始化逻辑（容器构建、模块加载、硬件连接）放入 LoadingAction。LoadingAction 返回 false 时中止程序启动；返回 true 时正常显示主窗口。" />
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,0,0,14"
+                                                       Text="注意：移除 App.xaml 中的 StartupUri 属性，改为在 OnStartup 中手动 Show() 主窗口，否则主窗口会与启动屏同时弹出。" />
 
-                                    <controls:DemoCodeBlock CodeLanguage="CSharp" Margin="0,4,0,0"
-                                        Code="{x:Static vm:SplashDemoViewModel.CsIntegrate}" />
+                                            <controls:DemoCodeBlock CodeLanguage="CSharp" Margin="0,4,0,0"
+                                                Code="{x:Static vm:SplashDemoViewModel.CsIntegrate}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 4. 任务栏图标 ═══════════ -->
                     <Border x:Name="Section_Icon" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="4. 任务栏图标" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               TextWrapping="Wrap" Margin="0,0,0,12"
-                                               Text="启动屏与主窗口的任务栏图标取自 -pfico.ico。Windows 按当前 DPI 和任务栏大小取 16/20/24/32/40/48 等正方形尺寸帧；图标里缺这些尺寸（或只有一张非正方形图）时只能硬缩放，会出现模糊、变形，甚至退回默认图标。下面按实际像素陈列图标里的每一帧，再打开启动屏观察任务栏。" />
+                                    <TextBlock Text="4. 任务栏图标" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,0,0,12"
+                                                       Text="启动屏与主窗口的任务栏图标取自 -pfico.ico。Windows 按当前 DPI 和任务栏大小取 16/20/24/32/40/48 等正方形尺寸帧；图标里缺这些尺寸（或只有一张非正方形图）时只能硬缩放，会出现模糊、变形，甚至退回默认图标。下面按实际像素陈列图标里的每一帧，再打开启动屏观察任务栏。" />
 
-                                    <ItemsControl ItemsSource="{Binding IconFrames}" Margin="0,0,0,14">
-                                        <ItemsControl.ItemsPanel>
-                                            <ItemsPanelTemplate>
-                                                <WrapPanel />
-                                            </ItemsPanelTemplate>
-                                        </ItemsControl.ItemsPanel>
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate DataType="{x:Type vm:IconFrameItem}">
-                                                <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
-                                                    <Image Source="{Binding Image}" Width="{Binding Width}" Height="{Binding Height}"
-                                                           Stretch="None" HorizontalAlignment="Center"
-                                                           RenderOptions.BitmapScalingMode="NearestNeighbor" />
-                                                    <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"
-                                                               Foreground="{DynamicResource SecondaryTextBrush}" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
+                                            <ItemsControl ItemsSource="{Binding IconFrames}" Margin="0,0,0,14">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type vm:IconFrameItem}">
+                                                        <StackPanel Margin="0,0,14,8" VerticalAlignment="Bottom">
+                                                            <Image Source="{Binding Image}" Width="{Binding Width}" Height="{Binding Height}"
+                                                                   Stretch="None" HorizontalAlignment="Center"
+                                                                   RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                                                            <TextBlock Text="{Binding Label}" FontSize="10" HorizontalAlignment="Center" Margin="0,4,0,0"
+                                                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                        </StackPanel>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
 
-                                    <WrapPanel>
-                                        <Button Content="打开启动屏（10 秒，观察任务栏图标）"
-                                                Command="{Binding OpenIconSplashCommand}"
-                                                Style="{StaticResource ButtonPrimary}" Padding="18,8" Margin="0,0,10,0" />
-                                        <Button Content="模拟启动时 UI 线程繁忙"
-                                                Command="{Binding OpenIconSplashBusyCommand}"
-                                                Padding="18,8" />
-                                    </WrapPanel>
+                                            <WrapPanel>
+                                                <Button Content="打开启动屏（10 秒，观察任务栏图标）"
+                                                        Command="{Binding OpenIconSplashCommand}"
+                                                        Style="{StaticResource ButtonPrimary}" Padding="18,8" Margin="0,0,10,0" />
+                                                <Button Content="模拟启动时 UI 线程繁忙"
+                                                        Command="{Binding OpenIconSplashBusyCommand}"
+                                                        Padding="18,8" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 5. 窗口模式（3.0） ═══════════ -->
                     <Border x:Name="Section_Chrome" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="5. 窗口模式与半透明材质（3.0）" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               TextWrapping="Wrap" Margin="0,0,0,6"
-                                               Text="WindowMode 选择窗口模式，默认 Auto。下面几个按钮分别强制打开一种，方便在同一台电脑上对比；ActualWindowMode 显示最终用的是哪种。" />
-                                    <TextBlock Text="{Binding MaterialStatus}" FontSize="11" TextWrapping="Wrap"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,12" />
-                                    <WrapPanel>
-                                        <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
-                                                Background="{DynamicResource SecondaryRegionBrush}">
-                                            <StackPanel>
-                                                <TextBlock Text="自动（默认）" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
-                                                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           Text="按系统版本选：Win10 一律仿 Mica；Win11 22H2 起能用半透明就用半透明，不能用（远程桌面、关了透明效果等）也用仿 Mica。" />
-                                                <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left" Style="{StaticResource ButtonPrimary}"
-                                                        Command="{Binding OpenChromeSplashCommand}" CommandParameter="Auto" />
+                                    <TextBlock Text="5. 窗口模式与半透明材质（3.0）" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,0,0,6"
+                                                       Text="WindowMode 选择窗口模式，默认 Auto。下面几个按钮分别强制打开一种，方便在同一台电脑上对比；ActualWindowMode 显示最终用的是哪种。" />
+                                            <TextBlock Text="{Binding MaterialStatus}" FontSize="11" TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,12" />
+                                            <WrapPanel>
+                                                <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
+                                                        Background="{DynamicResource SecondaryRegionBrush}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="自动（默认）" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   Text="按系统版本选：Win10 一律仿 Mica；Win11 22H2 起能用半透明就用半透明，不能用（远程桌面、关了透明效果等）也用仿 Mica。" />
+                                                        <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left" Style="{StaticResource ButtonPrimary}"
+                                                                Command="{Binding OpenChromeSplashCommand}" CommandParameter="Auto" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
+                                                        Background="{DynamicResource SecondaryRegionBrush}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="半透明 Translucent" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   Text="Win11 22H2 起是系统亚克力，带系统圆角和阴影；Win10 是系统模糊，方角。模糊由系统合成器做，不占 WPF 渲染。" />
+                                                        <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                                                Command="{Binding OpenChromeSplashCommand}" CommandParameter="Translucent" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
+                                                        Background="{DynamicResource SecondaryRegionBrush}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="系统实底 SystemSolid" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   Text="系统圆角、阴影和边框，背景是主题实底色。最省资源，Win10 上是方角。" />
+                                                        <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                                                Command="{Binding OpenChromeSplashCommand}" CommandParameter="SystemSolid" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
+                                                        Background="{DynamicResource SecondaryRegionBrush}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="自绘卡片 MaterialCard" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   Text="圆角卡片，柔和投影、细噪点、主色微光和内高光描边。任何系统都有圆角，但不透明。" />
+                                                        <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                                                Command="{Binding OpenChromeSplashCommand}" CommandParameter="MaterialCard" />
+                                                    </StackPanel>
+                                                </Border>
+                                                <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
+                                                        Background="{DynamicResource SecondaryRegionBrush}">
+                                                    <StackPanel>
+                                                        <TextBlock Text="仿 Mica Wallpaper" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   Text="系统窗口，背景读桌面壁纸自己画（缩小、模糊一次，叠主题色）。不用系统模糊，Win10 工控机也一样，不会发黑。" />
+                                                        <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                                                Command="{Binding OpenChromeSplashCommand}" CommandParameter="Wallpaper" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </WrapPanel>
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                                <TextBlock Text="半透明浓度 MaterialOpacity" VerticalAlignment="Center" Margin="0,0,10,0"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                <Slider Width="200" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True"
+                                                        Value="{Binding SplashMaterialOpacity}" VerticalAlignment="Center" />
+                                                <TextBlock Text="{Binding SplashMaterialOpacity, StringFormat={}{0:0.00}}" Margin="10,0,0,0"
+                                                           VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
                                             </StackPanel>
-                                        </Border>
-                                        <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
-                                                Background="{DynamicResource SecondaryRegionBrush}">
-                                            <StackPanel>
-                                                <TextBlock Text="半透明 Translucent" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
-                                                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           Text="Win11 22H2 起是系统亚克力，带系统圆角和阴影；Win10 是系统模糊，方角。模糊由系统合成器做，不占 WPF 渲染。" />
-                                                <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
-                                                        Command="{Binding OpenChromeSplashCommand}" CommandParameter="Translucent" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
-                                                Background="{DynamicResource SecondaryRegionBrush}">
-                                            <StackPanel>
-                                                <TextBlock Text="系统实底 SystemSolid" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
-                                                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           Text="系统圆角、阴影和边框，背景是主题实底色。最省资源，Win10 上是方角。" />
-                                                <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
-                                                        Command="{Binding OpenChromeSplashCommand}" CommandParameter="SystemSolid" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
-                                                Background="{DynamicResource SecondaryRegionBrush}">
-                                            <StackPanel>
-                                                <TextBlock Text="自绘卡片 MaterialCard" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
-                                                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           Text="圆角卡片，柔和投影、细噪点、主色微光和内高光描边。任何系统都有圆角，但不透明。" />
-                                                <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
-                                                        Command="{Binding OpenChromeSplashCommand}" CommandParameter="MaterialCard" />
-                                            </StackPanel>
-                                        </Border>
-                                        <Border Width="300" Margin="0,0,12,12" Padding="12,10" CornerRadius="6"
-                                                Background="{DynamicResource SecondaryRegionBrush}">
-                                            <StackPanel>
-                                                <TextBlock Text="仿 Mica Wallpaper" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
-                                                <TextBlock TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           Text="系统窗口，背景读桌面壁纸自己画（缩小、模糊一次，叠主题色）。不用系统模糊，Win10 工控机也一样，不会发黑。" />
-                                                <Button Content="打开" Margin="0,10,0,0" HorizontalAlignment="Left"
-                                                        Command="{Binding OpenChromeSplashCommand}" CommandParameter="Wallpaper" />
-                                            </StackPanel>
-                                        </Border>
-                                    </WrapPanel>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                                        <TextBlock Text="半透明浓度 MaterialOpacity" VerticalAlignment="Center" Margin="0,0,10,0"
-                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
-                                        <Slider Width="200" Minimum="0" Maximum="1" TickFrequency="0.05" IsSnapToTickEnabled="True"
-                                                Value="{Binding SplashMaterialOpacity}" VerticalAlignment="Center" />
-                                        <TextBlock Text="{Binding SplashMaterialOpacity, StringFormat={}{0:0.00}}" Margin="10,0,0,0"
-                                                   VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
-                                    </StackPanel>
-                                    <controls:DemoCodeBlock CodeLanguage="CSharp"
-                                        Code="{x:Static vm:SplashDemoViewModel.CsChrome}" />
+                                            <controls:DemoCodeBlock CodeLanguage="CSharp"
+                                                Code="{x:Static vm:SplashDemoViewModel.CsChrome}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 6. 动效（3.0） ═══════════ -->
                     <Border x:Name="Section_Effects" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="6. 动效（3.0）" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                               TextWrapping="Wrap" Margin="0,0,0,12"
-                                               Text="五项动效各有开关，默认全开；Windows 设置里关了“动画效果”时全部不播放。这里的开关对本页所有“打开”按钮都生效。动画只改透明度、位移和缩放，不重新排版；加载代码占住 UI 线程时动画会停住。" />
-                                    <CheckBox IsChecked="{Binding EffectEntrance}" Margin="0,0,0,8"
-                                              Content="1. 入场编排 EnableEntranceAnimation：窗口画出后卡片放大淡入，LOGO、标题、副标题、版本号依次上浮（约 1.6 秒）" />
-                                    <CheckBox IsChecked="{Binding EffectLogoShine}" Margin="0,0,0,8"
-                                              Content="2. LOGO 扫光 EnableLogoShine：每 3.5 秒一道斜向高光扫过 LOGO" />
-                                    <CheckBox IsChecked="{Binding EffectAmbientGlow}" Margin="0,0,0,8"
-                                              Content="3. 背景流光 EnableAmbientGlow：两团很淡的主色光斑缓慢漂移（软件渲染时不显示）" />
-                                    <CheckBox IsChecked="{Binding EffectStatusTransition}" Margin="0,0,0,8"
-                                              Content="4. 状态过渡 EnableStatusTransition：状态文字新旧两行交叉淡入淡出，波浪进度平滑过渡" />
-                                    <CheckBox IsChecked="{Binding EffectExit}" Margin="0,0,0,12"
-                                              Content="5. 退场 EnableExitAnimation：加载完成后淡出并略微缩小再关闭" />
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                                        <Button Content="打开（分步加载 + 进度）" Style="{StaticResource ButtonPrimary}"
-                                                Command="{Binding OpenEffectsSplashCommand}" />
-                                        <Button Content="打开（自绘卡片模式）" Margin="8,0,0,0"
-                                                Command="{Binding OpenEffectsSplashCommand}" CommandParameter="MaterialCard" />
-                                    </StackPanel>
-                                    <controls:DemoCodeBlock CodeLanguage="CSharp"
-                                        Code="{x:Static vm:SplashDemoViewModel.CsEffects}" />
+                                    <TextBlock Text="6. 动效（3.0）" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                       TextWrapping="Wrap" Margin="0,0,0,12"
+                                                       Text="五项动效各有开关，默认全开；Windows 设置里关了“动画效果”时全部不播放。这里的开关对本页所有“打开”按钮都生效。动画只改透明度、位移和缩放，不重新排版；加载代码占住 UI 线程时动画会停住。" />
+                                            <CheckBox IsChecked="{Binding EffectEntrance}" Margin="0,0,0,8"
+                                                      Content="1. 入场编排 EnableEntranceAnimation：窗口画出后卡片放大淡入，LOGO、标题、副标题、版本号依次上浮（约 1.6 秒）" />
+                                            <CheckBox IsChecked="{Binding EffectLogoShine}" Margin="0,0,0,8"
+                                                      Content="2. LOGO 扫光 EnableLogoShine：每 3.5 秒一道斜向高光扫过 LOGO" />
+                                            <CheckBox IsChecked="{Binding EffectAmbientGlow}" Margin="0,0,0,8"
+                                                      Content="3. 背景流光 EnableAmbientGlow：两团很淡的主色光斑缓慢漂移（软件渲染时不显示）" />
+                                            <CheckBox IsChecked="{Binding EffectStatusTransition}" Margin="0,0,0,8"
+                                                      Content="4. 状态过渡 EnableStatusTransition：状态文字新旧两行交叉淡入淡出，波浪进度平滑过渡" />
+                                            <CheckBox IsChecked="{Binding EffectExit}" Margin="0,0,0,12"
+                                                      Content="5. 退场 EnableExitAnimation：加载完成后淡出并略微缩小再关闭" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                                <Button Content="打开（分步加载 + 进度）" Style="{StaticResource ButtonPrimary}"
+                                                        Command="{Binding OpenEffectsSplashCommand}" />
+                                                <Button Content="打开（自绘卡片模式）" Margin="8,0,0,0"
+                                                        Command="{Binding OpenEffectsSplashCommand}" CommandParameter="MaterialCard" />
+                                            </StackPanel>
+                                            <controls:DemoCodeBlock CodeLanguage="CSharp"
+                                                Code="{x:Static vm:SplashDemoViewModel.CsEffects}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                 </StackPanel>

@@ -23,17 +23,25 @@ public class SideMenuIndicator : SlidingIndicator
         set => SetValue(BarWidthProperty, value);
     }
 
+    private static readonly System.ComponentModel.DependencyPropertyDescriptor SelectedItemDescriptor =
+        System.ComponentModel.DependencyPropertyDescriptor.FromProperty(SideMenu.SelectedItemProperty, typeof(SideMenu));
+
     protected override void Attach(FrameworkElement host)
     {
         host.AddHandler(SideMenu.SelectionChangedEvent, new System.EventHandler<PF.UI.Shared.Data.FunctionEventArgs<object>>(OnSelectionChanged));
+        // ViewModel 设置 SelectedItem 时 SideMenu 直接改 IsSelected，不发 SelectionChanged，这里也要跟上
+        SelectedItemDescriptor.AddValueChanged(host, OnSelectedItemChanged);
     }
 
     protected override void Detach(FrameworkElement host)
     {
         host.RemoveHandler(SideMenu.SelectionChangedEvent, new System.EventHandler<PF.UI.Shared.Data.FunctionEventArgs<object>>(OnSelectionChanged));
+        SelectedItemDescriptor.RemoveValueChanged(host, OnSelectedItemChanged);
     }
 
     private void OnSelectionChanged(object? sender, PF.UI.Shared.Data.FunctionEventArgs<object> e) => RequestUpdate();
+
+    private void OnSelectedItemChanged(object? sender, System.EventArgs e) => RequestUpdate();
 
     protected override FrameworkElement? FindSelected(FrameworkElement host) => FindSelectedItem(host);
 

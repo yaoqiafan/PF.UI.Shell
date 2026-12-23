@@ -43,8 +43,9 @@ public class Ripple : ContentControl
             var scaleTrans = ripple.Template.FindName("ScaleTransform", ripple) as ScaleTransform;
             if (scaleTrans != null)
             {
-                double currentScale = scaleTrans.ScaleX;
-                var newTime = TimeSpan.FromMilliseconds(300 * (1.0 - currentScale));
+                double currentScale = Math.Clamp(scaleTrans.ScaleX, 0, 1);
+                var fill = Math.Max(0, RippleAssist.GetReleaseFillDuration(ripple));
+                var newTime = TimeSpan.FromMilliseconds(fill * (1.0 - currentScale));
 
                 if (ripple.Template.FindName("MousePressedToNormalScaleXKeyFrame", ripple) is EasingDoubleKeyFrame scaleX)
                     scaleX.KeyTime = KeyTime.FromTimeSpan(newTime);

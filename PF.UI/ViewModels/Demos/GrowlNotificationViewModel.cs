@@ -31,6 +31,8 @@ namespace PF.UI.ViewModels.Demos
         public ICommand GrowlAskCommand { get; }
         public ICommand ShowNotificationCommand { get; }
 
+        private int _notificationCount;
+
         public const string GrowlToken = "demo-growl";
 
         public GrowlNotificationViewModel()
@@ -62,36 +64,33 @@ namespace PF.UI.ViewModels.Demos
             });
             ShowNotificationCommand = new DelegateCommand(() =>
             {
+                // 颜色用主题资源（SetResourceReference），深浅主题切换时跟着变
+                var title = new System.Windows.Controls.TextBlock
+                {
+                    Text = "PF.UI 演示通知",
+                    FontSize = 13,
+                    FontWeight = System.Windows.FontWeights.Bold,
+                    Margin = new System.Windows.Thickness(0, 0, 0, 4),
+                };
+                title.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "PrimaryTextBrush");
+                var body = new System.Windows.Controls.TextBlock
+                {
+                    Text = $"这是第 {++_notificationCount} 条系统通知，右下角滑入，6 秒后自动关闭（鼠标停在上面时不关）。连续点会依次往上叠，下面的关掉后上面的回落。",
+                    FontSize = 11,
+                    TextWrapping = System.Windows.TextWrapping.Wrap,
+                };
+                body.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "SecondaryTextBrush");
                 var content = new System.Windows.Controls.Border
                 {
-                    Background = new System.Windows.Media.SolidColorBrush(
-                        (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#222831")),
                     CornerRadius = new System.Windows.CornerRadius(10),
+                    BorderThickness = new System.Windows.Thickness(1),
                     Padding = new System.Windows.Thickness(16, 12, 16, 12),
                     Width = 280,
-                    Child = new System.Windows.Controls.StackPanel
-                    {
-                        Children =
-                        {
-                            new System.Windows.Controls.TextBlock
-                            {
-                                Text = "PF.UI 演示通知",
-                                FontSize = 13,
-                                FontWeight = System.Windows.FontWeights.Bold,
-                                Foreground = System.Windows.Media.Brushes.White,
-                                Margin = new System.Windows.Thickness(0, 0, 0, 4),
-                            },
-                            new System.Windows.Controls.TextBlock
-                            {
-                                Text = "这是一条系统通知，右下角浮现后自动关闭。",
-                                FontSize = 11,
-                                Foreground = new System.Windows.Media.SolidColorBrush(
-                                    (System.Windows.Media.Color)System.Windows.Media.ColorConverter.ConvertFromString("#AAAAAA")),
-                                TextWrapping = System.Windows.TextWrapping.Wrap,
-                            },
-                        }
-                    }
+                    Child = new System.Windows.Controls.StackPanel { Children = { title, body } }
                 };
+                content.SetResourceReference(System.Windows.Controls.Border.BackgroundProperty, "RegionBrush");
+                content.SetResourceReference(System.Windows.Controls.Border.BorderBrushProperty, "BorderBrush");
+                content.SetResourceReference(System.Windows.UIElement.EffectProperty, "EffectShadow2");
                 Notification.Show(content, ShowAnimation.HorizontalMove, false);
                 LastResult = $"Notification: 已发送  ({System.DateTime.Now:HH:mm:ss})";
             });
@@ -119,10 +118,16 @@ namespace PF.UI.ViewModels.Demos
 
 <!-- Growl 方法：Success / Info / Warning / Error / Fatal / Ask -->";
 
-        public const string XamlNotification = @"<!-- Notification — 系统通知 -->
-<!-- C#: Notification.Show(content, animation, staysOpen) -->
-<Button Content=""显示通知""
-        Command=""{Binding ShowNotificationCommand}"" />";
+        public const string XamlNotification = @"// Notification — 屏幕右下角的系统通知（独立置顶窗口，不抢焦点），只能在代码里弹出
+// content：任意内容（一般是自己拼的卡片，颜色用 SetResourceReference 跟随主题）
+// animation：None / HorizontalMove（右侧滑入）/ VerticalMove（下方滑入）/ Fade（淡入）
+// staysOpen：false = 6 秒后自动关闭（鼠标停在上面时不关）；true = 一直开着，自己调 Close()
+var card = new Border { Width = 280, Padding = new Thickness(16, 12, 16, 12), CornerRadius = new CornerRadius(10),
+                        Child = new TextBlock { Text = ""设备已完成初始化"" } };
+card.SetResourceReference(Border.BackgroundProperty, ""RegionBrush"");
+
+var notification = Notification.Show(card, ShowAnimation.HorizontalMove, staysOpen: false);
+// notification.Close();   // 需要时提前关闭（带退场动画）";
 
         public const string XamlPoptip = @"<!-- Poptip — HitMode 触发方式 -->
 <Button pf:Poptip.HitMode=""Hover"" pf:Poptip.Content=""悬停触发"" />

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Threading;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools.Extension;
 
@@ -161,9 +162,76 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
 
         if (_isMouseLeftButtonDown)
         {
-            IsSelected = true;
-            OnSelected(new RoutedEventArgs(SelectedEvent, this));
             _isMouseLeftButtonDown = false;
+
+            // 3.0：选中（以及由它引起的导航、建页面）推迟到界面先画出一帧之后。
+            // 以前在鼠标抬起里同步执行，新页面构建期间涟漪动画停在原地、整个界面没有任何反馈；
+            // UI 繁忙时连点几下，每一下都排队同步导航一次，界面会卡很久。
+            // 现在先让涟漪和按下效果画出来，再选中；排队中又点了别的项，只执行最后一次。
+            // 鼠标抬起会冒泡：点子项时所在的分组标题也会收到同一次抬起，两者都要执行（先子项后标题，与原来同步时一样）。
+            // 所以按“同一次点击”（事件时间戳）归组，新的一次点击才替换掉还没执行的旧点击。
+            if (e.Timestamp != PendingTimestamp)
+            {
+                PendingItems.Clear();
+                PendingTimestamp = e.Timestamp;
+            }
+
+            PendingItems.Add(this);
+            if (!PendingScheduled)
+            {
+                PendingScheduled = true;
+                var delay = PF.UI.Shared.Tools.AnimationAssist.IsEnabled ? SelectionDelay : 0;
+                if (delay > 0)
+                {
+                    // DispatcherTimer 默认 Background 优先级：到点后也要等这一帧画完才执行
+                    var timer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher) { Interval = TimeSpan.FromMilliseconds(delay) };
+                    timer.Tick += (_, _) =>
+                    {
+                        timer.Stop();
+                        RunPendingSelection();
+                    };
+                    timer.Start();
+                }
+                else
+                {
+                    Dispatcher.BeginInvoke(new Action(RunPendingSelection), DispatcherPriority.Background);
+                }
+            }
+        }
+    }
+
+    /// <summary>同 <see cref="SideMenu.SelectionDelay" />（从所属 SideMenu 继承）。</summary>
+    public static readonly DependencyProperty SelectionDelayProperty =
+        SideMenu.SelectionDelayProperty.AddOwner(typeof(SideMenuItem),
+            new FrameworkPropertyMetadata(150.0, FrameworkPropertyMetadataOptions.Inherits));
+
+    public double SelectionDelay
+    {
+        get => (double)GetValue(SelectionDelayProperty);
+        set => SetValue(SelectionDelayProperty, value);
+    }
+
+    /// <summary>最近一次点击里、还没执行选中的菜单项（按冒泡顺序；全程序共用）。</summary>
+    private static readonly System.Collections.Generic.List<SideMenuItem> PendingItems = new();
+
+    private static int PendingTimestamp;
+
+    private static bool PendingScheduled;
+
+    private static void RunPendingSelection()
+    {
+        PendingScheduled = false;
+        var items = PendingItems.ToArray();
+        PendingItems.Clear();
+        foreach (var item in items)
+        {
+            if (!item.IsLoaded || !item.IsEnabled)
+            {
+                continue;
+            }
+
+            item.IsSelected = true;
+            item.OnSelected(new RoutedEventArgs(SelectedEvent, item));
         }
     }
 

@@ -180,100 +180,108 @@
 
                     <!-- ═══════════ 2. BlurWindow / GlowWindow ═══════════ -->
                     <Border x:Name="Section_Effects" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="2. BlurWindow · GlowWindow — 特效窗口" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
-                                               Text="BlurWindow 调用 Windows Composition API 实现亚克力磨玻璃；GlowWindow 用 4 个辅助窗口渲染彩色外发光，均继承自 pf:Window" />
+                                    <TextBlock Text="2. BlurWindow · GlowWindow — 特效窗口" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
+                                                       Text="BlurWindow 调用 Windows Composition API 实现亚克力磨玻璃；GlowWindow 用 4 个辅助窗口渲染彩色外发光，均继承自 pf:Window" />
 
-                                    <Grid Margin="0,0,0,14">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="16" />
-                                            <ColumnDefinition Width="*" />
-                                        </Grid.ColumnDefinitions>
+                                            <Grid Margin="0,0,0,14">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="16" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
 
-                                        <!-- BlurWindow -->
-                                        <Border Grid.Column="0" Background="{DynamicResource SecondaryRegionBrush}"
-                                                CornerRadius="8" Padding="14,12">
-                                            <StackPanel>
-                                                <TextBlock Text="BlurWindow" FontSize="12" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
-                                                <TextBlock FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"
-                                                           Text="Background 必须设为半透明才能透出磨玻璃效果。Win10 1809+ 为亚克力，拖动时自动降级" />
-                                                <Button Content="打开 BlurWindow" Height="32"
-                                                        Command="{Binding OpenBlurWindowCommand}"
-                                                        Style="{StaticResource ButtonDefault}" />
-                                            </StackPanel>
-                                        </Border>
+                                                <!-- BlurWindow -->
+                                                <Border Grid.Column="0" Background="{DynamicResource SecondaryRegionBrush}"
+                                                        CornerRadius="8" Padding="14,12">
+                                                    <StackPanel>
+                                                        <TextBlock Text="BlurWindow" FontSize="12" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"
+                                                                   Text="Background 必须设为半透明才能透出磨玻璃效果。Win10 1809+ 为亚克力，拖动时自动降级" />
+                                                        <Button Content="打开 BlurWindow" Height="32"
+                                                                Command="{Binding OpenBlurWindowCommand}"
+                                                                Style="{StaticResource ButtonDefault}" />
+                                                    </StackPanel>
+                                                </Border>
 
-                                        <!-- GlowWindow -->
-                                        <Border Grid.Column="2" Background="{DynamicResource SecondaryRegionBrush}"
-                                                CornerRadius="8" Padding="14,12">
-                                            <StackPanel>
-                                                <TextBlock Text="GlowWindow" FontSize="12" FontWeight="SemiBold"
-                                                           Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
-                                                <TextBlock FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}"
-                                                           TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"
-                                                           Text="ActiveGlowColor（聚焦）/ InactiveGlowColor（失焦）。发光由 4 个 GlowEdge 子窗口渲染" />
-                                                <Button Content="打开 GlowWindow" Height="32"
-                                                        Command="{Binding OpenGlowWindowCommand}"
-                                                        Style="{StaticResource ButtonDefault}" />
-                                            </StackPanel>
-                                        </Border>
-                                    </Grid>
+                                                <!-- GlowWindow -->
+                                                <Border Grid.Column="2" Background="{DynamicResource SecondaryRegionBrush}"
+                                                        CornerRadius="8" Padding="14,12">
+                                                    <StackPanel>
+                                                        <TextBlock Text="GlowWindow" FontSize="12" FontWeight="SemiBold"
+                                                                   Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                                                        <TextBlock FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                   TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"
+                                                                   Text="ActiveGlowColor（聚焦）/ InactiveGlowColor（失焦）。发光由 4 个 GlowEdge 子窗口渲染" />
+                                                        <Button Content="打开 GlowWindow" Height="32"
+                                                                Command="{Binding OpenGlowWindowCommand}"
+                                                                Style="{StaticResource ButtonDefault}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </Grid>
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML"
-                                        Code="{x:Static vm:WindowsDemoViewModel.XamlBlurGlow}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML"
+                                                Code="{x:Static vm:WindowsDemoViewModel.XamlBlurGlow}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                     <!-- ═══════════ 3. Screenshot ═══════════ -->
                     <Border x:Name="Section_Screenshot" Padding="0,4,0,4">
-                        <StackPanel>
-                            <TextBlock Text="3. Screenshot" FontSize="16" FontWeight="Bold"
-                                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
-                            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
-                                    Padding="16,14" Margin="0,0,0,14"
-                                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <pf:DeferredContent>
+                            <DataTemplate>
                                 <StackPanel>
-                                    <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
-                                               Text="Screenshot 打开全屏透明窗口，框选后触发 Captured 事件（静态 Snapped 仍可用）。系统托盘请用 WinForms NotifyIcon（pf:NotifyIcon 已在 3.0 删除）" />
+                                    <TextBlock Text="3. Screenshot" FontSize="16" FontWeight="Bold"
+                                               Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
+                                                       Text="Screenshot 打开全屏透明窗口，框选后触发 Captured 事件（静态 Snapped 仍可用）。系统托盘请用 WinForms NotifyIcon（pf:NotifyIcon 已在 3.0 删除）" />
 
-                                    <!-- Screenshot -->
-                                    <TextBlock Text="Screenshot — 框选截图" FontSize="12" FontWeight="SemiBold"
-                                               Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10" />
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
-                                        <Button Content="启动截图" Height="36" Margin="0,0,10,0"
-                                                Command="{Binding StartScreenshotCommand}"
-                                                Style="{StaticResource ButtonDefault}">
-                                            <Button.ContentTemplate>
-                                                <DataTemplate>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <pf:PackIcon Kind="Scissors" Width="15" Height="15"
-                                                                     VerticalAlignment="Center" Margin="0,0,6,0" />
-                                                        <TextBlock Text="启动截图" VerticalAlignment="Center" />
-                                                    </StackPanel>
-                                                </DataTemplate>
-                                            </Button.ContentTemplate>
-                                        </Button>
-                                        <TextBlock Text="框选区域后释放鼠标，Snapped 事件回调至 LastResult"
-                                                   FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
-                                                   VerticalAlignment="Center" />
-                                    </StackPanel>
+                                            <!-- Screenshot -->
+                                            <TextBlock Text="Screenshot — 框选截图" FontSize="12" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,10" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                                <Button Content="启动截图" Height="36" Margin="0,0,10,0"
+                                                        Command="{Binding StartScreenshotCommand}"
+                                                        Style="{StaticResource ButtonDefault}">
+                                                    <Button.ContentTemplate>
+                                                        <DataTemplate>
+                                                            <StackPanel Orientation="Horizontal">
+                                                                <pf:PackIcon Kind="Scissors" Width="15" Height="15"
+                                                                             VerticalAlignment="Center" Margin="0,0,6,0" />
+                                                                <TextBlock Text="启动截图" VerticalAlignment="Center" />
+                                                            </StackPanel>
+                                                        </DataTemplate>
+                                                    </Button.ContentTemplate>
+                                                </Button>
+                                                <TextBlock Text="框选区域后释放鼠标，Snapped 事件回调至 LastResult"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}"
+                                                           VerticalAlignment="Center" />
+                                            </StackPanel>
 
-                                    <controls:DemoCodeBlock CodeLanguage="XAML"
-                                        Code="{x:Static vm:WindowsDemoViewModel.XamlTray}" />
+                                            <controls:DemoCodeBlock CodeLanguage="XAML"
+                                                Code="{x:Static vm:WindowsDemoViewModel.XamlTray}" />
+                                        </StackPanel>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
-                        </StackPanel>
+                            </DataTemplate>
+                        </pf:DeferredContent>
                     </Border>
 
                 </StackPanel>

@@ -10,6 +10,8 @@
         <Setter Property="SizeToContent" Value="WidthAndHeight" />
         <Setter Property="ResizeMode" Value="NoResize" />
         <Setter Property="Background" Value="Transparent" />
+        <!--  3.0：留出与屏幕边缘、上一条通知之间的距离，也给内容的阴影留位置  -->
+        <Setter Property="Padding" Value="12,6,12,6" />
         <Setter Property="ShowActivated" Value="False" />
         <Setter Property="ShowInTaskbar" Value="False" />
         <Setter Property="Topmost" Value="True" />

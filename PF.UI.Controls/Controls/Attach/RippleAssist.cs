@@ -99,6 +99,22 @@ public static class RippleAssist
 
     #endregion
 
+    #region ReleaseFillDuration
+
+    /// <summary>
+    /// 松开鼠标后涟漪扩散铺满的最长用时（毫秒，默认 300），按松开时已扩散的比例缩短。
+    /// 点击后紧接着有耗时动作的控件（侧边菜单点击即切页）设短一些，让涟漪在 UI 线程忙起来之前铺满。
+    /// 继承属性，通常由控件样式设置。
+    /// </summary>
+    public static readonly DependencyProperty ReleaseFillDurationProperty = DependencyProperty.RegisterAttached(
+        "ReleaseFillDuration", typeof(double), typeof(RippleAssist),
+        new FrameworkPropertyMetadata(300.0, FrameworkPropertyMetadataOptions.Inherits));
+
+    public static void SetReleaseFillDuration(DependencyObject element, double value) => element.SetValue(ReleaseFillDurationProperty, value);
+    public static double GetReleaseFillDuration(DependencyObject element) => (double)element.GetValue(ReleaseFillDurationProperty);
+
+    #endregion
+
     #region CornerRadius
 
     /// <summary>
