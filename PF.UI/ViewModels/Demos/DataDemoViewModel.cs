@@ -7,17 +7,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class DataDemoViewModel : DemoViewModelBase
     {
-        // ===== TOC =====
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "DataGrid",   Title = "DataGrid",   Sub = "多列表格 / 排序 / 选中" },
-            new DemoTocItem { Anchor = "ListBox",    Title = "ListBox",    Sub = "单选/多选 / 自定义模板" },
-            new DemoTocItem { Anchor = "ListView",   Title = "ListView",   Sub = "GridView 多列 / 纯列表" },
-            new DemoTocItem { Anchor = "TreeView",   Title = "TreeView",   Sub = "递归树形节点" },
-            new DemoTocItem { Anchor = "Pagination",    Title = "Pagination",    Sub = "分页 / 跳页" },
-            new DemoTocItem { Anchor = "PropertyGrid",  Title = "PropertyGrid",  Sub = "属性网格 / 类型 / 搜索" },
-        };
-
         // ===== 交互日志 =====
         private string _lastResult = "与下方控件交互，这里将显示操作结果...";
         public string LastResult

@@ -589,6 +589,24 @@
                                         CodeLanguage="XAML" />
                                 </StackPanel>
                             </Border>
+                            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="100">
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                            Padding="16,14" Margin="0,0,0,14"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                        <StackPanel>
+                                            <TextBlock Text="ToggleBlockIcon 样式" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                            <TextBlock Text="点击图标在两个几何图形之间切换，适合展开 / 收起这类按钮" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                                            <WrapPanel>
+                                                <StackPanel Margin="0,0,10,8">
+                                                <pf:ToggleBlock Style="{StaticResource ToggleBlockIcon}" Width="28" Height="28" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" ToggleGesture="LeftClick" Foreground="{DynamicResource PrimaryBrush}" />
+                                                <TextBlock Text="ToggleBlockIcon（点击切换）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                                </StackPanel>
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </pf:DeferredContent>
                         </StackPanel>
                     </Border>
 
@@ -667,4 +685,5 @@
         </Grid>
     </Grid>
 </UserControl>
+
 

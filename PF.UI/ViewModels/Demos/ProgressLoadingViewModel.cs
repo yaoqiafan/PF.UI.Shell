@@ -16,16 +16,6 @@ namespace PF.UI.ViewModels.Demos
 
     public class ProgressLoadingViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "LoadingCircle",  Title = "LoadingCircle",  Sub = "圆形加载动画" },
-            new DemoTocItem { Anchor = "LoadingLine",    Title = "LoadingLine",    Sub = "线性加载动画" },
-            new DemoTocItem { Anchor = "ProgressBar",    Title = "ProgressBar",    Sub = "原生 + Flat 样式" },
-            new DemoTocItem { Anchor = "CircleProgress", Title = "CircleProgress", Sub = "圆形百分比" },
-            new DemoTocItem { Anchor = "WaveProgress",   Title = "WaveProgress",   Sub = "波浪百分比" },
-            new DemoTocItem { Anchor = "Confetti",       Title = "ConfettiCannon", Sub = "彩纸抛洒" },
-        };
-
         public List<ConfettiPreset> ConfettiPresets { get; } = new()
         {
             new ConfettiPreset

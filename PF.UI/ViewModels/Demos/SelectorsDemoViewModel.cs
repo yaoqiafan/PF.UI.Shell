@@ -7,17 +7,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class SelectorsDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "ComboBox基础",   Title = "ComboBox",           Sub = "普通 / 可编辑 / 小号" },
-            new DemoTocItem { Anchor = "ComboBox扩展",   Title = "ComboBox 扩展",      Sub = "TitleElement / Capsule 胶囊" },
-            new DemoTocItem { Anchor = "CheckComboBox",  Title = "CheckComboBox",      Sub = "多选 / 全选 / Tag 标签" },
-            new DemoTocItem { Anchor = "SearchComboBox", Title = "SearchComboBox",     Sub = "实时过滤下拉" },
-            new DemoTocItem { Anchor = "AutoComplete",   Title = "AutoCompleteTextBox", Sub = "输入建议列表" },
-            new DemoTocItem { Anchor = "NumericUpDown",  Title = "NumericUpDown",      Sub = "步长 / 最值 / 格式字符串" },
-            new DemoTocItem { Anchor = "ImageSelector", Title = "ImageSelector",      Sub = "图片选择 / 圆形 / 虚线框" },
-        };
-
         private string _lastInputResult = "在下方控件中操作，这里将显示交互结果...";
         public string LastInputResult
         {

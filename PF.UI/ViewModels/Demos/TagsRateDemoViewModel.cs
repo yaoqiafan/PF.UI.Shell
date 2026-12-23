@@ -6,13 +6,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class TagsRateDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "Tag",          Title = "Tag",          Sub = "可选中 / 可关闭标签" },
-            new DemoTocItem { Anchor = "TagContainer", Title = "TagContainer", Sub = "集合容器自动管理" },
-            new DemoTocItem { Anchor = "Rate",         Title = "Rate",         Sub = "星级评分控件" },
-        };
-
         private string _lastResult = "与下方控件交互查看效果...";
         public string LastResult
         {

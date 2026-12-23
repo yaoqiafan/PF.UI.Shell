@@ -74,6 +74,28 @@
                                                     </StackPanel>
                                                 </Border>
 
+
+            <TextBlock Text="样式变体" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="160">
+                <DataTemplate>
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                            Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="手风琴样式" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                            <TextBlock Text="SideMenuAccordion：同时只展开一组，子项缩进更深" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <pf:SideMenu Style="{StaticResource SideMenuAccordion}" Width="200" Height="160"><pf:SideMenuItem Header="产线管理"><pf:SideMenuItem Header="产线 A" /><pf:SideMenuItem Header="产线 B" /></pf:SideMenuItem><pf:SideMenuItem Header="设备管理"><pf:SideMenuItem Header="PLC 列表" /></pf:SideMenuItem></pf:SideMenu>
+                                <TextBlock Text="SideMenuAccordion" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </pf:DeferredContent>
         </StackPanel>
     </controls:DemoPage>
 </UserControl>
+

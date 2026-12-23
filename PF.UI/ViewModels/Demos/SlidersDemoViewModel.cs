@@ -6,14 +6,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class SlidersDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "NativeSlider",  Title = "原生 Slider",   Sub = "主题化水平/垂直/刻度" },
-            new DemoTocItem { Anchor = "RangeSlider",   Title = "RangeSlider",   Sub = "双端区间滑块" },
-            new DemoTocItem { Anchor = "PreviewSlider", Title = "PreviewSlider", Sub = "悬停气泡预览" },
-            new DemoTocItem { Anchor = "CompareSlider", Title = "CompareSlider", Sub = "前后内容对比" },
-        };
-
         private string _lastResult = "拖动下方滑块查看效果...";
         public string LastResult
         {

@@ -6,16 +6,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class TimeDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "FlipClock",     Title = "FlipClock",     Sub = "翻转数字时钟" },
-            new DemoTocItem { Anchor = "Clock",         Title = "Clock",         Sub = "圆形 / 列表时钟" },
-            new DemoTocItem { Anchor = "Pickers",       Title = "Pickers",       Sub = "TimePicker · DateTimePicker" },
-            new DemoTocItem { Anchor = "DateTimeRange", Title = "范围选择",      Sub = "DateTimeSelector" },
-            new DemoTocItem { Anchor = "CalendarWithClock", Title = "CalendarWithClock", Sub = "日历 + 圆形时钟" },
-            new DemoTocItem { Anchor = "ListClock",     Title = "CalendarWithListClock", Sub = "日历 + 列表时钟" },
-        };
-
         private string _lastResult = "与下方控件交互查看效果...";
         public string LastResult
         {

@@ -4,7 +4,7 @@ using PF.UI.Controls;
 
 namespace PF.UI.ViewModels.Demos
 {
-    // 演示页共用的示例数据类型（原来写在样式变体页的 ViewModel 里，3.0 拆页后多页共用）
+    // 演示页共用的示例数据类型（3.0 拆页后多页共用）
 
     public enum DemoDeviceMode
     {

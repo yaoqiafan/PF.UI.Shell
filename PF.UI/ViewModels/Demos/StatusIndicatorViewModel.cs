@@ -7,15 +7,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class StatusIndicatorViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "Badge",    Title = "Badge",    Sub = "文字 / 数字 / 状态圆点" },
-            new DemoTocItem { Anchor = "Card",     Title = "Card",     Sub = "Header / Content / Footer" },
-            new DemoTocItem { Anchor = "Divider",  Title = "Divider",  Sub = "线 / 文字 / 垂直 / 虚线" },
-            new DemoTocItem { Anchor = "Empty",    Title = "Empty",    Sub = "空状态占位" },
-            new DemoTocItem { Anchor = "Capsule",  Title = "状态胶囊", Sub = "运行 / 报警 / OK / NG" },
-        };
-
         private string _lastResult = "";
         public string LastResult
         {

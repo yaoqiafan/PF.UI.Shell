@@ -6,16 +6,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class MiscDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "Watermark",     Title = "Watermark",      Sub = "水印覆盖层" },
-            new DemoTocItem { Anchor = "DashedBorder",  Title = "DashedBorder",   Sub = "虚线边框" },
-            new DemoTocItem { Anchor = "BlendEffect",   Title = "BlendEffectBox", Sub = "混合效果" },
-            new DemoTocItem { Anchor = "GotoTop",       Title = "GotoTop",        Sub = "返回顶部" },
-            new DemoTocItem { Anchor = "ChatBubble",    Title = "ChatBubble",     Sub = "聊天气泡" },
-            new DemoTocItem { Anchor = "Magnifier",     Title = "Magnifier",      Sub = "鼠标放大镜" },
-        };
-
         // ─── 代码示例 ──────────────────────────────────────────────────
 
         public const string XamlWatermark = @"<!-- Watermark — 水印覆盖层（覆盖整个容器区域）-->

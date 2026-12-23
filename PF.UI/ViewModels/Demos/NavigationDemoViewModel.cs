@@ -7,16 +7,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class NavigationDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "StepBar",    Title = "StepBar",    Sub = "步骤条 / 水平 / 垂直" },
-            new DemoTocItem { Anchor = "SideMenu",   Title = "SideMenu",   Sub = "展开模式 / 多级菜单" },
-            new DemoTocItem { Anchor = "TabControl", Title = "TabControl", Sub = "默认 / Capsule / Sliding" },
-            new DemoTocItem { Anchor = "TabControlPlus", Title = "pf:TabControl", Sub = "关闭 / 拖动 / 溢出菜单" },
-            new DemoTocItem { Anchor = "Drawer",     Title = "Drawer",     Sub = "四方向 / Cover/Push/Press" },
-            new DemoTocItem { Anchor = "Ribbon",     Title = "Ribbon",     Sub = "Tab / Group 工具栏" },
-        };
-
         // ===== StepBar =====
         private int _stepIndex;
         public int StepIndex

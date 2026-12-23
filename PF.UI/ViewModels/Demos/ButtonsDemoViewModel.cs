@@ -9,26 +9,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class ButtonsDemoViewModel : DemoViewModelBase
     {
-        // ===== TOC 目录 =====
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "基础按钮", Title = "基础按钮", Sub = "Solid / Small / Dashed" },
-            new DemoTocItem { Anchor = "图标按钮", Title = "图标按钮", Sub = "ButtonIcon / Circular" },
-            new DemoTocItem { Anchor = "切换按钮", Title = "ToggleButton", Sub = "Solid / Icon / Switch / Loading" },
-            new DemoTocItem { Anchor = "单选按钮", Title = "RadioButton", Sub = "SameAsButton / Icon / Group" },
-            new DemoTocItem { Anchor = "长按重复", Title = "RepeatButton", Sub = "Solid / Dashed / 长按计数" },
-            new DemoTocItem { Anchor = "进度按钮", Title = "ProgressButton", Sub = "带进度条的按钮" },
-            new DemoTocItem { Anchor = "分割按钮", Title = "SplitButton", Sub = "主操作 + 下拉菜单" },
-            new DemoTocItem { Anchor = "复合按钮", Title = "复合按钮", Sub = "ContextMenu / Shield / Group" },
-        };
-
-        private DemoTocItem? _activeTocItem;
-        public DemoTocItem? ActiveTocItem
-        {
-            get => _activeTocItem;
-            set => SetProperty(ref _activeTocItem, value);
-        }
-
         // ===== 绑定属性 =====
         private bool _toggleChecked;
         public bool ToggleChecked

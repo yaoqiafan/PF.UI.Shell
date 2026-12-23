@@ -29,13 +29,6 @@ namespace PF.UI.ViewModels.Demos
             _screenshot.Captured -= OnSnapped;
         }
 
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "PfWindow", Title = "pf:Window",     Sub = "自定义标题栏基础窗口" },
-            new DemoTocItem { Anchor = "Effects",  Title = "特效窗口",      Sub = "BlurWindow · GlowWindow" },
-            new DemoTocItem { Anchor = "Screenshot", Title = "Screenshot", Sub = "框选截图" },
-        };
-
         private string _lastResult = "点击按钮打开演示窗口...";
         public string LastResult
         {

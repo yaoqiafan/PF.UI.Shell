@@ -10,13 +10,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class GrowlNotificationViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "Growl",         Title = "Growl",         Sub = "消息弹窗 / Success / Info / Warning / Danger / Ask" },
-            new DemoTocItem { Anchor = "Notification",  Title = "Notification",  Sub = "系统通知" },
-            new DemoTocItem { Anchor = "Poptip",        Title = "Poptip",        Sub = "Hover 气泡提示" },
-        };
-
         private string _lastResult = "点击按钮触发反馈...";
         public string LastResult
         {

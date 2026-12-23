@@ -5,20 +5,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class PanelsDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "FlexPanel",           Title = "FlexPanel",           Sub = "Flexbox 弹性布局" },
-            new DemoTocItem { Anchor = "UniformSpacingPanel", Title = "UniformSpacingPanel", Sub = "等间距排列 / 自动换行" },
-            new DemoTocItem { Anchor = "WaterfallPanel",      Title = "WaterfallPanel",      Sub = "瀑布流多列" },
-            new DemoTocItem { Anchor = "CirclePanel",         Title = "CirclePanel",         Sub = "圆形排列" },
-            new DemoTocItem { Anchor = "HoneycombPanel",      Title = "HoneycombPanel",      Sub = "蜂巢六边形" },
-            new DemoTocItem { Anchor = "SimpleStackPanel",    Title = "SimpleStackPanel",    Sub = "轻量 StackPanel" },
-            new DemoTocItem { Anchor = "ElementGroup",        Title = "ElementGroup",        Sub = "Stack / Uniform 分组" },
-            new DemoTocItem { Anchor = "RowCol",              Title = "Row / Col",           Sub = "24 列网格 / ClipGrid" },
-            new DemoTocItem { Anchor = "RelativePanel",       Title = "RelativePanel",       Sub = "相对定位面板" },
-            new DemoTocItem { Anchor = "AxleCanvas",          Title = "AxleCanvas",          Sub = "轴向自动居中画布" },
-        };
-
         // ===== 代码示例 =====
 
         public const string XamlFlexPanel = @"<!-- FlexPanel — CSS Flexbox 风格弹性布局 -->

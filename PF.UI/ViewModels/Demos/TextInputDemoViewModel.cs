@@ -7,16 +7,6 @@ namespace PF.UI.ViewModels.Demos
 {
     public class TextInputDemoViewModel : DemoViewModelBase
     {
-        public ObservableCollection<DemoTocItem> TocItems { get; } = new()
-        {
-            new DemoTocItem { Anchor = "TextBox基础",  Title = "TextBox 基础",  Sub = "WatermarkTextBox / 图标 / 只读" },
-            new DemoTocItem { Anchor = "TextBox扩展",  Title = "TextBox 扩展",  Sub = "TitleElement — Top / Left 布局" },
-            new DemoTocItem { Anchor = "SearchBar",    Title = "SearchBar",     Sub = "回车触发 / 实时搜索" },
-            new DemoTocItem { Anchor = "PasswordBox",  Title = "PasswordBox",   Sub = "眼睛切换 / 安全模式" },
-            new DemoTocItem { Anchor = "PinBox",       Title = "PinBox",        Sub = "验证码 / PIN 输入" },
-            new DemoTocItem { Anchor = "MultiLine",    Title = "多行文本",       Sub = "AcceptsReturn / 自动换行" },
-        };
-
         private string _lastInputResult = "在下方控件中输入内容，这里将显示交互结果...";
         public string LastInputResult
         {
