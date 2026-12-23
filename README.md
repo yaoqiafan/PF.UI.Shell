@@ -199,7 +199,7 @@ python tools/generate-palette.py
 | `PF.UI.Fonts.SourceHanSerif` | 思源宋体 SC | 7 字重（250~900） | ~162 MB | 正式衬线，报表与阅读界面 |
 | `PF.UI.Fonts.LXGW` | 霞鹜文楷 | 3 字重（300~500） | ~76 MB | 温润书卷感，轻量展示应用 |
 
-> 表中是单个目标框架的字体原始大小。NuGet 包同时内含 net8 与 net10 两份，压缩后分别约为 190 MB / 279 MB / 80 MB。
+> 表中是字体原始大小。字体包只含一套 `net8.0-windows` 程序集，net8 与 net10 项目都可直接引用；压缩后的 NuGet 包分别约为 95 MB / 140 MB / 40 MB。
 
 ### 运行时多语言（`LanguageManager`）
 
@@ -378,7 +378,7 @@ dotnet run --project PF.UI -f net10.0-windows
 
 ```powershell
 dotnet build -c Release
-# 生成产物（默认同时内含 lib/net8.0-windows 与 lib/net10.0-windows）：
+# 生成产物（核心三包默认同时内含 lib/net8.0-windows 与 lib/net10.0-windows，字体包只含 net8.0-windows）：
 #   nupkg/PF.UI.Shared.3.0.0.nupkg
 #   nupkg/PF.UI.Controls.3.0.0.nupkg
 #   nupkg/PF.UI.Resources.3.0.0.nupkg

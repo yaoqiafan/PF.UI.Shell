@@ -2,6 +2,13 @@
 
 	<Import Project="..\Common.Desktop.props" Condition="Exists('..\Common.Desktop.props')" />
 
+	<!-- 字体包只含资源，固定只编 net8.0-windows（net10 项目可直接引用）。
+	     跟随 PFDotNet 双目标会把同一套字体装两份，思源宋体会超过 nuget.org 单包 250 MB 的上限 -->
+	<PropertyGroup>
+		<TargetFrameworks></TargetFrameworks>
+		<TargetFramework>net8.0-windows</TargetFramework>
+	</PropertyGroup>
+
 	<ItemGroup>
 		<None Remove="Fonts\Font\Source_Han_Sans_SC_Bold.otf" />
 		<None Remove="Fonts\Font\Source_Han_Sans_SC_ExtraLight_ExtraLight.otf" />
@@ -27,8 +34,9 @@
 
 	<PropertyGroup>
 		<IsPackable>true</IsPackable>
-		<Version>1.0.2</Version>
-		<PackageReleaseNotes>v1.0.2 - 同时提供 net8.0-windows 与 net10.0-windows 两套程序集，字体内容不变。
+		<Version>1.0.3</Version>
+		<PackageReleaseNotes>v1.0.3 - 只提供一套 net8.0-windows 程序集，net8 与 net10 项目都可直接引用，包体积比双目标减半，字体内容不变。
+v1.0.2 - 同时提供 net8.0-windows 与 net10.0-windows 两套程序集，字体内容不变。
 v1.0.0 - 初始版本：思源黑体 SC 7 字重（Source Han Sans SC, SIL OFL 1.1），随包附带 LICENSE-OFL.txt</PackageReleaseNotes>
 		<Description>可选字体包：思源黑体 SC 7 字重，覆盖 PF.UI.Resources 的 GlobalFontFamily 键实现全局换字体</Description>
 		<!-- 本包主体内容为思源黑体字体文件，许可为 SIL OFL 1.1，覆盖 Directory.Build.props 中为代码设置的 MIT 声明 -->
