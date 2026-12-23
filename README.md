@@ -296,7 +296,7 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 - Win11 22H2 起用系统材质，带系统圆角和阴影；Win10 1809 起用系统模糊（方角），Mica 在 Win10 上也换成模糊
 - 远程桌面、Windows 关闭透明效果、软件渲染时自动回到实底；`WindowMaterial.IsTranslucencyAvailable` 可查询当前能否用
 - 页面里的实底控件会挡住材质。常用做法是材质生效时在窗口资源里把 `BackgroundBrush` 换成透明，页面底色透出材质，
-  卡片、输入框等用 `RegionBrush` 的控件保持实底（演示程序“窗口演示 > 主窗口半透明”就是这样做的）
+  卡片、输入框等用 `RegionBrush` 的控件保持实底（演示程序“窗口 > 主窗口半透明”就是这样做的）
 - 盖在页面上的抽屉、浮层保持实底，否则下面的页面会透出来和它叠在一起
 - 材质可能在运行中被系统收回或恢复（关闭透明效果、远程桌面）。改透明背景要跟着 `IsMaterialActive` 变化
   （如 `DependencyPropertyDescriptor.AddValueChanged`），材质没了就恢复实底：窗口底层是透明的，留着透明背景会显示成黑色
@@ -369,7 +369,7 @@ Windows 关闭“动画效果”时全部不播放。退场会让 `ShowDialog` �
 `WallpaperBackdrop.Attach(window, tintOpacity)` 给任意窗口套上仿 Mica 背景：不用系统模糊，读桌面壁纸缩小、模糊一次，
 按窗口在屏幕上的位置取对应一块做背景，再叠主题色（`TintOpacity`，建议 0.6 以上）。Win10 / Win11、远程桌面、软件渲染下都一样，
 不会因为系统模糊失效而发黑；拖动、缩放时只改取图范围，开销只有套用时处理一次小图。和系统 Mica 的区别：失去焦点后不变实色；
-壁纸是纯色或没有壁纸时就是一层主题色。演示程序“窗口演示 > 仿 Mica”和启动屏第 5 节 `Wallpaper` 模式可以看效果。
+壁纸是纯色或没有壁纸时就是一层主题色。演示程序“窗口 > 仿 Mica”和启动屏第 5 节 `Wallpaper` 模式可以看效果。
 
 ### 时间区间选择（DateTimeSelector 3.0）
 
@@ -401,7 +401,7 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 
 ## 演示页面列表
 
-3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮、输入、时间、数据展示、布局、导航六组已拆完，其余分组照旧）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
+3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮、输入、时间、数据展示、布局、导航、反馈、标签与评分、滑块、窗口、杂项都已拆完，另新增文字排版页；拆分前的旧页暂留作“（旧）”，最后一批删除）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
 
 | 分组 | 页面 | 覆盖控件 |
 |------|------|---------|
@@ -437,9 +437,12 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 | 导航 | RibbonDemoView | Ribbon、Menu、ContextMenu |
 | 导航 | StepBarDemoView | StepBar |
 | 导航 | DrawerDemoView | Drawer |
-| 反馈 | GrowlNotificationView | Growl、Notification、Badge、Card、Poptip、ChatBubble |
-| 反馈 | StatusIndicatorView | Empty、Divider、Shield、Magnifier |
-| 反馈 | ProgressLoadingView | LoadingCircle、LoadingLine、CircleProgressBar、WaveProgressBar、ConfettiCannon |
+| 反馈 | GrowlDemoView | Growl |
+| 反馈 | NotificationDemoView | Notification、Poptip |
+| 反馈 | StatusMarkDemoView | Badge、StatusCapsule、BorderTip、Label |
+| 反馈 | CardDividerDemoView | Card、Divider、Empty |
+| 反馈 | LoadingDemoView | LoadingCircle、LoadingLine、ConfettiCannon |
+| 反馈 | ProgressBarDemoView | ProgressBar、CircleProgressBar、WaveProgressBar |
 | 动画 | AnimationDemoView | Ripple、TransitioningContentControl、AnimationPath、Sprite、RunningBlock |
 | 对话框 | DialogDemoView | DialogOverlay（6种）+ Prism IDialogService |
 | 图标 | PackIconDemoView | PackIcon 700+ 图标搜索 |
@@ -447,12 +450,19 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 | 颜色 | ColorPickerDemoView | ColorPicker |
 | 颜色 | ColorManipulationDemoView | 颜色操作工具 |
 | 颜色 | ColorPaletteDemoView | Material Design 19×14 调色板 |
-| 标签评分 | TagsRateDemoView | Tag、TagContainer、Rate |
-| 滑块 | SlidersDemoView | Slider、RangeSlider、PreviewSlider、CompareSlider |
+| 颜色与文字 | TypographyDemoView | TextBlock 各级字号、颜色和用途样式 |
+| 标签评分 | TagDemoView | Tag、TagContainer |
+| 标签评分 | RateDemoView | Rate |
+| 滑块 | SliderDemoView | Slider、PreviewSlider、CompareSlider |
+| 滑块 | RangeSliderDemoView | RangeSlider |
 | 时间 | DateTimeSelectorDemoView | DateTimeSelector 五种模式、卡片样式、Legacy |
 | 时间 | DateTimePickerDemoView | DatePicker、DateTimePicker、TimePicker |
 | 时间 | ClockDemoView | FlipClock、Clock、ListClock、CalendarWithClock、CalendarWithListClock |
 | 附加属性 | AttachedDemoView | InfoElement/TitleElement、IconElement、BorderElement、WindowAttach、ScrollViewerAttach |
 | 转换器 | ConvertersDemoView | 全部 33 个转换器说明与用法 |
 | 交互 | InteractivityDemoView | EventToCommand、ControlCommands、MouseDragElementBehavior、FluidMoveBehavior |
-| 窗口 | WindowsDemoView | pf:Window、BlurWindow、GlowWindow、Screenshot |
+| 窗口 | WindowDemoView | pf:Window、Screenshot、Sprite |
+| 窗口 | WindowMaterialDemoView | BlurWindow、GlowWindow、弹出层材质 |
+| 杂项 | WatermarkDemoView | Watermark、DashedBorder、辅助样式 |
+| 杂项 | BlendEffectDemoView | BlendEffectBox、Magnifier |
+| 杂项 | GotoTopDemoView | GotoTop、ChatBubble |

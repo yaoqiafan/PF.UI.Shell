@@ -1,0 +1,131 @@
+<UserControl x:Class="PF.UI.Views.Demos.WindowMaterialDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             mc:Ignorable="d"
+             d:DesignWidth="820"
+             d:DataContext="{d:DesignInstance vm:WindowsDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+
+    <controls:DemoPage Title="窗口材质"
+                       Subtitle="BlurWindow · GlowWindow · 弹出层材质新旧对比">
+        <controls:DemoPage.HeaderExtra>
+            <Border MinWidth="220" MaxWidth="340" CornerRadius="8" Padding="12,8"
+                    Background="{DynamicResource SecondaryRegionBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <pf:PackIcon Kind="Console" Width="14" Height="14"
+                                 Foreground="{DynamicResource ThirdlyTextBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding LastResult}" FontSize="11.5" FontFamily="Consolas"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </controls:DemoPage.HeaderExtra>
+        <StackPanel>
+            <TextBlock Text="特效窗口 BlurWindow · GlowWindow" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+
+                                                <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                        Padding="16,14" Margin="0,0,0,14"
+                                                        BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                                    <StackPanel>
+                                                        <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
+                                                                   Text="BlurWindow 调用 Windows Composition API 实现亚克力磨玻璃；GlowWindow 用 4 个辅助窗口渲染彩色外发光，均继承自 pf:Window" />
+
+                                                        <Grid Margin="0,0,0,14">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*" />
+                                                                <ColumnDefinition Width="16" />
+                                                                <ColumnDefinition Width="*" />
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <!-- BlurWindow -->
+                                                            <Border Grid.Column="0" Background="{DynamicResource SecondaryRegionBrush}"
+                                                                    CornerRadius="8" Padding="14,12">
+                                                                <StackPanel>
+                                                                    <TextBlock Text="BlurWindow" FontSize="12" FontWeight="SemiBold"
+                                                                               Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                                                                    <TextBlock FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                               TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"
+                                                                               Text="Background 必须设为半透明才能透出磨玻璃效果。Win10 1809+ 为亚克力，拖动时自动降级" />
+                                                                    <Button Content="打开 BlurWindow" Height="32"
+                                                                            Command="{Binding OpenBlurWindowCommand}"
+                                                                            Style="{StaticResource ButtonDefault}" />
+                                                                </StackPanel>
+                                                            </Border>
+
+                                                            <!-- GlowWindow -->
+                                                            <Border Grid.Column="2" Background="{DynamicResource SecondaryRegionBrush}"
+                                                                    CornerRadius="8" Padding="14,12">
+                                                                <StackPanel>
+                                                                    <TextBlock Text="GlowWindow" FontSize="12" FontWeight="SemiBold"
+                                                                               Foreground="{DynamicResource PrimaryBrush}" Margin="0,0,0,6" />
+                                                                    <TextBlock FontSize="10.5" Foreground="{DynamicResource SecondaryTextBrush}"
+                                                                               TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,10"
+                                                                               Text="ActiveGlowColor（聚焦）/ InactiveGlowColor（失焦）。发光由 4 个 GlowEdge 子窗口渲染" />
+                                                                    <Button Content="打开 GlowWindow" Height="32"
+                                                                            Command="{Binding OpenGlowWindowCommand}"
+                                                                            Style="{StaticResource ButtonDefault}" />
+                                                                </StackPanel>
+                                                            </Border>
+                                                        </Grid>
+
+                                                        <controls:DemoCodeBlock CodeLanguage="XAML"
+                                                            Code="{x:Static vm:WindowsDemoViewModel.XamlBlurGlow}" />
+                                                    </StackPanel>
+                                                </Border>
+
+            <TextBlock Text="弹出层材质（新旧对比）" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+
+            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="320">
+                <DataTemplate>
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10" Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                    <TextBlock Text="{Binding PopupMaterialStatus}" TextWrapping="Wrap" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,8" />
+                            <CheckBox Content="全局开启弹出层材质（PopupMaterial.IsEnabled，默认关闭）" IsChecked="{Binding PopupMaterialEnabled}" Margin="0,0,0,10" HorizontalAlignment="Left" />
+                    <TextBlock Text="左列固定旧样式（UseMaterial=False），右列固定新样式（UseMaterial=True），不受全局开关影响，方便同时对比；窗口放在花哨的背景前效果更明显" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                            <Grid Margin="0,0,0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1" Text="旧：实底 + 自绘阴影" FontWeight="SemiBold" /><TextBlock Grid.Column="2" Text="新：系统模糊 + 半透明底" FontWeight="SemiBold" /></Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                            <TextBlock Text="下拉框" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><ComboBox Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Cities}" SelectedIndex="0" /></ContentControl>
+                            <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><ComboBox Width="200" HorizontalAlignment="Left" ItemsSource="{Binding Cities}" SelectedIndex="0" /></ContentControl>
+                            </Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                            <TextBlock Text="右键菜单" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><Button Content="右键这里" Width="200" HorizontalAlignment="Left"><Button.ContextMenu><ContextMenu><MenuItem Header="复制" /><MenuItem Header="粘贴" /><Separator /><MenuItem Header="属性" /></ContextMenu></Button.ContextMenu></Button></ContentControl>
+                            <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><Button Content="右键这里" Width="200" HorizontalAlignment="Left"><Button.ContextMenu><ContextMenu><MenuItem Header="复制" /><MenuItem Header="粘贴" /><Separator /><MenuItem Header="属性" /></ContextMenu></Button.ContextMenu></Button></ContentControl>
+                            </Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                            <TextBlock Text="ToolTip" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><Border Width="200" HorizontalAlignment="Left" Padding="8,6" Background="{DynamicResource SecondaryRegionBrush}" ToolTip="ToolTip 提示文字：悬停查看"><TextBlock Text="鼠标悬停看 ToolTip" /></Border></ContentControl>
+                            <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><Border Width="200" HorizontalAlignment="Left" Padding="8,6" Background="{DynamicResource SecondaryRegionBrush}" ToolTip="ToolTip 提示文字：悬停查看"><TextBlock Text="鼠标悬停看 ToolTip" /></Border></ContentControl>
+                            </Grid>
+                            <Grid Margin="0,0,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="230" /><ColumnDefinition Width="230" /></Grid.ColumnDefinitions>
+                            <TextBlock Text="菜单与子菜单" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <ContentControl Grid.Column="1" pf:PopupMaterial.UseMaterial="False"><Menu HorizontalAlignment="Left"><MenuItem Header="文件"><MenuItem Header="新建" /><MenuItem Header="打开" /><MenuItem Header="最近"><MenuItem Header="配方 A" /><MenuItem Header="配方 B" /></MenuItem></MenuItem></Menu></ContentControl>
+                            <ContentControl Grid.Column="2" pf:PopupMaterial.UseMaterial="True"><Menu HorizontalAlignment="Left"><MenuItem Header="文件"><MenuItem Header="新建" /><MenuItem Header="打开" /><MenuItem Header="最近"><MenuItem Header="配方 A" /><MenuItem Header="配方 B" /></MenuItem></MenuItem></Menu></ContentControl>
+                            </Grid>
+                    <TextBlock Text="Growl：窗口里面拿不到系统模糊，开启后用半透明底和一圈细高光描边" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,8,0,6" />
+                            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="160" /><ColumnDefinition Width="340" /><ColumnDefinition Width="340" /></Grid.ColumnDefinitions>
+                            <Button Content="各弹一条" Command="{Binding ShowGalleryGrowlCommand}" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                            <StackPanel Grid.Column="1" pf:PopupMaterial.UseMaterial="False" pf:Growl.Token="gallery-growl-old" MinHeight="90" VerticalAlignment="Top" />
+                            <StackPanel Grid.Column="2" pf:PopupMaterial.UseMaterial="True" pf:Growl.Token="gallery-growl-new" MinHeight="90" VerticalAlignment="Top" />
+                            </Grid>
+                    <TextBlock Text="对话框遮罩（DialogOverlay）跟随全局开关：开启后打开“对话框”页的示例，遮罩从黑色半透明变成浅色雾面" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </pf:DeferredContent>
+
+        </StackPanel>
+    </controls:DemoPage>
+</UserControl>

@@ -1,4 +1,5 @@
-﻿using Prism.Mvvm;
+﻿using Prism.Commands;
+using Prism.Mvvm;
 using System.Collections.ObjectModel;
 
 namespace PF.UI.ViewModels.Demos
@@ -112,5 +113,15 @@ namespace PF.UI.ViewModels.Demos
 <pf:ChatBubble Role=""Sender""   Type=""String"" Content=""这是发送的消息"" />
 <pf:ChatBubble Role=""Receiver"" Type=""Image""  Content=""图片消息类型"" />
 <pf:ChatBubble Role=""Sender""   Type=""Audio""  Content=""语音消息"" />";
+
+        // ─── 水印与虚线边框页“样式变体”：RepeatButtonCustom 按住连续触发的计数 ───
+        private int _repeatCount;
+        public int RepeatCount
+        {
+            get => _repeatCount;
+            set => SetProperty(ref _repeatCount, value);
+        }
+
+        public DelegateCommand RepeatCommand => new(() => RepeatCount++);
     }
 }

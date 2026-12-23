@@ -115,6 +115,13 @@ namespace PF.UI
                     typeof(SideMenuDemoView), typeof(TabControlDemoView), typeof(RibbonDemoView),
                     typeof(StepBarDemoView), typeof(DrawerDemoView)
                 }),
+                (typeof(GrowlNotificationViewModel), new[] { typeof(GrowlDemoView), typeof(NotificationDemoView) }),
+                (typeof(StatusIndicatorViewModel), new[] { typeof(StatusMarkDemoView), typeof(CardDividerDemoView) }),
+                (typeof(ProgressLoadingViewModel), new[] { typeof(LoadingDemoView), typeof(ProgressBarDemoView) }),
+                (typeof(TagsRateDemoViewModel), new[] { typeof(TagDemoView), typeof(RateDemoView) }),
+                (typeof(SlidersDemoViewModel), new[] { typeof(SliderDemoView), typeof(RangeSliderDemoView) }),
+                (typeof(WindowsDemoViewModel), new[] { typeof(WindowDemoView), typeof(WindowMaterialDemoView) }),
+                (typeof(MiscDemoViewModel), new[] { typeof(WatermarkDemoView), typeof(BlendEffectDemoView), typeof(GotoTopDemoView) }),
             };
 
             foreach (var (viewModel, views) in shared)

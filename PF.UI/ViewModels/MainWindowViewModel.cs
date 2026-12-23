@@ -410,7 +410,7 @@ namespace PF.UI.ViewModels
                 }
             });
 
-            // ===== 7. 反馈（拆分为3页）=====
+            // ===== 7. 反馈 =====
             NavGroups.Add(new NavGroup
             {
                 Title = "反馈",
@@ -419,24 +419,67 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "消息通知",
-                        Description = "Growl / Notification / Poptip",
-                        ViewName = nameof(GrowlNotificationView),
-                        Icon = PackIconKind.MessageTextOutline
+                        Title = "Growl 消息",
+                        Description = "Growl：成功、信息、警告、错误、询问",
+                        ViewName = nameof(GrowlDemoView),
+                        Icon = PackIconKind.MessageAlertOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "通知与气泡提示",
+                        Description = "Notification / Poptip",
+                        ViewName = nameof(NotificationDemoView),
+                        Icon = PackIconKind.BellOutline
                     },
                     new NavItem
                     {
                         Title = "状态标记",
-                        Description = "Badge / Card / Divider / Empty",
-                        ViewName = nameof(StatusIndicatorView),
-                        Icon = PackIconKind.LabelOutline
+                        Description = "Badge / StatusCapsule / BorderTip / Label",
+                        ViewName = nameof(StatusMarkDemoView),
+                        Icon = PackIconKind.CheckboxBlankCircle
                     },
                     new NavItem
                     {
-                        Title = "加载与进度",
-                        Description = "Loading / ProgressBar / ConfettiCannon",
-                        ViewName = nameof(ProgressLoadingView),
+                        Title = "卡片、分割线与空状态",
+                        Description = "Card / Divider / Empty",
+                        ViewName = nameof(CardDividerDemoView),
+                        Icon = PackIconKind.CardTextOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "加载动画",
+                        Description = "LoadingCircle / LoadingLine / ConfettiCannon",
+                        ViewName = nameof(LoadingDemoView),
+                        Icon = PackIconKind.Loading
+                    },
+                    new NavItem
+                    {
+                        Title = "进度条",
+                        Description = "ProgressBar / CircleProgressBar / WaveProgressBar",
+                        ViewName = nameof(ProgressBarDemoView),
                         Icon = PackIconKind.ProgressCheck
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "消息通知（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(GrowlNotificationView),
+                        Icon = PackIconKind.History
+                    },
+                    new NavItem
+                    {
+                        Title = "状态标记（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(StatusIndicatorView),
+                        Icon = PackIconKind.History
+                    },
+                    new NavItem
+                    {
+                        Title = "加载与进度（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(ProgressLoadingView),
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -505,10 +548,25 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "Tag & Rate",
-                        Description = "Tag / TagContainer / Rate 评分",
-                        ViewName = nameof(TagsRateDemoView),
+                        Title = "标签",
+                        Description = "Tag / TagContainer",
+                        ViewName = nameof(TagDemoView),
+                        Icon = PackIconKind.TagOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "评分",
+                        Description = "Rate：半星、只读、自定义图标",
+                        ViewName = nameof(RateDemoView),
                         Icon = PackIconKind.StarOutline
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "Tag & Rate（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(TagsRateDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -522,10 +580,25 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "滑块演示",
-                        Description = "RangeSlider / CompareSlider / CircleProgressBar ...",
+                        Title = "滑块",
+                        Description = "原生 Slider / PreviewSlider / CompareSlider",
+                        ViewName = nameof(SliderDemoView),
+                        Icon = PackIconKind.TuneVariant
+                    },
+                    new NavItem
+                    {
+                        Title = "区间滑块",
+                        Description = "RangeSlider：区间选择、数值提示",
+                        ViewName = nameof(RangeSliderDemoView),
+                        Icon = PackIconKind.ArrowExpandHorizontal
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "滑块演示（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
                         ViewName = nameof(SlidersDemoView),
-                        Icon = PackIconKind.ArrowSplitHorizontal
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -569,10 +642,10 @@ namespace PF.UI.ViewModels
                 }
             });
 
-            // ===== 13. 颜色 =====
+            // ===== 13. 颜色与文字 =====
             NavGroups.Add(new NavGroup
             {
-                Title = "颜色",
+                Title = "颜色与文字",
                 Icon = PackIconKind.PaletteOutline,
                 Children =
                 {
@@ -582,6 +655,13 @@ namespace PF.UI.ViewModels
                         Description = "主题色系 · ColorPicker · HSB 工具 · Material 调色板",
                         ViewName = nameof(ColorDemoView),
                         Icon = PackIconKind.PaletteOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "文字排版",
+                        Description = "TextBlock 各级字号、颜色和用途样式",
+                        ViewName = nameof(TypographyDemoView),
+                        Icon = PackIconKind.FormatFont
                     }
                 }
             });
@@ -646,10 +726,17 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "窗口演示",
-                        Description = "BlurWindow / GlowWindow / Screenshot / Sprite ...",
-                        ViewName = nameof(WindowsDemoView),
+                        Title = "窗口",
+                        Description = "pf:Window 自定义标题栏 / Screenshot 框选截图",
+                        ViewName = nameof(WindowDemoView),
                         Icon = PackIconKind.ApplicationOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "窗口材质",
+                        Description = "BlurWindow / GlowWindow / 弹出层材质新旧对比",
+                        ViewName = nameof(WindowMaterialDemoView),
+                        Icon = PackIconKind.BlurLinear
                     },
                     new NavItem
                     {
@@ -657,6 +744,14 @@ namespace PF.UI.ViewModels
                         Description = "Splash — 分步初始化消息 / 失败处理 / App 集成",
                         ViewName = nameof(SplashDemoView),
                         Icon = PackIconKind.PlayCircleOutline
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "窗口演示（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(WindowsDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -687,10 +782,32 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "杂项控件",
-                        Description = "Watermark / DashedBorder / BlendEffectBox / GotoTop / ChatBubble",
+                        Title = "水印与虚线边框",
+                        Description = "Watermark / DashedBorder / 边框和滚动辅助样式",
+                        ViewName = nameof(WatermarkDemoView),
+                        Icon = PackIconKind.Texture
+                    },
+                    new NavItem
+                    {
+                        Title = "混合效果与放大镜",
+                        Description = "BlendEffectBox / Magnifier",
+                        ViewName = nameof(BlendEffectDemoView),
+                        Icon = PackIconKind.MagnifyPlusOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "返回顶部与聊天气泡",
+                        Description = "GotoTop / ChatBubble",
+                        ViewName = nameof(GotoTopDemoView),
+                        Icon = PackIconKind.ChatOutline
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "杂项控件（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
                         ViewName = nameof(MiscDemoView),
-                        Icon = PackIconKind.ViewGridOutline
+                        Icon = PackIconKind.History
                     }
                 }
             });
