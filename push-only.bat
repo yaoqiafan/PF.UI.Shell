@@ -7,12 +7,22 @@ exit /b %errorlevel%
 __PS__
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 
-$API_KEY    = "PowerFocus20240930"
+# --- API Key 只从环境变量读取，不要写进本文件（仓库是公开的）---
+#   设置一次即可（设完重新打开窗口）：
+#   setx PF_NUGET_API_KEY  "私服 Key"
+#   setx NUGET_ORG_API_KEY "nuget.org Key"      不设则跳过 nuget.org
+$API_KEY    = $env:PF_NUGET_API_KEY
 $PUSH_URL   = "https://nuget.powerfocus.com.cn/api/v2/package"
 
 # --- nuget.org（公开源，额外新增，PowerFocus 私服推送保持不变）---
-$NUGET_ORG_API_KEY  = "oy2kh62rqfvprkklmpiqlwmajolslmve3n6bnpdi6eussq"
+$NUGET_ORG_API_KEY  = $env:NUGET_ORG_API_KEY
 $NUGET_ORG_PUSH_URL = "https://www.nuget.org/api/v2/package"
+
+if ([string]::IsNullOrWhiteSpace($API_KEY)) {
+    Write-Host "[错误] 未设置环境变量 PF_NUGET_API_KEY，无法推送到 PowerFocus 私服。" -ForegroundColor Red
+    Write-Host "       请运行 setx PF_NUGET_API_KEY ""你的 Key""，然后重新打开窗口再试。" -ForegroundColor Red
+    Read-Host "按回车键退出"; exit 1
+}
 
 $SCRIPT_DIR = Split-Path $env:_SELF
 $NUPKG_DIR  = Join-Path $SCRIPT_DIR "nupkg"
@@ -72,8 +82,8 @@ if ($packages.Count -eq 0) {
 $targets = @(
     [pscustomobject]@{ Name = "PowerFocus"; Url = $PUSH_URL; ApiKey = $API_KEY; ResolveArg = $resolveArg }
 )
-if ([string]::IsNullOrWhiteSpace($NUGET_ORG_API_KEY) -or $NUGET_ORG_API_KEY -eq "PASTE-YOUR-NUGET-ORG-API-KEY-HERE") {
-    Write-Host "[跳过] 未配置 nuget.org API Key —— 跳过 nuget.org 推送（编辑本脚本可启用）" -ForegroundColor Yellow
+if ([string]::IsNullOrWhiteSpace($NUGET_ORG_API_KEY)) {
+    Write-Host "[跳过] 未设置环境变量 NUGET_ORG_API_KEY —— 跳过 nuget.org 推送" -ForegroundColor Yellow
 } else {
     $targets += [pscustomobject]@{ Name = "NuGet.org"; Url = $NUGET_ORG_PUSH_URL; ApiKey = $NUGET_ORG_API_KEY; ResolveArg = "" }
 }

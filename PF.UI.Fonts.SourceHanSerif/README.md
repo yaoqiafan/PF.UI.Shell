@@ -4,8 +4,8 @@
 `GlobalFontFamily` 键，实现 PF.UI 组件库的全局换字体。
 
 思源宋体是 Adobe 与 Google 联合开发的开源**衬线**中文字体（宋体），与同源的
-[`PF.UI.Fonts.SourceHan`](../PF.UI.Fonts.SourceHan) 思源黑体（无衬线）构成"黑/宋"配对；
-加上 [`PF.UI.Fonts.LXGW`](../PF.UI.Fonts.LXGW) 霞鹜文楷（楷体），形成**黑 / 宋 / 楷**完整谱系。
+`PF.UI.Fonts.SourceHan` 思源黑体（无衬线）构成"黑/宋"配对；
+加上 `PF.UI.Fonts.LXGW` 霞鹜文楷（楷体），形成**黑 / 宋 / 楷**完整谱系。
 宋体笔画有衬线起收，适合强调书卷气、正式感的界面。
 
 不需要思源宋体的项目**不需要引用本包**——`PF.UI.Resources` 已内置 `GlobalFontFamily` 默认值
@@ -67,7 +67,7 @@ dotnet add package PF.UI.Fonts.SourceHanSerif
 ## 许可
 
 本包内嵌的思源宋体字体文件按 **SIL Open Font License 1.1** 分发，随包附带
-[`LICENSE-OFL.txt`](./LICENSE-OFL.txt)。字体文件未做任何修改（未子集化、未改名），直接取自官方
+`LICENSE-OFL.txt`。字体文件未做任何修改（未子集化、未改名），直接取自官方
 发布版（v2.003R，`09_SourceHanSerifSC.zip`）。与思源黑体同源、同许可，Reserved Font Name 均为
 `Source`（Adobe 商标）。
 

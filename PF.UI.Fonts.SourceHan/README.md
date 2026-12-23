@@ -52,7 +52,7 @@ dotnet add package PF.UI.Fonts.SourceHan
 ## 许可
 
 本包内嵌的思源黑体字体文件按 **SIL Open Font License 1.1** 分发，随包附带
-[`LICENSE-OFL.txt`](./LICENSE-OFL.txt)。字体文件未做任何修改（未子集化、未改名）。
+`LICENSE-OFL.txt`。字体文件未做任何修改（未子集化、未改名）。
 正式对外分发前请核实 `LICENSE-OFL.txt` 中的官方许可原文链接是否需要替换为完整文本。
 
 ## 体积

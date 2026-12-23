@@ -4,7 +4,7 @@
 `GlobalFontFamily` 键，实现 PF.UI 组件库的全局换字体。
 
 霞鹜文楷是基于 FONTWORKS Klee One 派生的开源中文字体，融合仿宋与楷体特征，笔锋柔和、
-手写感强，适合追求"书卷气/温润"视觉风格的项目。与 [`PF.UI.Fonts.SourceHan`](../PF.UI.Fonts.SourceHan)
+手写感强，适合追求"书卷气/温润"视觉风格的项目。与 `PF.UI.Fonts.SourceHan`
 的思源黑体（中性、现代）形成互补，按需二选一即可。
 
 不需要霞鹜文楷的项目**不需要引用本包**——`PF.UI.Resources` 已内置 `GlobalFontFamily` 默认值
@@ -59,7 +59,7 @@ dotnet add package PF.UI.Fonts.LXGW
 ## 许可
 
 本包内嵌的霞鹜文楷字体文件按 **SIL Open Font License 1.1** 分发，随包附带
-[`LICENSE-OFL.txt`](./LICENSE-OFL.txt)。字体文件未做任何修改（未子集化、未改名）。
+`LICENSE-OFL.txt`。字体文件未做任何修改（未子集化、未改名）。
 基于 FONTWORKS Klee One 派生。字体文件未经任何修改，直接取自官方发布版（v1.522）。
 
 ## 体积
