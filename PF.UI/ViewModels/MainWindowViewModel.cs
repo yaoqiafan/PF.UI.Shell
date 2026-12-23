@@ -165,17 +165,81 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "文本输入",
-                        Description = "TextBox / WatermarkTextBox / SearchBar / PasswordBox / PinBox",
-                        ViewName = nameof(TextInputDemoView),
+                        Title = "文本框",
+                        Description = "TextBox / TextBoxExtend / TextBoxPlus / 多行，含 .Small",
+                        ViewName = nameof(TextBoxDemoView),
                         Icon = PackIconKind.TextBoxOutline
                     },
                     new NavItem
                     {
-                        Title = "选择器",
-                        Description = "ComboBox / CheckComboBox / AutoComplete / NumericUpDown ...",
-                        ViewName = nameof(SelectorsDemoView),
+                        Title = "密码框与 PinBox",
+                        Description = "PasswordBox / PasswordBoxPlus / PinBox，含 .Small",
+                        ViewName = nameof(PasswordBoxDemoView),
+                        Icon = PackIconKind.FormTextboxPassword
+                    },
+                    new NavItem
+                    {
+                        Title = "搜索框",
+                        Description = "SearchBar / SearchBarExtend / SearchBarPlus，含 .Small",
+                        ViewName = nameof(SearchBarDemoView),
+                        Icon = PackIconKind.Magnify
+                    },
+                    new NavItem
+                    {
+                        Title = "数字框",
+                        Description = "NumericUpDown / Extend / Plus，长按连调，含 .Small",
+                        ViewName = nameof(NumericUpDownDemoView),
+                        Icon = PackIconKind.Numeric
+                    },
+                    new NavItem
+                    {
+                        Title = "下拉框",
+                        Description = "ComboBox / Extend / Plus / Capsule / EnumDataProvider，含 .Small",
+                        ViewName = nameof(ComboBoxDemoView),
                         Icon = PackIconKind.ChevronDownBoxOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "多选下拉框",
+                        Description = "CheckComboBox / Extend / Plus，含 .Small",
+                        ViewName = nameof(CheckComboBoxDemoView),
+                        Icon = PackIconKind.CheckboxMultipleMarkedOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "搜索下拉框与自动完成",
+                        Description = "SearchComboBox / AutoCompleteTextBox，含 .Small",
+                        ViewName = nameof(SearchComboBoxDemoView),
+                        Icon = PackIconKind.TextSearch
+                    },
+                    new NavItem
+                    {
+                        Title = "图片选择器",
+                        Description = "ImageSelector",
+                        ViewName = nameof(ImageSelectorDemoView),
+                        Icon = PackIconKind.ImageOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "校验",
+                        Description = "RegexRule / NoBlankTextRule / RegexJudgment",
+                        ViewName = nameof(ValidationDemoView),
+                        Icon = PackIconKind.CheckDecagramOutline
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "文本输入（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(TextInputDemoView),
+                        Icon = PackIconKind.History
+                    },
+                    new NavItem
+                    {
+                        Title = "选择器（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(SelectorsDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });
@@ -367,10 +431,32 @@ namespace PF.UI.ViewModels
                 {
                     new NavItem
                     {
-                        Title = "时间日历",
-                        Description = "Clock / FlipClock / DateTimePicker / CalendarWithClock ...",
-                        ViewName = nameof(TimeDemoView),
+                        Title = "时间区间",
+                        Description = "DateTimeSelector：Split / Range / Compact / Shift / Touch，卡片样式与 Legacy",
+                        ViewName = nameof(DateTimeSelectorDemoView),
+                        Icon = PackIconKind.CalendarRange
+                    },
+                    new NavItem
+                    {
+                        Title = "日期与时间选择器",
+                        Description = "DatePicker / DateTimePicker / TimePicker，含 .Small、Extend、Plus",
+                        ViewName = nameof(DateTimePickerDemoView),
                         Icon = PackIconKind.CalendarMonthOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "日历与时钟",
+                        Description = "FlipClock / Clock / ListClock / CalendarWithClock",
+                        ViewName = nameof(ClockDemoView),
+                        Icon = PackIconKind.ClockOutline
+                    },
+                    // 拆分前的整页，R5 删除
+                    new NavItem
+                    {
+                        Title = "时间日历（旧）",
+                        Description = "拆分前的整页，仅供对比，R5 删除",
+                        ViewName = nameof(TimeDemoView),
+                        Icon = PackIconKind.History
                     }
                 }
             });

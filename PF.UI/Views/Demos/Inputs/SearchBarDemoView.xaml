@@ -1,0 +1,124 @@
+<UserControl x:Class="PF.UI.Views.Demos.SearchBarDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             mc:Ignorable="d"
+             d:DesignWidth="820"
+             d:DataContext="{d:DesignInstance vm:TextInputDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+
+    <controls:DemoPage Title="搜索框 SearchBar"
+                       Subtitle="SearchBar · SearchBarExtend · SearchBarPlus">
+        <controls:DemoPage.HeaderExtra>
+            <Border MinWidth="220" MaxWidth="340" CornerRadius="8" Padding="12,8"
+                    Background="{DynamicResource SecondaryRegionBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <pf:PackIcon Kind="Console" Width="14" Height="14"
+                                 Foreground="{DynamicResource ThirdlyTextBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding LastInputResult}" FontSize="11.5" FontFamily="Consolas"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </controls:DemoPage.HeaderExtra>
+        <StackPanel>
+            <TextBlock Text="搜索框" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+
+
+                                        <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                Padding="16,14" Margin="0,0,0,14"
+                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="TextBox 子类，按 Enter 或点击搜索图标触发 Command；IsRealTime=True 每次输入立即触发"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                                <TextBlock Text="普通搜索（回车触发）" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <pf:SearchBar pf:InfoElement.Placeholder="输入关键字按 Enter 搜索..."
+                                                              Command="{Binding SearchCommand}"
+                                                              CommandParameter="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                                              Margin="0,0,0,12" />
+
+                                                <TextBlock Text="实时搜索（IsRealTime=True）" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <pf:SearchBar pf:InfoElement.Placeholder="每次输入立即触发..."
+                                                              IsRealTime="True"
+                                                              Command="{Binding SearchCommand}"
+                                                              CommandParameter="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                                              Margin="0,0,0,12" />
+
+                                                <TextBlock Text="扩展样式 · TitlePlacement=Top（上方标题）" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <pf:SearchBar Style="{StaticResource SearchBarExtend}"
+                                                              pf:TitleElement.Title="搜索"
+                                                              pf:TitleElement.TitlePlacement="Top"
+                                                              pf:InfoElement.Placeholder="关键字..."
+                                                              Command="{Binding SearchCommand}"
+                                                              CommandParameter="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                                              Margin="0,0,0,12" />
+
+                                                <TextBlock Text="扩展样式 · TitlePlacement=Left（左侧标题）" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <pf:SearchBar Style="{StaticResource SearchBarExtend}"
+                                                              pf:TitleElement.Title="搜索"
+                                                              pf:TitleElement.TitlePlacement="Left"
+                                                              pf:TitleElement.TitleWidth="56"
+                                                              pf:InfoElement.Placeholder="横向标题布局..."
+                                                              Command="{Binding SearchCommand}"
+                                                              CommandParameter="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                                              Margin="0,0,0,12" />
+
+                                                <TextBlock Text="小号变体（SearchBar.Small）" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <pf:SearchBar Style="{StaticResource SearchBar.Small}"
+                                                              pf:InfoElement.Placeholder="小号搜索框..."
+                                                              Command="{Binding SearchCommand}"
+                                                              CommandParameter="{Binding Text, RelativeSource={RelativeSource Self}}"
+                                                              Margin="0,0,0,4" />
+
+                                                <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                    Code="{x:Static vm:TextInputDemoViewModel.XamlSearchBar}" />
+                                            </StackPanel>
+                                        </Border>
+
+            <TextBlock Text="样式变体" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="160">
+                <DataTemplate>
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                            Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="紧凑尺寸与其余变体" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8" Width="200">
+                                <pf:SearchBar Style="{StaticResource SearchBar.Small}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" />
+                                <TextBlock Text="SearchBar.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8" Width="200">
+                                <pf:SearchBar Style="{StaticResource SearchBarExtend.Small}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" />
+                                <TextBlock Text="SearchBarExtend.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8" Width="200">
+                                <pf:SearchBar Style="{StaticResource SearchBarPlus.Small}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" />
+                                <TextBlock Text="SearchBarPlus.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8" Width="220">
+                                <pf:SearchBar Style="{StaticResource SearchBarPlus}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" />
+                                <TextBlock Text="SearchBarPlus" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </pf:DeferredContent>
+        </StackPanel>
+    </controls:DemoPage>
+</UserControl>

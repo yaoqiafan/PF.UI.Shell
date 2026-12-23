@@ -48,6 +48,18 @@ namespace PF.UI.ViewModels.Demos
             }
         }
 
+        // 下拉框页“枚举做数据源”示例绑定的值
+        private DemoDeviceMode _deviceMode = DemoDeviceMode.Auto;
+        public DemoDeviceMode DeviceMode
+        {
+            get => _deviceMode;
+            set
+            {
+                if (SetProperty(ref _deviceMode, value))
+                    LastInputResult = $"DeviceMode = {value}  ({System.DateTime.Now:HH:mm:ss})";
+            }
+        }
+
         public SelectorsDemoViewModel()
         {
             LogCommand = new DelegateCommand<string>(msg =>

@@ -401,7 +401,7 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 
 ## 演示页面列表
 
-3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮组已拆完，其余分组照旧）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
+3.0 起演示程序按“每个控件一页”重组，正在分批进行（按钮、输入、时间三组已拆完，其余分组照旧）。新页面用 `controls:DemoPage` 外壳（页头加可滚动正文），每页最下面是“样式变体”小节；`App.xaml.cs` 自动注册 `PF.UI.Views.Demos` 命名空间里以 View 结尾的 UserControl，加页不用再手动注册。
 
 | 分组 | 页面 | 覆盖控件 |
 |------|------|---------|
@@ -412,8 +412,15 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 | 按钮 | RepeatButtonDemoView | RepeatButton |
 | 按钮 | ProgressButtonDemoView | ProgressButton |
 | 按钮 | SplitButtonDemoView | SplitButton |
-| 输入 | TextInputDemoView | TextBox、WatermarkTextBox、SearchBar、PasswordBox、PinBox |
-| 输入 | SelectorsDemoView | ComboBox、CheckComboBox、SearchComboBox、AutoCompleteTextBox、NumericUpDown |
+| 输入 | TextBoxDemoView | TextBox、TextBoxExtend、TextBoxPlus、多行 |
+| 输入 | PasswordBoxDemoView | PasswordBox、PinBox |
+| 输入 | SearchBarDemoView | SearchBar |
+| 输入 | NumericUpDownDemoView | NumericUpDown |
+| 输入 | ComboBoxDemoView | ComboBox、ComboBoxCapsule、EnumDataProvider |
+| 输入 | CheckComboBoxDemoView | CheckComboBox |
+| 输入 | SearchComboBoxDemoView | SearchComboBox、AutoCompleteTextBox |
+| 输入 | ImageSelectorDemoView | ImageSelector |
+| 输入 | ValidationDemoView | RegexRule、NoBlankTextRule、RegexJudgment |
 | 数据 | DataDemoView | DataGrid、ListBox、ListView、TreeView、PropertyGrid、Pagination |
 | 布局 | PanelsDemoView | FlexPanel、HoneycombPanel、CirclePanel、WaterfallPanel、ClipGrid、Col/Row |
 | 导航 | NavigationDemoView | SideMenu、StepBar、TabControl、pf:TabControl、SlidingTabContainer、Drawer |
@@ -429,7 +436,9 @@ Growl 用半透明底加细高光描边，对话框遮罩变成浅色雾面。�
 | 颜色 | ColorPaletteDemoView | Material Design 19×14 调色板 |
 | 标签评分 | TagsRateDemoView | Tag、TagContainer、Rate |
 | 滑块 | SlidersDemoView | Slider、RangeSlider、PreviewSlider、CompareSlider |
-| 时间 | TimeDemoView | FlipClock、Clock、ListClock、TimePicker、DateTimePicker、DateTimeSelector、CalendarWithClock |
+| 时间 | DateTimeSelectorDemoView | DateTimeSelector 五种模式、卡片样式、Legacy |
+| 时间 | DateTimePickerDemoView | DatePicker、DateTimePicker、TimePicker |
+| 时间 | ClockDemoView | FlipClock、Clock、ListClock、CalendarWithClock、CalendarWithListClock |
 | 附加属性 | AttachedDemoView | InfoElement/TitleElement、IconElement、BorderElement、WindowAttach、ScrollViewerAttach |
 | 转换器 | ConvertersDemoView | 全部 33 个转换器说明与用法 |
 | 交互 | InteractivityDemoView | EventToCommand、ControlCommands、MouseDragElementBehavior、FluidMoveBehavior |

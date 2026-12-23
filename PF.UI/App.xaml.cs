@@ -72,21 +72,39 @@ namespace PF.UI
         }
 
         /// <summary>
-        ///     按钮组的六个页面共用 ButtonsDemoViewModel（交互日志、长按计数、进度等），
-        ///     不按命名约定去找各自的 ViewModel。
+        ///     3.0 起演示程序按“每个控件一页”拆分，同一组的几个页面共用原来那一页的 ViewModel
+        ///     （交互日志、示例数据、命令都在里面），不按命名约定去找各自的 ViewModel。
+        ///     有自己 ViewModel 的页面（例如 ValidationDemoView）仍按约定自动匹配。
         /// </summary>
         protected override void ConfigureViewModelLocator()
         {
             base.ConfigureViewModelLocator();
 
-            foreach (var view in new[]
-                     {
-                         typeof(ButtonDemoView), typeof(ToggleButtonDemoView), typeof(RadioButtonDemoView),
-                         typeof(RepeatButtonDemoView), typeof(ProgressButtonDemoView), typeof(SplitButtonDemoView)
-                     })
+            var shared = new (Type ViewModel, Type[] Views)[]
             {
-                ViewModelLocationProvider.Register(view.ToString(), typeof(ButtonsDemoViewModel));
-            }
+                (typeof(ButtonsDemoViewModel), new[]
+                {
+                    typeof(ButtonDemoView), typeof(ToggleButtonDemoView), typeof(RadioButtonDemoView),
+                    typeof(RepeatButtonDemoView), typeof(ProgressButtonDemoView), typeof(SplitButtonDemoView)
+                }),
+                (typeof(TextInputDemoViewModel), new[]
+                {
+                    typeof(TextBoxDemoView), typeof(PasswordBoxDemoView), typeof(SearchBarDemoView)
+                }),
+                (typeof(SelectorsDemoViewModel), new[]
+                {
+                    typeof(ComboBoxDemoView), typeof(CheckComboBoxDemoView), typeof(SearchComboBoxDemoView),
+                    typeof(NumericUpDownDemoView), typeof(ImageSelectorDemoView)
+                }),
+                (typeof(TimeDemoViewModel), new[]
+                {
+                    typeof(DateTimeSelectorDemoView), typeof(DateTimePickerDemoView), typeof(ClockDemoView)
+                }),
+            };
+
+            foreach (var (viewModel, views) in shared)
+                foreach (var view in views)
+                    ViewModelLocationProvider.Register(view.ToString(), viewModel);
         }
 
         protected override void RegisterTypes(IContainerRegistry containerRegistry)

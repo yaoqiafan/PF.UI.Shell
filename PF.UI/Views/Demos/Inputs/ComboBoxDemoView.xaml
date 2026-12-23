@@ -1,0 +1,178 @@
+<UserControl x:Class="PF.UI.Views.Demos.ComboBoxDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:prism="http://prismlibrary.com/"
+             xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+             xmlns:controls="clr-namespace:PF.UI.Views.Controls"
+             xmlns:vm="clr-namespace:PF.UI.ViewModels.Demos"
+             xmlns:pfd="clr-namespace:PF.UI.Shared.Data;assembly=PF.UI.Shared"
+             mc:Ignorable="d"
+             d:DesignWidth="820"
+             d:DataContext="{d:DesignInstance vm:SelectorsDemoViewModel, IsDesignTimeCreatable=False}"
+             prism:ViewModelLocator.AutoWireViewModel="True">
+
+    <controls:DemoPage Title="下拉框 ComboBox"
+                       Subtitle="ComboBox · ComboBoxExtend · ComboBoxPlus · ComboBoxCapsule · EnumDataProvider">
+        <controls:DemoPage.HeaderExtra>
+            <Border MinWidth="220" MaxWidth="340" CornerRadius="8" Padding="12,8"
+                    Background="{DynamicResource SecondaryRegionBrush}">
+                <StackPanel Orientation="Horizontal">
+                    <pf:PackIcon Kind="Console" Width="14" Height="14"
+                                 Foreground="{DynamicResource ThirdlyTextBrush}"
+                                 VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding LastInputResult}" FontSize="11.5" FontFamily="Consolas"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+        </controls:DemoPage.HeaderExtra>
+        <StackPanel>
+            <TextBlock Text="基础" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
+
+
+                                        <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                Padding="16,14" Margin="0,0,0,14"
+                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="原生 WPF ComboBox，PF.UI 主题自动应用样式"
+                                                           FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                                                <TextBlock Text="支持 pf:InfoElement.Placeholder 占位文字"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                                <TextBlock Text="普通下拉" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <ComboBox ItemsSource="{Binding FruitList}"
+                                                          pf:InfoElement.Placeholder="请选择水果..."
+                                                          SelectionChanged="ComboBox_SelectionChanged"
+                                                          Margin="0,0,0,10" />
+
+                                                <TextBlock Text="可编辑 (IsEditable=True)" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <ComboBox ItemsSource="{Binding CityList}"
+                                                          IsEditable="True"
+                                                          pf:InfoElement.Placeholder="可输入或选择城市..."
+                                                          SelectionChanged="ComboBox_SelectionChanged"
+                                                          Margin="0,0,0,10" />
+
+                                                <TextBlock Text="小号 (ComboBox.Small)" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <ComboBox Style="{StaticResource ComboBox.Small}"
+                                                          ItemsSource="{Binding FruitList}"
+                                                          pf:InfoElement.Placeholder="小号下拉..."
+                                                          HorizontalAlignment="Left" Width="200"
+                                                          Margin="0,0,0,4" />
+
+                                                <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                    Code="{x:Static vm:SelectorsDemoViewModel.XamlComboBox}" />
+                                            </StackPanel>
+                                        </Border>
+
+            <TextBlock Text="扩展样式" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+
+
+                                        <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                                                Padding="16,14" Margin="0,0,0,14"
+                                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                                            <StackPanel>
+                                                <TextBlock Text="ComboBoxExtend — 带浮动标题标签；ComboBoxCapsule — 胶囊分段样式"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
+
+                                                <TextBlock Text="Top 布局" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <ComboBox Style="{StaticResource ComboBoxExtend}"
+                                                          pf:TitleElement.Title="城市"
+                                                          pf:TitleElement.TitlePlacement="Top"
+                                                          ItemsSource="{Binding CityList}"
+                                                          pf:InfoElement.Placeholder="请选择城市"
+                                                          SelectionChanged="ComboBox_SelectionChanged"
+                                                          Margin="0,0,0,12" />
+
+                                                <TextBlock Text="Left 布局（默认）" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <ComboBox Style="{StaticResource ComboBoxExtend}"
+                                                          pf:TitleElement.Title="水果"
+                                                          ItemsSource="{Binding FruitList}"
+                                                          pf:InfoElement.Placeholder="请选择水果"
+                                                          SelectionChanged="ComboBox_SelectionChanged"
+                                                          Margin="0,0,0,12" />
+
+                                                <TextBlock Text="胶囊分段样式 (ComboBoxCapsule)" FontSize="11" FontWeight="SemiBold"
+                                                           Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
+                                                <TextBlock Text="所有选项横向平铺显示（非下拉），适合 3-5 个固定选项的分段控件"
+                                                           FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                                                <ComboBox Style="{StaticResource ComboBoxCapsule}"
+                                                          HorizontalAlignment="Left"
+                                                          Margin="0,0,0,6">
+                                                    <ComboBoxItem Content="日" IsSelected="True" />
+                                                    <ComboBoxItem Content="周" />
+                                                    <ComboBoxItem Content="月" />
+                                                    <ComboBoxItem Content="年" />
+                                                </ComboBox>
+                                                <ComboBox Style="{StaticResource ComboBoxCapsule}"
+                                                          HorizontalAlignment="Left"
+                                                          Margin="0,0,0,4">
+                                                    <ComboBoxItem Content="小" />
+                                                    <ComboBoxItem Content="中" IsSelected="True" />
+                                                    <ComboBoxItem Content="大" />
+                                                </ComboBox>
+
+                                                <controls:DemoCodeBlock CodeLanguage="XAML" Margin="0,10,0,0"
+                                                    Code="{x:Static vm:SelectorsDemoViewModel.XamlComboBoxExtend}" />
+                                            </StackPanel>
+                                        </Border>
+
+            <TextBlock Text="枚举做数据源" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+
+            <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                    Padding="16,14" Margin="0,0,0,14"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="EnumDataProvider：把枚举直接做成下拉框的数据源，不用在 ViewModel 里写列表" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                    <TextBlock Text="UseAttributes=False 列出枚举名；UseAttributes=True 只列出带 [Description] 的项并显示中文描述，[Browsable(false)] 的项不出现" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
+                                                        <WrapPanel>
+                                                        <WrapPanel.Resources>
+                                                        <pfd:EnumDataProvider x:Key="ModeNames" Type="{x:Type vm:DemoDeviceMode}" />
+                                                        <pfd:EnumDataProvider x:Key="ModeDescriptions" Type="{x:Type vm:DemoDeviceMode}" UseAttributes="True" />
+                                                        </WrapPanel.Resources>
+                                                        <StackPanel Margin="0,0,16,0"><ComboBox Width="180" ItemsSource="{Binding Source={StaticResource ModeNames}}" SelectedIndex="0" /><TextBlock Text="UseAttributes=False" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" /></StackPanel>
+                                                        <StackPanel><ComboBox Width="180" ItemsSource="{Binding Source={StaticResource ModeDescriptions}}" DisplayMemberPath="Description" SelectedValuePath="Value" SelectedValue="{Binding DeviceMode}" /><TextBlock Text="UseAttributes=True，选中值写回 DeviceMode" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" /></StackPanel>
+                                                        </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="样式变体" FontSize="16" FontWeight="Bold"
+                       Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,8,0,12" />
+            <pf:DeferredContent Mode="WhenVisible" PlaceholderHeight="160">
+                <DataTemplate>
+                    <Border Background="{DynamicResource RegionBrush}" CornerRadius="10"
+                            Padding="16,14" Margin="0,0,0,14"
+                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                        <StackPanel>
+                            <TextBlock Text="紧凑尺寸与其余变体" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
+                            <WrapPanel>
+                                <StackPanel Margin="0,0,10,8" Width="200">
+                                <ComboBox Style="{StaticResource ComboBox.Small}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" SelectedIndex="0"><ComboBoxItem Content="选项 1" /><ComboBoxItem Content="选项 2" /><ComboBoxItem Content="选项 3" /></ComboBox>
+                                <TextBlock Text="ComboBox.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8" Width="200">
+                                <ComboBox Style="{StaticResource ComboBoxExtend.Small}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" SelectedIndex="0"><ComboBoxItem Content="选项 1" /><ComboBoxItem Content="选项 2" /><ComboBoxItem Content="选项 3" /></ComboBox>
+                                <TextBlock Text="ComboBoxExtend.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8" Width="200">
+                                <pf:ComboBox Style="{StaticResource ComboBoxPlus.Small}" pf:InfoElement.Title="标题" pf:InfoElement.Placeholder="请输入" SelectedIndex="0"><ComboBoxItem Content="选项 1" /><ComboBoxItem Content="选项 2" /><ComboBoxItem Content="选项 3" /></pf:ComboBox>
+                                <TextBlock Text="ComboBoxPlus.Small" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </pf:DeferredContent>
+        </StackPanel>
+    </controls:DemoPage>
+</UserControl>
