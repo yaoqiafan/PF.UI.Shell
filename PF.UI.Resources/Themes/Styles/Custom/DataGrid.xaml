@@ -10,6 +10,9 @@
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="GridLinesVisibility" Value="None" />
+        <!--  默认不显示网格线；打开时用主题边框色（WPF 默认是纯黑）  -->
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource BorderBrush}" />
         <!--  只在表格内用 Display 文字模式（小字号更锐利）；全局不设，避免缩放中的文字发虚、抖动  -->
         <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
         <Setter Property="RowDetailsVisibilityMode" Value="VisibleWhenSelected" />

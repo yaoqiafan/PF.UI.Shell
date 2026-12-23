@@ -435,7 +435,7 @@ namespace PF.UI.ViewModels
                     new NavItem
                     {
                         Title = "PackIcon",
-                        Description = "700+ Material 图标库",
+                        Description = "7400+ Material 图标库",
                         ViewName = nameof(PackIconDemoView),
                         Icon = PackIconKind.StarOutline
                     },

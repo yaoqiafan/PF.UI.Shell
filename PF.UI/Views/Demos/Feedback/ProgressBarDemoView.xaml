@@ -37,7 +37,7 @@
                                             <StackPanel>
                                                 <TextBlock Text="原生 ProgressBar + PF.UI ProgressBarFlat 样式；拖动滑块调节值"
                                                            FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
-                                                <TextBlock Text="Value: {Binding ProgressValue, StringFormat={}{0:F0}}" FontSize="12"
+                                                <TextBlock Text="{Binding ProgressValue, StringFormat='Value: {0:F0}'}" FontSize="12"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
                                                 <Slider Minimum="0" Maximum="100" Value="{Binding ProgressValue, Mode=TwoWay}"
                                                         Margin="0,0,0,10" />
