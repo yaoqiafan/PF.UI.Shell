@@ -14,6 +14,22 @@ namespace PF.UI.Controls
         private SideMenuItem _selectedHeader;
         private bool _isItemSelected;
 
+        /// <summary>正在由点击回写到 SelectedItem 的数据。</summary>
+        private object _settingSelectedItem;
+
+        private void SetSelectedItemFromClick(object data)
+        {
+            _settingSelectedItem = data;
+            try
+            {
+                SelectedItem = data;
+            }
+            finally
+            {
+                _settingSelectedItem = null;
+            }
+        }
+
         // =========================================================================
         // 新增：SelectedItem 依赖属性，支持双向绑定
         // =========================================================================
@@ -30,6 +46,11 @@ namespace PF.UI.Controls
         private static void OnSelectedItemChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var ctl = (SideMenu)d;
+            if (ctl._settingSelectedItem != null && ReferenceEquals(ctl._settingSelectedItem, e.NewValue))
+            {
+                return;                           // 点击菜单引起的回写：选中状态已经是对的，再同步一遍会丢掉当前分组
+            }
+
             if (e.NewValue == null)
             {
                 ctl.ClearAllSelection();          // 外部设为 null 时清除所有选中
@@ -108,7 +129,21 @@ namespace PF.UI.Controls
         private void Init()
         {
             if (ItemsHost == null) return;
-            OnExpandModeChanged(ExpandMode);
+            InitExpandMode();
+        }
+
+        // 初始化、重建菜单项时直接显示终点，不播放展开动画
+        private void InitExpandMode()
+        {
+            SideMenuItem.SuppressPanelAnimation = true;
+            try
+            {
+                OnExpandModeChanged(ExpandMode);
+            }
+            finally
+            {
+                SideMenuItem.SuppressPanelAnimation = false;
+            }
         }
 
         // -------------------------------------------------------------------------
@@ -135,7 +170,7 @@ namespace PF.UI.Controls
                     _selectedItem.IsSelected = true;
 
                     // 【新增】更新绑定属性，通知 ViewModel
-                    SelectedItem = itemData;
+                    SetSelectedItemFromClick(itemData);
 
                     RaiseSelectionChanged(e.OriginalSource);
                 }
@@ -192,7 +227,7 @@ namespace PF.UI.Controls
                     // 【新增】如果 Header 本身没有子项，则将其视为可选中项，更新 SelectedItem
                     if (!item.HasItems)
                     {
-                        SelectedItem = itemData;
+                        SetSelectedItemFromClick(itemData);
                         RaiseSelectionChanged(e.OriginalSource);
                     }
                     // ---------- Header 处理结束 ----------
@@ -407,7 +442,7 @@ namespace PF.UI.Controls
             {
                 if (this.ItemsHost != null)
                 {
-                    OnExpandModeChanged(this.ExpandMode);
+                    InitExpandMode();
                 }
             }, System.Windows.Threading.DispatcherPriority.Loaded);
         }

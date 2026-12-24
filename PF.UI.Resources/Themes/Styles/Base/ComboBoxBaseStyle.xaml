@@ -77,33 +77,40 @@
                 PlacementTarget="{Binding ElementName=border}"
                 PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                 <Decorator Margin="8,0">
-                    <Border
-                        x:Name="dropDownBorder"
-                        MinWidth="{Binding ActualWidth, ElementName=border}"
-                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                        Margin="0,0,0,8"
-                        Background="{DynamicResource FloatingSurfaceBrush}"
-                        BorderBrush="{DynamicResource FloatingBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        Effect="{StaticResource EffectShadow2}">
-                        <pf:ToggleBlock
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
-                            IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                            <pf:ToggleBlock.CheckedContent>
-                                <ScrollViewer Margin="2">
-                                    <ItemsPresenter
-                                        x:Name="ItemsPresenter"
-                                        KeyboardNavigation.DirectionalNavigation="Contained"
-                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                </ScrollViewer>
-                            </pf:ToggleBlock.CheckedContent>
-                            <pf:ToggleBlock.UnCheckedContent>
-                                <pf:Empty />
-                            </pf:ToggleBlock.UnCheckedContent>
-                        </pf:ToggleBlock>
-                    </Border>
+                    <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                    <pf:SimplePanel>
+                        <Border
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Effect="{StaticResource EffectShadow2}" />
+                        <Border
+                            x:Name="dropDownBorder"
+                            MinWidth="{Binding ActualWidth, ElementName=border}"
+                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                            <pf:ToggleBlock
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                <pf:ToggleBlock.CheckedContent>
+                                    <ScrollViewer Margin="2">
+                                        <ItemsPresenter
+                                            x:Name="ItemsPresenter"
+                                            KeyboardNavigation.DirectionalNavigation="Contained"
+                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    </ScrollViewer>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
+                        </Border>
+                    </pf:SimplePanel>
                 </Decorator>
             </Popup>
         </Grid>
@@ -249,33 +256,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -423,33 +437,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -581,33 +602,40 @@
                 PlacementTarget="{Binding ElementName=border}"
                 PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                 <Decorator Margin="8,0">
-                    <Border
-                        x:Name="dropDownBorder"
-                        MinWidth="{Binding ActualWidth, ElementName=border}"
-                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                        Margin="0,0,0,8"
-                        Background="{DynamicResource FloatingSurfaceBrush}"
-                        BorderBrush="{DynamicResource FloatingBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        Effect="{StaticResource EffectShadow2}">
-                        <pf:ToggleBlock
-                            HorizontalContentAlignment="Stretch"
-                            VerticalContentAlignment="Stretch"
-                            IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                            <pf:ToggleBlock.CheckedContent>
-                                <ScrollViewer Margin="2">
-                                    <ItemsPresenter
-                                        x:Name="ItemsPresenter"
-                                        KeyboardNavigation.DirectionalNavigation="Contained"
-                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                </ScrollViewer>
-                            </pf:ToggleBlock.CheckedContent>
-                            <pf:ToggleBlock.UnCheckedContent>
-                                <pf:Empty />
-                            </pf:ToggleBlock.UnCheckedContent>
-                        </pf:ToggleBlock>
-                    </Border>
+                    <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                    <pf:SimplePanel>
+                        <Border
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Effect="{StaticResource EffectShadow2}" />
+                        <Border
+                            x:Name="dropDownBorder"
+                            MinWidth="{Binding ActualWidth, ElementName=border}"
+                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                            Margin="0,0,0,8"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                            <pf:ToggleBlock
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch"
+                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                <pf:ToggleBlock.CheckedContent>
+                                    <ScrollViewer Margin="2">
+                                        <ItemsPresenter
+                                            x:Name="ItemsPresenter"
+                                            KeyboardNavigation.DirectionalNavigation="Contained"
+                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                    </ScrollViewer>
+                                </pf:ToggleBlock.CheckedContent>
+                                <pf:ToggleBlock.UnCheckedContent>
+                                    <pf:Empty />
+                                </pf:ToggleBlock.UnCheckedContent>
+                            </pf:ToggleBlock>
+                        </Border>
+                    </pf:SimplePanel>
                 </Decorator>
             </Popup>
         </Grid>
@@ -736,33 +764,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -893,33 +928,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -1017,6 +1059,9 @@
         TargetType="ComboBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
+        <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
@@ -1188,33 +1233,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -1400,33 +1452,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -1598,33 +1657,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -1792,33 +1858,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
                 <Popup
@@ -1830,33 +1903,40 @@
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}"
                     StaysOpen="False">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder_AutoComplete"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <StackPanel
-                                            Name="PART_AutoCompletePanel"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder_AutoComplete"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <StackPanel
+                                                Name="PART_AutoCompletePanel"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -2030,33 +2110,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>
@@ -2224,33 +2311,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <ItemsPresenter
-                                            x:Name="ItemsPresenter"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <ItemsPresenter
+                                                x:Name="ItemsPresenter"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
                 <Popup
@@ -2261,33 +2355,40 @@
                     PlacementTarget="{Binding ElementName=border}"
                     PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
                     <Decorator Margin="8,0">
-                        <Border
-                            x:Name="dropDownBorder_AutoComplete"
-                            MinWidth="{Binding ActualWidth, ElementName=border}"
-                            MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            Margin="0,0,0,8"
-                            Background="{DynamicResource FloatingSurfaceBrush}"
-                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                            BorderThickness="1"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                            Effect="{StaticResource EffectShadow2}">
-                            <pf:ToggleBlock
-                                HorizontalContentAlignment="Stretch"
-                                VerticalContentAlignment="Stretch"
-                                IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
-                                <pf:ToggleBlock.CheckedContent>
-                                    <ScrollViewer Margin="2">
-                                        <StackPanel
-                                            Name="PART_AutoCompletePanel"
-                                            KeyboardNavigation.DirectionalNavigation="Contained"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </ScrollViewer>
-                                </pf:ToggleBlock.CheckedContent>
-                                <pf:ToggleBlock.UnCheckedContent>
-                                    <pf:Empty />
-                                </pf:ToggleBlock.UnCheckedContent>
-                            </pf:ToggleBlock>
-                        </Border>
+                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                        <pf:SimplePanel>
+                            <Border
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                Effect="{StaticResource EffectShadow2}" />
+                            <Border
+                                x:Name="dropDownBorder_AutoComplete"
+                                MinWidth="{Binding ActualWidth, ElementName=border}"
+                                MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                Margin="0,0,0,8"
+                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                <pf:ToggleBlock
+                                    HorizontalContentAlignment="Stretch"
+                                    VerticalContentAlignment="Stretch"
+                                    IsChecked="{Binding HasItems, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}">
+                                    <pf:ToggleBlock.CheckedContent>
+                                        <ScrollViewer Margin="2">
+                                            <StackPanel
+                                                Name="PART_AutoCompletePanel"
+                                                KeyboardNavigation.DirectionalNavigation="Contained"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </ScrollViewer>
+                                    </pf:ToggleBlock.CheckedContent>
+                                    <pf:ToggleBlock.UnCheckedContent>
+                                        <pf:Empty />
+                                    </pf:ToggleBlock.UnCheckedContent>
+                                </pf:ToggleBlock>
+                            </Border>
+                        </pf:SimplePanel>
                     </Decorator>
                 </Popup>
             </Grid>

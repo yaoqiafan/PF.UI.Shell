@@ -9,6 +9,10 @@ namespace PF.UI.Controls;
 ///     在选中的菜单项（Role = Item）左侧画一条 <see cref="BarWidth" />×16 px 的圆头主色短条，切换时 0.25 秒滑过去，跨分组也是；
 ///     分组展开、折叠引起的位置变化直接对齐。活动时菜单项自己不画色条。
 ///     <c>pf:SlidingIndicator.IsAnimated="False"</c>（设在 SideMenu 上）时回到每项自己画。
+///     <para>
+///         3.1：设了 <see cref="BlockFill" /> 时连同选中项的立体底块（渐变、描边、顶缘高光、底部投影）一起画、一起滑动。
+///         这时要放在菜单项面板的下面一层，菜单项和分组的背景要透明。投影用半透明圆角块叠出来，不用 Effect。
+///     </para>
 /// </summary>
 public class SideMenuIndicator : SlidingIndicator
 {
@@ -21,6 +25,49 @@ public class SideMenuIndicator : SlidingIndicator
 
     /// <summary>色条到菜单左边的距离，等于菜单项圆角块的左外边距。</summary>
     private const double Inset = 6;
+
+    private static DependencyProperty RegisterBrush(string name) => DependencyProperty.Register(
+        name, typeof(Brush), typeof(SideMenuIndicator),
+        new FrameworkPropertyMetadata(default(Brush), FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public static readonly DependencyProperty BlockFillProperty = RegisterBrush(nameof(BlockFill));
+
+    /// <summary>选中底块的填充；null（默认）时只画色条。</summary>
+    public Brush? BlockFill
+    {
+        get => (Brush?) GetValue(BlockFillProperty);
+        set => SetValue(BlockFillProperty, value);
+    }
+
+    public static readonly DependencyProperty BlockStrokeProperty = RegisterBrush(nameof(BlockStroke));
+
+    /// <summary>选中底块的描边。</summary>
+    public Brush? BlockStroke
+    {
+        get => (Brush?) GetValue(BlockStrokeProperty);
+        set => SetValue(BlockStrokeProperty, value);
+    }
+
+    public static readonly DependencyProperty BlockHighlightProperty = RegisterBrush(nameof(BlockHighlight));
+
+    /// <summary>选中底块的顶缘高光。</summary>
+    public Brush? BlockHighlight
+    {
+        get => (Brush?) GetValue(BlockHighlightProperty);
+        set => SetValue(BlockHighlightProperty, value);
+    }
+
+    public static readonly DependencyProperty BlockShadowProperty = RegisterBrush(nameof(BlockShadow));
+
+    /// <summary>选中底块的投影颜色（半透明）。</summary>
+    public Brush? BlockShadow
+    {
+        get => (Brush?) GetValue(BlockShadowProperty);
+        set => SetValue(BlockShadowProperty, value);
+    }
+
+    /// <summary>底块圆角，与菜单项模板一致。</summary>
+    private const double BlockRadius = 6;
 
     /// <summary>色条宽度，默认 3，两头是圆的（与菜单项模板里的色条一致）。</summary>
     public double BarWidth
@@ -85,11 +132,73 @@ public class SideMenuIndicator : SlidingIndicator
 
     protected override Rect GetShape(FrameworkElement item, Rect b, out CornerRadius radius)
     {
-        radius = new CornerRadius(BarWidth / 2);
-        var height = System.Math.Min(BarHeight, b.Height);
-        return new Rect(b.Left + Inset, b.Top + (b.Height - height) / 2, BarWidth, height);
+        Rect shape;
+        if (BlockFill == null)
+        {
+            radius = new CornerRadius(BarWidth / 2);
+            var height = System.Math.Min(BarHeight, b.Height);
+            shape = new Rect(b.Left + Inset, b.Top + (b.Height - height) / 2, BarWidth, height);
+        }
+        else
+        {
+            radius = new CornerRadius(BlockRadius);
+            shape = new Rect(b.Left + Inset, b.Top + 2, System.Math.Max(0, b.Width - Inset * 2), System.Math.Max(0, b.Height - 4));
+        }
+
+        // 分组展开、收起过程中只画露出来的部分，不盖到下面的分组上
+        if ((item as SideMenuItem)?.FindParentItem()?.GetPanelBounds(this) is { } panel)
+        {
+            shape.Intersect(panel);
+            if (shape.IsEmpty)
+            {
+                shape = new Rect(b.Left + Inset, b.Top, 0, 0);
+            }
+        }
+
+        return shape;
     }
 
-    protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius) =>
-        drawingContext.DrawRoundedRectangle(Fill, null, shape, radius.TopLeft, radius.TopLeft);
+    protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius)
+    {
+        if (BlockFill == null)
+        {
+            drawingContext.DrawRoundedRectangle(Fill, null, shape, radius.TopLeft, radius.TopLeft);
+            return;
+        }
+
+        var r = System.Math.Min(radius.TopLeft, shape.Height / 2);
+        if (BlockShadow != null)
+        {
+            // 两层错开的半透明圆角块：贴近的一层更实，外面一层更虚
+            var far = shape;
+            far.Inflate(1, 0);
+            far.Offset(0, 3);
+            drawingContext.DrawRoundedRectangle(BlockShadow, null, far, r + 1, r + 1);
+            var near = shape;
+            near.Offset(0, 1.5);
+            drawingContext.DrawRoundedRectangle(BlockShadow, null, near, r, r);
+        }
+
+        drawingContext.DrawRoundedRectangle(BlockFill, null, shape, r, r);
+        if (shape.Width <= 2 * r + 2 || shape.Height <= 4)
+        {
+            return;
+        }
+
+        if (BlockStroke != null)
+        {
+            var edge = shape;
+            edge.Inflate(-0.5, -0.5);
+            drawingContext.DrawRoundedRectangle(null, new Pen(BlockStroke, 1), edge, r - 0.5, r - 0.5);
+        }
+
+        if (BlockHighlight != null)
+        {
+            drawingContext.DrawRectangle(BlockHighlight, null, new Rect(shape.Left + r, shape.Top + 1, shape.Width - 2 * r, 1));
+        }
+
+        var bar = System.Math.Min(BarHeight, shape.Height);
+        drawingContext.DrawRoundedRectangle(Fill, null,
+            new Rect(shape.Left + 4, shape.Top + (shape.Height - bar) / 2, BarWidth, bar), BarWidth / 2, BarWidth / 2);
+    }
 }

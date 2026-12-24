@@ -9,12 +9,11 @@ namespace PF.UI.Controls;
 
 public class PackIcon : Control
 {
-    private static readonly Lazy<IDictionary<PackIconKind, string>> _dataIndex
-        = new Lazy<IDictionary<PackIconKind, string>>(PackIconDataFactory.Create);
-
-    // 按图标种类缓存解析好并冻结的几何：同一种图标无论出现多少次只解析一次，所有实例共享。
+    // 按图标种类缓存路径字符串和解析好并冻结的几何：同一种图标无论出现多少次只读取、解析一次，所有实例共享。
     // 冻结后可跨线程共享（启动屏等独立 UI 线程也能用）。
-    private static readonly ConcurrentDictionary<PackIconKind, Geometry> _geometryCache = new();
+    private static readonly ConcurrentDictionary<PackIconKind, IconEntry> _cache = new();
+
+    private sealed record IconEntry(string? Data, Geometry? Geometry);
 
     static PackIcon()
     {
@@ -89,29 +88,27 @@ public class PackIcon : Control
     }
 
     /// <summary>
-    ///     提前载入图标数据。图标数据在第一次使用时会自动载入，一般不需要调用；
-    ///     只在确实要避免首个图标出现时的短暂停顿时，在后台线程调用。
+    ///     保留用于兼容。图标数据按需读取，用到哪个读哪个，没有需要提前载入的整张表，不必再调用。
     /// </summary>
-    public static void Prewarm() => _ = _dataIndex.Value;
+    public static void Prewarm() => _ = GetEntry(default);
 
     /// <summary>
     ///     取某种图标的冻结几何（可在代码里直接画图标用）。未知种类返回 null。
     /// </summary>
-    public static Geometry? GetGeometry(PackIconKind kind)
-    {
-        if (_geometryCache.TryGetValue(kind, out var cached))
-            return cached;
+    public static Geometry? GetGeometry(PackIconKind kind) => GetEntry(kind).Geometry;
 
-        if (!_dataIndex.Value.TryGetValue(kind, out var data) || string.IsNullOrEmpty(data))
-            return null;
+    private static IconEntry GetEntry(PackIconKind kind) => _cache.GetOrAdd(kind, static k =>
+    {
+        var data = PackIconDataSource.Read(k);
+        if (string.IsNullOrEmpty(data))
+            return new IconEntry(data, null);
 
         var geometry = System.Windows.Media.Geometry.Parse(data);
         if (geometry.CanFreeze)
             geometry.Freeze();
 
-        return _geometryCache.GetOrAdd(kind, geometry);
-    }
-
+        return new IconEntry(data, geometry);
+    });
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
@@ -120,9 +117,8 @@ public class PackIcon : Control
 
     private void UpdateData()
     {
-        string? data = null;
-        _dataIndex.Value?.TryGetValue(Kind, out data);
-        Data = data;
-        Geometry = GetGeometry(Kind);
+        var entry = GetEntry(Kind);
+        Data = entry.Data;
+        Geometry = entry.Geometry;
     }
 }

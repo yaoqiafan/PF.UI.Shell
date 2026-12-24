@@ -20,7 +20,7 @@
     </Style>
 
     <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
-        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <!--  字体从 DataGrid 继承，不在每个行 / 单元格上重复设置  -->
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -134,7 +134,8 @@
             <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
             <pf:Ripple
                 Grid.Row="0"
-                Grid.Column="1">
+                Grid.Column="1"
+                FontFamily="{TemplateBinding FontFamily}">
                 <DataGridCellsPresenter
                     MinHeight="{TemplateBinding MinHeight}"
                     VerticalContentAlignment="Center"
@@ -160,7 +161,7 @@
     </ControlTemplate>
 
     <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
-        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <!--  字体从 DataGrid 继承，不在每个行 / 单元格上重复设置  -->
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="true" />
@@ -397,7 +398,7 @@
     </Style>
 
     <Style x:Key="DataGridTextColumnStyle" TargetType="TextBlock">
-        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <!--  字体从 DataGrid 继承，不在每个行 / 单元格上重复设置  -->
         <Setter Property="TextTrimming" Value="CharacterEllipsis" />
     </Style>
 
@@ -406,6 +407,9 @@
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
+        <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />
+        <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />

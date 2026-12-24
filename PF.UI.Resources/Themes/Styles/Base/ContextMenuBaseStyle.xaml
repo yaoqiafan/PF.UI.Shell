@@ -17,18 +17,25 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
-                    <Border
-                        MaxHeight="{TemplateBinding MaxHeight}"
-                        Margin="8"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{DynamicResource FloatingBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        Effect="{StaticResource EffectShadow2}">
-                        <ScrollViewer Margin="{TemplateBinding Padding}" Style="{StaticResource ScrollViewerUpDown}">
-                            <ItemsPresenter />
-                        </ScrollViewer>
-                    </Border>
+                    <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                    <pf:SimplePanel>
+                        <Border
+                            Margin="8"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Effect="{StaticResource EffectShadow2}" />
+                        <Border
+                            MaxHeight="{TemplateBinding MaxHeight}"
+                            Margin="8"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                            <ScrollViewer Margin="{TemplateBinding Padding}" Style="{StaticResource ScrollViewerUpDown}">
+                                <ItemsPresenter />
+                            </ScrollViewer>
+                        </Border>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

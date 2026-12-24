@@ -12,7 +12,9 @@
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="Role" Value="Item" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <!--  3.1：背景透明，选中底块由下面一层的 SideMenuIndicator 画  -->
+        <Setter Property="Background" Value="Transparent" />
+        <!--  3.1：底块与分组同宽，层级靠图标和文字向右缩进 14 区分  -->
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
@@ -22,15 +24,15 @@
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenuItem">
                     <Grid Background="Transparent">
-                        <Border Name="BorderRoot" Margin="6,1" Background="{TemplateBinding Background}" CornerRadius="6">
+                        <Border Name="BorderRoot" Margin="6,2" Background="{TemplateBinding Background}" CornerRadius="6">
                             <pf:Ripple CornerRadius="6">
                                 <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
-                                    <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
+                                    <ContentControl Name="PresenterIcon" Width="40" Margin="14,0,0,0" Focusable="False">
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
                                     </ContentControl>
                                     <ContentPresenter
                                         Name="PresenterHeader"
-                                        Margin="6,0,0,0"
+                                        Margin="0"
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                         VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                         ContentSource="Header" />
@@ -42,10 +44,10 @@
                             x:Name="Bar"
                             Width="3"
                             Height="16"
-                            Margin="6,0,0,0"
+                            Margin="10,0,0,0"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
-                            Background="{DynamicResource PrimaryBrush}"
+                            Background="{DynamicResource AccentTextBrush}"
                             CornerRadius="1.5"
                             IsHitTestVisible="False"
                             Visibility="Collapsed" />
@@ -53,19 +55,28 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
-                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="26,0,0,0" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource MenuItemActiveBrush}" />
                             <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True">
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" Value="Transparent" />
                             <Setter TargetName="Bar" Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                        <Trigger Property="IsMouseOver" Value="true">
+                        </MultiDataTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsSelected" Value="False" />
+                            </MultiTrigger.Conditions>
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-                        </Trigger>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -81,15 +92,15 @@
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenuItem">
                     <Grid Background="Transparent">
-                        <Border Name="BorderRoot" Margin="6,1" Background="{TemplateBinding Background}" CornerRadius="6">
+                        <Border Name="BorderRoot" Margin="6,2" Background="{TemplateBinding Background}" CornerRadius="6">
                             <pf:Ripple CornerRadius="6">
                                 <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
-                                    <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
+                                    <ContentControl Name="PresenterIcon" Width="40" Margin="14,0,0,0" Focusable="False">
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
                                     </ContentControl>
                                     <ContentPresenter
                                         Name="PresenterHeader"
-                                        Margin="6,0,0,0"
+                                        Margin="0"
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                         VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                         ContentSource="Header" />
@@ -101,10 +112,10 @@
                             x:Name="Bar"
                             Width="3"
                             Height="16"
-                            Margin="6,0,0,0"
+                            Margin="10,0,0,0"
                             HorizontalAlignment="Left"
                             VerticalAlignment="Center"
-                            Background="{DynamicResource PrimaryBrush}"
+                            Background="{DynamicResource AccentTextBrush}"
                             CornerRadius="1.5"
                             IsHitTestVisible="False"
                             Visibility="Collapsed" />
@@ -112,19 +123,28 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="Icon" Value="{x:Null}">
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
-                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="26,0,0,0" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource MenuItemActiveBrush}" />
                             <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
                         </Trigger>
-                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True">
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" Value="Transparent" />
                             <Setter TargetName="Bar" Property="Visibility" Value="Collapsed" />
-                        </DataTrigger>
-                        <Trigger Property="IsMouseOver" Value="true">
+                        </MultiDataTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True" />
+                                <Condition Property="IsSelected" Value="False" />
+                            </MultiTrigger.Conditions>
                             <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-                        </Trigger>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -138,7 +158,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemBaseStyle}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
@@ -150,12 +170,36 @@
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}">
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition MinHeight="48" />
+                                <RowDefinition MinHeight="52" />
                                 <RowDefinition />
                             </Grid.RowDefinitions>
-                            <Border Name="BorderBack" Margin="6,2" CornerRadius="6">
+                            <!--  微立体卡片（3.1）：投影是两层错开的半透明圆角块，不用 Effect；悬停抬起，当前页所在分组加深  -->
+                            <Grid Name="Shadow" Opacity="0.55" IsHitTestVisible="False">
+                                <Border Margin="5,6,5,0" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="7" />
+                                <Border Margin="6,5,6,1.5" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="6" />
+                            </Grid>
+                            <Border Name="ActiveShadow" Margin="5,8,5,-1" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="7" Opacity="0" IsHitTestVisible="False" />
+                            <Grid Name="Card" Margin="6,3">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform />
+                                </Grid.RenderTransform>
+                                <Border Background="{DynamicResource MenuCardBrush}" CornerRadius="6" />
+                                <Border Name="ActiveBack" Background="{DynamicResource MenuActiveBrush}" CornerRadius="6" Opacity="0" />
+                                <Border Name="HoverBack" Background="{DynamicResource EmbossHighlightBrush}" CornerRadius="6" Opacity="0" />
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" IsHitTestVisible="False" />
+                                <Border Height="1" Margin="6,1,6,0" VerticalAlignment="Top" Background="{DynamicResource EmbossHighlightBrush}" IsHitTestVisible="False" />
                             <pf:Ripple CornerRadius="6">
                                 <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                    <Path
+                                        Name="PathArrow"
+                                        Width="10"
+                                        Margin="0,0,12,0"
+                                        VerticalAlignment="Center"
+                                        Data="{StaticResource DownGeometry}"
+                                        DockPanel.Dock="Right"
+                                        Fill="{DynamicResource SecondaryTextBrush}"
+                                        IsHitTestVisible="False"
+                                        Stretch="Uniform" />
                                     <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
                                     </ContentControl>
@@ -167,7 +211,7 @@
                                         ContentSource="Header" />
                                 </DockPanel>
                             </pf:Ripple>
-                            </Border>
+                            </Grid>
                             <StackPanel
                                 x:Name="PART_Panel"
                                 Grid.Row="1"
@@ -180,11 +224,51 @@
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="True">
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter TargetName="PathArrow" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                        </Trigger>
+                        <Trigger Property="IsCurrent" Value="True">
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
+                            <Setter TargetName="PathArrow" Property="Fill" Value="{DynamicResource AccentTextBrush}" />
+                            <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveBack" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                                        <DoubleAnimation Storyboard.TargetName="ActiveShadow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveBack" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                        <DoubleAnimation Storyboard.TargetName="ActiveShadow" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger SourceName="PanelHeader" Property="IsMouseOver" Value="true">
-                            <Setter TargetName="BorderBack" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="HoverBack" Storyboard.TargetProperty="Opacity" To="0.35" Duration="0:0:0.12" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.15" />
+                                        <DoubleAnimation Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Opacity" To="0.55" Duration="0:0:0.15" />
+                                        <DoubleAnimation Storyboard.TargetName="HoverBack" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -204,12 +288,36 @@
                     <Border Name="BorderRoot" Background="{TemplateBinding Background}">
                         <Grid>
                             <Grid.RowDefinitions>
-                                <RowDefinition MinHeight="48" />
+                                <RowDefinition MinHeight="52" />
                                 <RowDefinition />
                             </Grid.RowDefinitions>
-                            <Border Name="BorderBack" Margin="6,2" CornerRadius="6">
+                            <!--  微立体卡片（3.1）：投影是两层错开的半透明圆角块，不用 Effect；悬停抬起，当前页所在分组加深  -->
+                            <Grid Name="Shadow" Opacity="0.55" IsHitTestVisible="False">
+                                <Border Margin="5,6,5,0" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="7" />
+                                <Border Margin="6,5,6,1.5" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="6" />
+                            </Grid>
+                            <Border Name="ActiveShadow" Margin="5,8,5,-1" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="7" Opacity="0" IsHitTestVisible="False" />
+                            <Grid Name="Card" Margin="6,3">
+                                <Grid.RenderTransform>
+                                    <TranslateTransform />
+                                </Grid.RenderTransform>
+                                <Border Background="{DynamicResource MenuCardBrush}" CornerRadius="6" />
+                                <Border Name="ActiveBack" Background="{DynamicResource MenuActiveBrush}" CornerRadius="6" Opacity="0" />
+                                <Border Name="HoverBack" Background="{DynamicResource EmbossHighlightBrush}" CornerRadius="6" Opacity="0" />
+                                <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="6" IsHitTestVisible="False" />
+                                <Border Height="1" Margin="6,1,6,0" VerticalAlignment="Top" Background="{DynamicResource EmbossHighlightBrush}" IsHitTestVisible="False" />
                             <pf:Ripple CornerRadius="6">
                                 <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                    <Path
+                                        Name="PathArrow"
+                                        Width="10"
+                                        Margin="0,0,12,0"
+                                        VerticalAlignment="Center"
+                                        Data="{StaticResource DownGeometry}"
+                                        DockPanel.Dock="Right"
+                                        Fill="{DynamicResource SecondaryTextBrush}"
+                                        IsHitTestVisible="False"
+                                        Stretch="Uniform" />
                                     <ContentControl Name="PresenterIcon" Width="40" Focusable="False">
                                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
                                     </ContentControl>
@@ -221,7 +329,7 @@
                                         ContentSource="Header" />
                                 </DockPanel>
                             </pf:Ripple>
-                            </Border>
+                            </Grid>
                             <ScrollViewer
                                 Grid.Row="1"
                                 Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pf:SideMenu}}"
@@ -235,11 +343,51 @@
                             <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
                         </Trigger>
-                        <Trigger Property="IsSelected" Value="True">
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter TargetName="PathArrow" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                        </Trigger>
+                        <Trigger Property="IsCurrent" Value="True">
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
+                            <Setter TargetName="PathArrow" Property="Fill" Value="{DynamicResource AccentTextBrush}" />
+                            <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveBack" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                                        <DoubleAnimation Storyboard.TargetName="ActiveShadow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ActiveBack" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                        <DoubleAnimation Storyboard.TargetName="ActiveShadow" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                         <Trigger SourceName="PanelHeader" Property="IsMouseOver" Value="true">
-                            <Setter TargetName="BorderBack" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Trigger.EnterActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="-1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="HoverBack" Storyboard.TargetProperty="Opacity" To="0.35" Duration="0:0:0.12" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                        <BeginStoryboard>
+                                        <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="Card" Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)" To="0" Duration="0:0:0.15" />
+                                        <DoubleAnimation Storyboard.TargetName="Shadow" Storyboard.TargetProperty="Opacity" To="0.55" Duration="0:0:0.15" />
+                                        <DoubleAnimation Storyboard.TargetName="HoverBack" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.15" />
+                                        </Storyboard>
+                                        </BeginStoryboard>
+                            </Trigger.ExitActions>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -265,8 +413,13 @@
                         <ScrollViewer>
                             <!--  共享选中色条（3.0）放在滚动内容里，随内容滚动；pf:SlidingIndicator.IsAnimated=False 时回到每项自己画  -->
                             <Grid>
+                                <pf:SideMenuIndicator
+                                    BlockFill="{DynamicResource MenuItemActiveBrush}"
+                                    BlockHighlight="{DynamicResource EmbossHighlightBrush}"
+                                    BlockShadow="{DynamicResource EmbossShadowBrush}"
+                                    BlockStroke="{DynamicResource BorderBrush}"
+                                    Fill="{DynamicResource AccentTextBrush}" />
                                 <StackPanel x:Name="PART_Panel" />
-                                <pf:SideMenuIndicator Fill="{DynamicResource PrimaryBrush}" />
                             </Grid>
                         </ScrollViewer>
                     </Border>

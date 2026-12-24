@@ -7,6 +7,23 @@
     <IsPackable>true</IsPackable>
     <Version>$(PFUIVersion)</Version>
     <PackageReleaseNotes>
+v3.1.0 — SkeletonPanel 新增 ShowDelay（骨架延迟出现，默认 0 = 与 3.0.0 相同）、EntryDelay（页面打开时先显示骨架的毫秒数，切页动画播完再生成内容，默认 0 = 不占位）与只读属性 IsPlaceholderVisible；加载期间内容不响应鼠标。
+[SideMenu]
+- 分组展开、收起改为高度 + 透明度动画（220 / 170 ms，可中途反向）；跟随 AnimationAssist，ExpandAnimation.IsEnabled=False 可单独关闭。
+- SideMenuIndicator 新增 BlockFill / BlockStroke / BlockHighlight / BlockShadow：选中项的立体底块随选中滑动；不设时仍只画色条。
+- SideMenuItem 新增只读属性 IsCurrent：分组下有子项被选中时为 True，分组收起后仍保持。
+- 修复：ShowOne / Accordion 模式点第二组时第一组不收起（点击回写 SelectedItem 时把当前分组清掉了）。
+[性能]
+- PackIcon：图标数据改为内嵌二进制、用到哪个读哪个，首个图标约 56 ms 降到 4 ms，程序集小约 2.7 MB；公开成员不变，Prewarm 保留但不必再调用。
+- DataGridAttach：增删列时只处理新加的列，列样式不再一层层套叠；行号只更新已生成的行。
+  修复：ApplyDefaultStyle / ShowRowNumber 设为 False 后仍在处理（事件没有取消订阅），关闭行号时清掉已有行号。
+  TextColumnStyle 等在运行中更换时，已有的列会按新样式重新叠加（以前要等下次增删列）。
+- Window 弹出动画跟随 AnimationAssist：关闭动画或远程桌面时直接显示。
+- ScrollViewer 平滑滚动、TabItem 拖动动画不再叠加旧动画；连续滚动时旧动画结束不会再改位置。
+- AutoCompleteTextBox：上下键选择时，列表会滚到选中项。
+- Window：新增只读属性 MaximizedInset（最大化时窗口伸出屏幕的宽度），默认模板按它缩进，最大化后边框和最外圈内容不再跑到屏幕外。
+- Window：新增只读属性 FrameCornerRadius / InnerFrameCornerRadius（系统此刻裁的圆角半径），默认模板沿圆弧画边框，Win11 还原状态下四角的边线不再被切断。
+- PopupMaterial：认得内容背后单独画阴影的 Border，开启材质时隐藏它；自己重写的旧模板不受影响。
 v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本号，同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，
@@ -250,6 +267,11 @@ v1.0.0 - 初始版本
 
   <ItemGroup>
     <ProjectReference Include="..\PF.UI.Shared\PF.UI.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- 图标路径数据：按需读取，由 tools\packicon\generate-packicon-data.ps1 生成 -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\PackIconData.bin" LogicalName="PF.UI.Controls.PackIconData.bin" />
   </ItemGroup>
 
 </Project>

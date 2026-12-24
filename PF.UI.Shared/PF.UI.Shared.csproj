@@ -6,6 +6,10 @@
 		<IsPackable>true</IsPackable>
 		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
+v3.1.0 — 与 PF.UI.Controls / PF.UI.Resources 同步版本号。
+[行为变更] ResourceHelper.GetResourceInternal 先用程序已载入的资源，找不到才单独载入整套主题（正常启动不再多载入一份）。
+  程序用同名键覆盖了控件库资源的，库内部用到时现在也会取到覆盖后的。
+
 v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本号，同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，

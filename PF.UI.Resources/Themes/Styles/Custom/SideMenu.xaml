@@ -26,8 +26,13 @@
                         BorderThickness="{TemplateBinding BorderThickness}">
                         <!--  共享选中色条（3.0）  -->
                         <Grid>
+                            <pf:SideMenuIndicator
+                                BlockFill="{DynamicResource MenuItemActiveBrush}"
+                                BlockHighlight="{DynamicResource EmbossHighlightBrush}"
+                                BlockShadow="{DynamicResource EmbossShadowBrush}"
+                                BlockStroke="{DynamicResource BorderBrush}"
+                                Fill="{DynamicResource AccentTextBrush}" />
                             <StackPanel x:Name="PART_Panel" />
-                            <pf:SideMenuIndicator Fill="{DynamicResource PrimaryBrush}" />
                         </Grid>
                     </Border>
                 </ControlTemplate>

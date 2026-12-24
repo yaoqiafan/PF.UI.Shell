@@ -29,28 +29,123 @@ public class DataGridAttach
     private static void OnApplyDefaultStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         var grid = (DataGrid) d;
+
+        // 处理函数要记下来，取消订阅时用同一个委托才摘得掉
+        if (grid.GetValue(ColumnsChangedHandlerProperty) is NotifyCollectionChangedEventHandler oldHandler)
+        {
+            grid.Columns.CollectionChanged -= oldHandler;
+            grid.ClearValue(ColumnsChangedHandlerProperty);
+        }
+
         if ((bool) e.NewValue)
         {
-            grid.Columns.CollectionChanged += OnDataGridColumnsCollectionChanged;
-        }
-        else
-        {
-            grid.Columns.CollectionChanged -= OnDataGridColumnsCollectionChanged;
+            NotifyCollectionChangedEventHandler handler = OnDataGridColumnsCollectionChanged;
+            grid.SetValue(ColumnsChangedHandlerProperty, handler);
+            grid.Columns.CollectionChanged += handler;
         }
 
-        void OnDataGridColumnsCollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+        void OnDataGridColumnsCollectionChanged(object sender, NotifyCollectionChangedEventArgs args)
         {
-            if (e.Action is NotifyCollectionChangedAction.Remove or NotifyCollectionChangedAction.Move)
+            switch (args.Action)
             {
-                return;
+                case NotifyCollectionChangedAction.Remove:
+                case NotifyCollectionChangedAction.Move:
+                    return;
+                case NotifyCollectionChangedAction.Add:
+                case NotifyCollectionChangedAction.Replace:
+                    // 只处理新加的列，已有的列不动
+                    ApplyColumnStyles(grid, args.NewItems!.OfType<DataGridColumn>());
+                    return;
+                default:
+                    ApplyColumnStyles(grid, grid.Columns);
+                    return;
             }
-
-            UpdateTextColumnStyles(grid);
-            UpdateComboBoxColumnStyles(grid);
-            UpdateCheckBoxColumnStyles(grid);
         }
     }
 
+    private static readonly DependencyProperty ColumnsChangedHandlerProperty = DependencyProperty.RegisterAttached(
+        "ColumnsChangedHandler", typeof(NotifyCollectionChangedEventHandler), typeof(DataGridAttach));
+
+    #region 列样式
+
+    // 每列记下“列自己的样式”和“包上表格默认样式后的结果”，重复处理时不会一层层套下去
+    private static readonly DependencyProperty ElementStyleRecordProperty = DependencyProperty.RegisterAttached(
+        "ElementStyleRecord", typeof(ColumnStyleRecord), typeof(DataGridAttach));
+
+    private static readonly DependencyProperty EditingElementStyleRecordProperty = DependencyProperty.RegisterAttached(
+        "EditingElementStyleRecord", typeof(ColumnStyleRecord), typeof(DataGridAttach));
+
+    private sealed record ColumnStyleRecord(Style Original, Style Default, Style Wrapped);
+
+    private static void ApplyColumnStyles(DataGrid grid, IEnumerable<DataGridColumn> columns)
+    {
+        foreach (var column in columns.ToArray())
+        {
+            switch (column)
+            {
+                case DataGridTextColumn:
+                    ApplyColumnStyle(column, GetTextColumnStyle(grid), GetEditingTextColumnStyle(grid));
+                    break;
+                case DataGridComboBoxColumn:
+                    ApplyColumnStyle(column, GetComboBoxColumnStyle(grid), GetEditingComboBoxColumnStyle(grid));
+                    break;
+                case DataGridCheckBoxColumn:
+                    ApplyColumnStyle(column, GetCheckBoxColumnStyle(grid), GetEditingCheckBoxColumnStyle(grid));
+                    break;
+            }
+        }
+    }
+
+    private static void ApplyColumnStyle(DataGridColumn column, Style elementStyle, Style editingElementStyle)
+    {
+        switch (column)
+        {
+            case DataGridBoundColumn bound:
+                bound.ElementStyle = WrapStyle(column, ElementStyleRecordProperty, bound.ElementStyle, elementStyle);
+                bound.EditingElementStyle = WrapStyle(column, EditingElementStyleRecordProperty, bound.EditingElementStyle, editingElementStyle);
+                break;
+            case DataGridComboBoxColumn comboBox:
+                comboBox.ElementStyle = WrapStyle(column, ElementStyleRecordProperty, comboBox.ElementStyle, elementStyle);
+                comboBox.EditingElementStyle = WrapStyle(column, EditingElementStyleRecordProperty, comboBox.EditingElementStyle, editingElementStyle);
+                break;
+        }
+    }
+
+    /// <summary>
+    ///     在列当前的样式上叠加表格的默认样式。已经叠加过同一份的直接返回；
+    ///     默认样式换了就从列自己的样式重新叠加；列样式在运行时被程序换掉的，按新样式重新叠加。
+    /// </summary>
+    private static Style WrapStyle(DataGridColumn column, DependencyProperty recordProperty, Style current, Style defaultStyle)
+    {
+        if (defaultStyle == null)
+        {
+            return current;
+        }
+
+        var record = (ColumnStyleRecord) column.GetValue(recordProperty);
+        var own = record != null && ReferenceEquals(record.Wrapped, current) ? record : null;
+        if (own != null && ReferenceEquals(own.Default, defaultStyle))
+        {
+            return current;
+        }
+
+        var original = own != null ? own.Original : current;
+        var wrapped = new Style
+        {
+            BasedOn = original,
+            TargetType = defaultStyle.TargetType
+        };
+
+        foreach (var setter in defaultStyle.Setters.OfType<Setter>())
+        {
+            wrapped.Setters.Add(setter);
+        }
+
+        column.SetValue(recordProperty, new ColumnStyleRecord(original, defaultStyle, wrapped));
+        return wrapped;
+    }
+
+    #endregion
     public static void SetApplyDefaultStyle(DependencyObject element, bool value)
         => element.SetValue(ApplyDefaultStyleProperty, ValueBoxes.BooleanBox(value));
 
@@ -62,13 +157,12 @@ public class DataGridAttach
 
     private static void OnTextColumnStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        var grid = (DataGrid) d;
-        if (e.OldValue == null && e.NewValue != null)
+        if (e.NewValue != null)
         {
-            UpdateTextColumnStyles(grid);
+            var grid = (DataGrid) d;
+            ApplyColumnStyles(grid, grid.Columns.OfType<DataGridTextColumn>());
         }
     }
-
     public static void SetTextColumnStyle(DependencyObject element, Style value) => element.SetValue(TextColumnStyleProperty, value);
 
     public static Style GetTextColumnStyle(DependencyObject element) => (Style) element.GetValue(TextColumnStyleProperty);
@@ -80,62 +174,17 @@ public class DataGridAttach
 
     public static Style GetEditingTextColumnStyle(DependencyObject element) => (Style) element.GetValue(EditingTextColumnStyleProperty);
 
-    private static void UpdateTextColumnStyles(DataGrid grid)
-    {
-        var textColumnStyle = GetTextColumnStyle(grid);
-        var editingTextColumnStyle = GetEditingTextColumnStyle(grid);
-
-        if (textColumnStyle != null)
-        {
-            foreach (var column in grid.Columns.OfType<DataGridTextColumn>())
-            {
-                var elementStyle = new Style
-                {
-                    BasedOn = column.ElementStyle,
-                    TargetType = textColumnStyle.TargetType
-                };
-
-                foreach (var setter in textColumnStyle.Setters.OfType<Setter>())
-                {
-                    elementStyle.Setters.Add(setter);
-                }
-
-                column.ElementStyle = elementStyle;
-            }
-        }
-
-        if (editingTextColumnStyle != null)
-        {
-            foreach (var column in grid.Columns.OfType<DataGridTextColumn>())
-            {
-                var editingElementStyle = new Style
-                {
-                    BasedOn = column.EditingElementStyle,
-                    TargetType = editingTextColumnStyle.TargetType
-                };
-
-                foreach (var setter in editingTextColumnStyle.Setters.OfType<Setter>())
-                {
-                    editingElementStyle.Setters.Add(setter);
-                }
-
-                column.EditingElementStyle = editingElementStyle;
-            }
-        }
-    }
-
     public static readonly DependencyProperty ComboBoxColumnStyleProperty = DependencyProperty.RegisterAttached(
         "ComboBoxColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnComboBoxColumnStyleChanged));
 
     private static void OnComboBoxColumnStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        var grid = (DataGrid) d;
-        if (e.OldValue == null && e.NewValue != null)
+        if (e.NewValue != null)
         {
-            UpdateComboBoxColumnStyles(grid);
+            var grid = (DataGrid) d;
+            ApplyColumnStyles(grid, grid.Columns.OfType<DataGridComboBoxColumn>());
         }
     }
-
     public static void SetComboBoxColumnStyle(DependencyObject element, Style value) => element.SetValue(ComboBoxColumnStyleProperty, value);
 
     public static Style GetComboBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(ComboBoxColumnStyleProperty);
@@ -147,62 +196,17 @@ public class DataGridAttach
 
     public static Style GetEditingComboBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(EditingComboBoxColumnStyleProperty);
 
-    private static void UpdateComboBoxColumnStyles(DataGrid grid)
-    {
-        var comboBoxColumnStyle = GetComboBoxColumnStyle(grid);
-        var editingComboBoxColumnStyle = GetEditingComboBoxColumnStyle(grid);
-
-        if (comboBoxColumnStyle != null)
-        {
-            foreach (var column in grid.Columns.OfType<DataGridComboBoxColumn>())
-            {
-                var elementStyle = new Style
-                {
-                    BasedOn = column.ElementStyle,
-                    TargetType = comboBoxColumnStyle.TargetType
-                };
-
-                foreach (var setter in comboBoxColumnStyle.Setters.OfType<Setter>())
-                {
-                    elementStyle.Setters.Add(setter);
-                }
-
-                column.ElementStyle = elementStyle;
-            }
-        }
-
-        if (editingComboBoxColumnStyle != null)
-        {
-            foreach (var column in grid.Columns.OfType<DataGridComboBoxColumn>())
-            {
-                var editingElementStyle = new Style
-                {
-                    BasedOn = column.EditingElementStyle,
-                    TargetType = editingComboBoxColumnStyle.TargetType
-                };
-
-                foreach (var setter in editingComboBoxColumnStyle.Setters.OfType<Setter>())
-                {
-                    editingElementStyle.Setters.Add(setter);
-                }
-
-                column.EditingElementStyle = editingElementStyle;
-            }
-        }
-    }
-
     public static readonly DependencyProperty CheckBoxColumnStyleProperty = DependencyProperty.RegisterAttached(
         "CheckBoxColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnCheckBoxColumnStyleChanged));
 
     private static void OnCheckBoxColumnStyleChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
-        var grid = (DataGrid) d;
-        if (e.OldValue == null && e.NewValue != null)
+        if (e.NewValue != null)
         {
-            UpdateCheckBoxColumnStyles(grid);
+            var grid = (DataGrid) d;
+            ApplyColumnStyles(grid, grid.Columns.OfType<DataGridCheckBoxColumn>());
         }
     }
-
     public static void SetCheckBoxColumnStyle(DependencyObject element, Style value) => element.SetValue(CheckBoxColumnStyleProperty, value);
 
     public static Style GetCheckBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(CheckBoxColumnStyleProperty);
@@ -213,50 +217,6 @@ public class DataGridAttach
     public static void SetEditingCheckBoxColumnStyle(DependencyObject element, Style value) => element.SetValue(EditingCheckBoxColumnStyleProperty, value);
 
     public static Style GetEditingCheckBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(EditingCheckBoxColumnStyleProperty);
-
-    private static void UpdateCheckBoxColumnStyles(DataGrid grid)
-    {
-        var checkBoxColumnStyle = GetCheckBoxColumnStyle(grid);
-        var editingCheckBoxColumnStyle = GetEditingCheckBoxColumnStyle(grid);
-
-        if (checkBoxColumnStyle != null)
-        {
-            foreach (var column in grid.Columns.OfType<DataGridCheckBoxColumn>())
-            {
-                var elementStyle = new Style
-                {
-                    BasedOn = column.ElementStyle,
-                    TargetType = checkBoxColumnStyle.TargetType
-                };
-
-                foreach (var setter in checkBoxColumnStyle.Setters.OfType<Setter>())
-                {
-                    elementStyle.Setters.Add(setter);
-                }
-
-                column.ElementStyle = elementStyle;
-            }
-        }
-
-        if (editingCheckBoxColumnStyle != null)
-        {
-            foreach (var column in grid.Columns.OfType<DataGridCheckBoxColumn>())
-            {
-                var editingElementStyle = new Style
-                {
-                    BasedOn = column.EditingElementStyle,
-                    TargetType = editingCheckBoxColumnStyle.TargetType
-                };
-
-                foreach (var setter in editingCheckBoxColumnStyle.Setters.OfType<Setter>())
-                {
-                    editingElementStyle.Setters.Add(setter);
-                }
-
-                column.EditingElementStyle = editingElementStyle;
-            }
-        }
-    }
 
     public static DependencyProperty ShowRowNumberProperty = DependencyProperty.RegisterAttached("ShowRowNumber",
         typeof(bool), typeof(DataGridAttach),
@@ -269,51 +229,82 @@ public class DataGridAttach
     private static void OnShowRowNumberChanged(DependencyObject target, DependencyPropertyChangedEventArgs e)
     {
         if (target is not DataGrid dataGrid) return;
-        var show = (bool) e.NewValue;
 
-        if (show)
+        if ((bool) e.NewValue)
         {
-            dataGrid.LoadingRow += DataGrid_LoadingRow;
-            dataGrid.ItemContainerGenerator.ItemsChanged += ItemContainerGeneratorItemsChanged;
+            dataGrid.SetValue(RowNumbererProperty, new RowNumberer(dataGrid));
         }
-        else
+        else if (dataGrid.GetValue(RowNumbererProperty) is RowNumberer numberer)
         {
-            dataGrid.LoadingRow -= DataGrid_LoadingRow;
-            dataGrid.ItemContainerGenerator.ItemsChanged -= ItemContainerGeneratorItemsChanged;
+            numberer.Detach();
+            dataGrid.ClearValue(RowNumbererProperty);
         }
+    }
 
-        void ItemContainerGeneratorItemsChanged(object sender, ItemsChangedEventArgs e)
+    private static readonly DependencyProperty RowNumbererProperty = DependencyProperty.RegisterAttached(
+        "RowNumberer", typeof(RowNumberer), typeof(DataGridAttach));
+
+    /// <summary>
+    ///     给一个表格写行号。只记录已生成的行，数据增删时只更新这些行，不按数据总数遍历。
+    /// </summary>
+    private sealed class RowNumberer
+    {
+        private readonly DataGrid _grid;
+
+        private readonly HashSet<DataGridRow> _rows = new();
+
+        public RowNumberer(DataGrid grid)
         {
-            var generator = dataGrid.ItemContainerGenerator;
-            var itemsCount = dataGrid.Items.Count;
+            _grid = grid;
+            grid.LoadingRow += OnLoadingRow;
+            grid.UnloadingRow += OnUnloadingRow;
+            grid.ItemContainerGenerator.ItemsChanged += OnItemsChanged;
 
-            if (show)
+            // 运行中才打开行号：已经生成的行补上
+            for (var i = 0; i < grid.Items.Count; i++)
             {
-                for (var i = 0; i < itemsCount; i++)
+                if (grid.ItemContainerGenerator.ContainerFromIndex(i) is DataGridRow row)
                 {
-                    var row = (DataGridRow) generator.ContainerFromIndex(i);
-                    if (row != null)
-                    {
-                        row.Header = (i + 1).ToString();
-                    }
+                    _rows.Add(row);
+                    row.Header = (i + 1).ToString();
                 }
             }
-            else
+        }
+
+        public void Detach()
+        {
+            _grid.LoadingRow -= OnLoadingRow;
+            _grid.UnloadingRow -= OnUnloadingRow;
+            _grid.ItemContainerGenerator.ItemsChanged -= OnItemsChanged;
+
+            foreach (var row in _rows)
             {
-                for (var i = 0; i < itemsCount; i++)
+                row.Header = null;
+            }
+
+            _rows.Clear();
+        }
+
+        private void OnLoadingRow(object sender, DataGridRowEventArgs e)
+        {
+            _rows.Add(e.Row);
+            e.Row.Header = (e.Row.GetIndex() + 1).ToString();
+        }
+
+        private void OnUnloadingRow(object sender, DataGridRowEventArgs e) => _rows.Remove(e.Row);
+
+        private void OnItemsChanged(object sender, ItemsChangedEventArgs e)
+        {
+            foreach (var row in _rows)
+            {
+                var index = row.GetIndex();
+                if (index >= 0)
                 {
-                    var row = (DataGridRow) generator.ContainerFromIndex(i);
-                    if (row != null)
-                    {
-                        row.Header = null;
-                    }
+                    row.Header = (index + 1).ToString();
                 }
             }
         }
     }
-
-    private static void DataGrid_LoadingRow(object sender, DataGridRowEventArgs e) => e.Row.Header = (e.Row.GetIndex() + 1).ToString();
-
     public static readonly DependencyProperty CanUnselectAllWithBlankAreaProperty = DependencyProperty.RegisterAttached(
         "CanUnselectAllWithBlankArea", typeof(bool), typeof(DataGridAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnCanUnselectAllWithBlankAreaChanged));
 

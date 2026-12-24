@@ -79,6 +79,25 @@ namespace PF.UI.Controls
             set => SetValue(CornerPreferenceProperty, value);
         }
 
+        private static readonly DependencyPropertyKey FrameCornerRadiusPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(FrameCornerRadius), typeof(CornerRadius), typeof(Window), new PropertyMetadata(default(CornerRadius)));
+
+        public static readonly DependencyProperty FrameCornerRadiusProperty = FrameCornerRadiusPropertyKey.DependencyProperty;
+
+        /// <summary>
+        ///     系统此刻给窗口裁的圆角半径（3.1），模板沿它画边框，四角的线才不会被切断。
+        ///     最大化、全屏、贴边分屏、DoNotRound、Win10 时系统不裁圆角，为 0。
+        /// </summary>
+        public CornerRadius FrameCornerRadius => (CornerRadius) GetValue(FrameCornerRadiusProperty);
+
+        private static readonly DependencyPropertyKey InnerFrameCornerRadiusPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(InnerFrameCornerRadius), typeof(CornerRadius), typeof(Window), new PropertyMetadata(default(CornerRadius)));
+
+        public static readonly DependencyProperty InnerFrameCornerRadiusProperty = InnerFrameCornerRadiusPropertyKey.DependencyProperty;
+
+        /// <summary>紧贴窗口边框内侧再画一圈线时用的圆角半径（3.1）= FrameCornerRadius 减去边框宽度。</summary>
+        public CornerRadius InnerFrameCornerRadius => (CornerRadius) GetValue(InnerFrameCornerRadiusProperty);
+
         public static readonly DependencyProperty UseDarkTitleBarProperty = DependencyProperty.Register(
             nameof(UseDarkTitleBar), typeof(bool?), typeof(Window),
             new PropertyMetadata(null, OnWin11PropertyChanged));
@@ -261,7 +280,40 @@ namespace PF.UI.Controls
                     corner, sizeof(int));
             }
 
+            UpdateFrameCornerRadius(hwnd);
+
             ApplyBackdrop(hwnd);
+        }
+
+        /// <summary>窗口是否处于贴边分屏（此时系统不裁圆角）。</summary>
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        [return: System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)]
+        private static extern bool IsWindowArranged(IntPtr hwnd);
+
+        /// <summary>窗口位置 / 状态变化后重新判断系统有没有裁圆角。</summary>
+        private void UpdateFrameCornerRadius(IntPtr hwnd)
+        {
+            const int wsMaximize = 0x01000000;
+            var radius = 0d;
+            if (IsWindows11 && hwnd != IntPtr.Zero && !AllowsTransparency
+                && CornerPreference != WindowCornerPreference.DoNotRound
+                && (InteropMethods.GetWindowLong(hwnd, InteropValues.GWL.STYLE) & wsMaximize) == 0
+                && !IsWindowArranged(hwnd))
+            {
+                radius = CornerPreference == WindowCornerPreference.RoundSmall ? 4 : 8;
+            }
+
+            var outer = new CornerRadius(radius);
+            var inner = new CornerRadius(Math.Max(0, radius - BorderThickness.Left));
+            if (outer != FrameCornerRadius)
+            {
+                SetValue(FrameCornerRadiusPropertyKey, outer);
+            }
+
+            if (inner != InnerFrameCornerRadius)
+            {
+                SetValue(InnerFrameCornerRadiusPropertyKey, inner);
+            }
         }
 
         private void ApplyDarkTitleBar(IntPtr hwnd)

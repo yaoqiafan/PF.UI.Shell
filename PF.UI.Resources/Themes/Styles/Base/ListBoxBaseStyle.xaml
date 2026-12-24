@@ -175,6 +175,7 @@
         <Setter Property="Padding" Value="2,2,2,0" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemBaseStyle}" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBox">

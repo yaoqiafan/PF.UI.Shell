@@ -28,8 +28,18 @@ public class ResourceHelper
         return default;
     }
 
+    /// <summary>
+    ///     取控件库自己用的资源：先找程序已载入的资源，找不到（没有 Application、不在 UI 线程、
+    ///     程序没有合并主题）才单独载入一份主题。
+    /// </summary>
     public static T GetResourceInternal<T>(string key)
     {
+        // 应用资源属于 UI 线程，独立线程的窗口（启动屏等）不能用它的对象
+        if (Application.Current is { } app && app.CheckAccess() && app.TryFindResource(key) is T appResource)
+        {
+            return appResource;
+        }
+
         if (GetTheme()[key] is T resource)
         {
             return resource;

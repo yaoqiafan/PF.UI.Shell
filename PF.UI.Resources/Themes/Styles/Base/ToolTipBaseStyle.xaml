@@ -15,16 +15,23 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
-                    <Border
-                        Margin="8"
-                        Padding="{TemplateBinding Padding}"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{DynamicResource FloatingBorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        Effect="{StaticResource EffectShadow2}">
-                        <ContentPresenter Margin="10,0" />
-                    </Border>
+                    <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                    <pf:SimplePanel>
+                        <Border
+                            Margin="8"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Effect="{StaticResource EffectShadow2}" />
+                        <Border
+                            Margin="8"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{DynamicResource FloatingBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                            <ContentPresenter Margin="10,0" />
+                        </Border>
+                    </pf:SimplePanel>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

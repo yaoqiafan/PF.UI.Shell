@@ -31,6 +31,9 @@ namespace PF.UI.Controls
         private sealed class SavedLook
         {
             public readonly List<FrameworkElement> Path = new();
+
+            /// <summary>内容背后专门画阴影的空 Border，开启材质时隐藏。</summary>
+            public readonly List<FrameworkElement> Shadows = new();
         }
 
         private static readonly ConditionalWeakTable<FrameworkElement, SavedLook> Saved = new();
@@ -159,7 +162,8 @@ namespace PF.UI.Controls
 
             if (PresentationSource.FromVisual(child) is not HwndSource source || source.Handle == IntPtr.Zero) return;
 
-            var path = FindSurfacePath(child);
+            var shadows = new List<FrameworkElement>();
+            var path = FindSurfacePath(child, shadows);
             if (path == null)
             {
                 return;
@@ -177,6 +181,12 @@ namespace PF.UI.Controls
                 saved.Path.Add(element);
                 element.SetCurrentValue(FrameworkElement.MarginProperty, new Thickness(0));
                 element.SetCurrentValue(UIElement.EffectProperty, null);
+            }
+
+            foreach (var shadow in shadows)
+            {
+                saved.Shadows.Add(shadow);
+                shadow.SetCurrentValue(UIElement.VisibilityProperty, Visibility.Collapsed);
             }
 
             var tint = new SolidColorBrush(WindowMaterial.GetTintColor(region, TintOpacity));
@@ -206,14 +216,20 @@ namespace PF.UI.Controls
                 }
             }
 
+            foreach (var shadow in saved.Shadows)
+            {
+                shadow.InvalidateProperty(UIElement.VisibilityProperty);
+            }
+
             SetIsActive(child, false);
         }
 
         /// <summary>
         ///     从弹出层内容往下找第一个有底色的 Border（最多 4 层），返回沿途元素（含该 Border）。
         ///     沿途元素上的外边距和阴影是给自绘阴影留的位置，开启材质时一起去掉。
+        ///     面板第一层是专门画阴影的空 Border 时跳过它，记到 <paramref name="shadows" />。
         /// </summary>
-        private static List<FrameworkElement> FindSurfacePath(FrameworkElement root)
+        private static List<FrameworkElement> FindSurfacePath(FrameworkElement root, List<FrameworkElement> shadows)
         {
             var path = new List<FrameworkElement>();
             DependencyObject current = root;
@@ -228,7 +244,15 @@ namespace PF.UI.Controls
                     }
                 }
 
-                current = VisualTreeHelper.GetChildrenCount(current) > 0 ? VisualTreeHelper.GetChild(current, 0) : null;
+                var count = VisualTreeHelper.GetChildrenCount(current);
+                var next = count > 0 ? VisualTreeHelper.GetChild(current, 0) : null;
+                if (count > 1 && next is Border { Child: null, Effect: not null } shadow)
+                {
+                    shadows.Add(shadow);
+                    next = VisualTreeHelper.GetChild(current, 1);
+                }
+
+                current = next;
             }
 
             return null;

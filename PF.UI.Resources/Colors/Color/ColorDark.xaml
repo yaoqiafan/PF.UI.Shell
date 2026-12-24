@@ -37,13 +37,13 @@
     <Color x:Key="TextIconColor">#FFFFFF</Color>
 
     <!-- 3.0 起深色底色从纯黑改为深灰，区域色逐级提亮（与 Surface0～3 一致），配细描边表达层次 -->
-    <Color x:Key="BorderColor">#3A3D42</Color>
-    <Color x:Key="SecondaryBorderColor">#2C2F33</Color>
+    <Color x:Key="BorderColor">#565D65</Color>
+    <Color x:Key="SecondaryBorderColor">#3F454B</Color>
 
-    <Color x:Key="BackgroundColor">#181A1D</Color>
-    <Color x:Key="RegionColor">#202326</Color>
-    <Color x:Key="SecondaryRegionColor">#282B2F</Color>
-    <Color x:Key="ThirdlyRegionColor">#313439</Color>
+    <Color x:Key="BackgroundColor">#131517</Color>
+    <Color x:Key="RegionColor">#1E2124</Color>
+    <Color x:Key="SecondaryRegionColor">#292D31</Color>
+    <Color x:Key="ThirdlyRegionColor">#353A40</Color>
 
     <Color x:Key="TitleColor">#FFFFFF</Color>
     <Color x:Key="SecondaryTitleColor">#02AD8B</Color>
@@ -59,10 +59,10 @@
     <system:UInt32 x:Key="BlurGradientValue">0xCC000000</system:UInt32>
     <!-- 1.3 起新增，不改变上面各键的含义 -->
     <!-- 表面色阶：Surface0 画布 → Surface1 卡片 → Surface2/3 逐级提亮，配细描边表达层次 -->
-    <Color x:Key="Surface0Color">#181A1D</Color>
-    <Color x:Key="Surface1Color">#202326</Color>
-    <Color x:Key="Surface2Color">#282B2F</Color>
-    <Color x:Key="Surface3Color">#313439</Color>
+    <Color x:Key="Surface0Color">#131517</Color>
+    <Color x:Key="Surface1Color">#1E2124</Color>
+    <Color x:Key="Surface2Color">#292D31</Color>
+    <Color x:Key="Surface3Color">#353A40</Color>
     <!-- 彩色填充上的前景：与浅色主题相同（填充色不随主题变）；主色按钮用深一档的主色底配白字 -->
     <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
@@ -89,7 +89,7 @@
     <Color x:Key="FloatingHighlightColor">#1FFFFFFF</Color>
     <Color x:Key="FloatingScrimColor">#99101214</Color>
     <!-- 浮层表面（ToolTip、右键菜单、子菜单、下拉层、Poptip、对话框、Growl）：深色比卡片亮一档，越浮越亮 -->
-    <Color x:Key="FloatingSurfaceColor">#282B2F</Color>
+    <Color x:Key="FloatingSurfaceColor">#292D31</Color>
 
     <!-- 状态色浅底：状态色 13% 不透明度，给 Label、状态胶囊当底色，文字配对应的 *TextColor -->
     <Color x:Key="PrimaryTintColor">#2102AD8B</Color>
@@ -100,4 +100,14 @@
     <!-- 顶缘高光：按钮、卡片上沿盖一条半透明白线；浮层边框顶边直接用算好的不透明色 -->
     <Color x:Key="ControlElevationBorderColor">#38FFFFFF</Color>
     <Color x:Key="FloatingBorderTopColor">#65686C</Color>
+    <!-- ── 3.1 起新增：侧边菜单的微立体效果（分组卡片、当前项的渐变，顶缘高光，底部投影）── -->
+    <Color x:Key="MenuCardTopColor">#30353A</Color>
+    <Color x:Key="MenuCardBottomColor">#24282C</Color>
+    <Color x:Key="MenuActiveTopColor">#2B3F3C</Color>
+    <Color x:Key="MenuActiveBottomColor">#212F2D</Color>
+    <!-- 二级菜单当前页：与分组同色系，更深更饱和 -->
+    <Color x:Key="MenuItemActiveTopColor">#1F6E5E</Color>
+    <Color x:Key="MenuItemActiveBottomColor">#145043</Color>
+    <Color x:Key="EmbossHighlightColor">#24FFFFFF</Color>
+    <Color x:Key="EmbossShadowColor">#73000000</Color>
 </ResourceDictionary>

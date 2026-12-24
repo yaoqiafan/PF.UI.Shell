@@ -16,26 +16,33 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToolTip">
-                    <Border
-                        Margin="8"
-                        Padding="{TemplateBinding Padding}"
-                        Background="{DynamicResource FloatingSurfaceBrush}"
-                        BorderBrush="{DynamicResource BorderBrush}"
-                        BorderThickness="1"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        Effect="{StaticResource EffectShadow2}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <ContentPresenter x:Name="Presenter" Margin="0,0,0,10" />
-                            <StackPanel Grid.Row="1" Orientation="Horizontal">
-                                <TextBlock FontWeight="Bold" Text="{Binding Path=PlacementTarget.TemplatedParent.PropertyTypeName, RelativeSource={RelativeSource TemplatedParent}}" />
-                                <TextBlock Margin="6,0,0,0" Text="{Binding Path=PlacementTarget.TemplatedParent.PropertyName, RelativeSource={RelativeSource TemplatedParent}}" />
-                            </StackPanel>
-                        </Grid>
-                    </Border>
+                    <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                    <pf:SimplePanel>
+                        <Border
+                            Margin="8"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Effect="{StaticResource EffectShadow2}" />
+                        <Border
+                            Margin="8"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{DynamicResource FloatingSurfaceBrush}"
+                            BorderBrush="{DynamicResource BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <ContentPresenter x:Name="Presenter" Margin="0,0,0,10" />
+                                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                    <TextBlock FontWeight="Bold" Text="{Binding Path=PlacementTarget.TemplatedParent.PropertyTypeName, RelativeSource={RelativeSource TemplatedParent}}" />
+                                    <TextBlock Margin="6,0,0,0" Text="{Binding Path=PlacementTarget.TemplatedParent.PropertyName, RelativeSource={RelativeSource TemplatedParent}}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </pf:SimplePanel>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="Presenter" Property="Visibility" Value="Collapsed" />

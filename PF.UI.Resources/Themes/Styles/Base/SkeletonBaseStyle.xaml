@@ -29,6 +29,9 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsLoading" Value="True">
+                            <Setter TargetName="PART_Content" Property="IsHitTestVisible" Value="False" />
+                        </Trigger>
+                        <Trigger Property="IsPlaceholderVisible" Value="True">
                             <Setter TargetName="PART_Placeholder" Property="Visibility" Value="Visible" />
                             <Setter TargetName="PART_Content" Property="Visibility" Value="Collapsed" />
                         </Trigger>

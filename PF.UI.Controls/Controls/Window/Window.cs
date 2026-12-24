@@ -191,6 +191,17 @@ namespace PF.UI.Controls
             set => SetValue(NonClientAreaForegroundProperty, value);
         }
 
+        private static readonly DependencyPropertyKey MaximizedInsetPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(MaximizedInset), typeof(Thickness), typeof(Window), new PropertyMetadata(default(Thickness)));
+
+        public static readonly DependencyProperty MaximizedInsetProperty = MaximizedInsetPropertyKey.DependencyProperty;
+
+        /// <summary>
+        ///     最大化时窗口伸出屏幕的宽度（3.1），模板按它缩进，边框和最外圈内容才看得见；
+        ///     没有最大化、全屏或任务栏自动隐藏（窗口不伸出屏幕）时为 0。
+        /// </summary>
+        public Thickness MaximizedInset => (Thickness)GetValue(MaximizedInsetProperty);
+
         public static readonly DependencyProperty NonClientAreaHeightProperty = DependencyProperty.Register(
             nameof(NonClientAreaHeight), typeof(double), typeof(Window),
             new FrameworkPropertyMetadata(22.0, FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender));
@@ -376,6 +387,9 @@ namespace PF.UI.Controls
         // 新增：执行弹出动画
         private void PlayPopupAnimation()
         {
+            // 关闭了动画效果或在远程桌面：窗口直接显示
+            if (!AnimationHelper.IsAnimationEnabled) return;
+
             // 1. 窗口本身的透明度可以直接做动画 (Windows 系统底层支持)
             this.Opacity = 0;
             var duration = new Duration(TimeSpan.FromMilliseconds(300));
@@ -430,6 +444,33 @@ namespace PF.UI.Controls
             Marshal.StructureToPtr(mmi, lParam, true);
         }
 
+        /// <summary>按窗口实际位置算出伸出屏幕多少：靠任务栏的一侧看不出来，所以取四边最大值，四边一致。</summary>
+        private void UpdateMaximizedInset(IntPtr hwnd)
+        {
+            const int wsMaximize = 0x01000000;
+            var inset = 0;
+            if ((InteropMethods.GetWindowLong(hwnd, InteropValues.GWL.STYLE) & wsMaximize) != 0
+                && InteropMethods.GetWindowRect(hwnd, out var rect))
+            {
+                var info = default(InteropValues.MONITORINFO);
+                info.cbSize = (uint)Marshal.SizeOf(typeof(InteropValues.MONITORINFO));
+                var monitor = InteropMethods.MonitorFromWindow(hwnd, InteropValues.MONITOR_DEFAULTTONEAREST);
+                if (monitor != IntPtr.Zero && InteropMethods.GetMonitorInfo(monitor, ref info))
+                {
+                    var screen = info.rcMonitor;
+                    inset = Math.Max(0, Math.Max(
+                        Math.Max(screen.Left - rect.Left, screen.Top - rect.Top),
+                        Math.Max(rect.Right - screen.Right, rect.Bottom - screen.Bottom)));
+                }
+            }
+
+            var value = new Thickness(inset / VisualTreeHelper.GetDpi(this).DpiScaleX);
+            if (value != MaximizedInset)
+            {
+                SetValue(MaximizedInsetPropertyKey, value);
+            }
+        }
+
         private IntPtr HwndSourceHook(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
             HandleMaterialMoveMessage(hwnd, msg);
@@ -445,6 +486,8 @@ namespace PF.UI.Controls
             switch (msg)
             {
                 case InteropValues.WM_WINDOWPOSCHANGED:
+                    UpdateMaximizedInset(hwnd);
+                    UpdateFrameCornerRadius(hwnd);
                     Padding = WindowState == WindowState.Maximized ? WindowHelper.WindowMaximizedPadding : _commonPadding;
                     break;
                 case InteropValues.WM_GETMINMAXINFO:

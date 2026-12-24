@@ -45,6 +45,28 @@
 		<IsPackable>true</IsPackable>
 		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
+v3.1.0 — 浅色主题降低亮度，深色主题拉开层次
+[行为变更] 浅色色板：由近白改为淡橄榄绿：窗口底色 #F3F4F6 → #BEC8B8、页面底色 BackgroundBrush #FFFFFF → #C6CFC1、面板 RegionBrush #F7F7F7 → #E1E7DC，
+  SecondaryRegion / ThirdlyRegion / Surface1～3 同步调整，边框 BorderBrush 改为 #8F9D88，次要文字和状态文字同步加深以保证对比度；画刷键名不变。
+  深色色板：底色 #181A1D → #131517，面板 #202326 → #1E2124，次级 #282B2F → #292D31，三级 #313439 → #353A40，边框 #3A3D42 → #565D65。
+[新增] SkeletonPanel 样式支持 ShowDelay。
+  新增画刷 MenuCardBrush / MenuActiveBrush（当前分组）/ MenuItemActiveBrush（二级当前页，同色系更深）/ EmbossHighlightBrush / EmbossShadowBrush。
+[行为变更] SideMenu 默认样式：分组标题改为微立体卡片（渐变、描边、顶缘高光、底部投影，不用 Effect），悬停抬起，当前页所在分组加深；
+  自带展开箭头；选中项底块滑动切换；分组行高 48 → 52，二级的图标和文字向右缩进 14。自己复制过分组头模板的项目仍是原来的外观，删掉自己的模板即可用新样式。
+[行为变更] DataGrid 默认行高 36 → 40（DataGrid.Small 仍为 28）；自己写了 RowHeight 的表格不变。
+[修复] 窗口最大化后边框看不见、最外圈约 7 px 内容被屏幕边缘裁掉。自己复制过 WindowWin10Template 的项目要在 WindowRoot 外面套一层面板，再给 WindowRoot 加 Margin="{TemplateBinding MaximizedInset}"（最外层元素的 Margin 会被 WindowChrome 清零）。
+[修复] Win11 下窗口没有最大化时，四角的边框线被系统圆角切断。
+[变更] Shield 加上下明暗的微立体效果，圆角 3 → 4。
+[修复] Shield 浅色主题下左右两段文字是黑字压在深色底上，改为白字。
+[性能]
+- ComboBox（含 Extend / Plus / 表格编辑下拉）与 AutoCompleteTextBox 的下拉列表启用虚拟化，1000 项打开约 2.5～3.5 秒降到 0.4 秒以内。
+  [行为变更] 下拉宽度按当前看得见的项计算，滚动到更长的文字时会变宽；要固定宽度设 pf:DropDownElement.ConsistentWidth=True。
+  代码里用 ItemContainerGenerator 取下拉项容器的，屏幕外的项会取到 null；需要全部生成时设 VirtualizingPanel.IsVirtualizing=False。
+- ListBox / ListView / TreeView 滚动时重用已有的项（Recycling）。
+- 下拉框、菜单、右键菜单、ToolTip 的阴影移到内容背后单独画：没有显卡加速（远程桌面、弱显卡）时，下拉列表滚动的 CPU 开销约少四分之一；有显卡加速时无明显差别，外观不变。
+  右键菜单、ToolTip 自己设了半透明背景的，底色会比以前深一点。
+- [行为变更] DataGrid 的单元格、行、文本列不再各自设置字体，改为继承：在 DataGrid 上设 FontFamily，单元格会一起变。
+
 v3.0.0 — 主版本：删除无人使用的控件与资源，三包统一版本号，同时提供 net8.0-windows 与 net10.0-windows 两套程序集
 [PF.UI.Controls、PF.UI.Resources、PF.UI.Shared 统一为 3.0.0，包之间精确依赖，必须一起升级]
 [说明] Controls 1.2.2～1.4.0、Resources 2.2.2～2.4.0、Shared 1.1.1～1.2.0 是分批开发时的版本号，

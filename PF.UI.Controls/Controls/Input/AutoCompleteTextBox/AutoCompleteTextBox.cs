@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools.Helper;
 
@@ -118,14 +119,30 @@ public class AutoCompleteTextBox : ComboBox
             return;
         }
 
+        if (selectedIndex < 0 || selectedIndex >= Items.Count)
+        {
+            return;
+        }
+
         ignoreTextChanging = true;
 
-        if (ItemContainerGenerator.ContainerFromIndex(selectedIndex) is AutoCompleteTextBoxItem boxItem)
-        {
-            _searchTextBox.Text = BindingHelper.GetString(boxItem.Content, DisplayMemberPath);
-            _searchTextBox.CaretIndex = _searchTextBox.Text.Length;
+        // 下拉列表启用了虚拟化，屏幕外的项没有容器，文字直接取自数据项
+        var content = Items[selectedIndex] is AutoCompleteTextBoxItem boxItem ? boxItem.Content : Items[selectedIndex];
+        _searchTextBox.Text = BindingHelper.GetString(content, DisplayMemberPath);
+        _searchTextBox.CaretIndex = _searchTextBox.Text.Length;
 
-            SelectedIndex = selectedIndex;
+        SelectedIndex = selectedIndex;
+        ScrollIntoView(selectedIndex);
+    }
+
+    private void ScrollIntoView(int index)
+    {
+        if (GetTemplateChild("ItemsPresenter") is ItemsPresenter presenter
+            && VisualTreeHelper.GetChildrenCount(presenter) > 0
+            && VisualTreeHelper.GetChild(presenter, 0) is VirtualizingPanel panel
+            && index < Items.Count)
+        {
+            panel.BringIndexIntoViewPublic(index);
         }
     }
 

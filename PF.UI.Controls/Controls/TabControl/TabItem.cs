@@ -460,7 +460,7 @@ public class TabItem : System.Windows.Controls.TabItem
         animation.Completed += (s1, e1) => AnimationCompleted();
         var f = new TranslateTransform(offsetX, 0);
         RenderTransform = f;
-        f.BeginAnimation(TranslateTransform.XProperty, animation, HandoffBehavior.Compose);
+        f.BeginAnimation(TranslateTransform.XProperty, animation, HandoffBehavior.SnapshotAndReplace);
     }
 
     /// <summary>

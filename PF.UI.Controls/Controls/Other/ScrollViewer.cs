@@ -17,6 +17,10 @@ public class ScrollViewer : System.Windows.Controls.ScrollViewer
 
     private bool _isRunning;
 
+    private int _verticalVersion;
+
+    private int _horizontalVersion;
+
     /// <summary>
     ///     是否响应鼠标滚轮操作
     /// </summary>
@@ -93,14 +97,17 @@ public class ScrollViewer : System.Windows.Controls.ScrollViewer
             EasingMode = EasingMode.EaseOut
         };
         animation.FillBehavior = FillBehavior.Stop;
+        var version = ++_verticalVersion;
         animation.Completed += (s, e1) =>
         {
+            // 已被后一次滚动接替，旧动画结束时不能再改位置
+            if (version != _verticalVersion) return;
             CurrentVerticalOffset = offset;
             _isRunning = false;
         };
         _isRunning = true;
 
-        BeginAnimation(CurrentVerticalOffsetProperty, animation, HandoffBehavior.Compose);
+        BeginAnimation(CurrentVerticalOffsetProperty, animation, HandoffBehavior.SnapshotAndReplace);
     }
 
     public void ScrollToHorizontalOffsetWithAnimation(double offset, double milliseconds = 500)
@@ -111,14 +118,17 @@ public class ScrollViewer : System.Windows.Controls.ScrollViewer
             EasingMode = EasingMode.EaseOut
         };
         animation.FillBehavior = FillBehavior.Stop;
+        var version = ++_horizontalVersion;
         animation.Completed += (s, e1) =>
         {
+            // 已被后一次滚动接替，旧动画结束时不能再改位置
+            if (version != _horizontalVersion) return;
             CurrentHorizontalOffset = offset;
             _isRunning = false;
         };
         _isRunning = true;
 
-        BeginAnimation(CurrentHorizontalOffsetProperty, animation, HandoffBehavior.Compose);
+        BeginAnimation(CurrentHorizontalOffsetProperty, animation, HandoffBehavior.SnapshotAndReplace);
     }
 
     protected override HitTestResult HitTestCore(PointHitTestParameters hitTestParameters) =>

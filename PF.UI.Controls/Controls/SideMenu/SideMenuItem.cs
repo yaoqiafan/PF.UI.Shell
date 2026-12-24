@@ -2,9 +2,13 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Data;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Threading;
 using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 using PF.UI.Shared.Tools.Extension;
 
 namespace PF.UI.Controls;
@@ -87,6 +91,8 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
             }
         }
 
+        UpdateIsCurrent();
+
         if (IsLoaded)
         {
             SwitchPanelArea(ExpandMode == ExpandMode.ShowAll || IsSelected);
@@ -121,7 +127,49 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
     }
 
     public static readonly DependencyProperty IsSelectedProperty = DependencyProperty.Register(
-        nameof(IsSelected), typeof(bool), typeof(SideMenuItem), new PropertyMetadata(ValueBoxes.FalseBox));
+        nameof(IsSelected), typeof(bool), typeof(SideMenuItem), new PropertyMetadata(ValueBoxes.FalseBox, OnIsSelectedChanged));
+
+    private static void OnIsSelectedChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        var item = (SideMenuItem) d;
+        item.UpdateIsCurrent();
+        item.FindParentItem()?.UpdateIsCurrent();
+    }
+
+    private static readonly DependencyPropertyKey IsCurrentPropertyKey = DependencyProperty.RegisterReadOnly(
+        nameof(IsCurrent), typeof(bool), typeof(SideMenuItem), new PropertyMetadata(ValueBoxes.FalseBox));
+
+    public static readonly DependencyProperty IsCurrentProperty = IsCurrentPropertyKey.DependencyProperty;
+
+    /// <summary>
+    ///     当前页面在这一项里（3.1）：分组下有子项被选中，或没有子项的分组自己被选中。
+    ///     分组收起后仍为 True，样式据此加深分组标题；与 <see cref="IsSelected" />（最近点过的分组）不同。
+    /// </summary>
+    public bool IsCurrent => (bool) GetValue(IsCurrentProperty);
+
+    private void UpdateIsCurrent()
+    {
+        var children = ItemsHost?.Children.OfType<SideMenuItem>().ToArray() ?? Array.Empty<SideMenuItem>();
+        var current = children.Length == 0 ? IsSelected : children.Any(c => c.IsSelected);
+        if (current != IsCurrent)
+        {
+            SetValue(IsCurrentPropertyKey, ValueBoxes.BooleanBox(current));
+        }
+    }
+
+    /// <summary>所在的分组（顶级项返回 null）。</summary>
+    internal SideMenuItem? FindParentItem()
+    {
+        for (var p = VisualTreeHelper.GetParent(this); p != null && p is not SideMenu; p = VisualTreeHelper.GetParent(p))
+        {
+            if (p is SideMenuItem parent)
+            {
+                return parent;
+            }
+        }
+
+        return null;
+    }
 
     public bool IsSelected
     {
@@ -256,9 +304,139 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
             {
                 IsExpanded = isShow;
             }
-            ItemsHost.Show(isShow);
+            ShowPanel(isShow);
         }
     }
+
+    #region 展开、收起动画（3.1）
+
+    /// <summary>菜单初始化、重建菜单项时直接显示终点，不播放动画（由 SideMenu 设置）。</summary>
+    internal static bool SuppressPanelAnimation;
+
+    /// <summary>正在播放的方向；null = 没有在播放。</summary>
+    private bool? _panelTarget;
+
+    private int _panelVersion;
+
+    /// <summary>
+    ///     子面板的可视区：一般就是子项面板；手风琴样式的面板外面套了 ScrollViewer，要伸缩的是外面这层。
+    /// </summary>
+    private FrameworkElement? PanelViewport
+    {
+        get
+        {
+            // 用系统的 ScrollViewer（本命名空间里另有同名控件）。折叠时它自己的模板还没展开，从面板往上找不到它，所以从本项的模板往下找
+            if (!ReferenceEquals(_viewportOwner, ItemsHost))
+            {
+                _viewportOwner = ItemsHost;
+                _viewport = FindViewer(this);
+            }
+
+            if (_viewport != null)
+            {
+                return _viewport;
+            }
+            return ItemsHost;
+        }
+    }
+
+    private Panel? _viewportOwner;
+
+    private System.Windows.Controls.ScrollViewer? _viewport;
+
+    private System.Windows.Controls.ScrollViewer? FindViewer(DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is System.Windows.Controls.ScrollViewer viewer && ReferenceEquals(viewer.Content, ItemsHost))
+            {
+                return viewer;
+            }
+
+            if (child is not SideMenuItem && FindViewer(child) is { } found)
+            {
+                return found;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>子面板当前露出来的范围（<paramref name="relativeTo" /> 坐标系），选中块据此裁剪；取不到时返回 null。</summary>
+    internal Rect? GetPanelBounds(Visual relativeTo)
+    {
+        if (PanelViewport is not { IsVisible: true } panel)
+        {
+            return null;
+        }
+
+        // 高度被限制时面板的 RenderSize 仍是完整内容高度，露出多少要看 Height
+        var height = double.IsNaN(panel.Height) ? panel.ActualHeight : Math.Min(panel.Height, panel.ActualHeight);
+        return panel.TransformToVisual(relativeTo).TransformBounds(new Rect(0, 0, panel.ActualWidth, height));
+    }
+
+    private void ShowPanel(bool isShow)
+    {
+        // 设 IsExpanded 会再进来一次；目标没变就不重复处理
+        if ((_panelTarget ?? ItemsHost.Visibility == Visibility.Visible) == isShow)
+        {
+            return;
+        }
+
+        var panel = PanelViewport!;
+        var fromHeight = _panelTarget == null ? (isShow ? 0 : panel.ActualHeight) : panel.Height;
+        var fromOpacity = _panelTarget == null ? (isShow ? 0 : 1) : panel.Opacity;
+        StopPanelAnimation(panel);
+
+        if (SuppressPanelAnimation || !IsLoaded || !IsVisible || ActualWidth <= 0
+            || !AnimationAssist.IsEnabled || !ExpandAnimation.GetIsEnabled(this))
+        {
+            ItemsHost.Show(isShow);
+            return;
+        }
+
+        double toHeight = 0;
+        if (isShow)
+        {
+            ItemsHost.Show(true);
+            toHeight = panel.Height;
+            if (double.IsNaN(toHeight))
+            {
+                panel.Measure(new Size(ActualWidth, double.PositiveInfinity));
+                toHeight = panel.DesiredSize.Height;
+            }
+        }
+
+        _panelTarget = isShow;
+        var version = ++_panelVersion;
+        var duration = TimeSpan.FromMilliseconds(isShow ? 220 : 170);
+        var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+        var height = new DoubleAnimation(fromHeight, toHeight, duration) { EasingFunction = ease };
+        height.Completed += (_, _) =>
+        {
+            if (version != _panelVersion)
+            {
+                return;
+            }
+
+            // 去掉动画后回到模板原来的 Height（自动或 PanelAreaLength），子项增减时能正常变高
+            StopPanelAnimation(panel);
+            ItemsHost.Show(isShow);
+        };
+        panel.BeginAnimation(OpacityProperty, new DoubleAnimation(fromOpacity, isShow ? 1 : 0, duration) { EasingFunction = ease });
+        panel.BeginAnimation(HeightProperty, height);
+    }
+
+    private void StopPanelAnimation(FrameworkElement panel)
+    {
+        _panelVersion++;
+        _panelTarget = null;
+        panel.BeginAnimation(HeightProperty, null);
+        panel.BeginAnimation(OpacityProperty, null);
+    }
+
+    #endregion
 
     public static readonly DependencyProperty CommandProperty = DependencyProperty.Register(
         nameof(Command), typeof(ICommand), typeof(SideMenuItem), new PropertyMetadata(default(ICommand), OnCommandChanged));

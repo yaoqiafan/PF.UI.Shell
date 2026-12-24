@@ -165,7 +165,12 @@
                                         IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                         Placement="Bottom"
                                         PlacementTarget="{Binding ElementName=templateRoot}">
-                                        <pf:SimplePanel Margin="8,0,8,8" Effect="{StaticResource EffectShadow2}">
+                                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                                        <pf:SimplePanel Margin="8,0,8,8">
+                                            <Border
+                                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                                CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}"
+                                                Effect="{StaticResource EffectShadow2}" />
                                             <Border
                                                 x:Name="SubMenuBorder"
                                                 Background="{DynamicResource FloatingSurfaceBrush}"
@@ -386,23 +391,30 @@
                                         IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}"
                                         Placement="Right"
                                         VerticalOffset="{Binding Path=(pf:MenuAttach.PopupVerticalOffset), RelativeSource={RelativeSource AncestorType=MenuBase}}">
-                                        <Border
-                                            x:Name="SubMenuBorder"
-                                            Margin="8"
-                                            Background="{DynamicResource FloatingSurfaceBrush}"
-                                            BorderBrush="{DynamicResource FloatingBorderBrush}"
-                                            BorderThickness="1"
-                                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                                            Effect="{StaticResource EffectShadow2}">
-                                            <ScrollViewer Margin="2,2,2,0" Style="{StaticResource ScrollViewerUpDown}">
-                                                <ItemsPresenter
-                                                    x:Name="ItemsPresenter"
-                                                    Grid.IsSharedSizeScope="True"
-                                                    KeyboardNavigation.DirectionalNavigation="Cycle"
-                                                    KeyboardNavigation.TabNavigation="Cycle"
-                                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                            </ScrollViewer>
-                                        </Border>
+                                        <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
+                                        <pf:SimplePanel>
+                                            <Border
+                                                Margin="8"
+                                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                                Effect="{StaticResource EffectShadow2}" />
+                                            <Border
+                                                x:Name="SubMenuBorder"
+                                                Margin="8"
+                                                Background="{DynamicResource FloatingSurfaceBrush}"
+                                                BorderBrush="{DynamicResource FloatingBorderBrush}"
+                                                BorderThickness="1"
+                                                CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                                                <ScrollViewer Margin="2,2,2,0" Style="{StaticResource ScrollViewerUpDown}">
+                                                    <ItemsPresenter
+                                                        x:Name="ItemsPresenter"
+                                                        Grid.IsSharedSizeScope="True"
+                                                        KeyboardNavigation.DirectionalNavigation="Cycle"
+                                                        KeyboardNavigation.TabNavigation="Cycle"
+                                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                                </ScrollViewer>
+                                            </Border>
+                                        </pf:SimplePanel>
                                     </Popup>
                                 </Grid>
                             </Border>

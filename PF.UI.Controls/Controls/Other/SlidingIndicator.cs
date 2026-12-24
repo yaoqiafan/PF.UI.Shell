@@ -228,6 +228,15 @@ public abstract class SlidingIndicator : FrameworkElement
         }
 
         var hadShape = !_to.IsEmpty;
+        if (!animate && hadShape && (double) GetValue(ProgressProperty) < 1)
+        {
+            // 过渡还没走完时位置又变了（例如分组正在展开）：只改终点继续滑，不直接跳过去
+            _to = shape;
+            _toRadius = radius;
+            InvalidateVisual();
+            return;
+        }
+
         if (animate && hadShape && AnimationAssist.IsEnabled)
         {
             // 从“正在显示的形状”出发（上一段过渡可能还没走完）
