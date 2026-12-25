@@ -614,7 +614,6 @@ public class ImageViewer : Control
         if (_oriWidth < 0.001 || _oriHeight < 0.001)
         {
             _hasImage = false;
-            MessageBox.Show(LanguageManager.GetString("Lang.InvalidImageSize", "图片尺寸无效"));
             return;
         }
 
@@ -891,7 +890,7 @@ public class ImageViewer : Control
     protected override void OnMouseWheel(MouseWheelEventArgs e)
     {
         e.Handled = true;
-        if (!_hasImage || Mouse.LeftButton == MouseButtonState.Pressed) return;
+        if (!_hasImage || GetMouseButtonState() == MouseButtonState.Pressed) return;
         var anchor = _panelMain != null ? e.GetPosition(_panelMain) : e.GetPosition(this);
         ZoomAt(e.Delta > 0 ? _scale * ZoomStep : _scale / ZoomStep, anchor);
     }

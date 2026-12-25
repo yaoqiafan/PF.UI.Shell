@@ -36,6 +36,7 @@ namespace PF.UI.Controls
         private Color _solidColor;
         private int _wallpaperStyle;
         private double _tintOpacity;
+        private Action? _detach;
 
         private WallpaperBackdrop(System.Windows.Window window, double tintOpacity)
         {
@@ -83,10 +84,12 @@ namespace PF.UI.Controls
                 pfWindow.NonClientAreaBackground = Brushes.Transparent;
             }
 
-            window.SourceInitialized += (_, _) => backdrop.UpdateViewbox();
-            window.LocationChanged += (_, _) => backdrop.UpdateViewbox();
-            window.SizeChanged += (_, _) => backdrop.UpdateViewbox();
-            window.StateChanged += (_, _) => backdrop.UpdateViewbox();
+            EventHandler moved = (_, _) => backdrop.UpdateViewbox();
+            SizeChangedEventHandler resized = (_, _) => backdrop.UpdateViewbox();
+            window.SourceInitialized += moved;
+            window.LocationChanged += moved;
+            window.SizeChanged += resized;
+            window.StateChanged += moved;
             backdrop.UpdateViewbox();
 
             EventHandler themeChanged = (_, _) => backdrop.UpdateTint();
@@ -105,13 +108,25 @@ namespace PF.UI.Controls
             };
             ThemeManager.ThemeChanged += themeChanged;
             SystemEvents.UserPreferenceChanged += preferenceChanged;
-            window.Closed += (_, _) =>
+            backdrop._detach = () =>
             {
+                window.SourceInitialized -= moved;
+                window.LocationChanged -= moved;
+                window.SizeChanged -= resized;
+                window.StateChanged -= moved;
                 ThemeManager.ThemeChanged -= themeChanged;
                 SystemEvents.UserPreferenceChanged -= preferenceChanged;
             };
+            window.Closed += (_, _) => backdrop.Detach();
 
             return backdrop;
+        }
+
+        /// <summary>停止更新并退订事件（窗口关闭时自动调用）。换成别的背景前调用；窗口的 Background 由调用方自己设。</summary>
+        public void Detach()
+        {
+            _detach?.Invoke();
+            _detach = null;
         }
 
         private static double Clamp(double value) => Math.Max(0, Math.Min(1, value));
@@ -245,6 +260,11 @@ namespace PF.UI.Controls
             }
 
             double areaW = area.Right - area.Left, areaH = area.Bottom - area.Top;
+            if (areaW <= 0 || areaH <= 0)
+            {
+                return;     // 显示器正在切换，拿不到有效尺寸
+            }
+
             double imgW = _wallpaper.PixelWidth, imgH = _wallpaper.PixelHeight;
 
             // 填充（10，默认）：等比放大铺满、居中裁切；拉伸（2）：直接拉满；其他方式按填充近似

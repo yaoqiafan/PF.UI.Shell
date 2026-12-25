@@ -71,6 +71,9 @@ namespace PF.UI.Controls
             Unloaded += (_, _) => ObserveShifts(null);
             Loaded += (_, _) => ObserveShifts(Shifts as INotifyCollectionChanged);
 
+        // 属性默认值在程序启动时就定死了，跨零点后新打开的要用当天
+        SetCurrentValue(StripEndProperty, DateTime.Today);
+
             RebuildDays();
             RebuildShifts();
         }

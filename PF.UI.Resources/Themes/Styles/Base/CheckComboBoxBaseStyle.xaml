@@ -70,7 +70,7 @@
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:CheckComboBoxItem">
@@ -87,7 +87,7 @@
                             <CheckBox
                                 MinHeight="{TemplateBinding MinHeight}"
                                 HorizontalAlignment="Stretch"
-                                FocusVisualStyle="{x:Null}"
+                                Focusable="False"
                                 Foreground="{TemplateBinding Foreground}"
                                 IsChecked="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                                 <ContentPresenter
@@ -818,6 +818,17 @@
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有选中项时不显示清除按钮（写在最后，优先于上面几条）  -->
+            <Trigger Property="SelectedItem" Value="{x:Null}">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1026,6 +1037,17 @@
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有选中项时不显示清除按钮（写在最后，优先于上面几条）  -->
+            <Trigger Property="SelectedItem" Value="{x:Null}">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

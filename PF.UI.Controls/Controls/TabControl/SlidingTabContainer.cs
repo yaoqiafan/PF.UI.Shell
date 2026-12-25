@@ -62,7 +62,13 @@ public class SlidingTabContainer : ContentControl
 
     private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_sliding is null || !IsLoaded)
+        if (_sliding is null || _tabControl is null || !IsLoaded)
+        {
+            return;
+        }
+
+        // 页面里的下拉框、列表换选中项时事件也会冒泡上来，不是换页
+        if (e != null && !ReferenceEquals(e.OriginalSource, _tabControl))
         {
             return;
         }

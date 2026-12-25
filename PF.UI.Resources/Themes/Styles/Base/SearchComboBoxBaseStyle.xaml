@@ -69,7 +69,7 @@
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SearchComboBoxItem">

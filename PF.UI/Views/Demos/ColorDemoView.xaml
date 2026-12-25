@@ -54,7 +54,7 @@
                                 <StackPanel>
                                     <TextBlock FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,16"
                                                TextWrapping="Wrap"
-                                               Text="PF.UI 通过 ColorDefault.xaml（浅色）/ ColorDark.xaml（深色）定义 Color Key，01_Brushes.xaml 将其包装为 SolidColorBrush / LinearGradientBrush。使用 DynamicResource 可随主题切换自动更新。" />
+                                               Text="PF.UI 通过 ColorDefault.xaml / ColorDark.xaml（微浮雕，浅 / 深）和 ColorFlatDefault.xaml / ColorFlatDark.xaml（扁平，浅 / 深）定义 Color Key，再生成为 Colors 目录下四份色板里的画刷。使用 DynamicResource 可随主题切换自动更新。" />
 
                                     <!-- 品牌主色 -->
                                     <TextBlock Text="品牌主色" FontSize="12" FontWeight="SemiBold"

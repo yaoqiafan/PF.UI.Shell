@@ -45,6 +45,8 @@ public class Skeleton : FrameworkElement
             AnimationAssist.Changed -= OnAnimationAssistChanged;
             Shimmer.Release(this);
         };
+        // 加载完成后占位只是折叠、还在树上：看不见就要让出时钟，否则动画一直空转
+        IsVisibleChanged += (_, _) => UpdateShimmer();
     }
 
     #region 属性
@@ -139,7 +141,7 @@ public class Skeleton : FrameworkElement
 
     private void UpdateShimmer()
     {
-        var on = IsLoaded && GetShimmerEnabled(this) && AnimationAssist.IsEnabled;
+        var on = IsLoaded && IsVisible && GetShimmerEnabled(this) && AnimationAssist.IsEnabled;
         if (on)
         {
             Shimmer.Acquire(this);

@@ -200,14 +200,14 @@ public class Growl : Control
 
         foreach (var item in PanelDic.Where(item => ReferenceEquals(Window.GetWindow(item.Value), window)).ToList())
         {
-            item.Value.Children.Clear();
+            Clear(item.Value);
             Unregister(item.Key, item.Value);
         }
 
         // 自动创建的默认面板也在这个窗口上：丢掉它，下次提示在当时的活动窗口上重新创建
         if (GrowlPanel != null && ReferenceEquals(Window.GetWindow(GrowlPanel), window))
         {
-            GrowlPanel.Children.Clear();
+            Clear(GrowlPanel);
             GrowlPanel = null;
         }
     }
@@ -358,6 +358,7 @@ public class Growl : Control
         if (panel == null) return;
 
         var menuItem = new MenuItem();
+        menuItem.SetResourceReference(HeaderedItemsControl.HeaderProperty, "Lang.CloseAll");
        
 
         menuItem.Click += (s, e) =>
@@ -425,6 +426,13 @@ public class Growl : Control
                     if (GrowlWindow == null)
                     {
                         GrowlWindow = new GrowlWindow();
+                    // 被用户或程序直接关掉（Alt+F4 等）后要重新创建，对已关闭的窗口 Show 会抛异常
+                    GrowlWindow.Closed += (s, _) =>
+                    {
+                        if (s is not GrowlWindow closed || !ReferenceEquals(closed, GrowlWindow)) return;
+                        Clear(closed.GrowlPanel);
+                        GrowlWindow = null;
+                    };
                         GrowlWindow.Show();
                         InitGrowlPanel(GrowlWindow.GrowlPanel);
                         GrowlWindow.Init();
@@ -976,7 +984,19 @@ public class Growl : Control
     ///     清除
     /// </summary>
     /// <param name="panel"></param>
-    private static void Clear(Panel panel) => panel?.Children.Clear();
+    private static void Clear(Panel panel)
+    {
+        if (panel == null) return;
+
+        // 先停计时器：否则到点后还会以“确认”调用 ActionBeforeClose
+        foreach (var item in panel.Children.OfType<Growl>())
+        {
+            item._isClosing = true;
+            item._timerClose?.Stop();
+        }
+
+        panel.Children.Clear();
+    }
 
     /// <summary>
     ///     清除

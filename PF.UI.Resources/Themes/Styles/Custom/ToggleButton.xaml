@@ -324,6 +324,10 @@
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.GeometrySelected)}" />
                         </Trigger>
+                        <!--  没有单独给选中图标：沿用未选中的，不要变成空白  -->
+                        <Trigger Property="pf:IconSwitchElement.GeometrySelected" Value="{x:Null}">
+                            <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.Geometry)}" />
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

@@ -55,7 +55,7 @@
                             x:Name="border"
                             Grid.ColumnSpan="2"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{DynamicResource InputBorderBrush}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                         <Button
@@ -105,7 +105,7 @@
                                 <Condition Property="IsMouseOver" Value="true" />
                                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
                         </MultiTrigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
@@ -158,7 +158,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="2"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -209,7 +209,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -260,7 +260,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="2"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -311,7 +311,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -380,7 +380,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="3"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -449,7 +449,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -472,6 +472,22 @@
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="SelectedDate" Value="{x:Null}" />
+                    <Condition Property="Text" Value="" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -509,7 +525,7 @@
                     x:Name="border"
                     Grid.ColumnSpan="3"
                     Background="{TemplateBinding Background}"
-                    BorderBrush="{DynamicResource InputBorderBrush}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                 <Button
@@ -578,7 +594,7 @@
                     <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
                     <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -601,6 +617,22 @@
             <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                    <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="SelectedDate" Value="{x:Null}" />
+                    <Condition Property="Text" Value="" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </MultiTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 

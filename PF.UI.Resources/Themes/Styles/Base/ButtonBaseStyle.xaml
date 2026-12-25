@@ -25,7 +25,7 @@
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple
-                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <StackPanel
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -237,7 +237,7 @@
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple
-                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <StackPanel
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -305,7 +305,7 @@
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple
-                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <StackPanel
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"

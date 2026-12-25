@@ -2,6 +2,7 @@ using PF.UI.Shared.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.ComponentModel;
 using System.Reflection;
 using System.Windows;
@@ -65,7 +66,7 @@ public class SearchComboBox : ListBox
         if (!(bool)e.NewValue)
         {
             // 等本次鼠标事件处理完再释放捕获
-            ctl.Dispatcher.BeginInvoke(new Action(() => Mouse.Capture(null)), DispatcherPriority.Input);
+            ctl.Dispatcher.BeginInvoke(new Action(() => MouseCaptureHelper.Release(ctl)), DispatcherPriority.Input);
 
             ctl._isInternalAction = true;
             ctl.SetCurrentValue(SearchTextProperty, string.Empty);
@@ -151,6 +152,13 @@ public class SearchComboBox : ListBox
     ///     自定义搜索委托，接受当前项集合和关键词，返回匹配的项
     /// </summary>
     public Func<IEnumerable<object>, string, IEnumerable<object>> SearchFunc { get; set; }
+
+    static SearchComboBox()
+    {
+        // ItemsSource 会被包成私有视图，而 Selector 默认会跟随这类视图的当前项（第一项）：
+        // 绑定的值不在列表里时，一显示就会选中第一项并写回数据源。这里默认关闭，需要跟随的可以显式设 True
+        IsSynchronizedWithCurrentItemProperty.OverrideMetadata(typeof(SearchComboBox), new FrameworkPropertyMetadata(false));
+    }
 
     public SearchComboBox()
     {
@@ -327,6 +335,14 @@ public class SearchComboBox : ListBox
             }
         }
 
+        if (filter != null && SelectedItems.Count > 0)
+        {
+            // 选中项被过滤掉时 Selector 会取消选择并把空值写回数据源；只是搜索不该改数据，所以选中项始终留在列表里
+            var match = filter;
+            var selected = new HashSet<object>(SelectedItems.Cast<object>());
+            filter = item => selected.Contains(item) || match(item);
+        }
+
         if (ItemsSource is ICollectionView view)
         {
             view.Filter = filter;
@@ -377,6 +393,18 @@ public class SearchComboBox : ListBox
         var path = DisplayMemberPath;
         if (!string.IsNullOrEmpty(path))
         {
+            // 嵌套路径（例如 Dept.Name）逐级取
+            if (path.IndexOf('.') >= 0)
+            {
+                var value = item;
+                foreach (var name in path.Split('.'))
+                {
+                    value = value?.GetType().GetProperty(name)?.GetValue(value);
+                }
+
+                return value?.ToString();
+            }
+
             var type = item.GetType();
             if (!ReferenceEquals(type, _displayPropertyOwner) || !string.Equals(path, _displayPropertyPath, StringComparison.Ordinal))
             {

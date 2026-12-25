@@ -178,7 +178,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                         BorderThickness="{TemplateBinding BorderThickness}"
                         ClipToBounds="True"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-                        <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
                         </pf:Ripple>
                     </Border>

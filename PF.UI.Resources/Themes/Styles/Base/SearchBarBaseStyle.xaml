@@ -133,6 +133,7 @@
                     pf:IconElement.Geometry="{StaticResource SearchGeometry}"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Search"
+                    Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
             </Grid>
@@ -218,6 +219,7 @@
                     pf:IconElement.Geometry="{StaticResource SearchGeometry}"
                     pf:IconElement.Width="14"
                     Command="pf:ControlCommands.Search"
+                    Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
                     Style="{StaticResource ButtonIcon}" />
             </Grid>
@@ -364,6 +366,20 @@
             <Trigger Property="IsFocused" Value="true">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
             </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="IsReadOnly" Value="True">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+            <Trigger Property="Text" Value="">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -477,6 +493,20 @@
             </MultiTrigger>
             <Trigger Property="IsFocused" Value="true">
                 <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsKeyboardFocusWithin" Value="True" />
+                    <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="IsReadOnly" Value="True">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+            <Trigger Property="Text" Value="">
+                <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

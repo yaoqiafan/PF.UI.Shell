@@ -4,6 +4,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using PF.UI.Shared.Tools;
 
 namespace PF.UI.Controls;
 
@@ -40,6 +41,12 @@ public class Ripple : ContentControl
 
         foreach (var ripple in PressedInstances)
         {
+            if (ripple._dimmed)
+            {
+                ripple.Undim();
+                continue;
+            }
+
             var scaleTrans = ripple.Template.FindName("ScaleTransform", ripple) as ScaleTransform;
             if (scaleTrans != null)
             {
@@ -72,7 +79,8 @@ public class Ripple : ContentControl
             var pos = Mouse.GetPosition(ripple);
             if (pos.X < 0 || pos.Y < 0 || pos.X >= ripple.ActualWidth || pos.Y >= ripple.ActualHeight)
             {
-                VisualStateManager.GoToState(ripple, TemplateStateMouseOut, true);
+                if (ripple._dimmed) ripple.Undim();
+                else VisualStateManager.GoToState(ripple, TemplateStateMouseOut, true);
                 (toRemove ??= new List<Ripple>()).Add(ripple);
             }
         }
@@ -91,6 +99,14 @@ public class Ripple : ContentControl
     {
         get => (Brush?)GetValue(FeedbackProperty);
         set => SetValue(FeedbackProperty, value);
+    }
+
+    private bool _dimmed;
+
+    private void Undim()
+    {
+        _dimmed = false;
+        InvalidateProperty(OpacityProperty);
     }
 
     protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
@@ -118,7 +134,17 @@ public class Ripple : ContentControl
             RippleY = point.Y - RippleSize / 2;
         }
 
-        if (!RippleAssist.GetIsDisabled(this))
+        if (!RippleAssist.GetIsDisabled(this) && !AnimationAssist.IsEnabled)
+        {
+            // 动画关闭或远程桌面：不放涟漪。按钮按住时内容变淡，仍看得出按下了
+            if (TemplatedParent is ButtonBase)
+            {
+                _dimmed = true;
+                SetCurrentValue(OpacityProperty, 0.6);
+                PressedInstances.Add(this);
+            }
+        }
+        else if (!RippleAssist.GetIsDisabled(this))
         {
             VisualStateManager.GoToState(this, TemplateStateNormal, false);
             VisualStateManager.GoToState(this, TemplateStateMousePressed, true);

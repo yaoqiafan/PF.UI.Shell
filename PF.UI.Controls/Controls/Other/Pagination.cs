@@ -81,7 +81,7 @@ public class Pagination : Control
         CommandBindings.Add(new CommandBinding(ControlCommands.Jump, (s, e) =>
         {
             // 跳页输入框不是模板必需的部件
-            if (_jumpNumericUpDown != null) PageIndex = (int) _jumpNumericUpDown.Value;
+            if (_jumpNumericUpDown != null) SetPageIndex((int) _jumpNumericUpDown.Value);
         }));
 
         OnAutoHidingChanged(AutoHiding);
@@ -110,7 +110,7 @@ public class Pagination : Control
         {
             if (pagination.PageIndex > pagination.MaxPageCount)
             {
-                pagination.PageIndex = pagination.MaxPageCount;
+                pagination.SetPageIndex(pagination.MaxPageCount);
             }
 
             pagination.CoerceValue(PageIndexProperty);
@@ -161,10 +161,11 @@ public class Pagination : Control
     #region PageIndex
 
     /// <summary>
-    ///     当前页
+    ///     当前页，默认双向绑定（翻页会写回数据源；绑到只读属性时要写明 Mode=OneWay）
     /// </summary>
     public static readonly DependencyProperty PageIndexProperty = DependencyProperty.Register(
-        nameof(PageIndex), typeof(int), typeof(Pagination), new PropertyMetadata(ValueBoxes.Int1Box, OnPageIndexChanged, CoercePageIndex), ValidateHelper.IsInRangeOfPosIntIncludeZero);
+        nameof(PageIndex), typeof(int), typeof(Pagination),
+        new FrameworkPropertyMetadata(ValueBoxes.Int1Box, FrameworkPropertyMetadataOptions.BindsTwoWayByDefault, OnPageIndexChanged, CoercePageIndex), ValidateHelper.IsInRangeOfPosIntIncludeZero);
 
     private static object CoercePageIndex(DependencyObject d, object basevalue)
     {
@@ -254,7 +255,8 @@ public class Pagination : Control
         }
     }
 
-    private void OnAutoHidingChanged(bool newValue) => this.Show(!newValue || MaxPageCount > 1);
+    private void OnAutoHidingChanged(bool newValue) =>
+        SetCurrentValue(VisibilityProperty, !newValue || MaxPageCount > 1 ? Visibility.Visible : Visibility.Collapsed);
 
     public bool AutoHiding
     {
@@ -396,9 +398,12 @@ public class Pagination : Control
         }
     }
 
-    private void ButtonPrev_OnClick(object sender, RoutedEventArgs e) => PageIndex--;
+    private void ButtonPrev_OnClick(object sender, RoutedEventArgs e) => SetPageIndex(PageIndex - 1);
 
-    private void ButtonNext_OnClick(object sender, RoutedEventArgs e) => PageIndex++;
+    private void ButtonNext_OnClick(object sender, RoutedEventArgs e) => SetPageIndex(PageIndex + 1);
+
+    /// <summary>控件内部改页码用这个：直接给 PageIndex 赋值会替换掉外部的单向绑定。</summary>
+    private void SetPageIndex(int value) => SetCurrentValue(PageIndexProperty, value);
 
     private RadioButton CreateButton(int page)
     {
@@ -414,7 +419,7 @@ public class Pagination : Control
     {
         if (e.OriginalSource is not RadioButton button) return;
         if (button.IsChecked == false) return;
-        PageIndex = int.Parse(button.Content.ToString());
+        SetPageIndex(int.Parse(button.Content.ToString()));
     }
 
     #endregion Private Methods

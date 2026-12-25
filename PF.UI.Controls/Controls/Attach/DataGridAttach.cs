@@ -136,14 +136,53 @@ public class DataGridAttach
             TargetType = defaultStyle.TargetType
         };
 
-        foreach (var setter in defaultStyle.Setters.OfType<Setter>())
+        // 沿 BasedOn 从最底层往上复制，触发器也要带上（小尺寸样式的模板、边框都在它的基样式里）
+        var chain = new Stack<Style>();
+        for (var style = defaultStyle; style != null; style = style.BasedOn)
         {
-            wrapped.Setters.Add(setter);
+            chain.Push(style);
+        }
+
+        // 列自己写过的属性，不让基样式里的值盖掉；WPF 自带的默认列样式不算
+        var custom = new HashSet<DependencyProperty>();
+        if (!IsBuiltInColumnStyle(original))
+        {
+            for (var style = original; style != null; style = style.BasedOn)
+            {
+                custom.UnionWith(style.Setters.OfType<Setter>().Select(item => item.Property));
+            }
+        }
+
+        foreach (var style in chain)
+        {
+            var isBase = !ReferenceEquals(style, defaultStyle);
+            foreach (var setter in style.Setters.OfType<Setter>())
+            {
+                if (!isBase || !custom.Contains(setter.Property))
+                {
+                    wrapped.Setters.Add(setter);
+                }
+            }
+
+            foreach (var trigger in style.Triggers)
+            {
+                wrapped.Triggers.Add(trigger);
+            }
         }
 
         column.SetValue(recordProperty, new ColumnStyleRecord(original, defaultStyle, wrapped));
         return wrapped;
     }
+
+    private static bool IsBuiltInColumnStyle(Style style) =>
+        ReferenceEquals(style, DataGridTextColumn.DefaultElementStyle) ||
+        ReferenceEquals(style, DataGridTextColumn.DefaultEditingElementStyle) ||
+        ReferenceEquals(style, DataGridComboBoxColumn.DefaultElementStyle) ||
+        ReferenceEquals(style, DataGridComboBoxColumn.DefaultEditingElementStyle) ||
+        ReferenceEquals(style, DataGridCheckBoxColumn.DefaultElementStyle) ||
+        ReferenceEquals(style, DataGridCheckBoxColumn.DefaultEditingElementStyle) ||
+        ReferenceEquals(style, DataGridHyperlinkColumn.DefaultElementStyle) ||
+        ReferenceEquals(style, DataGridHyperlinkColumn.DefaultEditingElementStyle);
 
     #endregion
     public static void SetApplyDefaultStyle(DependencyObject element, bool value)
@@ -388,12 +427,10 @@ public class DataGridAttach
 
         e.Column.SortDirection = null;
         dataGrid.Items.SortDescriptions.RemoveAt(index);
-        dataGrid.Items.Refresh();
 
         if ((Keyboard.Modifiers & ModifierKeys.Shift) != ModifierKeys.Shift)
         {
             dataGrid.Items.SortDescriptions.Clear();
-            dataGrid.Items.Refresh();
         }
 
         e.Handled = true;

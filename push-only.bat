@@ -164,7 +164,11 @@ function Start-Curl([string]$arguments) {
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError  = $true
     $psi.StandardOutputEncoding = [Text.Encoding]::UTF8
-    return [System.Diagnostics.Process]::Start($psi)
+    $proc = [System.Diagnostics.Process]::Start($psi)
+    # 启动后马上开始读两个输出：等进程结束再读的话，返回内容一长缓冲区写满，curl 会一直卡着不退出
+    $proc | Add-Member -NotePropertyName OutTask -NotePropertyValue $proc.StandardOutput.ReadToEndAsync()
+    $proc | Add-Member -NotePropertyName ErrTask -NotePropertyValue $proc.StandardError.ReadToEndAsync()
+    return $proc
 }
 
 Write-Host "[检测] 正在查询已发布的版本..." -ForegroundColor DarkGray
@@ -172,7 +176,7 @@ $verJobs = @(foreach ($target in $targets) {
     $baseUrl = $null
     try {
         $proc = Start-Curl "$($target.ResolveArg) -s -S --fail --max-time 15 `"$($target.IndexUrl)`""
-        $out  = $proc.StandardOutput.ReadToEnd()
+        $out  = $proc.OutTask.Result
         $proc.WaitForExit()
         if ($proc.ExitCode -eq 0 -and $out) {
             $res = ($out | ConvertFrom-Json).resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' } | Select-Object -First 1
@@ -192,7 +196,7 @@ $verJobs = @(foreach ($target in $targets) {
 
 $latest = @{}   # "目标|Id" -> 该源上最新的版本号
 foreach ($j in $verJobs) {
-    $lines = $j.Process.StandardOutput.ReadToEnd().Trim().Split("`n")
+    $lines = $j.Process.OutTask.Result.Trim().Split("`n")
     $code  = $lines[-1].Trim()
     $j.Pkg.State[$j.Target] = "unknown"
     if ($code -eq "404") {
@@ -405,7 +409,7 @@ foreach ($x in $toPush) { $totalSize += $x.Pkg.Length }
 $jobs = @(foreach ($x in $toPush) {
     $startTime = [datetime]::UtcNow
     Write-Host "[开始] [$($x.Target.Name)] $($x.Pkg.Name)  [$(Format-Size $x.Pkg.Length)]" -ForegroundColor Cyan
-    $proc = Start-Curl "$($x.Target.ResolveArg) -s -S -X PUT `"$($x.Target.Url)`" -H `"X-NuGet-ApiKey: $($x.Target.ApiKey)`" -H `"X-NuGet-Client-Version: 4.1.0`" -F `"package=@$($x.Pkg.FullName)`" -w `"\n%{http_code}`""
+    $proc = Start-Curl "$($x.Target.ResolveArg) -s -S --connect-timeout 15 --max-time 1800 -X PUT `"$($x.Target.Url)`" -H `"X-NuGet-ApiKey: $($x.Target.ApiKey)`" -H `"X-NuGet-Client-Version: 4.1.0`" -F `"package=@$($x.Pkg.FullName)`" -w `"\n%{http_code}`""
     [pscustomobject]@{ Target = $x.Target.Name; Name = $x.Pkg.Name; Length = $x.Pkg.Length; Process = $proc; StartTime = $startTime; Success = $false }
 })
 $spinner = '|','/','-','\'
@@ -424,7 +428,7 @@ $successCnt = 0
 $totalTime  = 0.0
 
 foreach ($j in $jobs) {
-    $stdout  = $j.Process.StandardOutput.ReadToEnd()
+    $stdout  = $j.Process.OutTask.Result
     $elapsed = ($j.Process.ExitTime.ToUniversalTime() - $j.StartTime).TotalSeconds
     $lines   = $stdout.Trim().Split("`n")
     $status  = $lines[-1].Trim()
@@ -441,6 +445,13 @@ foreach ($j in $jobs) {
 
     Write-Host "  [$($j.Target)] $($j.Name)" -ForegroundColor Cyan
     Write-Host "    状态 : $status $statusDesc" -ForegroundColor $col
+    if (-not $ok) {
+        # 服务器返回的说明和 curl 自己的报错，各取前几行
+        $detail = @($lines | Select-Object -SkipLast 1) + @($j.Process.ErrTask.Result.Trim().Split("`n"))
+        $detail | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -First 6 | ForEach-Object {
+            Write-Host "    说明 : $($_.Substring(0, [Math]::Min(200, $_.Length)))" -ForegroundColor DarkGray
+        }
+    }
     Write-Host "    大小 : $(Format-Size $j.Length)"
     Write-Host "    速度 : $(Format-Speed ($j.Length / [Math]::Max($elapsed, 0.001)))"
     Write-Host "    耗时 : $("{0:F2}" -f $elapsed) 秒"

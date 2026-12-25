@@ -384,7 +384,14 @@
         <Setter Property="Height" Value="100" />
         <Setter Property="Width" Value="100" />
         <Setter Property="ArcThickness" Value="4" />
-        <Setter Property="Text" Value="{Binding Value, RelativeSource={RelativeSource Self}, StringFormat={}{0:F0} %}" />
+        <Setter Property="Text">
+            <Setter.Value>
+                <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
+                    <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+                </MultiBinding>
+            </Setter.Value>
+        </Setter>
         <Setter Property="Template" Value="{StaticResource CircleProgressBarTemplate}" />
         <Style.Triggers>
             <Trigger Property="IsIndeterminate" Value="True">
@@ -399,7 +406,14 @@
         <Setter Property="Width" Value="100" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-        <Setter Property="Text" Value="{Binding Value, RelativeSource={RelativeSource Self}, StringFormat={}{0:F0} %}" />
+        <Setter Property="Text">
+            <Setter.Value>
+                <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
+                    <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+                </MultiBinding>
+            </Setter.Value>
+        </Setter>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:WaveProgressBar">

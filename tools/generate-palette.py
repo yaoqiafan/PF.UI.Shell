@@ -111,6 +111,9 @@ BRUSHES = [
     ("MenuItemActiveBrush", "G", ("0,0", "0,1", [("0", "MenuItemActiveTopColor"), ("1", "MenuItemActiveBottomColor")])),
     ("EmbossHighlightBrush", "S", "EmbossHighlightColor"),
     ("EmbossShadowBrush", "S", "EmbossShadowColor"),
+    # 3.3：半透明的影子直接写进颜色，不再用 Opacity / OpacityMask（每个都要多开一个离屏图层）
+    ("EmbossShadowSoftBrush", "S", "EmbossShadowSoftColor"),
+    ("EmbossShadowFadeBrush", "G", ("0,0", "0,1", [("0", "EmbossShadowFadeColor"), ("1", "~EmbossShadowFadeColor")])),
     # ── 3.2 起新增：表格 ──
     ("TableHeaderBrush", "G", ("0,0", "0,1", [("0", "TableHeaderTopColor"), ("1", "TableHeaderBottomColor")])),
     ("RowBrush", "G", ("0,0", "0,1", [("0", "RowTopColor"), ("1", "RowBottomColor")])),
@@ -211,6 +214,7 @@ def write(palette, color_file):
         色板：颜色键（Color/{color_file}）+ 全部与主题相关的画刷。
         画刷的颜色写死并冻结，切换主题时 ThemeManager 只替换本字典，样式里的 DynamicResource 原地更新。
         四份色板（Default / Dark / FlatDefault / FlatDark）的画刷键一一对应。
+        新代码优先用哪些画刷、哪些是别名、哪些只给控件内部用，见 PF.UI.Resources/README.md「画刷怎么选」。
     -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/PF.UI.Resources;component/Colors/Color/{color_file}" />

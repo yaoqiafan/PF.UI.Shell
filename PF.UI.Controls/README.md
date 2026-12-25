@@ -12,7 +12,7 @@ dotnet add package PF.UI.Resources   # 提供样式，二者需搭配使用
 ```
 
 > **3.0 起三包版本锁定**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 使用同一版本号并精确依赖
-> （`[3.1.0]`），升级时必须一起升。同时提供 `net8.0-windows` 与 `net10.0-windows` 两套程序集。
+> （`[x.y.z]`，与包版本相同），升级时必须一起升。同时提供 `net8.0-windows` 与 `net10.0-windows` 两套程序集。
 
 ## 控件分类
 

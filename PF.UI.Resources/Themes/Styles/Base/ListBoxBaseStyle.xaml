@@ -36,15 +36,8 @@
                             SnapsToDevicePixels="true"
                             ClipToBounds="True">
                             <Grid>
-                                <!--  延迟遮罩层：选中后在涟漪动画期间遮住高亮背景，使涟漪在浅色背景上清晰展开  -->
-                                <Border
-                                    x:Name="DelayOverlay"
-                                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                                    Background="{DynamicResource ItemBrush}"
-                                    IsHitTestVisible="False"
-                                    Opacity="0" />
                                 <pf:Ripple
-                                    CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                     <ContentPresenter
                                         Margin="{TemplateBinding Padding}"
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -58,27 +51,6 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="true">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard x:Name="SelectionDelaySB">
-                                    <Storyboard>
-                                        <!--  持续遮住高亮280ms，让涟漪先完成扩散；之后用100ms淡出以平滑切换  -->
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="DelayOverlay"
-                                            Storyboard.TargetProperty="Opacity">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                                            <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                                                <EasingDoubleKeyFrame.EasingFunction>
-                                                    <SineEase EasingMode="EaseOut" />
-                                                </EasingDoubleKeyFrame.EasingFunction>
-                                            </EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                            </Trigger.ExitActions>
                             <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -115,16 +87,11 @@
                                     Background="{TemplateBinding Background}"
                                     BorderBrush="{TemplateBinding BorderBrush}"
                                     BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                                     SnapsToDevicePixels="true"
                                     ClipToBounds="True">
                                     <Grid>
-                                        <Border
-                                            x:Name="DelayOverlay"
-                                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                                            Background="{DynamicResource ItemBrush}"
-                                            IsHitTestVisible="False"
-                                            Opacity="0" />
-                                        <pf:Ripple>
+                                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                             <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
                                                 <ContentControl
                                                     Width="16"
@@ -144,26 +111,6 @@
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsSelected" Value="true">
-                                    <Trigger.EnterActions>
-                                        <BeginStoryboard x:Name="SelectionDelaySB">
-                                            <Storyboard>
-                                                <DoubleAnimationUsingKeyFrames
-                                                    Storyboard.TargetName="DelayOverlay"
-                                                    Storyboard.TargetProperty="Opacity">
-                                                    <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                                                    <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                                                    <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                                                        <EasingDoubleKeyFrame.EasingFunction>
-                                                            <SineEase EasingMode="EaseOut" />
-                                                        </EasingDoubleKeyFrame.EasingFunction>
-                                                    </EasingDoubleKeyFrame>
-                                                </DoubleAnimationUsingKeyFrames>
-                                            </Storyboard>
-                                        </BeginStoryboard>
-                                    </Trigger.EnterActions>
-                                    <Trigger.ExitActions>
-                                        <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                                    </Trigger.ExitActions>
                                     <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                                 </Trigger>
                             </ControlTemplate.Triggers>

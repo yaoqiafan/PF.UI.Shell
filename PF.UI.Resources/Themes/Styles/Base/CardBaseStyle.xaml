@@ -56,16 +56,9 @@
                                     Grid.Row="1"
                                     Height="4"
                                     VerticalAlignment="Top"
-                                    Background="{DynamicResource EmbossShadowBrush}"
+                                    Background="{DynamicResource EmbossShadowFadeBrush}"
                                     IsHitTestVisible="False"
-                                    Visibility="{Binding Visibility, ElementName=HeaderPart}">
-                                    <Border.OpacityMask>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Offset="0" Color="#B3000000" />
-                                            <GradientStop Offset="1" Color="#00000000" />
-                                        </LinearGradientBrush>
-                                    </Border.OpacityMask>
-                                </Border>
+                                    Visibility="{Binding Visibility, ElementName=HeaderPart}" />
                                 <ContentPresenter Grid.Row="1" />
                                 <!--  尾：微浮雕是略凹的一层，上沿加一条高光  -->
                                 <Border

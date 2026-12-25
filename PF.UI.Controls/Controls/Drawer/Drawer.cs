@@ -45,6 +45,7 @@ public class Drawer : FrameworkElement
     public Drawer()
     {
         Loaded += Drawer_Loaded;
+        Unloaded += (_, _) => CloseImmediately();
     }
 
     private void Drawer_Loaded(object sender, RoutedEventArgs e)
@@ -228,12 +229,43 @@ public class Drawer : FrameworkElement
         };
     }
 
+    /// <summary>抽屉所在的页面被移出界面（例如切页）：遮罩挂在窗口的装饰层上，不会跟着走，要立刻拿掉。</summary>
+    private void CloseImmediately()
+    {
+        if (_container == null) return;
+
+        _storyboard.Completed -= Storyboard_Completed;
+        _storyboard.Stop();
+        if (ShowMode is DrawerShowMode.Push or DrawerShowMode.Press)
+        {
+            _contentElement.RenderTransform = Transform.Identity;
+        }
+
+        ReleaseContainer();
+        if (IsOpen)
+        {
+            SetCurrentValue(IsOpenProperty, ValueBoxes.FalseBox);
+        }
+
+        RaiseEvent(new RoutedEventArgs(ClosedEvent, this));
+    }
+
+    /// <summary>移除容器；下次打开重新创建，期间改过的 Content、Dock、ShowMask、MaskBrush 才会生效。</summary>
+    private void ReleaseContainer()
+    {
+        _contentElement.SetCurrentValue(RenderTransformOriginProperty, _contentRenderTransformOrigin);
+        _layer.Remove(_container);
+        _animationControl.Content = null;
+        _container = null;
+        _maskElement = null;
+    }
+
     private void Storyboard_Completed(object sender, EventArgs e)
     {
         if (!IsOpen)
         {
-            _contentElement.SetCurrentValue(RenderTransformOriginProperty, _contentRenderTransformOrigin);
-            _layer.Remove(_container);
+            if (_container == null) return;
+            ReleaseContainer();
             RaiseEvent(new RoutedEventArgs(ClosedEvent, this));
         }
         else
@@ -246,6 +278,13 @@ public class Drawer : FrameworkElement
     {
         if (Content == null || DesignerHelper.IsInDesignMode)
         {
+            return;
+        }
+
+        if (!isOpen)
+        {
+            // 关闭时用打开时记下的窗口：此时活动窗口可能是别的窗口，或者一个都没有
+            if (_container != null) Animate(false);
             return;
         }
 
@@ -273,19 +312,24 @@ public class Drawer : FrameworkElement
             return;
         }
 
-        _layer = decorator?.AdornerLayer;
-        if (_layer == null)
-        {
-            return;
-        }
-
-        _contentRenderTransformOrigin = _contentElement.RenderTransformOrigin;
-
+        // 关闭动画还没播完又打开：沿用原来的容器
         if (_container == null)
         {
+            _layer = decorator?.AdornerLayer;
+            if (_layer == null)
+            {
+                return;
+            }
+
+            _contentRenderTransformOrigin = _contentElement.RenderTransformOrigin;
             CreateContainer();
         }
 
+        Animate(true);
+    }
+
+    private void Animate(bool isOpen)
+    {
         // 每次开合都重新组装动画；不清空的话子动画会越积越多，每次 Begin 都重放全部历史动画。
         _storyboard.Children.Clear();
 

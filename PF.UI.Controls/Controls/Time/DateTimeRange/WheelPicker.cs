@@ -317,6 +317,8 @@ namespace PF.UI.Controls
 
         public DateTimeWheel()
         {
+            // 默认值在程序启动时定死，跨年后新打开的要能选到明年
+            SetCurrentValue(MaxYearProperty, DateTime.Today.Year + 1);
             SyncParts(DateTime.Today);
         }
 

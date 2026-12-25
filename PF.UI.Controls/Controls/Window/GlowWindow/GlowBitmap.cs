@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Runtime.InteropServices;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 
 using PF.UI.Shared.Tools.Interop;
 
@@ -82,21 +81,43 @@ public class GlowBitmap : DisposableObject
     {
         if (_transparencyMasks[(int) bitmapPart] == null)
         {
-            var bitmapImage = new BitmapImage(new Uri($"pack://application:,,,/HandyControl;Component/Resources/Images/GlowWindow/{bitmapPart}.png"));
-
-            var array = new byte[BytesPerPixelBgra32 * bitmapImage.PixelWidth * bitmapImage.PixelHeight];
-            var stride = BytesPerPixelBgra32 * bitmapImage.PixelWidth;
-            bitmapImage.CopyPixels(array, stride, 0);
-            bitmapImage.Freeze();
-
-            _transparencyMasks[(int) bitmapPart] =
-                new CachedBitmapInfo(
-                    array,
-                    bitmapImage.PixelWidth,
-                    bitmapImage.PixelHeight);
+            _transparencyMasks[(int) bitmapPart] = CreateAlphaMask(bitmapPart);
         }
 
         return _transparencyMasks[(int) bitmapPart];
+    }
+
+    /// <summary>
+    ///     发光遮罩：只用透明度，离窗口边缘越远越淡。四个角 9×9、按到角点的距离算，
+    ///     其余各段沿边方向都一样，1 像素就够，画的时候拉伸。
+    /// </summary>
+    private static CachedBitmapInfo CreateAlphaMask(GlowBitmapPart part)
+    {
+        const int depth = GlowEdge.GlowDepth;
+        const double edgeAlpha = 150;
+
+        var name = part.ToString();
+        var isCorner = name.StartsWith("Corner", StringComparison.Ordinal);
+        var isLeft = isCorner ? name.EndsWith("Left", StringComparison.Ordinal) : name.StartsWith("Left", StringComparison.Ordinal);
+        var isRight = isCorner ? !isLeft : name.StartsWith("Right", StringComparison.Ordinal);
+        var isTop = name.StartsWith(isCorner ? "CornerTop" : "Top", StringComparison.Ordinal);
+        var isBottom = name.StartsWith(isCorner ? "CornerBottom" : "Bottom", StringComparison.Ordinal);
+
+        var width = isLeft || isRight ? depth : 1;
+        var height = isTop || isBottom ? depth : 1;
+        var bits = new byte[BytesPerPixelBgra32 * width * height];
+        for (var y = 0; y < height; y++)
+        {
+            for (var x = 0; x < width; x++)
+            {
+                var dx = isLeft ? depth - x - 0.5 : isRight ? x + 0.5 : 0;
+                var dy = isTop ? depth - y - 0.5 : isBottom ? y + 0.5 : 0;
+                var fade = Math.Max(0, 1 - Math.Sqrt(dx * dx + dy * dy) / depth);
+                bits[BytesPerPixelBgra32 * (y * width + x) + 3] = (byte) (edgeAlpha * fade * fade);
+            }
+        }
+
+        return new CachedBitmapInfo(bits, width, height);
     }
 
     private sealed class CachedBitmapInfo

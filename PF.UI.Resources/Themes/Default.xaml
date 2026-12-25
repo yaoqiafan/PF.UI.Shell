@@ -1656,7 +1656,7 @@ Themes\Styles\Custom\Window.xaml
                 背景层：形状取自色板。微浮雕是独立的圆角卡片（投影 + 描边 + 顶缘高光），行与行之间留间隙；
                 扁平风格整行铺满，只有底部 1 px 分隔线。选中时换底色、描边，左侧加色条。
             -->
-      <Border x:Name="RowShadow" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="3,3,3,0" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="6" IsHitTestVisible="False" Opacity="0.5" />
+      <Border x:Name="RowShadow" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="3,3,3,0" Background="{DynamicResource EmbossShadowSoftBrush}" CornerRadius="6" IsHitTestVisible="False" />
       <Border x:Name="DGR_Border" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{DynamicResource RowBlockMargin}" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource RowStrokeBrush}" BorderThickness="{DynamicResource RowBlockBorderThickness}" CornerRadius="{DynamicResource RowBlockCornerRadius}" SnapsToDevicePixels="True" />
       <Border x:Name="RowHighlight" Grid.RowSpan="2" Grid.ColumnSpan="2" Height="1" Margin="8,2,8,0" VerticalAlignment="Top" Background="{DynamicResource EmbossHighlightBrush}" IsHitTestVisible="False" SnapsToDevicePixels="True" />
       <Border x:Name="SelectionBar" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="3" Margin="{DynamicResource RowBarMargin}" HorizontalAlignment="Left" Background="{DynamicResource RowBarBrush}" CornerRadius="{DynamicResource RowBarCornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
@@ -1670,7 +1670,7 @@ Themes\Styles\Custom\Window.xaml
     <ControlTemplate.Triggers>
       <Trigger Property="IsSelected" Value="True">
         <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
-        <Setter TargetName="RowShadow" Property="Opacity" Value="1" />
+        <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
         <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
       </Trigger>
     </ControlTemplate.Triggers>
@@ -1709,7 +1709,7 @@ Themes\Styles\Custom\Window.xaml
                             背景层：形状取自色板。微浮雕是独立的圆角卡片（投影 + 描边 + 顶缘高光），行与行之间留间隙；
                             扁平风格整行铺满，只有底部 1 px 分隔线。选中时换底色、描边，左侧加色条。
                         -->
-            <Border x:Name="RowShadow" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="3,3,3,0" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="6" IsHitTestVisible="False" Opacity="0.5" />
+            <Border x:Name="RowShadow" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="3,3,3,0" Background="{DynamicResource EmbossShadowSoftBrush}" CornerRadius="6" IsHitTestVisible="False" />
             <Border x:Name="DGR_Border" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{DynamicResource RowBlockMargin}" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource RowStrokeBrush}" BorderThickness="{DynamicResource RowBlockBorderThickness}" CornerRadius="{DynamicResource RowBlockCornerRadius}" SnapsToDevicePixels="True" />
             <Border x:Name="RowHighlight" Grid.RowSpan="2" Grid.ColumnSpan="2" Height="1" Margin="8,2,8,0" VerticalAlignment="Top" Background="{DynamicResource EmbossHighlightBrush}" IsHitTestVisible="False" SnapsToDevicePixels="True" />
             <Border x:Name="SelectionBar" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="3" Margin="{DynamicResource RowBarMargin}" HorizontalAlignment="Left" Background="{DynamicResource RowBarBrush}" CornerRadius="{DynamicResource RowBarCornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
@@ -1720,7 +1720,7 @@ Themes\Styles\Custom\Window.xaml
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="True">
               <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
-              <Setter TargetName="RowShadow" Property="Opacity" Value="1" />
+              <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
               <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
@@ -2426,10 +2426,9 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="ItemShadowStyle" TargetType="Border">
     <Setter Property="Margin" Value="0,2,0,-1" />
-    <Setter Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
+    <Setter Property="Background" Value="{DynamicResource EmbossShadowSoftBrush}" />
     <Setter Property="CornerRadius" Value="5" />
     <Setter Property="IsHitTestVisible" Value="False" />
-    <Setter Property="Opacity" Value="0.5" />
   </Style>
   <Style x:Key="LabelBaseStyle" TargetType="Label">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -2515,7 +2514,6 @@ Themes\Styles\Custom\Window.xaml
             <Border Style="{StaticResource ItemShadowStyle}" />
             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="true" ClipToBounds="True">
               <Grid>
-                <Border x:Name="DelayOverlay" CornerRadius="4" Background="{DynamicResource ItemBrush}" IsHitTestVisible="False" Opacity="0" />
                 <pf:Ripple CornerRadius="4">
                   <GridViewRowPresenter Margin="{TemplateBinding Padding}" Columns="{TemplateBinding GridView.ColumnCollection}" Content="{TemplateBinding Content}" />
                 </pf:Ripple>
@@ -2526,24 +2524,6 @@ Themes\Styles\Custom\Window.xaml
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="true">
-              <Trigger.EnterActions>
-                <BeginStoryboard x:Name="SelectionDelaySB">
-                  <Storyboard>
-                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DelayOverlay" Storyboard.TargetProperty="Opacity">
-                      <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                      <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                      <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                        <EasingDoubleKeyFrame.EasingFunction>
-                          <SineEase EasingMode="EaseOut" />
-                        </EasingDoubleKeyFrame.EasingFunction>
-                      </EasingDoubleKeyFrame>
-                    </DoubleAnimationUsingKeyFrames>
-                  </Storyboard>
-                </BeginStoryboard>
-              </Trigger.EnterActions>
-              <Trigger.ExitActions>
-                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-              </Trigger.ExitActions>
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
             </Trigger>
           </ControlTemplate.Triggers>
@@ -2556,7 +2536,7 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
       <Trigger Property="IsSelected" Value="True">
         <Setter Property="Background" Value="{DynamicResource ItemActiveVividBrush}" />
-        <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
       </Trigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -2574,7 +2554,6 @@ Themes\Styles\Custom\Window.xaml
                 <Border Style="{StaticResource ItemShadowStyle}" />
                 <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="true" ClipToBounds="True">
                   <Grid>
-                    <Border x:Name="DelayOverlay" CornerRadius="4" Background="{DynamicResource ItemBrush}" IsHitTestVisible="False" Opacity="0" />
                     <pf:Ripple CornerRadius="4">
                       <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                     </pf:Ripple>
@@ -2585,24 +2564,6 @@ Themes\Styles\Custom\Window.xaml
               </Grid>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsSelected" Value="true">
-                  <Trigger.EnterActions>
-                    <BeginStoryboard x:Name="SelectionDelaySB">
-                      <Storyboard>
-                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DelayOverlay" Storyboard.TargetProperty="Opacity">
-                          <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                          <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                          <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                            <EasingDoubleKeyFrame.EasingFunction>
-                              <SineEase EasingMode="EaseOut" />
-                            </EasingDoubleKeyFrame.EasingFunction>
-                          </EasingDoubleKeyFrame>
-                        </DoubleAnimationUsingKeyFrames>
-                      </Storyboard>
-                    </BeginStoryboard>
-                  </Trigger.EnterActions>
-                  <Trigger.ExitActions>
-                    <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                  </Trigger.ExitActions>
                   <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                 </Trigger>
               </ControlTemplate.Triggers>
@@ -2694,6 +2655,7 @@ Themes\Styles\Custom\Window.xaml
           <ControlTemplate.Triggers>
             <Trigger Property="IsEnabled" Value="false">
               <Setter TargetName="border" Property="Opacity" Value="0.4" />
+              <Setter TargetName="PART_ContentHost" Property="Opacity" Value="0.4" />
             </Trigger>
             <Trigger Property="IsMouseOver" Value="true">
               <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
@@ -2888,7 +2850,14 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="100" />
     <Setter Property="Width" Value="100" />
     <Setter Property="ArcThickness" Value="4" />
-    <Setter Property="Text" Value="{Binding Value, RelativeSource={RelativeSource Self}, StringFormat={}{0:F0} %}" />
+    <Setter Property="Text">
+      <Setter.Value>
+        <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
+          <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+        </MultiBinding>
+      </Setter.Value>
+    </Setter>
     <Setter Property="Template" Value="{StaticResource CircleProgressBarTemplate}" />
     <Style.Triggers>
       <Trigger Property="IsIndeterminate" Value="True">
@@ -3500,7 +3469,7 @@ Themes\Styles\Custom\Window.xaml
   </ControlTemplate>
   <Style x:Key="ScrollViewerNativeBaseStyle" TargetType="ScrollViewer">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pf:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}" />
+    <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=TemplatedParent.(ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource Self}, FallbackValue=Visible}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Template" Value="{StaticResource ScrollViewerNativeAutoHideBaseControlTemplate}" />
     <Style.Triggers>
@@ -3597,7 +3566,7 @@ Themes\Styles\Custom\Window.xaml
   </ControlTemplate>
   <Style x:Key="ScrollViewerBaseStyle" TargetType="pf:ScrollViewer">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pf:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}" />
+    <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=TemplatedParent.(ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource Self}, FallbackValue=Visible}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Template" Value="{StaticResource ScrollViewerAutoHideBaseControlTemplate}" />
     <Style.Triggers>
@@ -3605,45 +3574,6 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="Template" Value="{StaticResource ScrollViewerBaseControlTemplate}" />
       </Trigger>
     </Style.Triggers>
-  </Style>
-  <Style x:Key="SearchComboBoxItemBaseStyle" TargetType="pf:SearchComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-    <Setter Property="VerticalContentAlignment" Value="Center" />
-    <Setter Property="SnapsToDevicePixels" Value="True" />
-    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-    <Setter Property="Background" Value="{DynamicResource PopupItemBrush}" />
-    <Setter Property="Margin" Value="0,0,0,2" />
-    <Setter Property="BorderBrush" Value="Transparent" />
-    <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="pf:SearchComboBoxItem">
-          <Grid>
-            <Border Style="{StaticResource ItemShadowStyle}" />
-            <Border x:Name="Bd" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='1,0,1,0'}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="true">
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-            </Border>
-            <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
-            <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
-          </Grid>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
-              <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
-            </Trigger>
-            <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveBrush}" />
-              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
-              <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
-              <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
   <Style x:Key="SeparatorBaseStyle" TargetType="Separator">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -5033,32 +4963,6 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
-  <Style x:Key="DateTimeSelectorSegmentItemStyle" TargetType="ListBoxItem">
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
-    <Setter Property="Padding" Value="12,0" />
-    <Setter Property="Cursor" Value="Hand" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ListBoxItem">
-          <Border x:Name="Chip" Padding="{TemplateBinding Padding}" Background="Transparent" CornerRadius="{DynamicResource CornerRadius.Small}">
-            <TextBlock x:Name="Text" VerticalAlignment="Center" pf:TimeRangePresetText.Preset="{Binding}" Foreground="{TemplateBinding Foreground}" />
-          </Border>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-            </Trigger>
-            <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
-              <Setter TargetName="Chip" Property="Effect" Value="{StaticResource EffectShadow1}" />
-              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
-              <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
-  </Style>
   <Style x:Key="DateTimeSelectorSegmentToggleStyle" TargetType="ToggleButton">
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
@@ -5165,32 +5069,6 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="CornerRadius" Value="{DynamicResource CornerRadius.Medium}" />
     <Setter Property="Effect" Value="{StaticResource EffectShadow2}" />
-  </Style>
-  <Style x:Key="DateTimeSelectorChipItemStyle" TargetType="ListBoxItem">
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
-    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-    <Setter Property="Margin" Value="0,0,6,6" />
-    <Setter Property="Cursor" Value="Hand" />
-    <Setter Property="Template">
-      <Setter.Value>
-        <ControlTemplate TargetType="ListBoxItem">
-          <Border x:Name="Chip" Height="28" Padding="12,0" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="14">
-            <TextBlock x:Name="Text" VerticalAlignment="Center" pf:TimeRangePresetText.Preset="{Binding}" Foreground="{TemplateBinding Foreground}" />
-          </Border>
-          <ControlTemplate.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
-            </Trigger>
-            <Trigger Property="IsSelected" Value="True">
-              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
-              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
-              <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
-            </Trigger>
-          </ControlTemplate.Triggers>
-        </ControlTemplate>
-      </Setter.Value>
-    </Setter>
   </Style>
   <Style x:Key="DateTimeSelectorFieldStyle" TargetType="Border">
     <Setter Property="Background" Value="{DynamicResource InputBrush}" />
@@ -6056,11 +5934,6 @@ Themes\Styles\Custom\Window.xaml
   <Style BasedOn="{StaticResource ScrollViewerBaseStyle}" TargetType="pf:ScrollViewer">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
-  <Style x:Key="SearchComboBoxItem.Small" BasedOn="{StaticResource SearchComboBoxItemBaseStyle}" TargetType="pf:SearchComboBoxItem">
-    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Padding" Value="6,0" />
-    <Setter Property="MinHeight" Value="20" />
-  </Style>
   <Style BasedOn="{StaticResource SeparatorBaseStyle}" TargetType="Separator">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
@@ -6782,7 +6655,7 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="Button">
           <!--  单 Border 同时承担背景/边框/矩形裁剪，圆角裁剪由 Ripple.Clip 完成，避免冗余 Clip 几何  -->
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
               <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                 <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                   <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -6932,7 +6805,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <pf:DashedBorder Background="Transparent" BorderBrush="{TemplateBinding BorderBrush}" BorderDashArray="3,2" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
               <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                 <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                   <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -6974,7 +6847,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                   <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                     <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -7050,14 +6923,7 @@ Themes\Styles\Custom\Window.xaml
                   <ContentPresenter x:Name="HeaderContent" ContentSource="Header" ContentStringFormat="{TemplateBinding HeaderStringFormat}" ContentTemplate="{TemplateBinding HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" />
                 </Border>
                 <!--  头投在内容区上沿的影子，垫在内容下面  -->
-                <Border x:Name="HeaderShadow" Grid.Row="1" Height="4" VerticalAlignment="Top" Background="{DynamicResource EmbossShadowBrush}" IsHitTestVisible="False" Visibility="{Binding Visibility, ElementName=HeaderPart}">
-                  <Border.OpacityMask>
-                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                      <GradientStop Offset="0" Color="#B3000000" />
-                      <GradientStop Offset="1" Color="#00000000" />
-                    </LinearGradientBrush>
-                  </Border.OpacityMask>
-                </Border>
+                <Border x:Name="HeaderShadow" Grid.Row="1" Height="4" VerticalAlignment="Top" Background="{DynamicResource EmbossShadowFadeBrush}" IsHitTestVisible="False" Visibility="{Binding Visibility, ElementName=HeaderPart}" />
                 <ContentPresenter Grid.Row="1" />
                 <!--  尾：微浮雕是略凹的一层，上沿加一条高光  -->
                 <Border x:Name="FooterPart" Grid.Row="2" Background="{DynamicResource CardFooterBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}" Visibility="{TemplateBinding Footer, Converter={StaticResource Object2VisibilityConverter}}">
@@ -7219,14 +7085,14 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:CheckComboBoxItem">
           <Grid>
             <Border Style="{StaticResource ItemShadowStyle}" />
             <Border x:Name="Bd" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='1,0,1,0'}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="true">
-              <CheckBox MinHeight="{TemplateBinding MinHeight}" HorizontalAlignment="Stretch" FocusVisualStyle="{x:Null}" Foreground="{TemplateBinding Foreground}" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+              <CheckBox MinHeight="{TemplateBinding MinHeight}" HorizontalAlignment="Stretch" Focusable="False" Foreground="{TemplateBinding Foreground}" IsChecked="{Binding IsSelected, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                 <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
               </CheckBox>
             </Border>
@@ -7607,7 +7473,7 @@ Themes\Styles\Custom\Window.xaml
             <MultiTrigger>
               <MultiTrigger.Conditions>
                 <Condition Property="IsSelected" Value="False" />
-                <Condition Property="IsMouseOver" Value="True" />
+                <Condition Property="IsHighlighted" Value="True" />
               </MultiTrigger.Conditions>
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
               <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
@@ -7838,9 +7704,7 @@ Themes\Styles\Custom\Window.xaml
             <Border Style="{StaticResource ItemShadowStyle}" />
             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="true" ClipToBounds="True">
               <Grid>
-                <!--  延迟遮罩层：选中后在涟漪动画期间遮住高亮背景，使涟漪在浅色背景上清晰展开  -->
-                <Border x:Name="DelayOverlay" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Background="{DynamicResource ItemBrush}" IsHitTestVisible="False" Opacity="0" />
-                <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                   <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                 </pf:Ripple>
                 <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
@@ -7850,25 +7714,6 @@ Themes\Styles\Custom\Window.xaml
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="true">
-              <Trigger.EnterActions>
-                <BeginStoryboard x:Name="SelectionDelaySB">
-                  <Storyboard>
-                    <!--  持续遮住高亮280ms，让涟漪先完成扩散；之后用100ms淡出以平滑切换  -->
-                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DelayOverlay" Storyboard.TargetProperty="Opacity">
-                      <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                      <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                      <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                        <EasingDoubleKeyFrame.EasingFunction>
-                          <SineEase EasingMode="EaseOut" />
-                        </EasingDoubleKeyFrame.EasingFunction>
-                      </EasingDoubleKeyFrame>
-                    </DoubleAnimationUsingKeyFrames>
-                  </Storyboard>
-                </BeginStoryboard>
-              </Trigger.EnterActions>
-              <Trigger.ExitActions>
-                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-              </Trigger.ExitActions>
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
             </Trigger>
           </ControlTemplate.Triggers>
@@ -7900,10 +7745,9 @@ Themes\Styles\Custom\Window.xaml
             <ControlTemplate TargetType="ListBoxItem">
               <Grid>
                 <Border Style="{StaticResource ItemShadowStyle}" />
-                <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="true" ClipToBounds="True">
+                <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="true" ClipToBounds="True">
                   <Grid>
-                    <Border x:Name="DelayOverlay" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Background="{DynamicResource ItemBrush}" IsHitTestVisible="False" Opacity="0" />
-                    <pf:Ripple>
+                    <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                       <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
                         <ContentControl Width="16" Height="16" Content="{Binding Path=(pf:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
                         <ContentPresenter Margin="6,0,0,0" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -7916,24 +7760,6 @@ Themes\Styles\Custom\Window.xaml
               </Grid>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsSelected" Value="true">
-                  <Trigger.EnterActions>
-                    <BeginStoryboard x:Name="SelectionDelaySB">
-                      <Storyboard>
-                        <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DelayOverlay" Storyboard.TargetProperty="Opacity">
-                          <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                          <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                          <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                            <EasingDoubleKeyFrame.EasingFunction>
-                              <SineEase EasingMode="EaseOut" />
-                            </EasingDoubleKeyFrame.EasingFunction>
-                          </EasingDoubleKeyFrame>
-                        </DoubleAnimationUsingKeyFrames>
-                      </Storyboard>
-                    </BeginStoryboard>
-                  </Trigger.EnterActions>
-                  <Trigger.ExitActions>
-                    <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                  </Trigger.ExitActions>
                   <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                 </Trigger>
               </ControlTemplate.Triggers>
@@ -8187,7 +8013,14 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Width" Value="100" />
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Text" Value="{Binding Value, RelativeSource={RelativeSource Self}, StringFormat={}{0:F0} %}" />
+    <Setter Property="Text">
+      <Setter.Value>
+        <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
+          <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+        </MultiBinding>
+      </Setter.Value>
+    </Setter>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:WaveProgressBar">
@@ -8247,19 +8080,6 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="RadioButtonBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="RadioButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="FocusVisualStyle">
-      <Setter.Value>
-        <Style>
-          <Setter Property="Control.Template">
-            <Setter.Value>
-              <ControlTemplate>
-                <Rectangle Margin="-4" Opacity=".6" RadiusX="4" RadiusY="4" SnapsToDevicePixels="true" Stroke="{DynamicResource SecondaryBorderBrush}" StrokeDashArray="1 1" StrokeThickness="2" />
-              </ControlTemplate>
-            </Setter.Value>
-          </Setter>
-        </Style>
-      </Setter.Value>
-    </Setter>
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
@@ -8349,6 +8169,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     <Setter Property="BorderThickness" Value="1" />
+    <!--  选中时内缩一圈描边的颜色，与开关按钮一致  -->
+    <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
     <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
     <Setter Property="Template">
@@ -8365,7 +8187,7 @@ Themes\Styles\Custom\Window.xaml
                 </MultiBinding>
               </pf:SimplePanel.Clip>
               <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-                <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                   <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                     <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                       <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -8374,7 +8196,7 @@ Themes\Styles\Custom\Window.xaml
                   </pf:ElasticPadding>
                 </pf:Ripple>
               </Border>
-              <Border x:Name="BorderChecked" Margin="-1" BorderBrush="{DynamicResource DarkMaskBrush}" BorderThickness="4" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
+              <Border x:Name="BorderChecked" Margin="2" BorderBrush="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" BorderThickness="1" CornerRadius="2" IsHitTestVisible="False" Visibility="Collapsed" />
             </pf:SimplePanel>
             <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
           </Grid>
@@ -8430,7 +8252,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <Border Name="BorderHighlight" BorderBrush="Transparent" BorderThickness="3,0,0,0">
                   <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                     <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
@@ -8501,7 +8323,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                   <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                     <Path x:Name="PathMain" Width="{Binding Path=(pf:IconElement.Width), RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding Path=(pf:IconElement.Height), RelativeSource={RelativeSource TemplatedParent}}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{Binding Path=(TextElement.Foreground), ElementName=contentPresenter}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -8515,7 +8337,7 @@ Themes\Styles\Custom\Window.xaml
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-              <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
+              <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
             </Trigger>
             <Trigger Property="IsChecked" Value="true">
               <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
@@ -8582,7 +8404,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                   <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                     <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
@@ -8629,7 +8451,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="RepeatButton">
           <pf:DashedBorder BorderDashArray="3,2" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" Background="Transparent" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
               <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                   <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
@@ -8682,6 +8504,45 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </Style.Triggers>
   </Style>
+  <Style x:Key="SearchComboBoxItemBaseStyle" TargetType="pf:SearchComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="SnapsToDevicePixels" Value="True" />
+    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
+    <Setter Property="Background" Value="{DynamicResource PopupItemBrush}" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:SearchComboBoxItem">
+          <Grid>
+            <Border Style="{StaticResource ItemShadowStyle}" />
+            <Border x:Name="Bd" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='1,0,1,0'}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="true">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+            </Border>
+            <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
+            <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
+              <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveBrush}" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
+              <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <Style x:Key="ShieldBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="pf:Shield">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Height" Value="20" />
@@ -8705,7 +8566,7 @@ Themes\Styles\Custom\Window.xaml
               <ContentPresenter ContentSource="Status" VerticalAlignment="Center" Margin="4,0" TextElement.Foreground="{TemplateBinding Foreground}" ContentStringFormat="{TemplateBinding ContentStringFormat}" />
             </Border>
             <!--  微浮雕：上半部受光、底边压暗；扁平风格不显示  -->
-            <Border Name="Relief" Grid.ColumnSpan="2" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False">
+            <Border Name="Relief" Grid.ColumnSpan="2" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False">
               <Border.Background>
                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                   <GradientStop Offset="0" Color="#38FFFFFF" />
@@ -9526,7 +9387,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
             <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
               </pf:Ripple>
             </Border>
@@ -9656,7 +9517,7 @@ Themes\Styles\Custom\Window.xaml
                 </MultiBinding>
               </pf:SimplePanel.Clip>
               <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-                <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                   <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                     <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                       <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -9726,7 +9587,7 @@ Themes\Styles\Custom\Window.xaml
           <pf:SimplePanel>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                   <ContentControl HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
                     <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconSwitchElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -9751,6 +9612,10 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
               <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
               <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.GeometrySelected)}" />
+            </Trigger>
+            <!--  没有单独给选中图标：沿用未选中的，不要变成空白  -->
+            <Trigger Property="pf:IconSwitchElement.GeometrySelected" Value="{x:Null}">
+              <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.Geometry)}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -9817,7 +9682,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                   <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                     <Path x:Name="PathMain" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -9938,8 +9803,7 @@ Themes\Styles\Custom\Window.xaml
             </Grid.RowDefinitions>
             <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="true">
               <Grid>
-                <Border x:Name="DelayOverlay" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Background="{DynamicResource ItemHoverBrush}" IsHitTestVisible="False" Opacity="0" />
-                <pf:Ripple>
+                <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                   <DockPanel Margin="{Binding Converter={StaticResource TreeViewItemMarginConverter}, RelativeSource={RelativeSource TemplatedParent}}" LastChildFill="True">
                     <ToggleButton x:Name="Expander" ClickMode="Press" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ExpandCollapseToggleStyle}" />
                     <ContentPresenter x:Name="PART_Header" VerticalAlignment="Center" ContentSource="Header" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -9967,24 +9831,6 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
             </Trigger>
             <Trigger Property="IsSelected" Value="true">
-              <Trigger.EnterActions>
-                <BeginStoryboard x:Name="SelectionDelaySB">
-                  <Storyboard>
-                    <DoubleAnimationUsingKeyFrames Storyboard.TargetName="DelayOverlay" Storyboard.TargetProperty="Opacity">
-                      <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                      <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                      <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                        <EasingDoubleKeyFrame.EasingFunction>
-                          <SineEase EasingMode="EaseOut" />
-                        </EasingDoubleKeyFrame.EasingFunction>
-                      </EasingDoubleKeyFrame>
-                    </DoubleAnimationUsingKeyFrames>
-                  </Storyboard>
-                </BeginStoryboard>
-              </Trigger.EnterActions>
-              <Trigger.ExitActions>
-                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-              </Trigger.ExitActions>
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveBrush}" />
               <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
@@ -10145,7 +9991,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
               <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                 <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                   <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -10853,6 +10699,32 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
     </Style.Triggers>
   </Style>
+  <Style x:Key="DateTimeSelectorSegmentItemStyle" TargetType="ListBoxItem">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
+    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Chip" Padding="{TemplateBinding Padding}" Background="Transparent" CornerRadius="{DynamicResource CornerRadius.Small}">
+            <TextBlock x:Name="Text" VerticalAlignment="Center" pf:TimeRangePresetText.Preset="{Binding}" Foreground="{TemplateBinding Foreground}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+              <Setter TargetName="Chip" Property="Effect" Value="{StaticResource EffectShadow1}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+              <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
   <ControlTemplate x:Key="DateTimeSelectorCompactTemplate" TargetType="pf:DateTimeSelector">
     <Grid x:Name="Root" Background="Transparent">
       <Border x:Name="border" Height="32" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="1" CornerRadius="16">
@@ -11149,6 +11021,32 @@ Themes\Styles\Custom\Window.xaml
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="PART_RootCard" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DateTimeSelectorChipItemStyle" TargetType="ListBoxItem">
+    <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
+    <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+    <Setter Property="Margin" Value="0,0,6,6" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ListBoxItem">
+          <Border x:Name="Chip" Height="28" Padding="12,0" Background="{DynamicResource RegionBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="14">
+            <TextBlock x:Name="Text" VerticalAlignment="Center" pf:TimeRangePresetText.Preset="{Binding}" Foreground="{TemplateBinding Foreground}" />
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+              <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -11919,7 +11817,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="RepeatButton">
           <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
               <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                 <Grid HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                   <Path x:Name="PathIcon" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -12221,6 +12119,11 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Template" Value="{StaticResource ScrollViewerUpDownControlTemplate}" />
   </Style>
+  <Style x:Key="SearchComboBoxItem.Small" BasedOn="{StaticResource SearchComboBoxItemBaseStyle}" TargetType="pf:SearchComboBoxItem">
+    <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Setter Property="Padding" Value="6,0" />
+    <Setter Property="MinHeight" Value="20" />
+  </Style>
   <Style BasedOn="{StaticResource ShieldBaseStyle}" TargetType="pf:Shield">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
   </Style>
@@ -12322,6 +12225,7 @@ Themes\Styles\Custom\Window.xaml
     <Style.Triggers>
       <DataTrigger Binding="{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}" Value="True">
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatAccordionBaseStyle}" />
+        <Setter Property="pf:SideMenuIndicator.IsFlat" Value="True" />
       </DataTrigger>
     </Style.Triggers>
   </Style>
@@ -12743,6 +12647,10 @@ Themes\Styles\Custom\Window.xaml
           <ControlTemplate.Triggers>
             <Trigger Property="IsChecked" Value="True">
               <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.GeometrySelected)}" />
+            </Trigger>
+            <!--  没有单独给选中图标：沿用未选中的，不要变成空白  -->
+            <Trigger Property="pf:IconSwitchElement.GeometrySelected" Value="{x:Null}">
+              <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.Geometry)}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -13193,7 +13101,7 @@ Themes\Styles\Custom\Window.xaml
   </ControlTemplate>
   <ControlTemplate x:Key="WindowWin10ExtendContentToNonClientTemplate" TargetType="pf:Window">
     <pf:SimplePanel>
-      <Border x:Name="WindowRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
+      <Border x:Name="WindowRoot" Margin="{TemplateBinding MaximizedInset}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
         <pf:SimplePanel Margin="{TemplateBinding Padding}">
           <AdornerDecorator>
             <pf:SimplePanel>
@@ -13335,7 +13243,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="WindowGlow" BasedOn="{StaticResource WindowWin10}" TargetType="pf:GlowWindow">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="ActiveGlowColor" Value="#262e2f" />
+    <Setter Property="ActiveGlowColor" Value="{DynamicResource PrimaryColor}" />
     <Setter Property="InactiveGlowColor" Value="{DynamicResource BorderColor}" />
     <Setter Property="BorderThickness" Value="0" />
   </Style>
@@ -13681,6 +13589,17 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有选中项时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <Trigger Property="SelectedItem" Value="{x:Null}">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="CheckComboBoxPlusLeftTemplate" TargetType="pf:CheckComboBox">
@@ -13786,6 +13705,17 @@ Themes\Styles\Custom\Window.xaml
       </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有选中项时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <Trigger Property="SelectedItem" Value="{x:Null}">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -13896,6 +13826,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedIndex" Value="-1" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="ComboBoxPlusLeftTemplate" TargetType="pf:ComboBox">
@@ -14005,6 +13953,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedIndex" Value="-1" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="ComboBoxPlusEditableTopTemplate" TargetType="pf:ComboBox">
@@ -14110,6 +14076,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedIndex" Value="-1" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="ComboBoxPlusEditableTopAutoCompleteTemplate" TargetType="pf:ComboBox">
@@ -14240,6 +14224,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedIndex" Value="-1" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="ComboBoxPlusEditableLeftTemplate" TargetType="pf:ComboBox">
@@ -14345,6 +14347,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedIndex" Value="-1" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="ComboBoxPlusEditableLeftAutoCompleteTemplate" TargetType="pf:ComboBox">
@@ -14395,7 +14415,7 @@ Themes\Styles\Custom\Window.xaml
             </pf:SimplePanel>
           </Decorator>
         </Popup>
-        <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup_AutoComplete" AllowsTransparency="true" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
+        <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup_AutoComplete" AllowsTransparency="true" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
             <pf:SimplePanel>
@@ -14475,6 +14495,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsEnabled" Value="false">
         <Setter TargetName="contentPanel" Property="Opacity" Value="0.4" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedIndex" Value="-1" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="ComboBoxPlusBaseStyle" BasedOn="{StaticResource ComboBoxExtendBaseStyle}" TargetType="pf:ComboBox">
@@ -14634,7 +14672,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+            <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -14653,7 +14691,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsMouseOver" Value="true" />
                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+              <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
               <MultiTrigger.Conditions>
@@ -14688,7 +14726,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -14708,7 +14746,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -14740,7 +14778,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -14760,7 +14798,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -14807,7 +14845,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
@@ -14829,7 +14867,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -14852,6 +14890,22 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+          <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedDate" Value="{x:Null}" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="DatePickerPlusLeftTemplate" TargetType="pf:DatePicker">
@@ -14870,7 +14924,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
@@ -14892,7 +14946,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -14915,6 +14969,22 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+          <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedDate" Value="{x:Null}" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="DatePickerPlusBaseStyle" BasedOn="{StaticResource DatePickerExtendBaseStyle}" TargetType="pf:DatePicker">
@@ -14939,7 +15009,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+            <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" />
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -14958,7 +15028,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsMouseOver" Value="true" />
                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+              <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
               <MultiTrigger.Conditions>
@@ -14993,7 +15063,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -15013,7 +15083,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -15045,7 +15115,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -15065,7 +15135,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -15112,7 +15182,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
@@ -15134,7 +15204,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -15157,6 +15227,22 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+          <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedDateTime" Value="{x:Null}" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="DateTimePickerPlusLeftTemplate" TargetType="pf:DateTimePicker">
@@ -15175,7 +15261,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
@@ -15197,7 +15283,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -15220,6 +15306,22 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+          <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedDateTime" Value="{x:Null}" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="DateTimePickerPlusBaseStyle" BasedOn="{StaticResource DateTimePickerExtendBaseStyle}" TargetType="pf:DateTimePicker">
@@ -15575,7 +15677,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="MenuItem">
           <Border x:Name="Bd" MinWidth="240" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="True" ClipToBounds="True">
-            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
               <Grid x:Name="Grid" Margin="{TemplateBinding Padding}">
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition Width="26" />
@@ -16124,6 +16226,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="ShowEyeButton" Value="true">
         <Setter TargetName="ButtonClear" Property="Padding" Value="0,0,2,0" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="false">
+        <Setter TargetName="border" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition SourceName="PART_PasswordBox" Property="pf:PasswordBoxAttach.PasswordLength" Value="0" />
+          <Condition SourceName="PART_TextBox" Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="PasswordBoxPlusLeftTemplate" TargetType="pf:PasswordBox">
@@ -16164,6 +16284,24 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="ShowEyeButton" Value="true">
         <Setter TargetName="ButtonClear" Property="Padding" Value="0,0,2,0" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="false">
+        <Setter TargetName="border" Property="Opacity" Value="0.4" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition SourceName="PART_PasswordBox" Property="pf:PasswordBoxAttach.PasswordLength" Value="0" />
+          <Condition SourceName="PART_TextBox" Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="PasswordBoxPlusBaseStyle" BasedOn="{StaticResource InputElementBaseStyle}" TargetType="pf:PasswordBox">
@@ -16283,7 +16421,7 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16317,7 +16455,7 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16388,6 +16526,20 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsFocused" Value="true">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <Trigger Property="Text" Value="">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="SearchBarPlusLeftTemplate" TargetType="pf:SearchBar">
@@ -16430,6 +16582,20 @@ Themes\Styles\Custom\Window.xaml
       </MultiTrigger>
       <Trigger Property="IsFocused" Value="true">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <Trigger Property="IsReadOnly" Value="True">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </Trigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <Trigger Property="Text" Value="">
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -17002,7 +17168,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition />
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+            <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" />
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -17021,7 +17187,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Property="IsMouseOver" Value="true" />
                 <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
               </MultiTrigger.Conditions>
-              <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+              <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
             </MultiTrigger>
             <MultiTrigger>
               <MultiTrigger.Conditions>
@@ -17056,7 +17222,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -17076,7 +17242,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -17108,7 +17274,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
@@ -17128,7 +17294,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -17175,7 +17341,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
@@ -17197,7 +17363,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -17220,6 +17386,22 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+          <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedTime" Value="{x:Null}" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TimePickerPlusLeftTemplate" TargetType="pf:TimePicker">
@@ -17238,7 +17420,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+        <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
@@ -17260,7 +17442,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition SourceName="PART_Root" Property="IsMouseOver" Value="true" />
           <Condition SourceName="PART_Popup" Property="IsOpen" Value="false" />
         </MultiTrigger.Conditions>
-        <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -17283,6 +17465,22 @@ Themes\Styles\Custom\Window.xaml
       <Trigger SourceName="PART_Popup" Property="IsOpen" Value="True">
         <Setter Property="pf:FocusEffect.IsActive" Value="True" />
       </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsKeyboardFocusWithin" Value="True" />
+          <Condition Property="pf:InfoElement.ShowClearButton" Value="True" />
+          <Condition Property="pf:InfoElement.IsReadOnly" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  没有内容时不显示清除按钮（写在最后，优先于上面几条）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="SelectedTime" Value="{x:Null}" />
+          <Condition Property="Text" Value="" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="ButtonClear" Property="Visibility" Value="Collapsed" />
+      </MultiTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <Style x:Key="TimePickerPlusBaseStyle" BasedOn="{StaticResource TimePickerExtendBaseStyle}" TargetType="pf:TimePicker">

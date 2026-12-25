@@ -154,7 +154,7 @@
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
                         <pf:Ripple
-                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <Grid
                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"

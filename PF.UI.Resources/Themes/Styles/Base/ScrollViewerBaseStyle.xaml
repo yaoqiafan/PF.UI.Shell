@@ -291,7 +291,7 @@ xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="ScrollViewerNativeBaseStyle" TargetType="ScrollViewer">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pf:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}"/>
+        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=TemplatedParent.(ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource Self}, FallbackValue=Visible}"/>
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Template" Value="{StaticResource ScrollViewerNativeAutoHideBaseControlTemplate}"/>
         <Style.Triggers>
@@ -391,7 +391,7 @@ xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
 
     <Style x:Key="ScrollViewerBaseStyle" TargetType="pf:ScrollViewer">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=(pf:ScrollViewer.VerticalScrollBarVisibility),RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="VerticalScrollBarVisibility" Value="{Binding Path=TemplatedParent.(ScrollViewer.VerticalScrollBarVisibility), RelativeSource={RelativeSource Self}, FallbackValue=Visible}" />
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Template" Value="{StaticResource ScrollViewerAutoHideBaseControlTemplate}"/>
         <Style.Triggers>

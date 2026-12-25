@@ -13,7 +13,7 @@ cd PF.UI.Shell
 dotnet run --project PF.UI
 ```
 
-启动后左侧导航栏可切换约 30 个演示页面，涵盖按钮、输入、数据展示、布局、导航、反馈、
+启动后左侧导航栏可切换60 多个演示页面，涵盖按钮、输入、数据展示、布局、导航、反馈、
 对话框、图标动画、标签评分、滑块、时间、附加属性、转换器、交互行为、窗口、图像等分类。
 
 ## App.xaml 资源槽位
@@ -24,13 +24,13 @@ dotnet run --project PF.UI
         <ResourceDictionary.MergedDictionaries>
             <ResourceDictionary>  <!-- [0] 皮肤：Colors/Dark.xaml -->
             <ResourceDictionary>  <!-- [1] 主题：Themes/Default.xaml -->
-            <ResourceDictionary Source=".../PF.UI.Fonts.SourceHan;.../SourceHan.xaml" />  <!-- [2] 字体（可选） -->
+            <ResourceDictionary Source=".../PF.UI.Fonts.LXGW;.../LXGW.xaml" />  <!-- [2] 字体（可选；思源黑体那一行注释着，可换用） -->
         </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
 </Application.Resources>
 ```
 
-`App.xaml.cs` 中的 `UpdateSkin(string skin)` 通过替换槽 [0]/[1] 的 `MergedDictionaries` 实现
+`App.xaml.cs` 中的 `UpdateSkin(string str)` 调用 `ThemeManager.ApplyTheme`，只替换槽 [0] 的色板，实现
 运行时换肤，`ColorDemoView` 页面可直接体验。字体槽 [2] 是纯覆盖关系，注释掉对应引用即可回退
 系统字体，不影响其余功能。
 
@@ -40,5 +40,6 @@ dotnet run --project PF.UI
 PF.UI
 ├── PF.UI.Controls
 ├── PF.UI.Resources
+├── PF.UI.Fonts.LXGW（可选，霞鹜文楷，演示程序当前使用）
 └── PF.UI.Fonts.SourceHan（可选，思源黑体）
 ```

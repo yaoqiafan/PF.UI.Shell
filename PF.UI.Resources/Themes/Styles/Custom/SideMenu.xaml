@@ -59,6 +59,7 @@
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}" Value="True">
                 <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatAccordionBaseStyle}" />
+                <Setter Property="pf:SideMenuIndicator.IsFlat" Value="True" />
             </DataTrigger>
         </Style.Triggers>
     </Style>

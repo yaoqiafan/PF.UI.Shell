@@ -33,7 +33,7 @@ public sealed class GrowlWindow : Window
         var desktopWorkingArea = SystemParameters.WorkArea;
         Height = desktopWorkingArea.Height;
         Left = desktopWorkingArea.Right - Width;
-        Top = 0;
+        Top = desktopWorkingArea.Top;
     }
 
     protected override void OnSourceInitialized(EventArgs e)

@@ -38,7 +38,11 @@ namespace PF.UI.Resources
             Closed += (_, _) => PF.UI.Shared.Tools.ThemeManager.ThemeChanged -= OnThemeChanged;
         }
 
-        private void OnThemeChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(UpdateLogo));
+        private void OnThemeChanged(object? sender, EventArgs e) => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            UpdateLogo();
+            UpdateTints();
+        }));
 
         /// <summary>
         /// 暗色主题下，自带 LOGO（深绿色）在深色底上看不清，换成同形状的亮绿色版本；亮色主题、
@@ -217,6 +221,22 @@ namespace PF.UI.Resources
             return brush;
         }
 
+        /// <summary>半透明的几块底色是按当时主题算出来的，换主题时要重算。</summary>
+        private void UpdateTints()
+        {
+            switch (ActualWindowMode)
+            {
+                case SplashWindowMode.MaterialCard:
+                    ContentBackground.Background = ThemeTint("RegionColor", 0.85);
+                    StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.92);
+                    break;
+                case SplashWindowMode.Translucent:
+                case SplashWindowMode.Wallpaper:
+                    StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.3);
+                    break;
+            }
+        }
+
         private void ApplyChromeMode()
         {
             // 窗口句柄创建后不能再改 AllowsTransparency
@@ -227,6 +247,13 @@ namespace PF.UI.Resources
 
             var mode = ResolveWindowMode();
             SetValue(ActualWindowModePropertyKey, mode);
+
+            // 从仿 Mica 换成别的模式：不再跟着窗口和壁纸更新
+            if (mode != SplashWindowMode.Wallpaper)
+            {
+                _wallpaperBackdrop?.Detach();
+                _wallpaperBackdrop = null;
+            }
 
             var layered = mode == SplashWindowMode.MaterialCard;
 
@@ -263,9 +290,8 @@ namespace PF.UI.Resources
                 Card.BorderThickness = new Thickness(1);
                 Card.SetResourceReference(Border.BorderBrushProperty, "BorderBrush");
                 ContentBackground.CornerRadius = new CornerRadius(10, 10, 0, 0);
-                ContentBackground.Background = ThemeTint("RegionColor", 0.85);
                 StatusBar.CornerRadius = new CornerRadius(0, 0, 10, 10);
-                StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.92);
+                UpdateTints();
                 return;
             }
 
@@ -295,7 +321,7 @@ namespace PF.UI.Resources
                 // 半透明：窗口背景由 pf:Window 换成材质 + MaterialOpacity 着色；卡片透明，状态栏叠一层浅底和内容区分开
                 Card.Background = Brushes.Transparent;
                 ContentBackground.Background = Brushes.Transparent;
-                StatusBar.Background = ThemeTint("SecondaryRegionColor", 0.3);
+                UpdateTints();
             }
             else
             {
@@ -439,18 +465,51 @@ namespace PF.UI.Resources
         {
             bool res = true;
 
-            if (LoadingAction != null)
+            // async void 里没接住的异常会直接结束程序，启动屏也不会关：按加载失败处理，原因放在 LoadingException
+            try
             {
-                res = await LoadingAction();
+                if (LoadingAction != null)
+                {
+                    res = await LoadingAction();
+                }
+            }
+            catch (Exception ex)
+            {
+                LoadingException = ex;
+                System.Diagnostics.Trace.TraceError("Splash.LoadingAction: " + ex);
+                res = false;
             }
 
-            // 退场动画（EnableExitAnimation），播完再关
-            await Dispatcher.InvokeAsync(PlayExitAsync).Task.Unwrap();
+            // 启动屏可以在自己的线程上：一律用它自己的 Dispatcher
+            await Dispatcher.InvokeAsync(() => FinishAsync(res)).Task.Unwrap();
+        }
 
-            Application.Current.Dispatcher.Invoke(() =>
+        /// <summary>
+        /// LoadingAction 抛出的异常；没有出错时为 null。出错时 ShowDialog 返回 false。
+        /// </summary>
+        public Exception? LoadingException { get; private set; }
+
+        private async Task FinishAsync(bool result)
+        {
+            try
             {
-                this.DialogResult = res;
-            });
+                // 退场动画（EnableExitAnimation），播完再关
+                await PlayExitAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError("Splash exit animation: " + ex);
+            }
+
+            try
+            {
+                DialogResult = result;
+            }
+            catch (InvalidOperationException)
+            {
+                // 用 Show() 打开（不是模态）时不能设 DialogResult，直接关
+                Close();
+            }
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

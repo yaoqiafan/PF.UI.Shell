@@ -136,7 +136,15 @@ public class PropertyGrid : Control
 
     private void UpdateItems(object obj)
     {
-        if (obj == null || _itemsControl == null) return;
+        if (_itemsControl == null) return;
+
+        if (obj == null)
+        {
+            // 不清空的话旧对象的属性还显示着，而且还能编辑
+            _dataView = null;
+            _itemsControl.ItemsSource = null;
+            return;
+        }
 
         // 编辑器控件不再在这里一次性全部创建：PropertyItem 首次应用模板（即滚动到可见）时才创建，
         // 配合列表虚拟化，属性很多的对象切换时只建看得见的那几行
@@ -189,10 +197,12 @@ public class PropertyGrid : Control
         {
             foreach (PropertyItem item in _dataView)
             {
-                item.Show(item.PropertyName.ToLower().Contains(_searchKey) || item.DisplayName.ToLower().Contains(_searchKey));
+                item.Show(IsMatch(item.PropertyName) || IsMatch(item.DisplayName));
             }
         }
     }
+
+    private bool IsMatch(string text) => text?.IndexOf(_searchKey, StringComparison.OrdinalIgnoreCase) >= 0;
 
     protected virtual PropertyItem CreatePropertyItem(PropertyDescriptor propertyDescriptor) => new()
     {

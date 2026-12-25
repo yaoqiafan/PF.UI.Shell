@@ -11,7 +11,8 @@ namespace PF.UI.Shared.Tools;
 /// </summary>
 public class ResourceHelper
 {
-    private static ResourceDictionary _theme;
+    // 资源字典只能在创建它的线程上用：每个 UI 线程各存一份
+    [ThreadStatic] private static ResourceDictionary _theme;
 
     /// <summary>
     ///     获取资源
@@ -20,7 +21,7 @@ public class ResourceHelper
     /// <returns></returns>
     public static T GetResource<T>(string key)
     {
-        if (Application.Current.TryFindResource(key) is T resource)
+        if (Application.Current?.TryFindResource(key) is T resource)
         {
             return resource;
         }

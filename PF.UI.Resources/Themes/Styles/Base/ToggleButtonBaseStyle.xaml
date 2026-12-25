@@ -34,7 +34,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             ClipToBounds="True">
-                            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                     <StackPanel
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -135,7 +135,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             ClipToBounds="True">
-                            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                     <ContentControl
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -170,6 +170,10 @@
                             <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
                             <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
                             <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.GeometrySelected)}" />
+                        </Trigger>
+                        <!--  没有单独给选中图标：沿用未选中的，不要变成空白  -->
+                        <Trigger Property="pf:IconSwitchElement.GeometrySelected" Value="{x:Null}">
+                            <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.Geometry)}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -459,7 +463,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
-                        <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <StackPanel
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"

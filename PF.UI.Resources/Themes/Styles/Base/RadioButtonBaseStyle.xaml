@@ -10,27 +10,6 @@
         BasedOn="{StaticResource BaseStyle}"
         TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="FocusVisualStyle">
-            <Setter.Value>
-                <Style>
-                    <Setter Property="Control.Template">
-                        <Setter.Value>
-                            <ControlTemplate>
-                                <Rectangle
-                                    Margin="-4"
-                                    Opacity=".6"
-                                    RadiusX="4"
-                                    RadiusY="4"
-                                    SnapsToDevicePixels="true"
-                                    Stroke="{DynamicResource SecondaryBorderBrush}"
-                                    StrokeDashArray="1 1"
-                                    StrokeThickness="2" />
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Setter.Value>
-        </Setter>
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -159,6 +138,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="BorderThickness" Value="1" />
+        <!--  选中时内缩一圈描边的颜色，与开关按钮一致  -->
+        <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{Binding Foreground, RelativeSource={RelativeSource Self}}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
@@ -180,7 +161,7 @@
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             ClipToBounds="True">
-                            <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                     <StackPanel
                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -206,10 +187,11 @@
                         </Border>
                         <Border
                             x:Name="BorderChecked"
-                            Margin="-1"
-                            BorderBrush="{DynamicResource DarkMaskBrush}"
-                            BorderThickness="4"
-                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            Margin="2"
+                            BorderBrush="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}"
+                            BorderThickness="1"
+                            CornerRadius="2"
+                            IsHitTestVisible="False"
                             Visibility="Collapsed" />
                     </pf:SimplePanel>
                             <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
@@ -276,7 +258,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
-                        <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <Border
                                 Name="BorderHighlight"
                                 BorderBrush="Transparent"
@@ -375,7 +357,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
-                        <pf:Ripple CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <StackPanel
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -404,7 +386,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="true">
                             <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />

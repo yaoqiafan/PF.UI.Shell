@@ -293,6 +293,7 @@
         <pf:SimplePanel>
             <Border
                 x:Name="WindowRoot"
+                Margin="{TemplateBinding MaximizedInset}"
                 Background="{TemplateBinding Background}"
                 BorderBrush="{TemplateBinding BorderBrush}"
                 BorderThickness="{TemplateBinding BorderThickness}"
@@ -540,7 +541,7 @@
         BasedOn="{StaticResource WindowWin10}"
         TargetType="pf:GlowWindow">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="ActiveGlowColor" Value="#262e2f" />
+        <Setter Property="ActiveGlowColor" Value="{DynamicResource PrimaryColor}" />
         <Setter Property="InactiveGlowColor" Value="{DynamicResource BorderColor}" />
         <Setter Property="BorderThickness" Value="0" />
     </Style>

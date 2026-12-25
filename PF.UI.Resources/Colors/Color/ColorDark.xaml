@@ -110,6 +110,8 @@
     <Color x:Key="MenuItemActiveBottomColor">#18322D</Color>
     <Color x:Key="EmbossHighlightColor">#29FFFFFF</Color>
     <Color x:Key="EmbossShadowColor">#85000000</Color>
+    <Color x:Key="EmbossShadowSoftColor">#43000000</Color>
+    <Color x:Key="EmbossShadowFadeColor">#5D000000</Color>
 
     <!-- ── 3.2 起新增：表格的表头、悬停行、选中行（扁平风格下为纯色）── -->
     <Color x:Key="TableHeaderTopColor">#33373D</Color>

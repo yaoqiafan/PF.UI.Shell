@@ -53,8 +53,9 @@ public static class NumberRoll
         }
 
         var value = (double) e.NewValue;
-        var first = double.IsNaN((double) e.OldValue);
-        if (double.IsNaN(value) || first || !text.IsLoaded || !AnimationAssist.IsEnabled)
+        // 动画的起点和终点都必须是有限数：NaN（还没有值）、无穷大（除以 0）直接显示
+        var from = (double) text.GetValue(DisplayValueProperty);
+        if (!IsFinite(value) || !IsFinite((double) e.OldValue) || !IsFinite(from) || !text.IsLoaded || !AnimationAssist.IsEnabled)
         {
             text.BeginAnimation(DisplayValueProperty, null);
             text.SetValue(DisplayValueProperty, double.IsNaN(value) ? 0.0 : value);
@@ -62,13 +63,17 @@ public static class NumberRoll
             return;
         }
 
-        // 基础值先写成终点：动画结束后去掉也停在新值
-        var animation = new DoubleAnimation(value, GetDuration(text))
+        // 动画期间把基础值写成终点，播完就去掉动画，停在新值
+        var animation = new DoubleAnimation(from, value, GetDuration(text))
         {
+            FillBehavior = FillBehavior.Stop,
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
         };
         text.BeginAnimation(DisplayValueProperty, animation, HandoffBehavior.SnapshotAndReplace);
+        text.SetValue(DisplayValueProperty, value);
     }
+
+    private static bool IsFinite(double value) => !double.IsNaN(value) && !double.IsInfinity(value);
 
     private static void OnFormatChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {

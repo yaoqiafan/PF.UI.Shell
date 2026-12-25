@@ -56,6 +56,7 @@ public static class ThemeManager
     /// </summary>
     public static void ApplyTheme(ThemeMode mode, ResourceDictionary resources = null)
     {
+        DetectCurrentPalette(resources);
         Mode = mode;
         SetFollowingSystem(mode == ThemeMode.System);
 
@@ -81,6 +82,7 @@ public static class ThemeManager
     /// </summary>
     public static void ApplyStyle(UIStyle style, ResourceDictionary resources = null)
     {
+        DetectCurrentPalette(resources);
         if (Style != style)
         {
             Style = style;
@@ -105,6 +107,29 @@ public static class ThemeManager
         // 相对亮度（sRGB 近似）
         var luminance = (0.2126 * color.R + 0.7152 * color.G + 0.0722 * color.B) / 255;
         return luminance < 0.5;
+    }
+
+    private static bool _detected;
+
+    /// <summary>
+    ///     第一次应用前，按 App.xaml 里已经合并的色板定出当前的深浅和风格：
+    ///     只合并了 Dark.xaml、没调用过 ApplyTheme 的程序，换风格时不能变成浅色，反过来也一样。
+    /// </summary>
+    private static void DetectCurrentPalette(ResourceDictionary resources)
+    {
+        if (_detected) return;
+        _detected = true;
+
+        resources ??= Application.Current?.Resources;
+        if (resources == null || FindPalette(resources).palette is not { } palette) return;
+
+        IsDark = IsPalette(palette, PalettePathDark) || IsPalette(palette, PalettePathFlatDark);
+        Mode = IsDark ? ThemeMode.Dark : ThemeMode.Light;
+        if (IsPalette(palette, PalettePathFlatLight) || IsPalette(palette, PalettePathFlatDark))
+        {
+            Style = UIStyle.Flat;
+            State.Raise();
+        }
     }
 
     private static void ApplyPalette(bool dark, ResourceDictionary resources)

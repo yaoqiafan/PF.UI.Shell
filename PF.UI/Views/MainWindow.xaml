@@ -45,6 +45,7 @@
 
             <!-- 语言切换按钮：zh-CN ↔ en-US 热切换 -->
             <Button x:Name="LangBtn"
+                    pf:RippleAssist.IsCentered="True"
                     Width="36" Height="36"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
@@ -54,18 +55,15 @@
                     Cursor="Hand"
                     Click="ToggleLanguageBtn_Click"
                     ToolTip="切换界面语言（中文 / English）">
-                <pf:Ripple pf:RippleAssist.IsCentered="True"
-                           HorizontalContentAlignment="Center"
-                           VerticalContentAlignment="Center">
-                    <TextBlock x:Name="LangText"
-                               Text="中"
-                               FontSize="14" FontWeight="SemiBold"
-                               Foreground="{DynamicResource PrimaryTextBrush}" />
-                </pf:Ripple>
+                <TextBlock x:Name="LangText"
+                           Text="中"
+                           FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource PrimaryTextBrush}" />
             </Button>
 
             <!-- 界面风格切换按钮：微浮雕 ↔ 扁平，与深浅主题互相独立 -->
             <Button x:Name="StyleBtn"
+                    pf:RippleAssist.IsCentered="True"
                     Width="36" Height="36"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
@@ -74,18 +72,15 @@
                     BorderThickness="0"
                     Cursor="Hand"
                     Click="ToggleStyleBtn_Click">
-                <pf:Ripple pf:RippleAssist.IsCentered="True"
-                           HorizontalContentAlignment="Center"
-                           VerticalContentAlignment="Center">
-                    <pf:PackIcon x:Name="StyleIcon"
-                                 Kind="Layers"
-                                 Width="20" Height="20"
-                                 Foreground="{DynamicResource PrimaryTextBrush}" />
-                </pf:Ripple>
+                <pf:PackIcon x:Name="StyleIcon"
+                             Kind="Layers"
+                             Width="20" Height="20"
+                             Foreground="{DynamicResource PrimaryTextBrush}" />
             </Button>
 
             <!-- 主题切换按钮（涟漪按钮 + 扩散全屏）-->
             <Button x:Name="ThemeBtn"
+                    pf:RippleAssist.IsCentered="True"
                     Width="36" Height="36"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
@@ -95,14 +90,10 @@
                     Cursor="Hand"
                     Click="ToggleThemeBtn_Click"
                     ToolTip="切换深色/浅色主题">
-                <pf:Ripple pf:RippleAssist.IsCentered="True"
-                           HorizontalContentAlignment="Center"
-                           VerticalContentAlignment="Center">
-                    <pf:PackIcon x:Name="ThemeIcon"
-                                 Kind="WeatherNight"
-                                 Width="20" Height="20"
-                                 Foreground="{DynamicResource PrimaryTextBrush}" />
-                </pf:Ripple>
+                <pf:PackIcon x:Name="ThemeIcon"
+                             Kind="WeatherNight"
+                             Width="20" Height="20"
+                             Foreground="{DynamicResource PrimaryTextBrush}" />
             </Button>
         </Grid>
     </pf:Window.NonClientAreaContent>

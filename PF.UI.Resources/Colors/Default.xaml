@@ -6,6 +6,7 @@
         色板：颜色键（Color/ColorDefault.xaml）+ 全部与主题相关的画刷。
         画刷的颜色写死并冻结，切换主题时 ThemeManager 只替换本字典，样式里的 DynamicResource 原地更新。
         四份色板（Default / Dark / FlatDefault / FlatDark）的画刷键一一对应。
+        新代码优先用哪些画刷、哪些是别名、哪些只给控件内部用，见 PF.UI.Resources/README.md「画刷怎么选」。
     -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/PF.UI.Resources;component/Colors/Color/ColorDefault.xaml" />
@@ -110,6 +111,11 @@
     </LinearGradientBrush>
     <SolidColorBrush x:Key="EmbossHighlightBrush" o:Freeze="True" Color="#EBFFFFFA" />
     <SolidColorBrush x:Key="EmbossShadowBrush" o:Freeze="True" Color="#2E262E24" />
+    <SolidColorBrush x:Key="EmbossShadowSoftBrush" o:Freeze="True" Color="#17262E24" />
+    <LinearGradientBrush x:Key="EmbossShadowFadeBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#20262E24" />
+        <GradientStop Offset="1" Color="#00262E24" />
+    </LinearGradientBrush>
     <LinearGradientBrush x:Key="TableHeaderBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#EAEFE5" />
         <GradientStop Offset="1" Color="#D4DDD0" />

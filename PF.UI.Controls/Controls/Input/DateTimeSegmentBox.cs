@@ -212,7 +212,7 @@ namespace PF.UI.Controls
             _updatingText = true;
             try
             {
-                SetCurrentValue(TextProperty, Value == null && _buffer.Length == 0 && !_dirty ? string.Empty : Render());
+                SetCurrentValue(TextProperty, Value == null && _buffer.Length == 0 && !_dirty && !_showingDefault ? string.Empty : Render());
             }
             finally
             {
@@ -229,7 +229,11 @@ namespace PF.UI.Controls
             if (seg.Start + seg.Length <= Text.Length) Select(seg.Start, seg.Length);
         }
 
+        // 键入过、还没写入 Value
         private bool _dirty;
+
+        // 值为空时进入输入框，先显示初始值供键入；没有键入就离开不写入
+        private bool _showingDefault;
 
         /// <summary>丢掉未写入的键入，显示当前值。</summary>
         public void Revert()
@@ -237,6 +241,7 @@ namespace PF.UI.Controls
             _working = Value ?? DefaultValue ?? DateTime.Today;
             _buffer = string.Empty;
             _dirty = false;
+            if (Value != null || !IsKeyboardFocusWithin) _showingDefault = false;
             Refresh();
         }
 
@@ -267,10 +272,10 @@ namespace PF.UI.Controls
         protected override void OnGotKeyboardFocus(KeyboardFocusChangedEventArgs e)
         {
             base.OnGotKeyboardFocus(e);
-            if (string.IsNullOrEmpty(Text))
+            if (string.IsNullOrEmpty(Text) && !IsReadOnly)
             {
                 _working = Value ?? DefaultValue ?? DateTime.Today;
-                _dirty = Value == null;
+                _showingDefault = Value == null;
                 Refresh(false);
             }
 
@@ -292,7 +297,8 @@ namespace PF.UI.Controls
         {
             base.OnLostKeyboardFocus(e);
             Commit();
-            if (Value == null && !_dirty) Refresh(false);
+            _showingDefault = false;
+            if (Value == null) Refresh(false);
         }
 
         protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)

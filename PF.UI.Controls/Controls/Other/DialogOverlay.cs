@@ -120,6 +120,9 @@ public class DialogOverlay : ContentControl
         if (VisualTreeHelper.GetChildrenCount(this) > 0
             && VisualTreeHelper.GetChild(this, 0) is Grid grid)
         {
+            // 重套模板时先从旧的根 Grid 取下，否则加进新 Grid 会抛异常
+            _rootGrid?.Children.Remove(_overlayBorder);
+            _rootGrid?.Children.Remove(_cardHost);
             _rootGrid = grid;
             _rootGrid.Children.Add(_overlayBorder);
             _rootGrid.Children.Add(_cardHost);
@@ -220,16 +223,24 @@ public class DialogOverlay : ContentControl
 
     private Task<object?> OpenInternal(object content)
     {
-        _tcs = new TaskCompletionSource<object?>();
+        // 还开着就再次 Show：前一次等待以空结果结束，不能让它一直等下去（正在关闭的那次由 PlayClose 结束）
+        var previous = IsOpen ? _tcs : null;
+        _tcs = new TaskCompletionSource<object?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        previous?.TrySetResult(null);
+        var task = _tcs.Task;
         DialogContent = content;
         DialogResult = null;
         IsOpen = true;
-        return _tcs.Task;
+        return task;
     }
 
     // ── 动画 ────────────────────────────────────────────────────────
+    // 每次开合加一：关闭动画播完时已经重新打开的话，不能再把遮罩和卡片收起来
+    private int _playVersion;
+
     private void PlayOpen()
     {
+        _playVersion++;
         // 确保 Grid 已就绪
         if (_rootGrid == null && VisualTreeHelper.GetChildrenCount(this) > 0
             && VisualTreeHelper.GetChild(this, 0) is Grid g)
@@ -340,6 +351,10 @@ public class DialogOverlay : ContentControl
 
     private void PlayClose()
     {
+        var version = ++_playVersion;
+        var closing = _tcs;
+        var result = DialogResult;
+        _tcs = null;
         _overlayBorder.BeginAnimation(OpacityProperty, null);
         _cardHost.BeginAnimation(OpacityProperty, null);
 
@@ -349,11 +364,14 @@ public class DialogOverlay : ContentControl
         var anim = new DoubleAnimation(0, dur) { EasingFunction = ease };
         anim.Completed += (_, _) =>
         {
-            _overlayBorder.Visibility = Visibility.Collapsed;
-            _cardHost.Visibility = Visibility.Collapsed;
-            ReleaseBackdrop();
-            _tcs?.TrySetResult(DialogResult);
-            _tcs = null;
+            if (version == _playVersion)
+            {
+                _overlayBorder.Visibility = Visibility.Collapsed;
+                _cardHost.Visibility = Visibility.Collapsed;
+                ReleaseBackdrop();
+            }
+
+            closing?.TrySetResult(result);
         };
         _overlayBorder.BeginAnimation(OpacityProperty, anim);
 

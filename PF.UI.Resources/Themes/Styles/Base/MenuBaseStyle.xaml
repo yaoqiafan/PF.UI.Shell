@@ -30,7 +30,7 @@
                         SnapsToDevicePixels="True"
                         ClipToBounds="True">
                         <pf:Ripple
-                            CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <Grid x:Name="Grid" Margin="{TemplateBinding Padding}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="26" />

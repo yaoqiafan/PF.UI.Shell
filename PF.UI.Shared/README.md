@@ -10,7 +10,7 @@ dotnet add package PF.UI.Shared
 ```
 
 > **3.0 起三包版本锁定**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 使用同一版本号并精确依赖
-> （`[3.1.0]`），升级时必须一起升。同时提供 `net8.0-windows` 与 `net10.0-windows` 两套程序集。
+> （`[x.y.z]`，与包版本相同），升级时必须一起升。同时提供 `net8.0-windows` 与 `net10.0-windows` 两套程序集。
 
 ## 目录结构
 
@@ -37,7 +37,7 @@ using PF.UI.Shared.Tools;
 ThemeManager.ApplyTheme(ThemeMode.Dark);              // Light / Dark / System（跟随 Windows）
 ThemeManager.ApplyStyle(UIStyle.Flat);                // Emboss 微浮雕（默认）/ Flat 扁平，与深浅互相独立
 LanguageManager.Apply("en-US", syncCulture: true);    // syncCulture 让日期控件的月份、星期一起切换
-AnimationAssist.ForceDisabled = true;                 // 关闭库内全部动画（弱显卡工控机）
+AnimationAssist.ForceDisabled = true;                 // 关闭循环动画、一次性动画和水波纹，悬停变色等短过渡保留（弱显卡工控机）
 ```
 
 `ResourceHelper`（`Tools/Helper/ResourceHelper.cs`）提供跨程序集资源字典加载，需要自己加载

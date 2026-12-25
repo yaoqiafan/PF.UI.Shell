@@ -98,6 +98,8 @@
     <Color x:Key="MenuItemActiveBottomColor">#1A302C</Color>
     <Color x:Key="EmbossHighlightColor">#00FFFFFF</Color>
     <Color x:Key="EmbossShadowColor">#00FFFFFF</Color>
+    <Color x:Key="EmbossShadowSoftColor">#00FFFFFF</Color>
+    <Color x:Key="EmbossShadowFadeColor">#00FFFFFF</Color>
 
     <!-- ── 3.2 起新增：表格的表头、悬停行、选中行（扁平风格下为纯色）── -->
     <Color x:Key="TableHeaderTopColor">#1E2023</Color>
@@ -136,8 +138,8 @@
     <Color x:Key="PopupItemHoverBottomColor">#2A2D31</Color>
     <Color x:Key="ItemActiveTopColor">#01856A</Color>
     <Color x:Key="ItemActiveBottomColor">#01856A</Color>
-    <Color x:Key="ItemActiveVividTopColor">#02AD8B</Color>
-    <Color x:Key="ItemActiveVividBottomColor">#02AD8B</Color>
+    <Color x:Key="ItemActiveVividTopColor">#01856A</Color>
+    <Color x:Key="ItemActiveVividBottomColor">#01856A</Color>
     <Color x:Key="ItemActiveTextColor">#FFFFFF</Color>
     <Color x:Key="ItemActiveStrokeColor">#00FFFFFF</Color>
     <Color x:Key="ItemBarColor">#00FFFFFF</Color>

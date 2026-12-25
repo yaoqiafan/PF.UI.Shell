@@ -25,11 +25,15 @@ namespace PF.UI.Controls
 
         private Thickness _actualBorderThickness;
 
-        private readonly Thickness _commonPadding;
-
         private bool _showNonClientArea = true;
 
         private double _tempNonClientAreaHeight;
+
+        // 标题栏已被收起（全屏或 ShowNonClientArea=False），原高度存在 _tempNonClientAreaHeight
+        private bool _isNonClientAreaCollapsed;
+
+        // Loaded 之后上面这些暂存值才有效
+        private bool _isStateCaptured;
 
         private WindowState _tempWindowState;
 
@@ -62,7 +66,6 @@ namespace PF.UI.Controls
             BindingOperations.SetBinding(chrome, WindowChrome.CaptionHeightProperty,
                 new Binding(NonClientAreaHeightProperty.Name) { Source = this });
             WindowChrome.SetWindowChrome(this, chrome);
-            _commonPadding = Padding;
 
             // 优化：将命令绑定移到构造函数，避免 Loaded 多次触发时重复绑定
             CommandBindings.Add(new CommandBinding(SystemCommands.MinimizeWindowCommand,
@@ -327,15 +330,17 @@ namespace PF.UI.Controls
         protected override void OnStateChanged(EventArgs e)
         {
             base.OnStateChanged(e);
+            if (!_isStateCaptured) return;
+
             if (WindowState == WindowState.Maximized)
             {
-                _tempNonClientAreaHeight = NonClientAreaHeight;
-                NonClientAreaHeight += 0;
+                // 收起期间高度是 0，不能存，否则恢复时标题栏就没了
+                if (!_isNonClientAreaCollapsed) _tempNonClientAreaHeight = NonClientAreaHeight;
             }
             else
             {
                 BorderThickness = _actualBorderThickness;
-                NonClientAreaHeight = _tempNonClientAreaHeight;
+                if (!_isNonClientAreaCollapsed) NonClientAreaHeight = _tempNonClientAreaHeight;
             }
         }
 
@@ -348,11 +353,7 @@ namespace PF.UI.Controls
 
             _actualBorderThickness = BorderThickness;
             _tempNonClientAreaHeight = NonClientAreaHeight;
-
-            if (WindowState == WindowState.Maximized)
-            {
-                _tempNonClientAreaHeight += 0;
-            }
+            _isStateCaptured = true;
 
             _tempWindowState = WindowState;
             _tempWindowStyle = WindowStyle;
@@ -360,11 +361,6 @@ namespace PF.UI.Controls
 
             SwitchIsFullScreen(_isFullScreen);
             SwitchShowNonClientArea(_showNonClientArea);
-
-            if (WindowState == WindowState.Maximized)
-            {
-                _tempNonClientAreaHeight -= 0;
-            }
 
             if (SizeToContent != SizeToContent.WidthAndHeight)
                 return;
@@ -425,8 +421,8 @@ namespace PF.UI.Controls
 
             if (monitor != IntPtr.Zero && mmi != null)
             {
-                InteropValues.APPBARDATA appBarData = default;
-                var autoHide = InteropMethods.SHAppBarMessage(4, ref appBarData) != 0;
+                var appBarData = new InteropValues.APPBARDATA { cbSize = Marshal.SizeOf(typeof(InteropValues.APPBARDATA)) };
+                var autoHide = (InteropMethods.SHAppBarMessage(4, ref appBarData) & 1) != 0;
                 if (autoHide)
                 {
                     var monitorInfo = default(InteropValues.MONITORINFO);
@@ -488,21 +484,9 @@ namespace PF.UI.Controls
                 case InteropValues.WM_WINDOWPOSCHANGED:
                     UpdateMaximizedInset(hwnd);
                     UpdateFrameCornerRadius(hwnd);
-                    Padding = WindowState == WindowState.Maximized ? WindowHelper.WindowMaximizedPadding : _commonPadding;
                     break;
                 case InteropValues.WM_GETMINMAXINFO:
                     WmGetMinMaxInfo(hwnd, lparam);
-                    Padding = WindowState == WindowState.Maximized ? WindowHelper.WindowMaximizedPadding : _commonPadding;
-                    break;
-                case InteropValues.WM_NCHITTEST:
-                    try
-                    {
-                        _ = lparam.ToInt32();
-                    }
-                    catch (OverflowException)
-                    {
-                        handled = true;
-                    }
                     break;
             }
 
@@ -517,6 +501,25 @@ namespace PF.UI.Controls
             }
         }
 
+        private void CollapseNonClientArea()
+        {
+            _nonClientArea.Show(false);
+            if (!_isNonClientAreaCollapsed)
+            {
+                _tempNonClientAreaHeight = NonClientAreaHeight;
+                _isNonClientAreaCollapsed = true;
+            }
+
+            NonClientAreaHeight = 0;
+        }
+
+        private void RestoreNonClientArea()
+        {
+            _nonClientArea.Show(true);
+            _isNonClientAreaCollapsed = false;
+            NonClientAreaHeight = _tempNonClientAreaHeight;
+        }
+
         private void SwitchShowNonClientArea(bool showNonClientArea)
         {
             if (_nonClientArea == null)
@@ -525,26 +528,10 @@ namespace PF.UI.Controls
                 return;
             }
 
-            if (showNonClientArea)
-            {
-                if (IsFullScreen)
-                {
-                    _nonClientArea.Show(false);
-                    _tempNonClientAreaHeight = NonClientAreaHeight;
-                    NonClientAreaHeight = 0;
-                }
-                else
-                {
-                    _nonClientArea.Show(true);
-                    NonClientAreaHeight = _tempNonClientAreaHeight;
-                }
-            }
+            if (showNonClientArea && !IsFullScreen)
+                RestoreNonClientArea();
             else
-            {
-                _nonClientArea.Show(false);
-                _tempNonClientAreaHeight = NonClientAreaHeight;
-                NonClientAreaHeight = 0;
-            }
+                CollapseNonClientArea();
         }
 
         private static void OnIsFullScreenChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -565,9 +552,7 @@ namespace PF.UI.Controls
 
             if (isFullScreen)
             {
-                _nonClientArea.Show(false);
-                _tempNonClientAreaHeight = NonClientAreaHeight;
-                NonClientAreaHeight = 0;
+                CollapseNonClientArea();
 
                 _tempWindowState = WindowState;
                 _tempWindowStyle = WindowStyle;
@@ -582,16 +567,9 @@ namespace PF.UI.Controls
             else
             {
                 if (ShowNonClientArea)
-                {
-                    _nonClientArea.Show(true);
-                    NonClientAreaHeight = _tempNonClientAreaHeight;
-                }
+                    RestoreNonClientArea();
                 else
-                {
-                    _nonClientArea.Show(false);
-                    _tempNonClientAreaHeight = NonClientAreaHeight;
-                    NonClientAreaHeight = 0;
-                }
+                    CollapseNonClientArea();
 
                 WindowState = _tempWindowState;
                 WindowStyle = _tempWindowStyle;

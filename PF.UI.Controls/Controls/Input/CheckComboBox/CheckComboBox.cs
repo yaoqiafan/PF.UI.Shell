@@ -47,7 +47,7 @@ public class CheckComboBox : ListBox
         {
             ctl.Dispatcher.BeginInvoke(new Action(() =>
             {
-                Mouse.Capture(null);
+                MouseCaptureHelper.Release(ctl);
             }), DispatcherPriority.Send);
         }
     }

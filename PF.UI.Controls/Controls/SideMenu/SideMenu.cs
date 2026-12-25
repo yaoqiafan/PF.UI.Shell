@@ -427,22 +427,45 @@ namespace PF.UI.Controls
         
         protected override void OnItemsChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
-            base.OnItemsChanged(sender, e);
+            var item = _selectedItem;
+            var header = _selectedHeader;
+            base.OnItemsChanged(sender, e);     // 其中的 UpdateItems 会去掉已不在菜单里的选中项
 
-            // 当触发清空重置（如注销时清理菜单），清空内部状态指针
-            if (e.Action == NotifyCollectionChangedAction.Reset ||
-                e.Action == NotifyCollectionChangedAction.Remove)
+            // 清空菜单（如注销），或移除的正是当前选中项：SelectedItem 也置空；移除别的项时保持不变
+            var removed = item != null ? _selectedItem == null : header != null && _selectedHeader == null;
+            if ((e.Action == NotifyCollectionChangedAction.Reset || removed) && SelectedItem != null)
             {
-                _selectedHeader = null;
-                _selectedItem = null;
-                _isItemSelected = false;
-
-                // 如果有 SelectedItem 依赖属性，也将其置空
-                if (SelectedItem != null)
-                {
-                    SetCurrentValue(SelectedItemProperty, null);
-                }
+                SetCurrentValue(SelectedItemProperty, null);
             }
+        }
+
+        /// <summary>选中项已不在菜单里才丢掉；还在的要保留，否则之后点别的项时旧项不会取消选中，两项同时高亮。</summary>
+        private void PruneSelection()
+        {
+            if (_selectedItem != null && !IsInMenu(_selectedItem))
+            {
+                _selectedItem.IsSelected = false;
+                _selectedItem = null;
+            }
+
+            if (_selectedHeader != null && !IsInMenu(_selectedHeader))
+            {
+                _selectedHeader.IsSelected = false;
+                _selectedHeader = null;
+            }
+
+            _isItemSelected = false;
+        }
+
+        private bool IsInMenu(SideMenuItem target)
+        {
+            static bool Contains(SimpleItemsControl owner, SideMenuItem target) =>
+                owner.Items.Contains(target)
+                || owner.ItemsHost != null && owner.ItemsHost.Children.Contains(target)
+                || owner.Items.OfType<SideMenuItem>().Any(child => Contains(child, target))
+                || owner.ItemsHost != null && owner.ItemsHost.Children.OfType<SideMenuItem>().Any(child => Contains(child, target));
+
+            return Contains(this, target);
         }
 
         // 在 SideMenu.cs 中重写 UpdateItems 方法
@@ -450,10 +473,7 @@ namespace PF.UI.Controls
         {
             base.UpdateItems();
 
-            // 清空缓存防死锁
-            _selectedHeader = null;
-            _selectedItem = null;
-            _isItemSelected = false;
+            PruneSelection();
 
             // 使用 DispatcherPriority.Loaded 延迟执行
             // 确保这段代码在 WPF 把 SideMenuItem 完全生成并挂载到界面后才运行

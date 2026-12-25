@@ -31,6 +31,9 @@ public class MouseHook
 
     public static void Stop()
     {
+        // 多停一次不能把计数减成负数，否则别处还在用的钩子会被提前卸载
+        if (Count == 0) return;
+
         Count--;
         if (Count < 1)
         {

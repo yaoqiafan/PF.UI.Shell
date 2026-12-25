@@ -22,7 +22,10 @@ public static class WindowHelper
     public static Window GetActiveWindow()
     {
         var activeWindow = InteropMethods.GetActiveWindow();
-        return Application.Current.Windows.OfType<Window>().FirstOrDefault(x => x.GetHandle() == activeWindow);
+        if (activeWindow == IntPtr.Zero) return null;
+
+        // 只读句柄，不用会创建句柄的 GetHandle：还没显示的窗口提前建了句柄，之后就不能再改 AllowsTransparency
+        return Application.Current?.Windows.OfType<Window>().FirstOrDefault(x => new WindowInteropHelper(x).Handle == activeWindow);
     }
 
     private static readonly BitArray _cacheValid = new((int) InteropValues.CacheSlot.NumSlots);
@@ -86,7 +89,6 @@ public static class WindowHelper
                 {
                     if (_setDpiX)
                     {
-                        _setDpiX = false;
                         var desktopWnd = new HandleRef(null, IntPtr.Zero);
                         var dc = InteropMethods.GetDC(desktopWnd);
                         if (dc == IntPtr.Zero)
@@ -97,6 +99,7 @@ public static class WindowHelper
                         {
                             _dpiX = InteropMethods.GetDeviceCaps(new HandleRef(null, dc), InteropValues.LOGPIXELSX);
                             _cacheValid[(int) InteropValues.CacheSlot.DpiX] = true;
+                            _setDpiX = false;
                         }
                         finally
                         {
@@ -138,8 +141,8 @@ public static class WindowHelper
     {
         get
         {
-            InteropValues.APPBARDATA appBarData = default;
-            var autoHide = InteropMethods.SHAppBarMessage(4, ref appBarData) != 0;
+            var appBarData = new InteropValues.APPBARDATA { cbSize = Marshal.SizeOf(typeof(InteropValues.APPBARDATA)) };
+            var autoHide = (InteropMethods.SHAppBarMessage(4, ref appBarData) & 1) != 0;
 #if NET40
             return WindowResizeBorderThickness.Add(new Thickness(autoHide ? -8 : 0));
 #elif NETCOREAPP

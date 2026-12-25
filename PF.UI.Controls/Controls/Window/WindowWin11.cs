@@ -521,12 +521,18 @@ namespace PF.UI.Controls
 
             _subscribedUserPreference = true;
             Microsoft.Win32.SystemEvents.UserPreferenceChanged += SystemEvents_UserPreferenceChanged;
+            Microsoft.Win32.SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
             Closed += (_, _) =>
             {
                 Microsoft.Win32.SystemEvents.UserPreferenceChanged -= SystemEvents_UserPreferenceChanged;
+                Microsoft.Win32.SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
                 _subscribedUserPreference = false;
             };
         }
+
+        // 远程桌面连上 / 断开
+        private void SystemEvents_SessionSwitch(object sender, Microsoft.Win32.SessionSwitchEventArgs e) =>
+            Dispatcher.BeginInvoke(new Action(() => ApplyBackdrop(GetHandle())));
 
         private void SystemEvents_UserPreferenceChanged(object sender, Microsoft.Win32.UserPreferenceChangedEventArgs e)
         {

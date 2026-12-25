@@ -218,30 +218,36 @@ public class DeferredContent : ContentControl
     private static void ProcessQueue()
     {
         _scheduled = false;
-        var watch = Stopwatch.StartNew();
-        while (Queue.First is { } first)
+        try
         {
-            var item = first.Value;
-            Queue.RemoveFirst();
-            item._node = null;
-            if (item.IsLoaded)
+            var watch = Stopwatch.StartNew();
+            while (Queue.First is { } first)
             {
-                var itemStart = watch.Elapsed;
-                item.Build(true);
-                item.UpdateLayout();
-                ContentBuilt?.Invoke(item, watch.Elapsed - itemStart);
-            }
+                var item = first.Value;
+                Queue.RemoveFirst();
+                item._node = null;
+                if (item.IsLoaded)
+                {
+                    var itemStart = watch.Elapsed;
+                    item.Build(true);
+                    item.UpdateLayout();
+                    ContentBuilt?.Invoke(item, watch.Elapsed - itemStart);
+                }
 
-            if (watch.Elapsed.TotalMilliseconds >= BatchBudgetMs)
-            {
-                break;
+                if (watch.Elapsed.TotalMilliseconds >= BatchBudgetMs)
+                {
+                    break;
+                }
             }
         }
-
-        if (Queue.First is { } next && !_scheduled)
+        finally
         {
-            _scheduled = true;
-            next.Value.Dispatcher.BeginInvoke(new Action(ProcessQueue), DispatcherPriority.Background);
+            // 某一块抛异常时也要安排下一批，否则排在后面的都不会加载
+            if (Queue.First is { } next && !_scheduled)
+            {
+                _scheduled = true;
+                next.Value.Dispatcher.BeginInvoke(new Action(ProcessQueue), DispatcherPriority.Background);
+            }
         }
     }
 

@@ -28,7 +28,7 @@ xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared">
                             <ContentPresenter ContentSource="Status" VerticalAlignment="Center" Margin="4,0" TextElement.Foreground="{TemplateBinding Foreground}" ContentStringFormat="{TemplateBinding ContentStringFormat}"/>
                         </Border>
                         <!--  微浮雕：上半部受光、底边压暗；扁平风格不显示  -->
-                        <Border Name="Relief" Grid.ColumnSpan="2" CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius),RelativeSource={RelativeSource TemplatedParent}}" IsHitTestVisible="False">
+                        <Border Name="Relief" Grid.ColumnSpan="2" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                     <GradientStop Offset="0" Color="#38FFFFFF"/>

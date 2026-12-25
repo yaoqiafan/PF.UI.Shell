@@ -67,9 +67,8 @@
     <!--  卡片底部的投影，画在项与项的间隙里  -->
     <Style x:Key="ItemShadowStyle" TargetType="Border">
         <Setter Property="Margin" Value="0,2,0,-1" />
-        <Setter Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
+        <Setter Property="Background" Value="{DynamicResource EmbossShadowSoftBrush}" />
         <Setter Property="CornerRadius" Value="5" />
         <Setter Property="IsHitTestVisible" Value="False" />
-        <Setter Property="Opacity" Value="0.5" />
     </Style>
 </ResourceDictionary>

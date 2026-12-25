@@ -33,6 +33,10 @@ public class TouchDragMoveWindowHelper
         window.PreviewMouseMove -= Window_PreviewMouseMove;
         window.PreviewMouseUp -= Window_PreviewMouseUp;
         window.LostMouseCapture -= Window_LostMouseCapture;
+
+        // 不释放的话窗口一直占着鼠标，里面的按钮点不到
+        if (window.IsMouseCaptured) window.ReleaseMouseCapture();
+        _lastPoint = null;
     }
 
     private readonly Window _window;

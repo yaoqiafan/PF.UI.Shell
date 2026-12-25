@@ -147,6 +147,9 @@ public static class LanguageManager
             _overlay = null;
         }
 
+        // 只留这一次切换的失败项，不然每切一次就多一条
+        FailedDictionaries.Clear();
+
         // 地板之外的语言才需要挂覆盖层
         if (Registered.TryGetValue(language, out var uris) && uris.Count > 0)
         {

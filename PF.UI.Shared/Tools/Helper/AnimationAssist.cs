@@ -11,7 +11,7 @@ namespace PF.UI.Shared.Tools;
 ///     全库统一的动画开关。<see cref="IsEnabled" /> = Windows「动画效果」打开 且 不在远程桌面 且 程序没有设 <see cref="ForceDisabled" />。
 ///     <para>
 ///         关闭时：切页、对话框、通知、焦点效果、启动屏等一次性动画直接显示终点；不确定进度条、加载圈、波浪进度、
-///         Badge 扩散、跑马灯、路径动画等循环动画停在静止帧。悬停变色这类 0.1～0.2 秒的短过渡不受影响。
+///         Badge 扩散、跑马灯、路径动画等循环动画停在静止帧；水波纹不播放，按钮按住时内容变淡。悬停变色这类 0.1～0.2 秒的短过渡不受影响。
 ///     </para>
 ///     <para>
 ///         运行中切换（改 Windows 设置、远程桌面连上 / 断开、改 ForceDisabled）会立即生效，触发 <see cref="Changed" />。
@@ -58,7 +58,7 @@ public static class AnimationAssist
     /// <summary>当前是远程桌面会话。</summary>
     public static bool IsRemoteSession => GetSystemMetrics(SmRemoteSession) != 0;
 
-    /// <summary>程序自己关闭全部动画（例如设置页的“低性能模式”），默认 false。</summary>
+    /// <summary>程序自己关闭动画（例如设置页的“低性能模式”），默认 false。关的是循环动画、一次性动画和水波纹，悬停变色等短过渡保留。</summary>
     public static bool ForceDisabled
     {
         get => _forceDisabled;

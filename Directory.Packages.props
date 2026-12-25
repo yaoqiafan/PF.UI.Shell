@@ -14,6 +14,6 @@
     <PackageVersion Include="Prism.Core" Version="9.0.537" />
     <PackageVersion Include="Prism.DryIoc" Version="9.0.537" />
     <PackageVersion Include="Prism.Wpf" Version="9.0.537" />
-    <PackageVersion Include="XAMLTools.MSBuild" Version="1.0.0-alpha0178" />
+    <PackageVersion Include="XAMLTools.MSBuild" Version="1.0.0-alpha.189" />
   </ItemGroup>
 </Project>

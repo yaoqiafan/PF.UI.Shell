@@ -129,10 +129,9 @@
                 Grid.RowSpan="2"
                 Grid.ColumnSpan="2"
                 Margin="3,3,3,0"
-                Background="{DynamicResource EmbossShadowBrush}"
+                Background="{DynamicResource EmbossShadowSoftBrush}"
                 CornerRadius="6"
-                IsHitTestVisible="False"
-                Opacity="0.5" />
+                IsHitTestVisible="False" />
             <Border
                 x:Name="DGR_Border"
                 Grid.RowSpan="2"
@@ -189,7 +188,7 @@
         <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="True">
                 <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
-                <Setter TargetName="RowShadow" Property="Opacity" Value="1" />
+                <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
                 <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
             </Trigger>
         </ControlTemplate.Triggers>
@@ -238,10 +237,9 @@
                             Grid.RowSpan="2"
                             Grid.ColumnSpan="2"
                             Margin="3,3,3,0"
-                            Background="{DynamicResource EmbossShadowBrush}"
+                            Background="{DynamicResource EmbossShadowSoftBrush}"
                             CornerRadius="6"
-                            IsHitTestVisible="False"
-                            Opacity="0.5" />
+                            IsHitTestVisible="False" />
                         <Border
                             x:Name="DGR_Border"
                             Grid.RowSpan="2"
@@ -294,7 +292,7 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="RowShadow" Property="Opacity" Value="1" />
+                            <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
                             <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>

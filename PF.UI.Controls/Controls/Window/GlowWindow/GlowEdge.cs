@@ -12,7 +12,7 @@ public class GlowEdge : HwndWrapper
 {
     private const string GlowEdgeClassName = "HandyControlGlowEdge";
 
-    private const int GlowDepth = 9;
+    internal const int GlowDepth = 9;
 
     private const int CornerGripThickness = 18;
 
@@ -222,8 +222,8 @@ public class GlowEdge : HwndWrapper
 
     private int WmNcHitTest(IntPtr lParam)
     {
-        var xLParam = InteropMethods.GetXLParam(lParam.ToInt32());
-        var yLParam = InteropMethods.GetYLParam(lParam.ToInt32());
+        var xLParam = InteropMethods.GetXLParam(unchecked((int) lParam.ToInt64()));
+        var yLParam = InteropMethods.GetYLParam(unchecked((int) lParam.ToInt64()));
         InteropMethods.GetWindowRect(Handle, out var rect);
         switch (_orientation)
         {

@@ -30,6 +30,12 @@ public class GlowWindow : Window
 
     private Rect _logicalSizeForRestore = Rect.Empty;
 
+    static GlowWindow()
+    {
+        // 默认发光色在这个样式里：不套用的话发光色是透明的，等于没有发光
+        StyleProperty.OverrideMetadata(typeof(GlowWindow), new FrameworkPropertyMetadata(ResourceHelper.GetResourceInternal<Style>(ResourceToken.WindowGlow)));
+    }
+
     public static readonly DependencyProperty ActiveGlowColorProperty = DependencyProperty.Register(
         nameof(ActiveGlowColor), typeof(Color), typeof(GlowWindow), new PropertyMetadata(default(Color), OnGlowColorChanged));
 

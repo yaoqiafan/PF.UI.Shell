@@ -67,13 +67,7 @@
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             SnapsToDevicePixels="true">
                             <Grid>
-                                <Border
-                                    x:Name="DelayOverlay"
-                                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                                    Background="{DynamicResource ItemHoverBrush}"
-                                    IsHitTestVisible="False"
-                                    Opacity="0" />
-                                <pf:Ripple>
+                                <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                                     <DockPanel
                                         Margin="{Binding Converter={StaticResource TreeViewItemMarginConverter}, RelativeSource={RelativeSource TemplatedParent}}"
                                         LastChildFill="True">
@@ -111,26 +105,6 @@
                             <Setter TargetName="Expander" Property="Visibility" Value="Hidden" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="true">
-                            <Trigger.EnterActions>
-                                <BeginStoryboard x:Name="SelectionDelaySB">
-                                    <Storyboard>
-                                        <DoubleAnimationUsingKeyFrames
-                                            Storyboard.TargetName="DelayOverlay"
-                                            Storyboard.TargetProperty="Opacity">
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0" Value="1" />
-                                            <DiscreteDoubleKeyFrame KeyTime="0:0:0.28" Value="1" />
-                                            <EasingDoubleKeyFrame KeyTime="0:0:0.38" Value="0">
-                                                <EasingDoubleKeyFrame.EasingFunction>
-                                                    <SineEase EasingMode="EaseOut" />
-                                                </EasingDoubleKeyFrame.EasingFunction>
-                                            </EasingDoubleKeyFrame>
-                                        </DoubleAnimationUsingKeyFrames>
-                                    </Storyboard>
-                                </BeginStoryboard>
-                            </Trigger.EnterActions>
-                            <Trigger.ExitActions>
-                                <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
-                            </Trigger.ExitActions>
                             <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveBrush}" />
                             <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
