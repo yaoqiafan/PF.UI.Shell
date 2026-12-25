@@ -12,11 +12,15 @@ __PS__
 #   setx PF_NUGET_API_KEY  "私服 Key"
 #   setx NUGET_ORG_API_KEY "nuget.org Key"      不设则跳过 nuget.org
 $API_KEY    = $env:PF_NUGET_API_KEY
-$PUSH_URL   = "https://nuget.powerfocus.com.cn/api/v2/package"
+$PUSH_URL   = "https://nuget.powerfocus.com.cn:8443/api/v2/package"
 
 # --- nuget.org（公开源，额外新增，PowerFocus 私服推送保持不变）---
 $NUGET_ORG_API_KEY  = $env:NUGET_ORG_API_KEY
 $NUGET_ORG_PUSH_URL = "https://www.nuget.org/api/v2/package"
+
+# --- 查询已发布版本用的服务索引 ---
+$INDEX_URL           = "https://nuget.powerfocus.com.cn:8443/v3/index.json"
+$NUGET_ORG_INDEX_URL = "https://api.nuget.org/v3/index.json"
 
 if ([string]::IsNullOrWhiteSpace($API_KEY)) {
     Write-Host "[错误] 未设置环境变量 PF_NUGET_API_KEY，无法推送到 PowerFocus 私服。" -ForegroundColor Red
@@ -35,7 +39,7 @@ if (-not (Test-Path $nugetConfig)) {
 <configuration>
   <packageSources>
     <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
-    <add key="PowerFocus_NuGet" value="https://nuget.powerfocus.com.cn/v3/index.json" />
+    <add key="PowerFocus_NuGet" value="https://nuget.powerfocus.com.cn:8443/v3/index.json" />
   </packageSources>
   <packageRestore>
     <add key="enabled" value="True" />
@@ -58,15 +62,41 @@ function Format-Speed($bps) {
     return "{0:F0} KB/s" -f ($bps/1KB)
 }
 
+# 安全落笔：目标行钳制在缓冲区范围内，杜绝 SetCursorPosition 越界异常
+function Set-Cursor([int]$x, [int]$y) {
+    $maxY = [Console]::BufferHeight - 1
+    if ($y -gt $maxY) { $y = $maxY }
+    if ($y -lt 0)     { $y = 0 }
+    [Console]::SetCursorPosition($x, $y)
+}
+
+# 整行输出：按显示宽度截断（中文/全角按 2 列计）并右补空格到窗口宽度以内，
+# 保证每次调用恰好占一行——不折行、不留残影，重绘区行数才不会错位
+function Write-Line([string]$text, [string]$color = "Gray") {
+    $max = [Console]::WindowWidth - 1
+    $sb  = New-Object Text.StringBuilder
+    $w   = 0
+    foreach ($ch in $text.ToCharArray()) {
+        $cw = 1
+        if ([int]$ch -gt 0x2E7F) { $cw = 2 }
+        if ($w + $cw -gt $max) { break }
+        [void]$sb.Append($ch)
+        $w += $cw
+    }
+    [void]$sb.Append(' ' * ($max - $w))
+    Write-Host $sb.ToString() -ForegroundColor $color
+}
+
 Write-Host "========================================================"
-Write-Host "  PF.AutoFramework NuGet 包推送工具  (PowerFocus + NuGet.org)"
+Write-Host "  PF.UI NuGet 包推送工具  (PowerFocus + NuGet.org)"
 Write-Host "========================================================"
 Write-Host ""
 
 $vpnOk = [bool](Test-Connection -ComputerName "10.0.0.1" -Count 1 -Quiet -ErrorAction SilentlyContinue)
-$resolveArg = if ($vpnOk) { '--resolve "nuget.powerfocus.com.cn:443:10.0.0.1"' } else { "" }
+# --resolve 的端口必须与 URL 端口一致；本机设了代理时 --resolve 会被绕过，所以 VPN 模式同时 --noproxy
+$resolveArg = if ($vpnOk) { '--noproxy "*" --resolve "nuget.powerfocus.com.cn:8443:10.0.0.1"' } else { "" }
 if ($vpnOk) {
-    Write-Host "[VPN]  WireGuard 已连接 —— 通过内网隧道推送" -ForegroundColor Green
+    Write-Host "[VPN]  WireGuard 已连接 —— 私服通过内网隧道推送" -ForegroundColor Green
 } else {
     Write-Host "[直连] 未检测到 VPN —— 通过公网线路推送" -ForegroundColor Yellow
 }
@@ -78,51 +108,310 @@ if ($packages.Count -eq 0) {
     Read-Host "按回车键退出"; exit 1
 }
 
-# --- 推送目标列表：PowerFocus 私服始终启用；nuget.org 仅当 Key 已配置时启用 ---
+# --- 推送目标：私服始终启用；nuget.org 仅当 Key 已配置时启用 ---
 $targets = @(
-    [pscustomobject]@{ Name = "PowerFocus"; Url = $PUSH_URL; ApiKey = $API_KEY; ResolveArg = $resolveArg }
+    [pscustomobject]@{ Name = "PowerFocus"; Url = $PUSH_URL; ApiKey = $API_KEY; ResolveArg = $resolveArg; IndexUrl = $INDEX_URL }
 )
 if ([string]::IsNullOrWhiteSpace($NUGET_ORG_API_KEY)) {
-    Write-Host "[跳过] 未设置环境变量 NUGET_ORG_API_KEY —— 跳过 nuget.org 推送" -ForegroundColor Yellow
+    Write-Host "[跳过] 未设置环境变量 NUGET_ORG_API_KEY —— 跳过 nuget.org" -ForegroundColor Yellow
 } else {
-    $targets += [pscustomobject]@{ Name = "NuGet.org"; Url = $NUGET_ORG_PUSH_URL; ApiKey = $NUGET_ORG_API_KEY; ResolveArg = "" }
+    $targets += [pscustomobject]@{ Name = "NuGet.org"; Url = $NUGET_ORG_PUSH_URL; ApiKey = $NUGET_ORG_API_KEY; ResolveArg = ""; IndexUrl = $NUGET_ORG_INDEX_URL }
+}
+Write-Host "推送目标: $($targets.Name -join ', ')"
+Write-Host ""
+
+# ================================================================
+#  解析本地包的 Id / Version（读 nupkg 内部 .nuspec，不猜文件名）
+# ================================================================
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+function Get-NupkgIdVersion([string]$path) {
+    try {
+        $zip = [System.IO.Compression.ZipFile]::OpenRead($path)
+        try {
+            $entry = $zip.Entries | Where-Object { $_.FullName -match '\.nuspec$' } | Select-Object -First 1
+            if (-not $entry) { return $null }
+            $sr = New-Object IO.StreamReader($entry.Open())
+            try { $text = $sr.ReadToEnd() } finally { $sr.Close() }
+            [xml]$xmlDoc = $text
+            [pscustomobject]@{ Id = $xmlDoc.package.metadata.id; Version = $xmlDoc.package.metadata.version }
+        } finally { $zip.Dispose() }
+    } catch { return $null }
 }
 
-Write-Host "推送目标: $($targets.Name -join ', ')"
-Write-Host "待推送包: $($packages.Count) 个"
-Write-Host "模式    : 并行推送（共 $($packages.Count * $targets.Count) 次上传）"
-Write-Host "--------------------------------------------------------"
+# State：每个目标各记一项 —— missing（没有这个版本）/ exists（已存在）/ unknown（查不到）
+$pkgInfo = @(foreach ($pkg in $packages) {
+    $info = Get-NupkgIdVersion $pkg.FullName
+    [pscustomobject]@{
+        Name         = $pkg.Name
+        FullName     = $pkg.FullName
+        Length       = $pkg.Length
+        Id           = $(if ($info) { $info.Id } else { $null })
+        Version      = $(if ($info) { $info.Version } else { "" })
+        State        = @{}
+        RemoteStatus = ""
+        NeedsPush    = $false
+    }
+})
 
-$totalSize = ($packages | Measure-Object -Property Length -Sum).Sum * $targets.Count
+# ================================================================
+#  查询两个源上的已有版本（NuGet v3 flat container），走 curl.exe，与推送用同一条线路
+# ================================================================
+function Start-Curl([string]$arguments) {
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName               = "curl.exe"
+    $psi.Arguments              = $arguments
+    $psi.UseShellExecute        = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError  = $true
+    $psi.StandardOutputEncoding = [Text.Encoding]::UTF8
+    return [System.Diagnostics.Process]::Start($psi)
+}
 
-$jobs = foreach ($target in $targets) {
-    foreach ($pkg in $packages) {
-        $startTime = [datetime]::UtcNow
-
-        $psi = New-Object System.Diagnostics.ProcessStartInfo
-        $psi.FileName               = "curl.exe"
-        $psi.Arguments              = "$($target.ResolveArg) -s -S -X PUT `"$($target.Url)`" -H `"X-NuGet-ApiKey: $($target.ApiKey)`" -H `"X-NuGet-Client-Version: 4.1.0`" -F `"package=@$($pkg.FullName)`" -w `"\n%{http_code}`""
-        $psi.UseShellExecute        = $false
-        $psi.RedirectStandardOutput = $true
-        $psi.RedirectStandardError  = $true
-
-        Write-Host "[开始] [$($target.Name)] $($pkg.Name)  [$(Format-Size $pkg.Length)]" -ForegroundColor Cyan
-        $proc = [System.Diagnostics.Process]::Start($psi)
-
-        [pscustomobject]@{
-            Target    = $target.Name
-            Name      = $pkg.Name
-            Length    = $pkg.Length
-            Process   = $proc
-            StartTime = $startTime
+Write-Host "[检测] 正在查询已发布的版本..." -ForegroundColor DarkGray
+$verJobs = @(foreach ($target in $targets) {
+    $baseUrl = $null
+    try {
+        $proc = Start-Curl "$($target.ResolveArg) -s -S --fail --max-time 15 `"$($target.IndexUrl)`""
+        $out  = $proc.StandardOutput.ReadToEnd()
+        $proc.WaitForExit()
+        if ($proc.ExitCode -eq 0 -and $out) {
+            $res = ($out | ConvertFrom-Json).resources | Where-Object { $_.'@type' -eq 'PackageBaseAddress/3.0.0' } | Select-Object -First 1
+            if ($res) { $baseUrl = $res.'@id'.TrimEnd('/') }
         }
+    } catch { $baseUrl = $null }
+    if (-not $baseUrl) {
+        Write-Host "[警告] 连不上 $($target.Name)，该源的版本标记为未知。" -ForegroundColor Yellow
+        continue
+    }
+    foreach ($p in $pkgInfo) {
+        if (-not $p.Id) { continue }
+        $url = "$baseUrl/$($p.Id.ToLowerInvariant())/index.json"
+        [pscustomobject]@{ Target = $target.Name; Pkg = $p; Process = (Start-Curl "$($target.ResolveArg) -s -S -L --max-time 15 `"$url`" -w `"\n%{http_code}`"") }
+    }
+})
+
+$latest = @{}   # "目标|Id" -> 该源上最新的版本号
+foreach ($j in $verJobs) {
+    $lines = $j.Process.StandardOutput.ReadToEnd().Trim().Split("`n")
+    $code  = $lines[-1].Trim()
+    $j.Pkg.State[$j.Target] = "unknown"
+    if ($code -eq "404") {
+        $j.Pkg.State[$j.Target] = "missing"
+    } elseif ($code -eq "200") {
+        try {
+            $list = @((($lines[0..($lines.Count - 2)] -join "`n") | ConvertFrom-Json).versions)
+            if ($list -contains ($j.Pkg.Version -replace '\+.*$', '')) { $j.Pkg.State[$j.Target] = "exists" }
+            else { $j.Pkg.State[$j.Target] = "missing" }
+            if ($list.Count -gt 0) { $latest["$($j.Target)|$($j.Pkg.Id)"] = $list[-1] }
+        } catch { }
     }
 }
 
+foreach ($p in $pkgInfo) {
+    $parts = foreach ($t in $targets) {
+        if (-not $p.State[$t.Name]) { $p.State[$t.Name] = "unknown" }
+        $old = $latest["$($t.Name)|$($p.Id)"]
+        switch ($p.State[$t.Name]) {
+            "missing" { $p.NeedsPush = $true; if ($old) { "$($t.Name) 需推送（最新 $old）" } else { "$($t.Name) 需推送（无此包）" } }
+            "exists"  { "$($t.Name) 已存在" }
+            default   { "$($t.Name) 未知" }
+        }
+    }
+    $p.RemoteStatus = $parts -join "；"
+    if (-not $p.Id) { $p.RemoteStatus = "本地解析失败" }
+}
+
+Write-Host ""
+Write-Host "本地包与已发布版本对比：" -ForegroundColor Cyan
+foreach ($p in $pkgInfo) {
+    $color = "DarkGray"
+    if ($p.NeedsPush) { $color = "Green" }
+    elseif ($p.RemoteStatus -match "未知|解析失败") { $color = "Yellow" }
+    $idDisp = if ($p.Id) { $p.Id } else { $p.Name }
+    Write-Host ("  {0,-30} 本地 {1,-8} [{2}]" -f $idDisp, $p.Version, $p.RemoteStatus) -ForegroundColor $color
+}
+Write-Host ""
+
+# 生成上传清单（包 x 目标）。$states 限定只推处于这些状态的目标，已存在的不重复传
+function Get-Uploads($items, [string[]]$states) {
+    foreach ($p in $items) {
+        foreach ($t in $targets) {
+            if ($states -contains $p.State[$t.Name]) { [pscustomobject]@{ Pkg = $p; Target = $t } }
+        }
+    }
+}
+function Confirm-Uploads($uploads) {
+    Write-Host ""
+    Write-Host "即将上传 $($uploads.Count) 次：" -ForegroundColor Cyan
+    foreach ($x in $uploads) { Write-Host "  + $($x.Pkg.Name)  ->  $($x.Target.Name)" -ForegroundColor White }
+    Write-Host ""
+    Write-Host "按回车确认推送，其他键返回菜单" -ForegroundColor DarkGray
+    $k = [Console]::ReadKey($true)
+    Write-Host ""
+    return ($k.Key -eq "Enter")
+}
+
+# ================================================================
+#  手动勾选列表
+#  [↑/↓] 移动  [空格] 勾选  [A] 全选  [N] 清空  [回车] 确认  [Esc] 退出
+# ================================================================
+function Select-PackagesManually($items) {
+    Write-Host "请选择要推送的包（共 $($items.Count) 个，已按检测结果预选）：" -ForegroundColor Cyan
+    Write-Host "  [↑/↓] 移动   [空格] 勾选   [A] 全选   [N] 清空   [回车] 确认   [Esc] 退出" -ForegroundColor DarkGray
+    Write-Host ""
+
+    $selected  = New-Object bool[] $items.Count
+    for ($i = 0; $i -lt $items.Count; $i++) { $selected[$i] = $items[$i].NeedsPush }
+    $cursorIdx = 0
+    $viewTop   = 0
+
+    $maxVisible = [Math]::Max(3, [Console]::WindowHeight - 8)
+    if ($maxVisible -gt $items.Count) { $maxVisible = $items.Count }
+    $reserve = $maxVisible + 2
+
+    for ($i = 0; $i -lt $reserve; $i++) { Write-Host "" }
+    $listStart = [Console]::CursorTop - $reserve
+    if ($listStart -lt 0) { $listStart = 0 }
+
+    function Draw-List {
+        Set-Cursor 0 $listStart
+        $lastVisible = $viewTop + $maxVisible - 1
+        for ($row = 0; $row -lt $maxVisible; $row++) {
+            $i     = $viewTop + $row
+            $pkg   = $items[$i]
+            $check = "[ ]"
+            if ($selected[$i]) { $check = "[X]" }
+            $arrow = " "
+            if ($i -eq $cursorIdx) { $arrow = ">" }
+            $tail  = ""
+            if ($row -eq 0 -and $viewTop -gt 0) {
+                $tail = "  ↑ 上面还有 $viewTop 个"
+            } elseif ($row -eq $maxVisible - 1 -and $lastVisible -lt $items.Count - 1) {
+                $tail = "  ↓ 下面还有 $($items.Count - 1 - $lastVisible) 个"
+            }
+            $line = "  $arrow $check  $($pkg.Name.PadRight(45))  $(Format-Size $pkg.Length)  [$($pkg.RemoteStatus)]$tail"
+            if ($i -eq $cursorIdx)  { Write-Line $line "White" }
+            elseif ($selected[$i])  { Write-Line $line "Cyan" }
+            else                    { Write-Line $line "DarkGray" }
+        }
+        $cnt = 0
+        foreach ($v in $selected) { if ($v) { $cnt++ } }
+        $statusColor = "DarkYellow"
+        if ($cnt -gt 0) { $statusColor = "Green" }
+        Write-Line ("  已选择: {0} / {1} 个包" -f $cnt, $items.Count) $statusColor
+        Write-Line ""
+    }
+
+    [Console]::CursorVisible = $false
+    Draw-List
+
+    $confirmed = $false
+    while (-not $confirmed) {
+        $key = [Console]::ReadKey($true)
+
+        switch ($key.Key) {
+            "UpArrow"   { if ($cursorIdx -gt 0) { $cursorIdx-- } }
+            "DownArrow" { if ($cursorIdx -lt $items.Count - 1) { $cursorIdx++ } }
+            "Home"      { $cursorIdx = 0 }
+            "End"       { $cursorIdx = $items.Count - 1 }
+            "PageUp"    { $cursorIdx = [Math]::Max(0, $cursorIdx - $maxVisible) }
+            "PageDown"  { $cursorIdx = [Math]::Min($items.Count - 1, $cursorIdx + $maxVisible) }
+            "Spacebar"  { $selected[$cursorIdx] = -not $selected[$cursorIdx] }
+            "Enter" {
+                $selCount = 0
+                foreach ($v in $selected) { if ($v) { $selCount++ } }
+                if ($selCount -gt 0) {
+                    $confirmed = $true
+                } else {
+                    Set-Cursor 0 ($listStart + $maxVisible + 1)
+                    Write-Line "  [!] 请至少勾选一个包再按回车。" "Red"
+                    Start-Sleep -Milliseconds 800
+                }
+            }
+            "Escape" {
+                [Console]::CursorVisible = $true
+                Set-Cursor 0 ($listStart + $reserve)
+                Write-Host ""
+                Write-Host "  已取消，未推送任何包。" -ForegroundColor Yellow
+                Read-Host "按回车键退出"; exit 0
+            }
+        }
+
+        if (-not $confirmed) {
+            $ch = [char]::ToUpper($key.KeyChar)
+            if ($ch -eq 'A') {
+                for ($i = 0; $i -lt $selected.Length; $i++) { $selected[$i] = $true }
+            } elseif ($ch -eq 'N') {
+                for ($i = 0; $i -lt $selected.Length; $i++) { $selected[$i] = $false }
+            }
+            if ($cursorIdx -lt $viewTop) { $viewTop = $cursorIdx }
+            if ($cursorIdx -gt $viewTop + $maxVisible - 1) { $viewTop = $cursorIdx - $maxVisible + 1 }
+            Draw-List
+        }
+    }
+
+    [Console]::CursorVisible = $true
+    Set-Cursor 0 ($listStart + $reserve)
+    Write-Host ""
+
+    $result = @()
+    for ($i = 0; $i -lt $items.Count; $i++) {
+        if ($selected[$i]) { $result += $items[$i] }
+    }
+    return $result
+}
+
+# ================================================================
+#  顶层菜单：推送有更新的包 / 推送全部 / 手动勾选
+# ================================================================
+$autoUploads = @(Get-Uploads $pkgInfo @("missing"))
+$autoCount   = @($pkgInfo | Where-Object { $_.NeedsPush }).Count
+$toPush = $null
+while ($null -eq $toPush) {
+    Write-Host "--------------------------------------------------------"
+    $col1 = if ($autoUploads.Count -gt 0) { "White" } else { "DarkGray" }
+    Write-Host ("  [1] 推送有更新的包（{0} 个包，只推缺这个版本的源）" -f $autoCount) -ForegroundColor $col1
+    Write-Host ("  [2] 推送全部（{0} 个包，所有源）" -f $pkgInfo.Count)
+    Write-Host "  [3] 手动勾选（已存在的源自动跳过）"
+    Write-Host "  [Esc] 退出"
+    Write-Host "--------------------------------------------------------"
+    $topKey = [Console]::ReadKey($true)
+
+    if ($topKey.Key -eq "Escape") {
+        Write-Host ""
+        Write-Host "已取消，未推送任何包。" -ForegroundColor Yellow
+        Read-Host "按回车键退出"; exit 0
+    }
+
+    $list = $null
+    switch ($topKey.KeyChar) {
+        '1' { $list = $autoUploads }
+        '2' { $list = @(Get-Uploads $pkgInfo @("missing", "exists", "unknown")) }
+        '3' { $list = @(Get-Uploads @(Select-PackagesManually $pkgInfo) @("missing", "unknown")) }
+    }
+    if ($null -eq $list) { continue }
+    if ($list.Count -eq 0) {
+        Write-Host "  [!] 没有需要推送的：这些版本在各个源上都已存在，或者没查到（没查到的请用 [3] 勾选）。" -ForegroundColor Yellow
+        Write-Host ""
+        continue
+    }
+    if (Confirm-Uploads $list) { $toPush = $list }
+}
+
+# --- 并行推送 ---
+$totalSize = 0
+foreach ($x in $toPush) { $totalSize += $x.Pkg.Length }
+
+$jobs = @(foreach ($x in $toPush) {
+    $startTime = [datetime]::UtcNow
+    Write-Host "[开始] [$($x.Target.Name)] $($x.Pkg.Name)  [$(Format-Size $x.Pkg.Length)]" -ForegroundColor Cyan
+    $proc = Start-Curl "$($x.Target.ResolveArg) -s -S -X PUT `"$($x.Target.Url)`" -H `"X-NuGet-ApiKey: $($x.Target.ApiKey)`" -H `"X-NuGet-Client-Version: 4.1.0`" -F `"package=@$($x.Pkg.FullName)`" -w `"\n%{http_code}`""
+    [pscustomobject]@{ Target = $x.Target.Name; Name = $x.Pkg.Name; Length = $x.Pkg.Length; Process = $proc; StartTime = $startTime; Success = $false }
+})
 $spinner = '|','/','-','\'
 $i = 0
 while ($jobs | Where-Object { -not $_.Process.HasExited }) {
-    $done    = ($jobs | Where-Object { $_.Process.HasExited }).Count
+    $done    = @($jobs | Where-Object { $_.Process.HasExited }).Count
     $running = $jobs.Count - $done
     Write-Host "`r$($spinner[$i % 4])  正在上传... (已完成 $done/$($jobs.Count)，进行中 $running)   " -NoNewline
     $i++
@@ -136,7 +425,7 @@ $totalTime  = 0.0
 
 foreach ($j in $jobs) {
     $stdout  = $j.Process.StandardOutput.ReadToEnd()
-    $elapsed = ([datetime]::UtcNow - $j.StartTime).TotalSeconds
+    $elapsed = ($j.Process.ExitTime.ToUniversalTime() - $j.StartTime).TotalSeconds
     $lines   = $stdout.Trim().Split("`n")
     $status  = $lines[-1].Trim()
     $ok      = [bool]($status -match "^2")
@@ -157,7 +446,7 @@ foreach ($j in $jobs) {
     Write-Host "    耗时 : $("{0:F2}" -f $elapsed) 秒"
     Write-Host ""
 
-    $j | Add-Member -NotePropertyName Success -NotePropertyValue $ok
+    $j.Success = $ok
     if ($ok) { $successCnt++ }
     $totalTime = [Math]::Max($totalTime, $elapsed)
 }
@@ -167,6 +456,7 @@ Write-Host "========================================================"
 Write-Host "  推送结果汇总"
 foreach ($target in $targets) {
     $tJobs    = @($jobs | Where-Object { $_.Target -eq $target.Name })
+    if ($tJobs.Count -eq 0) { continue }
     $tSuccess = @($tJobs | Where-Object { $_.Success }).Count
     Write-Host ("  [{0,-10}] {1} / {2} 个包成功" -f $target.Name, $tSuccess, $tJobs.Count)
 }
