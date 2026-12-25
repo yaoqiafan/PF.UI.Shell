@@ -308,6 +308,17 @@ Themes\Styles\Custom\Window.xaml
   <system:Double x:Key="FontSize.Caption.Mini">11</system:Double>
   <system:Double x:Key="DefaultControlHeight">30</system:Double>
   <system:Double x:Key="SmallControlHeight">20</system:Double>
+  <Thickness x:Key="ControlPadding">10,5</Thickness>
+  <system:Double x:Key="TableRowHeight">40</system:Double>
+  <system:Double x:Key="TableHeaderHeight">36</system:Double>
+  <system:Double x:Key="IndicatorSize">16</system:Double>
+  <system:Double x:Key="RadioIndicatorSize">18</system:Double>
+  <system:Double x:Key="IndicatorMarkSize">12</system:Double>
+  <system:Double x:Key="IndicatorMarkThickness">2</system:Double>
+  <system:Double x:Key="IndicatorDotSize">8</system:Double>
+  <system:Double x:Key="SwitchHeight">20</system:Double>
+  <system:Double x:Key="InputIconSize">14</system:Double>
+  <system:Double x:Key="SpinnerIconHeight">6</system:Double>
   <system:Double x:Key="CompactControlHeight">28</system:Double>
   <system:Double x:Key="RegularControlHeight">32</system:Double>
   <system:Double x:Key="TouchControlHeight">44</system:Double>
@@ -857,7 +868,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:TitleElement.MarginOnTheLeft" Value="0,7,6,0" />
     <Setter Property="pf:TitleElement.MarginOnTheTop" Value="8,0,0,5" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="{StaticResource DefaultInputPadding}" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -1173,10 +1184,10 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Focusable" Value="False" />
     <Setter Property="HorizontalAlignment" Value="Right" />
     <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
-    <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     <Setter Property="Padding" Value="10" />
     <Setter Property="Margin" Value="10" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template" Value="{StaticResource ChatBubbleStringBaseTemplate}" />
     <Setter Property="IsRead" Value="{Binding IsSelected, RelativeSource={RelativeSource Self}}" />
     <Setter Property="MaxWidth" Value="280" />
@@ -1377,10 +1388,10 @@ Themes\Styles\Custom\Window.xaml
       <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
       <pf:ToggleBlock Grid.Column="1" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
         <pf:ToggleBlock.UnCheckedContent>
-          <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+          <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
         </pf:ToggleBlock.UnCheckedContent>
         <pf:ToggleBlock.CheckedContent>
-          <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+          <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
         </pf:ToggleBlock.CheckedContent>
       </pf:ToggleBlock>
       <pf:ToggleBlock Grid.Column="0" Grid.ColumnSpan="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick" />
@@ -1470,10 +1481,10 @@ Themes\Styles\Custom\Window.xaml
       <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
       <pf:ToggleBlock Grid.Column="1" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
         <pf:ToggleBlock.UnCheckedContent>
-          <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+          <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
         </pf:ToggleBlock.UnCheckedContent>
         <pf:ToggleBlock.CheckedContent>
-          <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+          <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
         </pf:ToggleBlock.CheckedContent>
       </pf:ToggleBlock>
       <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
@@ -1799,7 +1810,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:TitleElement.MarginOnTheLeft" Value="0,7,6,0" />
     <Setter Property="pf:TitleElement.MarginOnTheTop" Value="8,0,0,5" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="{StaticResource DefaultInputPadding}" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Left" />
@@ -2290,8 +2301,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TableHeaderBrush}" />
     <Setter Property="pf:TitleElement.TitlePlacement" Value="Top" />
     <Setter Property="pf:TitleElement.Padding" Value="4 0" />
-    <Setter Property="pf:TitleElement.MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="pf:TitleElement.MinWidth" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:TitleElement.MinHeight" Value="{DynamicResource DefaultControlHeight}" />
+    <Setter Property="pf:TitleElement.MinWidth" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
@@ -2441,7 +2452,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalAlignment" Value="Center" />
     <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Label">
@@ -2619,7 +2630,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="MenuBaseStyle" TargetType="Menu">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:MenuAttach.ItemPadding" Value="{StaticResource DefaultControlPadding}" />
+    <Setter Property="pf:MenuAttach.ItemPadding" Value="{DynamicResource ControlPadding}" />
     <Setter Property="pf:MenuAttach.PopupVerticalOffset" Value="-9" />
     <Setter Property="pf:MenuAttach.PopupHorizontalOffset" Value="10" />
     <Setter Property="OverridesDefaultStyle" Value="True" />
@@ -2672,8 +2683,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="ItemMargin" Value="4,0" />
-    <Setter Property="ItemWidth" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="ItemHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="ItemWidth" Value="{DynamicResource DefaultControlHeight}" />
+    <Setter Property="ItemHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="pf:PinBox">
@@ -4385,7 +4396,7 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="HighlightTextBlockBaseStyle" TargetType="pf:HighlightTextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="HighlightBrush" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="HighlightTextBrush" Value="{DynamicResource TextIconBrush}" />
+    <Setter Property="HighlightTextBrush" Value="{DynamicResource PrimaryFillTextBrush}" />
   </Style>
   <Style x:Key="WatermarkTextBoxBaseStyle" TargetType="pf:WatermarkTextBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -4667,12 +4678,12 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ExpandCollapseToggleStyle" TargetType="ToggleButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Focusable" Value="False" />
-    <Setter Property="Width" Value="16" />
-    <Setter Property="Height" Value="16" />
+    <Setter Property="Width" Value="{DynamicResource IndicatorSize}" />
+    <Setter Property="Height" Value="{DynamicResource IndicatorSize}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
-          <Border Width="16" Height="16" Padding="4" Background="Transparent">
+          <Border Width="{DynamicResource IndicatorSize}" Height="{DynamicResource IndicatorSize}" Padding="4" Background="Transparent">
             <!--  箭头角度由 ExpandAnimation 转过去（3.0，0.15 秒），原先是直接换 RotateTransform  -->
             <Path x:Name="ExpandPath" pf:ExpandAnimation.ArrowAngle="-90" Data="{StaticResource TreeArrow}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=TreeViewItem}}" RenderTransformOrigin="0.5,0.5" Stretch="Uniform" />
           </Border>
@@ -6509,9 +6520,9 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="ButtonBaseBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="ButtonBase">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <!--<Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />-->
+    <!--<Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />-->
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-    <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
+    <Setter Property="Padding" Value="{DynamicResource ControlPadding}" />
     <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="HorizontalAlignment" Value="Center" />
@@ -6527,7 +6538,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Margin" Value="0,0,0,2" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Template">
@@ -6572,7 +6583,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
     <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
     <Setter Property="ScrollViewer.PanningMode" Value="Both" />
     <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
@@ -6839,7 +6850,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
     <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Margin" Value="-1,0,0,0" />
     <Setter Property="Template">
@@ -7020,12 +7031,12 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border Width="16" Height="16" Background="{TemplateBinding Background}" CornerRadius="{StaticResource DefaultCornerRadius}" />
-            <pf:SimplePanel x:Name="markGrid" Grid.Column="0" Width="16" Height="16">
-              <Path x:Name="path" Width="12" Height="12" Data="{StaticResource CheckedGeometry}" FlowDirection="LeftToRight" Stretch="Uniform" Stroke="{DynamicResource OnPrimaryBrush}" StrokeDashArray="8,8" StrokeDashOffset="8" StrokeThickness="2" UseLayoutRounding="True" />
+            <Border Width="{DynamicResource IndicatorSize}" Height="{DynamicResource IndicatorSize}" Background="{TemplateBinding Background}" CornerRadius="{StaticResource DefaultCornerRadius}" />
+            <pf:SimplePanel x:Name="markGrid" Grid.Column="0" Width="{DynamicResource IndicatorSize}" Height="{DynamicResource IndicatorSize}">
+              <Path x:Name="path" Width="{DynamicResource IndicatorMarkSize}" Height="{DynamicResource IndicatorMarkSize}" Data="{StaticResource CheckedGeometry}" FlowDirection="LeftToRight" Stretch="Uniform" Stroke="{DynamicResource OnPrimaryBrush}" StrokeDashArray="8,8" StrokeDashOffset="8" StrokeThickness="{DynamicResource IndicatorMarkThickness}" UseLayoutRounding="True" />
               <Rectangle x:Name="indeterminateMark" Margin="2" Fill="{DynamicResource PrimaryBrush}" Opacity="0" RadiusX="2" RadiusY="2" />
             </pf:SimplePanel>
-            <Border x:Name="border" Width="16" Height="16" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource DefaultCornerRadius}" />
+            <Border x:Name="border" Width="{DynamicResource IndicatorSize}" Height="{DynamicResource IndicatorSize}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{StaticResource DefaultCornerRadius}" />
             <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -7085,7 +7096,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Margin" Value="0,0,0,2" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
     <Setter Property="Template">
       <Setter.Value>
@@ -7128,10 +7139,10 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <pf:ToggleBlock Grid.Column="1" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <pf:ToggleBlock Grid.Column="0" Grid.ColumnSpan="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick" />
@@ -7214,10 +7225,10 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <pf:ToggleBlock Grid.Column="1" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <pf:ToggleBlock Grid.Column="0" Grid.ColumnSpan="2" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick" />
@@ -7299,10 +7310,10 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <pf:ToggleBlock Grid.Column="1" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
@@ -7381,10 +7392,10 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <pf:ToggleBlock Grid.Column="1" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
@@ -7453,7 +7464,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Margin" Value="0,0,0,2" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
     <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
@@ -7518,7 +7529,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template" Value="{StaticResource ComboBoxTopTemplate}" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Style.Triggers>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -7636,7 +7647,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
     <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
     <Setter Property="ScrollViewer.PanningMode" Value="Both" />
     <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
@@ -7689,7 +7700,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="SnapsToDevicePixels" Value="True" />
     <Setter Property="Padding" Value="10,0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Background" Value="{DynamicResource ItemBrush}" />
@@ -7872,7 +7883,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="Auto" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="pf:PasswordBoxAttach.IsMonitoring" Value="True" />
     <Setter Property="Template" Value="{StaticResource PasswordBoxExtendTopTemplate}" />
     <Style.Triggers>
@@ -7914,7 +7925,7 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ProgressBarBaseStyle" TargetType="ProgressBar">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <!--  进度块上的文字颜色，状态色变体各自配 On* 前景色  -->
-    <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+    <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryFillTextBrush}" />
     <Setter Property="pf:VisualElement.Text">
       <Setter.Value>
         <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
@@ -8116,8 +8127,8 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
               <ColumnDefinition />
             </Grid.ColumnDefinitions>
-            <Border Width="16" Height="16" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" CornerRadius="8">
-              <Ellipse x:Name="optionMark" Grid.Column="0" Width="8" Height="8" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" RenderTransformOrigin="0.5,0.5">
+            <Border Width="{DynamicResource IndicatorSize}" Height="{DynamicResource IndicatorSize}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" CornerRadius="12">
+              <Ellipse x:Name="optionMark" Grid.Column="0" Width="{DynamicResource IndicatorDotSize}" Height="{DynamicResource IndicatorDotSize}" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" RenderTransformOrigin="0.5,0.5">
                 <Ellipse.RenderTransform>
                   <TransformGroup>
                     <ScaleTransform ScaleX="0" ScaleY="0" />
@@ -8125,7 +8136,7 @@ Themes\Styles\Custom\Window.xaml
                 </Ellipse.RenderTransform>
               </Ellipse>
             </Border>
-            <Border x:Name="border" Grid.Column="0" Width="16" Height="16" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" />
+            <Border x:Name="border" Grid.Column="0" Width="{DynamicResource IndicatorSize}" Height="{DynamicResource IndicatorSize}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="12" />
             <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -8313,7 +8324,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Margin" Value="-1,0,0,0" />
     <Setter Property="pf:IconElement.Width" Value="16" />
@@ -8517,7 +8528,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Margin" Value="0,0,0,2" />
     <Setter Property="BorderBrush" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
     <Setter Property="Template">
       <Setter.Value>
@@ -9239,7 +9250,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
     <Setter Property="Margin" Value="0" />
     <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Stretch" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
@@ -9379,7 +9390,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Margin" Value="-1,0,0,0" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
@@ -9489,7 +9500,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Height" Value="Auto" />
     <Setter Property="Template" Value="{StaticResource TextBoxExtendTopTemplate}" />
     <Style.Triggers>
@@ -9573,8 +9584,8 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ToggleButtonIconBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="ToggleButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
-    <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Width" Value="{DynamicResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="8" />
     <Setter Property="pf:IconSwitchElement.Geometry" Value="{x:Null}" />
     <Setter Property="pf:IconSwitchElement.GeometrySelected" Value="{x:Null}" />
@@ -9662,7 +9673,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Padding" Value="6,0,0,0" />
-    <Setter Property="Height" Value="20" />
+    <Setter Property="Height" Value="{DynamicResource SwitchHeight}" />
     <Setter Property="Template" Value="{StaticResource ToggleButtonSwitchTemplate}" />
   </Style>
   <Style x:Key="ToggleButtonGroupItemBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="ToggleButton">
@@ -9674,7 +9685,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Margin" Value="-1,0,0,0" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
@@ -9792,7 +9803,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="BorderThickness" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Margin" Value="0,0,0,2" />
     <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
     <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
@@ -10033,7 +10044,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="ButtonIconCircular" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Width" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
     <Setter Property="Padding" Value="6" />
@@ -10580,7 +10591,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Padding" Value="10,0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <!--  时分秒是密排的滚轮，不用列表的卡片式行：透明底，选中为圆角色块  -->
@@ -11175,7 +11186,7 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="PaginationButtonStyle" BasedOn="{StaticResource BaseStyle}" TargetType="RadioButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="GroupName" Value="1" />
-    <Setter Property="MinWidth" Value="30" />
+    <Setter Property="MinWidth" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
@@ -11183,7 +11194,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="HorizontalContentAlignment" Value="Center" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Margin" Value="-1,0,0,0" />
     <Setter Property="Template">
@@ -11251,7 +11262,7 @@ Themes\Styles\Custom\Window.xaml
       <Setter.Value>
         <ControlTemplate TargetType="pf:Pagination">
           <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
-            <Button x:Name="PART_ButtonLeft" Height="{StaticResource DefaultControlHeight}" MinWidth="30" pf:IconElement.Height="12" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="pf:ControlCommands.Prev" />
+            <Button x:Name="PART_ButtonLeft" Height="{DynamicResource DefaultControlHeight}" MinWidth="{DynamicResource DefaultControlHeight}" pf:IconElement.Height="12" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="pf:ControlCommands.Prev" />
             <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" ZIndex="999">
               <pf:Interaction.Triggers>
                 <pf:RoutedEventTrigger RoutedEvent="RadioButton.Checked">
@@ -11274,7 +11285,7 @@ Themes\Styles\Custom\Window.xaml
               </Grid>
               <RadioButton Name="PART_ButtonLast" Content="10" Style="{TemplateBinding PaginationButtonStyle}" />
             </StackPanel>
-            <Button x:Name="PART_ButtonRight" Height="{StaticResource DefaultControlHeight}" MinWidth="30" pf:IconElement.Height="12" Margin="-1,0,0,0" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="pf:ControlCommands.Next" />
+            <Button x:Name="PART_ButtonRight" Height="{DynamicResource DefaultControlHeight}" MinWidth="{DynamicResource DefaultControlHeight}" pf:IconElement.Height="12" Margin="-1,0,0,0" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="pf:ControlCommands.Next" />
             <pf:NumericUpDown x:Name="PART_Jump" Margin="6,0,0,0" IsEnabled="{TemplateBinding IsJumpEnabled}" Maximum="{Binding MaxPageCount, RelativeSource={RelativeSource TemplatedParent}}" Minimum="1" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
             <Button Margin="6,0,0,0" Command="pf:ControlCommands.Jump" Content="{DynamicResource Lang.GoTo}" IsEnabled="{TemplateBinding IsJumpEnabled}" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
           </StackPanel>
@@ -11348,7 +11359,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="1" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Margin" Value="-1,0,0,0" />
     <Setter Property="Template">
@@ -11442,12 +11453,12 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
               <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
-            <Border Width="18" Height="18" Background="{TemplateBinding Background}" CornerRadius="9" />
-            <Grid x:Name="markGrid" Grid.Column="0" Width="18" Height="18" Background="Transparent">
-              <Path x:Name="path" Width="12" Height="12" Data="{StaticResource CheckedGeometry}" FlowDirection="LeftToRight" Stretch="Uniform" Stroke="{DynamicResource OnPrimaryBrush}" StrokeDashArray="8,8" StrokeDashOffset="8" StrokeThickness="2" UseLayoutRounding="True" />
+            <Border Width="{DynamicResource RadioIndicatorSize}" Height="{DynamicResource RadioIndicatorSize}" Background="{TemplateBinding Background}" CornerRadius="13" />
+            <Grid x:Name="markGrid" Grid.Column="0" Width="{DynamicResource RadioIndicatorSize}" Height="{DynamicResource RadioIndicatorSize}" Background="Transparent">
+              <Path x:Name="path" Width="{DynamicResource IndicatorMarkSize}" Height="{DynamicResource IndicatorMarkSize}" Data="{StaticResource CheckedGeometry}" FlowDirection="LeftToRight" Stretch="Uniform" Stroke="{DynamicResource OnPrimaryBrush}" StrokeDashArray="8,8" StrokeDashOffset="8" StrokeThickness="{DynamicResource IndicatorMarkThickness}" UseLayoutRounding="True" />
               <Rectangle x:Name="indeterminateMark" Fill="Transparent" Opacity="0" RadiusX="5" RadiusY="5" />
             </Grid>
-            <Border x:Name="border" Width="18" Height="18" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="9" />
+            <Border x:Name="border" Width="{DynamicResource RadioIndicatorSize}" Height="{DynamicResource RadioIndicatorSize}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="13" />
             <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
@@ -11849,7 +11860,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="RepeatButtonIconCircular" BasedOn="{StaticResource RepeatButtonBaseStyle}" TargetType="RepeatButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Width" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
     <Setter Property="Padding" Value="6" />
@@ -12054,7 +12065,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Margin" Value="0" />
     <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Stretch" />
     <Setter Property="Template">
@@ -12253,7 +12264,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="VerticalContentAlignment" Value="Stretch" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Padding" Value="10,0" />
     <Setter Property="Template">
       <Setter.Value>
@@ -12681,8 +12692,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="Padding" Value="0" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="Width" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
+    <Setter Property="Width" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
@@ -13257,7 +13268,7 @@ Themes\Styles\Custom\Window.xaml
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-      <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
+      <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
       <Border Grid.Column="0" Margin="-4,0">
         <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
       </Border>
@@ -13339,7 +13350,7 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=pf:CheckComboBox}, Converter={StaticResource Object2VisibilityReConverter}}" />
-        <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
+        <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
         <Border Grid.Column="0" Margin="-4,0">
           <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
         </Border>
@@ -13422,7 +13433,7 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=pf:CheckComboBox}, Converter={StaticResource Object2VisibilityReConverter}}" />
-        <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
+        <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
         <Border Grid.Column="0" Margin="-4,0">
           <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
         </Border>
@@ -13506,11 +13517,11 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=pf:CheckComboBox}, Converter={StaticResource Object2VisibilityReConverter}}" />
-        <ToggleButton Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
+        <ToggleButton Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
         <Border Grid.Column="0" Margin="-4,0">
           <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
         </Border>
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,4,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Hidden" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,4,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Hidden" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -13623,11 +13634,11 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding SelectedItem, RelativeSource={RelativeSource AncestorType=pf:CheckComboBox}, Converter={StaticResource Object2VisibilityReConverter}}" />
-        <ToggleButton Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
+        <ToggleButton Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
         <Border Grid.Column="0" Margin="-4,0">
           <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
         </Border>
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,4,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Hidden" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,4,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Hidden" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -13742,15 +13753,15 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <pf:ToggleBlock Grid.Column="2" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <pf:ToggleBlock Grid.Column="0" Grid.ColumnSpan="3" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick" />
         <ContentPresenter x:Name="contentPresenter" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -13869,15 +13880,15 @@ Themes\Styles\Custom\Window.xaml
         <TextBlock Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <pf:ToggleBlock Grid.Column="2" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <pf:ToggleBlock Grid.Column="0" Grid.ColumnSpan="3" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick" />
         <ContentPresenter x:Name="contentPresenter" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Content="{TemplateBinding SelectionBoxItem}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" IsHitTestVisible="false" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Margin="1" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -13995,15 +14006,15 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <pf:ToggleBlock Grid.Column="2" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -14118,15 +14129,15 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <pf:ToggleBlock Grid.Column="2" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -14266,15 +14277,15 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <pf:ToggleBlock Grid.Column="2" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -14389,15 +14400,15 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <pf:ToggleBlock Grid.Column="2" Padding="1,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" ToggleGesture="LeftClick">
           <pf:ToggleBlock.UnCheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource DownGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.UnCheckedContent>
           <pf:ToggleBlock.CheckedContent>
-            <Path Width="14" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
+            <Path Width="{DynamicResource InputIconSize}" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Right" VerticalAlignment="Center" Data="{StaticResource UpGeometry}" Fill="{DynamicResource SecondaryTextBrush}" Stretch="Uniform" />
           </pf:ToggleBlock.CheckedContent>
         </pf:ToggleBlock>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <TextBox x:Name="PART_EditableTextBox" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" IsReadOnly="{Binding IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ComboBoxEditableTextBox}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}">
           <Decorator Margin="8,0">
             <!--  阴影画在内容背后的空 Border 上，内容滚动、悬停时不用重算阴影  -->
@@ -14563,7 +14574,7 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style x:Key="ContextMenuBaseStyle" TargetType="ContextMenu">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="pf:MenuAttach.ItemPadding" Value="{StaticResource DefaultControlPadding}" />
+    <Setter Property="pf:MenuAttach.ItemPadding" Value="{DynamicResource ControlPadding}" />
     <Setter Property="pf:MenuAttach.PopupVerticalOffset" Value="-9" />
     <Setter Property="pf:MenuAttach.PopupHorizontalOffset" Value="10" />
     <!-- 3.0：浮层表面色，圆角中档 8；内边距 4，菜单项圆角 4（内圆角 = 外圆角 − 内边距） -->
@@ -14676,7 +14687,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
           </Grid>
@@ -14730,7 +14741,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -14782,7 +14793,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -14823,7 +14834,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="Auto" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template" Value="{StaticResource DatePickerExtendTopTemplate}" />
     <Style.Triggers>
       <Trigger Property="pf:InfoElement.TitlePlacement" Value="Left">
@@ -14849,8 +14860,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -14928,8 +14939,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource CalendarGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <DatePickerTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="{TemplateBinding Focusable}" Style="{StaticResource DatePickerTextBoxStyle}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -15013,7 +15024,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" />
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
           </Grid>
@@ -15067,7 +15078,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -15119,7 +15130,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -15160,7 +15171,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="Auto" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template" Value="{StaticResource DateTimePickerExtendTopTemplate}" />
     <Style.Triggers>
       <Trigger Property="pf:InfoElement.TitlePlacement" Value="Left">
@@ -15186,8 +15197,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -15265,8 +15276,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -15479,8 +15490,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-    <Setter Property="MinWidth" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
+    <Setter Property="MinWidth" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     <Setter Property="Template" Value="{StaticResource ExpanderDownTemplate}" />
     <Style.Triggers>
@@ -15945,8 +15956,8 @@ Themes\Styles\Custom\Window.xaml
                 <RowDefinition />
               </Grid.RowDefinitions>
               <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-              <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
-              <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </pf:SimplePanel>
           <ControlTemplate.Triggers>
@@ -15985,8 +15996,8 @@ Themes\Styles\Custom\Window.xaml
           <RowDefinition />
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16027,8 +16038,8 @@ Themes\Styles\Custom\Window.xaml
           <RowDefinition />
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16048,7 +16059,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Height" Value="Auto" />
     <Setter Property="Template" Value="{StaticResource NumericUpDownExtendTopTemplate}" />
     <Style.Triggers>
@@ -16080,9 +16091,9 @@ Themes\Styles\Custom\Window.xaml
           <RowDefinition />
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-        <Button Name="ButtonClear" Grid.RowSpan="2" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <Button Name="ButtonClear" Grid.RowSpan="2" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16140,9 +16151,9 @@ Themes\Styles\Custom\Window.xaml
           <RowDefinition />
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-        <Button Name="ButtonClear" Grid.RowSpan="2" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="6" pf:IconElement.Width="14" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <Button Name="ButtonClear" Grid.RowSpan="2" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16206,8 +16217,8 @@ Themes\Styles\Custom\Window.xaml
       <Border x:Name="border" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="True" />
       <PasswordBox x:Name="PART_PasswordBox" Grid.Row="1" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" PasswordChar="{TemplateBinding PasswordChar}" Style="{StaticResource PasswordBoxPlusInternalStyle}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityReConverter}}" />
       <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="1" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-      <Button Name="ButtonClear" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-      <ToggleButton x:Name="ButtonEye" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource EyeCloseGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource EyeOpenGeometry}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonIconTransparent}" Visibility="{TemplateBinding ShowEyeButton,                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+      <Button Name="ButtonClear" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+      <ToggleButton x:Name="ButtonEye" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource EyeCloseGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource EyeOpenGeometry}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonIconTransparent}" Visibility="{TemplateBinding ShowEyeButton,                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
     </Grid>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="true">
@@ -16264,8 +16275,8 @@ Themes\Styles\Custom\Window.xaml
       <Border x:Name="border" Grid.Column="1" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" SnapsToDevicePixels="True" />
       <PasswordBox x:Name="PART_PasswordBox" Grid.Column="1" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" Foreground="{TemplateBinding Foreground}" PasswordChar="{TemplateBinding PasswordChar}" Style="{StaticResource PasswordBoxPlusInternalStyle}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityReConverter}}" />
       <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Column="1" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Visibility="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource Boolean2VisibilityConverter}}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-      <Button Name="ButtonClear" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-      <ToggleButton x:Name="ButtonEye" Grid.Column="3" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource EyeCloseGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource EyeOpenGeometry}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonIconTransparent}" Visibility="{TemplateBinding ShowEyeButton,                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+      <Button Name="ButtonClear" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+      <ToggleButton x:Name="ButtonEye" Grid.Column="3" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource EyeCloseGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource EyeOpenGeometry}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding ShowPassword, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonIconTransparent}" Visibility="{TemplateBinding ShowEyeButton,                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
     </Grid>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="true">
@@ -16388,7 +16399,7 @@ Themes\Styles\Custom\Window.xaml
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
               <ScrollViewer x:Name="PART_ContentHost" Grid.Row="0" Grid.Column="0" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-              <Button Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+              <Button Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             </Grid>
           </pf:SimplePanel>
           <ControlTemplate.Triggers>
@@ -16424,7 +16435,7 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16458,7 +16469,7 @@ Themes\Styles\Custom\Window.xaml
         </Grid.ColumnDefinitions>
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16479,7 +16490,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="Auto" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template" Value="{StaticResource SearchBarExtendTopTemplate}" />
     <Style.Triggers>
       <Trigger Property="pf:InfoElement.TitlePlacement" Value="Left">
@@ -16505,8 +16516,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <TextBlock Grid.Row="0" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Row="0" Grid.Column="0" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
       </Grid>
@@ -16562,8 +16573,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <TextBlock Grid.Row="0" Grid.Column="0" Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Row="0" Grid.Column="0" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
       </Grid>
@@ -16619,7 +16630,7 @@ Themes\Styles\Custom\Window.xaml
         <ColumnDefinition Width="Auto" />
       </Grid.ColumnDefinitions>
       <Border x:Name="PART_Border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Focusable="True" />
-      <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="14" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
+      <ToggleButton Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Width="{DynamicResource InputIconSize}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" BorderThickness="0" ClickMode="Release" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" Style="{StaticResource ToggleButtonIconTransparent}" />
       <ToggleButton Grid.Column="0" Grid.ColumnSpan="2" Margin="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Background="Transparent" BorderThickness="0" ClickMode="Release" Focusable="False" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}" />
       <pf:UniformSpacingPanel x:Name="PART_Panel" Margin="1" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" ChildWrapping="Wrap" Focusable="True" ItemVerticalAlignment="Center" Spacing="{TemplateBinding TagSpacing}" />
       <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.ColumnSpan="2" AllowsTransparency="true" IsOpen="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}}" Placement="Bottom" PlacementTarget="{Binding ElementName=PART_Border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False">
@@ -16641,7 +16652,7 @@ Themes\Styles\Custom\Window.xaml
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition />
                       </Grid.ColumnDefinitions>
-                      <Path Grid.Column="0" Width="14" Height="14" Margin="6,0,0,0" Data="{StaticResource SearchGeometry}" Fill="{DynamicResource ThirdlyTextBrush}" Stretch="Uniform" />
+                      <Path Grid.Column="0" Width="{DynamicResource InputIconSize}" Height="{DynamicResource InputIconSize}" Margin="6,0,0,0" Data="{StaticResource SearchGeometry}" Fill="{DynamicResource ThirdlyTextBrush}" Stretch="Uniform" />
                       <TextBox x:Name="PART_SearchBox" Grid.Column="1" Padding="6,5" Background="Transparent" BorderThickness="0" FocusVisualStyle="{x:Null}" />
                     </Grid>
                   </pf:SimplePanel>
@@ -16697,7 +16708,7 @@ Themes\Styles\Custom\Window.xaml
   </ControlTemplate>
   <Style x:Key="SplitButtonBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="pf:SplitButton">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-    <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
     <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
@@ -16890,7 +16901,7 @@ Themes\Styles\Custom\Window.xaml
           <Border.CacheMode>
             <BitmapCache SnapsToDevicePixels="True" />
           </Border.CacheMode>
-          <RepeatButton Focusable="False" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{StaticResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonLeft" />
+          <RepeatButton Focusable="False" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{DynamicResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonLeft" />
         </Border>
         <pf:ScrollViewer HorizontalScrollBarVisibility="Hidden" CanMouseWheel="True" pf:ScrollViewerAttach.Orientation="Horizontal" IsInertiaEnabled="True" Grid.Row="0" Grid.Column="1" IsDeferredScrollingEnabled="True" x:Name="PART_OverflowScrollviewer">
           <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrush}" Name="PART_HeaderBorder">
@@ -16911,7 +16922,7 @@ Themes\Styles\Custom\Window.xaml
             <BitmapCache SnapsToDevicePixels="True" />
           </Border.CacheMode>
           <StackPanel Orientation="Horizontal">
-            <RepeatButton Focusable="False" Visibility="{TemplateBinding ShowScrollButton,Converter={StaticResource Boolean2VisibilityConverter}}" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{StaticResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonRight" />
+            <RepeatButton Focusable="False" Visibility="{TemplateBinding ShowScrollButton,Converter={StaticResource Boolean2VisibilityConverter}}" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{DynamicResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonRight" />
             <Border Visibility="{Binding Visibility,ElementName=PART_OverflowButton}" Width="1" Background="{DynamicResource BorderBrush}" />
             <pf:ContextMenuToggleButton x:Name="PART_OverflowButton" Visibility="Collapsed" Padding="0" pf:IconElement.Width="14" Height="Auto" BorderThickness="0" Background="{DynamicResource SecondaryRegionBrush}" Style="{StaticResource ToggleButtonIconTransparent}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" />
           </StackPanel>
@@ -17062,7 +17073,7 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -17115,7 +17126,7 @@ Themes\Styles\Custom\Window.xaml
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
         <TextBlock Margin="{TemplateBinding Padding}" HorizontalAlignment="Stretch" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                  Converter={StaticResource String2VisibilityReConverter}}" />
         <ScrollViewer x:Name="PART_ContentHost" Grid.Column="0" Margin="-2,0,0,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -17172,7 +17183,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
             <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+            <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
             <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" />
             <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
           </Grid>
@@ -17226,7 +17237,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -17278,7 +17289,7 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="2" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -17319,7 +17330,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Height" Value="Auto" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Setter Property="Template" Value="{StaticResource TimePickerExtendTopTemplate}" />
     <Style.Triggers>
       <Trigger Property="pf:InfoElement.TitlePlacement" Value="Left">
@@ -17345,8 +17356,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -17424,8 +17435,8 @@ Themes\Styles\Custom\Window.xaml
           <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <Border x:Name="border" Grid.ColumnSpan="3" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
-        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="14" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="14" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+        <Button Name="ButtonClear" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
+        <Button x:Name="PART_Button" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource ClockGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" />
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.Row="0" Grid.Column="0" Padding="{TemplateBinding Padding}" HorizontalAlignment="Stretch" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="{TemplateBinding Focusable}" Foreground="{TemplateBinding Foreground}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Popup pf:PopupMaterial.Attach="True" x:Name="PART_Popup" Grid.Column="0" AllowsTransparency="True" Placement="Bottom" PlacementTarget="{Binding ElementName=border}" PopupAnimation="{StaticResource {x:Static SystemParameters.ComboBoxPopupAnimationKey}}" StaysOpen="False" />
       </Grid>
@@ -17635,8 +17646,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle}" />
     <!--  3.0 起去掉内边距（行之间用分隔线）；行高 3.0 为 36，3.1 起 40  -->
     <Setter Property="Padding" Value="0" />
-    <Setter Property="RowHeight" Value="40" />
-    <Setter Property="ColumnHeaderHeight" Value="36" />
+    <Setter Property="RowHeight" Value="{DynamicResource TableRowHeight}" />
+    <Setter Property="ColumnHeaderHeight" Value="{DynamicResource TableHeaderHeight}" />
     <Setter Property="pf:DataGridAttach.TextColumnStyle" Value="{StaticResource DataGridTextColumnStyle}" />
     <Setter Property="pf:DataGridAttach.EditingTextColumnStyle" Value="{StaticResource DataGridEditingTextColumnStyle}" />
     <Setter Property="pf:DataGridAttach.ComboBoxColumnStyle" Value="{StaticResource DataGridComboBoxColumnStyle}" />
@@ -18758,7 +18769,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template" Value="{StaticResource CheckComboBoxExtendTopTemplate}" />
     <Setter Property="pf:InfoElement.Symbol" Value="●" />
     <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-    <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+    <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
     <Style.Triggers>
       <Trigger Property="pf:InfoElement.TitlePlacement" Value="Left">
         <Setter Property="Template" Value="{StaticResource CheckComboBoxExtendLeftTemplate}" />

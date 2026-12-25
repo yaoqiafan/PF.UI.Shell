@@ -6,7 +6,7 @@
   
     <Style x:Key="ContextMenuBaseStyle" TargetType="ContextMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pf:MenuAttach.ItemPadding" Value="{StaticResource DefaultControlPadding}" />
+        <Setter Property="pf:MenuAttach.ItemPadding" Value="{DynamicResource ControlPadding}" />
         <Setter Property="pf:MenuAttach.PopupVerticalOffset" Value="-9" />
         <Setter Property="pf:MenuAttach.PopupHorizontalOffset" Value="10" />
         <!-- 3.0：浮层表面色，圆角中档 8；内边距 4，菜单项圆角 4（内圆角 = 外圆角 − 内边距） -->

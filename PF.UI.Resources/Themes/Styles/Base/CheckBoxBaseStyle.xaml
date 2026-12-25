@@ -57,26 +57,26 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Border
-                            Width="16"
-                            Height="16"
+                            Width="{DynamicResource IndicatorSize}"
+                            Height="{DynamicResource IndicatorSize}"
                             Background="{TemplateBinding Background}"
                             CornerRadius="{StaticResource DefaultCornerRadius}" />
                         <pf:SimplePanel
                             x:Name="markGrid"
                             Grid.Column="0"
-                            Width="16"
-                            Height="16">
+                            Width="{DynamicResource IndicatorSize}"
+                            Height="{DynamicResource IndicatorSize}">
                             <Path
                                 x:Name="path"
-                                Width="12"
-                                Height="12"
+                                Width="{DynamicResource IndicatorMarkSize}"
+                                Height="{DynamicResource IndicatorMarkSize}"
                                 Data="{StaticResource CheckedGeometry}"
                                 FlowDirection="LeftToRight"
                                 Stretch="Uniform"
                                 Stroke="{DynamicResource OnPrimaryBrush}"
                                 StrokeDashArray="8,8"
                                 StrokeDashOffset="8"
-                                StrokeThickness="2"
+                                StrokeThickness="{DynamicResource IndicatorMarkThickness}"
                                 UseLayoutRounding="True" />
                             <Rectangle
                                 x:Name="indeterminateMark"
@@ -88,8 +88,8 @@
                         </pf:SimplePanel>
                         <Border
                             x:Name="border"
-                            Width="16"
-                            Height="16"
+                            Width="{DynamicResource IndicatorSize}"
+                            Height="{DynamicResource IndicatorSize}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{StaticResource DefaultCornerRadius}" />

@@ -15,6 +15,18 @@
     <!-- 控件尺寸 -->
     <system:Double x:Key="DefaultControlHeight">30</system:Double>
     <system:Double x:Key="SmallControlHeight">20</system:Double>
+    <!--  界面密度：以上 DefaultControlHeight 和下面这些键随 ThemeManager.ApplyDensity 变，要用 DynamicResource 引用  -->
+    <Thickness x:Key="ControlPadding">10,5</Thickness>
+    <system:Double x:Key="TableRowHeight">40</system:Double>
+    <system:Double x:Key="TableHeaderHeight">36</system:Double>
+    <system:Double x:Key="IndicatorSize">16</system:Double>
+    <system:Double x:Key="RadioIndicatorSize">18</system:Double>
+    <system:Double x:Key="IndicatorMarkSize">12</system:Double>
+    <system:Double x:Key="IndicatorMarkThickness">2</system:Double>
+    <system:Double x:Key="IndicatorDotSize">8</system:Double>
+    <system:Double x:Key="SwitchHeight">20</system:Double>
+    <system:Double x:Key="InputIconSize">14</system:Double>
+    <system:Double x:Key="SpinnerIconHeight">6</system:Double>
     <!--  高度三档：只供页面按需引用，控件默认高度仍是上面的 30 / 20  -->
     <system:Double x:Key="CompactControlHeight">28</system:Double>
     <system:Double x:Key="RegularControlHeight">32</system:Double>

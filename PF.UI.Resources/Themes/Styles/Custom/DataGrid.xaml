@@ -30,8 +30,8 @@
         <Setter Property="CellStyle" Value="{StaticResource DataGridCellStyle}" />
         <!--  3.0 起去掉内边距（行之间用分隔线）；行高 3.0 为 36，3.1 起 40  -->
         <Setter Property="Padding" Value="0" />
-        <Setter Property="RowHeight" Value="40" />
-        <Setter Property="ColumnHeaderHeight" Value="36" />
+        <Setter Property="RowHeight" Value="{DynamicResource TableRowHeight}" />
+        <Setter Property="ColumnHeaderHeight" Value="{DynamicResource TableHeaderHeight}" />
         <Setter Property="pf:DataGridAttach.TextColumnStyle" Value="{StaticResource DataGridTextColumnStyle}" />
         <Setter Property="pf:DataGridAttach.EditingTextColumnStyle" Value="{StaticResource DataGridEditingTextColumnStyle}" />
         <Setter Property="pf:DataGridAttach.ComboBoxColumnStyle" Value="{StaticResource DataGridComboBoxColumnStyle}" />

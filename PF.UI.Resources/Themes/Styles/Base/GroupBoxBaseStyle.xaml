@@ -86,8 +86,8 @@
         <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TableHeaderBrush}" />
         <Setter Property="pf:TitleElement.TitlePlacement" Value="Top" />
         <Setter Property="pf:TitleElement.Padding" Value="4 0" />
-        <Setter Property="pf:TitleElement.MinHeight" Value="{StaticResource DefaultControlHeight}" />
-        <Setter Property="pf:TitleElement.MinWidth" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="pf:TitleElement.MinHeight" Value="{DynamicResource DefaultControlHeight}" />
+        <Setter Property="pf:TitleElement.MinWidth" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />

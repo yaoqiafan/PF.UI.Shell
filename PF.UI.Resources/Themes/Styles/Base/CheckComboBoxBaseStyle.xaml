@@ -69,7 +69,7 @@
         <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -130,7 +130,7 @@
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
                 HorizontalContentAlignment="Left"
-                pf:IconElement.Width="14"
+                pf:IconElement.Width="{DynamicResource InputIconSize}"
                 pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                 pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                 BorderThickness="0"
@@ -313,7 +313,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                     pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                     BorderThickness="0"
@@ -484,7 +484,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                     pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                     BorderThickness="0"
@@ -608,7 +608,7 @@
         <Setter Property="Template" Value="{StaticResource CheckComboBoxExtendTopTemplate}" />
         <Setter Property="pf:InfoElement.Symbol" Value="●" />
         <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-        <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Style.Triggers>
             <Trigger Property="pf:InfoElement.TitlePlacement" Value="Left">
                 <Setter Property="Template" Value="{StaticResource CheckComboBoxExtendLeftTemplate}" />
@@ -669,7 +669,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                     pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                     BorderThickness="0"
@@ -698,7 +698,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -889,7 +889,7 @@
                     HorizontalAlignment="Stretch"
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                     pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                     BorderThickness="0"
@@ -918,7 +918,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"

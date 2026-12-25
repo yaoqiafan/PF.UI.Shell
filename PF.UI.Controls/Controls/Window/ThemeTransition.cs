@@ -48,6 +48,13 @@ public static class ThemeTransition
     public static void Apply(UIStyle style, FrameworkElement origin, double durationMs = 500) =>
         Run(origin, () => ThemeManager.ApplyStyle(style), durationMs);
 
+    /// <summary>换品牌主色并播放扩散动画，深浅主题和界面风格不变。</summary>
+    /// <param name="accent">品牌主色；null 恢复默认的绿色。</param>
+    /// <param name="origin">圆心所在的元素，一般是被点击的按钮。</param>
+    /// <param name="durationMs">扩散时间（毫秒）。</param>
+    public static void Apply(Color? accent, FrameworkElement origin, double durationMs = 500) =>
+        Run(origin, () => ThemeManager.ApplyAccent(accent), durationMs);
+
     /// <summary>
     ///     执行 <paramref name="change" />（切换主题等会改变外观的操作），并从 <paramref name="origin" /> 处扩散出新外观。
     ///     change 总会同步执行一次。

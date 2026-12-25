@@ -23,6 +23,8 @@ namespace PF.UI.Shared.Tools;
 ///     <para>
 ///         用法：<c>ThemeManager.ApplyTheme(ThemeMode.Dark);</c>，跟随系统：<c>ThemeManager.ApplyTheme(ThemeMode.System);</c>。
 ///         界面风格：<c>ThemeManager.ApplyStyle(UIStyle.Flat);</c>。
+///         品牌主色：<c>ThemeManager.ApplyAccent(Color.FromRgb(0x16, 0x77, 0xFF));</c>，传 null 恢复默认的绿色。
+///         界面密度：<c>ThemeManager.ApplyDensity(UIDensity.Touch);</c>。
 ///         pf:Window 会订阅 <see cref="ThemeChanged"/>，同步 Win11 深色标题栏。
 ///     </para>
 /// </remarks>
@@ -45,10 +47,16 @@ public static class ThemeManager
     /// <summary>当前界面风格，默认 <see cref="UIStyle.Emboss"/>。</summary>
     public static UIStyle Style { get; private set; } = UIStyle.Emboss;
 
+    /// <summary>当前的品牌主色；null 表示用色板自带的绿色。</summary>
+    public static Color? Accent { get; private set; }
+
+    /// <summary>当前的界面密度。</summary>
+    public static UIDensity Density { get; private set; } = UIDensity.Standard;
+
     /// <summary>供 XAML 触发器绑定界面风格：<c>{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}</c>。</summary>
     public static ThemeState State { get; } = new();
 
-    /// <summary>色板替换完成后触发（在 UI 线程上），深浅主题和界面风格变化都会触发。</summary>
+    /// <summary>色板替换完成后触发（在 UI 线程上），深浅主题、界面风格和品牌主色变化都会触发。</summary>
     public static event EventHandler ThemeChanged;
 
     /// <summary>
@@ -90,6 +98,58 @@ public static class ThemeManager
         }
 
         ApplyPalette(Mode == ThemeMode.System ? !IsSystemInLightMode() : IsDark, resources);
+    }
+
+    /// <summary>
+    ///     换品牌主色，深浅主题和界面风格不变；之后再切换主题或风格，主色保持。传 null 恢复默认的绿色。
+    ///     <para>
+    ///         只换强调色（主色按钮、选中、焦点、强调文字等），背景和状态色不变。主色与底色太接近、
+    ///         或压不住白字时会自动调深浅，太亮的主色（黄、浅青）改配深色字，所以实际画出来的可能与传入的略有不同。
+    ///         主色接近红、橙、黄、蓝时会与危险、警告、信息的颜色相近，状态不要只靠颜色区分。
+    ///     </para>
+    /// </summary>
+    /// <param name="accent">品牌主色，忽略透明度。</param>
+    /// <param name="resources">默认是 Application.Current.Resources。</param>
+    public static void ApplyAccent(Color? accent, ResourceDictionary resources = null)
+    {
+        DetectCurrentPalette(resources);
+        Accent = accent is { } color ? Color.FromRgb(color.R, color.G, color.B) : null;
+        ApplyPalette(Mode == ThemeMode.System ? !IsSystemInLightMode() : IsDark, resources);
+    }
+
+    /// <summary>
+    ///     切换界面密度（控件高度、表格行高、勾选框和图标大小），已打开的界面立即更新。
+    ///     <para>带 .Small 的样式、页面里写死的 Height 不跟随；页面自己要跟随时用 <c>{DynamicResource DefaultControlHeight}</c>。</para>
+    /// </summary>
+    /// <param name="density">目标密度。</param>
+    /// <param name="resources">默认是 Application.Current.Resources。</param>
+    public static void ApplyDensity(UIDensity density, ResourceDictionary resources = null)
+    {
+        Density = density;
+        var merged = (resources ?? Application.Current?.Resources)?.MergedDictionaries;
+        if (merged == null)
+        {
+            return;
+        }
+
+        for (var i = merged.Count - 1; i >= 0; i--)
+        {
+            if (merged[i] is DensityMetrics metrics)
+            {
+                if (metrics.Density == density)
+                {
+                    return;
+                }
+
+                merged.RemoveAt(i);
+            }
+        }
+
+        if (density != UIDensity.Standard)
+        {
+            // 放最后：要盖过 Themes/Default.xaml 里的标准尺寸
+            merged.Add(new DensityMetrics(density));
+        }
     }
 
     /// <summary>
@@ -145,26 +205,48 @@ public static class ThemeManager
             : dark ? PalettePathDark : PalettePathLight;
         var (owner, index, current) = FindPalette(resources);
 
-        if (current != null && IsPalette(current, path))
+        // 换过主色时，算出来的那份紧跟在色板后面
+        var overlay = owner != null && index + 1 < owner.MergedDictionaries.Count ? owner.MergedDictionaries[index + 1] as AccentPalette : null;
+        var samePalette = current != null && IsPalette(current, path);
+        if (samePalette && overlay?.Accent == Accent)
         {
-            // 已经是目标色板：不重复替换
+            // 已经是目标外观：不重复替换
             IsDark = dark;
             return;
         }
 
-        var palette = new ResourceDictionary
+        if (!samePalette)
         {
-            Source = new Uri(string.Format(PaletteUriFormat, path), UriKind.Absolute)
-        };
+            current = new ResourceDictionary
+            {
+                Source = new Uri(string.Format(PaletteUriFormat, path), UriKind.Absolute)
+            };
 
-        if (owner != null)
-        {
-            owner.MergedDictionaries[index] = palette;
+            if (owner != null)
+            {
+                owner.MergedDictionaries[index] = current;
+            }
+            else
+            {
+                // 资源里没有色板：放到最前面，保证 Themes/Default.xaml 里的样式能找到画刷
+                resources.MergedDictionaries.Insert(0, current);
+                index = 0;
+            }
         }
-        else
+
+        var merged = (owner ?? resources).MergedDictionaries;
+        var accentPalette = Accent is { } accent ? new AccentPalette(current, accent, dark) : null;
+        if (overlay != null && accentPalette != null)
         {
-            // 资源里没有色板：放到最前面，保证 Themes/Default.xaml 里的样式能找到画刷
-            resources.MergedDictionaries.Insert(0, palette);
+            merged[index + 1] = accentPalette;
+        }
+        else if (overlay != null)
+        {
+            merged.RemoveAt(index + 1);
+        }
+        else if (accentPalette != null)
+        {
+            merged.Insert(index + 1, accentPalette);
         }
 
         IsDark = dark;

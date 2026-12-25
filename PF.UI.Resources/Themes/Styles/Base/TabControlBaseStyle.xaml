@@ -19,7 +19,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
         <Setter Property="Margin" Value="0" />
         <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Stretch" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
@@ -161,7 +161,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="Padding" Value="10,0" />
         <Setter Property="Margin" Value="-1,0,0,0" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
@@ -342,7 +342,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                     <Border.CacheMode>
                         <BitmapCache SnapsToDevicePixels="True" />
                     </Border.CacheMode>
-                    <RepeatButton Focusable="False" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{StaticResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonLeft" />
+                    <RepeatButton Focusable="False" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{DynamicResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonLeft" />
                 </Border>
                 <pf:ScrollViewer HorizontalScrollBarVisibility="Hidden" CanMouseWheel="True" pf:ScrollViewerAttach.Orientation="Horizontal" IsInertiaEnabled="True" Grid.Row="0" Grid.Column="1" IsDeferredScrollingEnabled="True" x:Name="PART_OverflowScrollviewer">
                     <Border Background="{TemplateBinding Background}" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource BorderBrush}" Name="PART_HeaderBorder">
@@ -363,7 +363,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                         <BitmapCache SnapsToDevicePixels="True" />
                     </Border.CacheMode>
                     <StackPanel Orientation="Horizontal">
-                        <RepeatButton Focusable="False" Visibility="{TemplateBinding ShowScrollButton,Converter={StaticResource Boolean2VisibilityConverter}}" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{StaticResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonRight" />
+                        <RepeatButton Focusable="False" Visibility="{TemplateBinding ShowScrollButton,Converter={StaticResource Boolean2VisibilityConverter}}" Style="{StaticResource RepeatButtonIcon}" BorderThickness="0" pf:IconElement.Height="14" Padding="8 0" Height="Auto" VerticalAlignment="Stretch" Width="{DynamicResource DefaultControlHeight}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Foreground="{DynamicResource PrimaryTextBrush}" Background="{DynamicResource SecondaryRegionBrush}" x:Name="PART_ScrollButtonRight" />
                         <Border Visibility="{Binding Visibility,ElementName=PART_OverflowButton}" Width="1" Background="{DynamicResource BorderBrush}" />
                         <pf:ContextMenuToggleButton x:Name="PART_OverflowButton" Visibility="Collapsed" Padding="0" pf:IconElement.Width="14" Height="Auto" BorderThickness="0" Background="{DynamicResource SecondaryRegionBrush}" Style="{StaticResource ToggleButtonIconTransparent}" pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}" />
                     </StackPanel>

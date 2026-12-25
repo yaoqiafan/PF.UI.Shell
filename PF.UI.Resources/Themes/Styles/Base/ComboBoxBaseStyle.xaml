@@ -28,7 +28,7 @@
                 IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
                 <pf:ToggleBlock.UnCheckedContent>
                     <Path
-                        Width="14"
+                        Width="{DynamicResource InputIconSize}"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
@@ -38,7 +38,7 @@
                 </pf:ToggleBlock.UnCheckedContent>
                 <pf:ToggleBlock.CheckedContent>
                     <Path
-                        Width="14"
+                        Width="{DynamicResource InputIconSize}"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
@@ -207,7 +207,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -217,7 +217,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -388,7 +388,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -398,7 +398,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -564,7 +564,7 @@
                 ToggleGesture="LeftClick">
                 <pf:ToggleBlock.UnCheckedContent>
                     <Path
-                        Width="14"
+                        Width="{DynamicResource InputIconSize}"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
@@ -574,7 +574,7 @@
                 </pf:ToggleBlock.UnCheckedContent>
                 <pf:ToggleBlock.CheckedContent>
                     <Path
-                        Width="14"
+                        Width="{DynamicResource InputIconSize}"
                         Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                         HorizontalAlignment="Right"
                         VerticalAlignment="Center"
@@ -720,7 +720,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -730,7 +730,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -884,7 +884,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -894,7 +894,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1010,7 +1010,7 @@
         <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
@@ -1095,7 +1095,7 @@
         <Setter Property="Template" Value="{StaticResource ComboBoxTopTemplate}" />
         <Setter Property="pf:InfoElement.Symbol" Value="●" />
         <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-        <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Style.Triggers>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -1177,7 +1177,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1187,7 +1187,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1226,7 +1226,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -1414,7 +1414,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1424,7 +1424,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1463,7 +1463,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -1642,7 +1642,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1652,7 +1652,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1687,7 +1687,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -1861,7 +1861,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1871,7 +1871,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -1906,7 +1906,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -2131,7 +2131,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -2141,7 +2141,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -2176,7 +2176,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -2350,7 +2350,7 @@
                     ToggleGesture="LeftClick">
                     <pf:ToggleBlock.UnCheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -2360,7 +2360,7 @@
                     </pf:ToggleBlock.UnCheckedContent>
                     <pf:ToggleBlock.CheckedContent>
                         <Path
-                            Width="14"
+                            Width="{DynamicResource InputIconSize}"
                             Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}"
                             HorizontalAlignment="Right"
                             VerticalAlignment="Center"
@@ -2395,7 +2395,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"

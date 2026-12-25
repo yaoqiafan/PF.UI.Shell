@@ -47,17 +47,17 @@
                             <ColumnDefinition />
                         </Grid.ColumnDefinitions>
                         <Border
-                            Width="16"
-                            Height="16"
+                            Width="{DynamicResource IndicatorSize}"
+                            Height="{DynamicResource IndicatorSize}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             Background="{TemplateBinding Background}"
-                            CornerRadius="8">
+                            CornerRadius="12">
                             <Ellipse
                                 x:Name="optionMark"
                                 Grid.Column="0"
-                                Width="8"
-                                Height="8"
+                                Width="{DynamicResource IndicatorDotSize}"
+                                Height="{DynamicResource IndicatorDotSize}"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Fill="{DynamicResource OnPrimaryBrush}"
@@ -72,13 +72,13 @@
                         <Border
                             x:Name="border"
                             Grid.Column="0"
-                            Width="16"
-                            Height="16"
+                            Width="{DynamicResource IndicatorSize}"
+                            Height="{DynamicResource IndicatorSize}"
                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="8" />
+                            CornerRadius="12" />
                         <ContentPresenter
                             x:Name="contentPresenter"
                             Grid.Column="1"
@@ -338,7 +338,7 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
-        <Setter Property="Height" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="Height" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="Padding" Value="10,0" />
         <Setter Property="Margin" Value="-1,0,0,0" />
         <Setter Property="pf:IconElement.Width" Value="16" />

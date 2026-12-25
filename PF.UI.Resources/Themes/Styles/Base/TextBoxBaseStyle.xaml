@@ -227,7 +227,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pf:InfoElement.Symbol" Value="●" />
         <Setter Property="pf:InfoElement.ContentHeight" Value="{x:Static system:Double.NaN}" />
-        <Setter Property="pf:InfoElement.MinContentHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="pf:InfoElement.MinContentHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="Height" Value="Auto" />
         <Setter Property="Template" Value="{StaticResource TextBoxExtendTopTemplate}" />
         <Style.Triggers>
@@ -301,7 +301,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"
@@ -406,7 +406,7 @@
                     VerticalAlignment="Stretch"
                     HorizontalContentAlignment="Left"
                     pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}"
-                    pf:IconElement.Width="14"
+                    pf:IconElement.Width="{DynamicResource InputIconSize}"
                     Command="pf:ControlCommands.Clear"
                     Focusable="False"
                     Foreground="{DynamicResource SecondaryTextBrush}"

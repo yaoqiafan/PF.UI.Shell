@@ -65,6 +65,8 @@
     <Color x:Key="Surface3Color">#32363B</Color>
     <!-- 彩色填充上的前景：与浅色主题相同（填充色不随主题变）；主色按钮用深一档的主色底配白字 -->
     <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <!--  直接压在 PrimaryBrush（不加深的主色）上的文字：进度条、高亮文字  -->
+    <Color x:Key="PrimaryFillTextColor">#F0F1F2</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
     <Color x:Key="OnWarningColor">#121315</Color>
     <Color x:Key="OnInfoColor">#FFFFFF</Color>

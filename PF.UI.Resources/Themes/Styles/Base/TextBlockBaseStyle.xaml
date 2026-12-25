@@ -22,7 +22,7 @@
     <Style x:Key="HighlightTextBlockBaseStyle" TargetType="pf:HighlightTextBlock">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="HighlightBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="HighlightTextBrush" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="HighlightTextBrush" Value="{DynamicResource PrimaryFillTextBrush}" />
     </Style>
 
 </ResourceDictionary>

@@ -68,7 +68,7 @@
         <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -133,7 +133,7 @@
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
                 HorizontalContentAlignment="Left"
-                pf:IconElement.Width="14"
+                pf:IconElement.Width="{DynamicResource InputIconSize}"
                 pf:IconSwitchElement.Geometry="{StaticResource DownGeometry}"
                 pf:IconSwitchElement.GeometrySelected="{StaticResource UpGeometry}"
                 BorderThickness="0"
@@ -216,8 +216,8 @@
                                             </Grid.ColumnDefinitions>
                                             <Path
                                                 Grid.Column="0"
-                                                Width="14"
-                                                Height="14"
+                                                Width="{DynamicResource InputIconSize}"
+                                                Height="{DynamicResource InputIconSize}"
                                                 Margin="6,0,0,0"
                                                 Data="{StaticResource SearchGeometry}"
                                                 Fill="{DynamicResource ThirdlyTextBrush}"

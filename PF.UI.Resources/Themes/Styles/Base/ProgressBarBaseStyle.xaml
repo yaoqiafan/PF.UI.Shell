@@ -18,7 +18,7 @@
     <Style x:Key="ProgressBarBaseStyle" TargetType="ProgressBar">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <!--  进度块上的文字颜色，状态色变体各自配 On* 前景色  -->
-        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryFillTextBrush}" />
         <Setter Property="pf:VisualElement.Text">
             <Setter.Value>
                 <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">

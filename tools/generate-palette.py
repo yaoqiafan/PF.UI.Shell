@@ -151,6 +151,7 @@ BRUSHES = [
     ("TabActiveBrush", "G", ("0,0", "0,1", [("0", "TabActiveTopColor"), ("1", "TabActiveBottomColor")])),
     ("TabLineBrush", "S", "TabLineColor"),
     ("InputBrush", "I", ("InputShadeColor", "InputColor")),
+    ("PrimaryFillTextBrush", "S", "PrimaryFillTextColor"),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"

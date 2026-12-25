@@ -56,6 +56,8 @@
     <!-- 彩色填充上的前景（按 WCAG 对比度逐色选定）：警告用深色字，主色、危险、信息、成功用白字。
          主色按钮的底色用深一档的 DarkPrimaryColor #01856A，配白字对比度 4.6 -->
     <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <!--  直接压在 PrimaryBrush（不加深的主色）上的文字：进度条、高亮文字  -->
+    <Color x:Key="PrimaryFillTextColor">#161D18</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
     <Color x:Key="OnWarningColor">#1F2621</Color>
     <Color x:Key="OnInfoColor">#FFFFFF</Color>

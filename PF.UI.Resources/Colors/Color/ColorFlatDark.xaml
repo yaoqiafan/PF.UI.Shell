@@ -64,6 +64,8 @@
     <Color x:Key="Surface2Color">#202225</Color>
     <Color x:Key="Surface3Color">#2A2D31</Color>
     <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
+    <!--  直接压在 PrimaryBrush（不加深的主色）上的文字：进度条、高亮文字  -->
+    <Color x:Key="PrimaryFillTextColor">#EFEFF1</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
     <Color x:Key="OnWarningColor">#111214</Color>
     <Color x:Key="OnInfoColor">#FFFFFF</Color>

@@ -265,8 +265,8 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
-        <Setter Property="MinWidth" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="MinHeight" Value="{DynamicResource DefaultControlHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource DefaultControlHeight}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template" Value="{StaticResource ExpanderDownTemplate}" />
         <Style.Triggers>

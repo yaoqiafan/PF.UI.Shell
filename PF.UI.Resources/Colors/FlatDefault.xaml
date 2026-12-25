@@ -215,5 +215,6 @@
         <GradientStop Offset="0" Color="#F5F7F2" />
         <GradientStop Offset="1" Color="#F5F7F2" />
     </LinearGradientBrush>
+    <SolidColorBrush x:Key="PrimaryFillTextBrush" o:Freeze="True" Color="#171E19" />
     <!--#endregion 画刷-->
 </ResourceDictionary>

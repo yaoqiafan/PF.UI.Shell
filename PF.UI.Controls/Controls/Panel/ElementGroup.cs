@@ -11,8 +11,6 @@ namespace PF.UI.Controls;
 
 public class ElementGroup : ItemsControl
 {
-    private static readonly Dictionary<Orientation, Dictionary<ChildLocation, CornerRadius>> CornerRadiusDict;
-
     public static readonly DependencyProperty OrientationProperty =
         StackPanel.OrientationProperty.AddOwner(typeof(ElementGroup),
             new FrameworkPropertyMetadata(ValueBoxes.HorizontalBox, FrameworkPropertyMetadataOptions.AffectsMeasure));
@@ -31,29 +29,6 @@ public class ElementGroup : ItemsControl
     {
         get => (LinearLayout) GetValue(LayoutProperty);
         set => SetValue(LayoutProperty, value);
-    }
-
-    static ElementGroup()
-    {
-        var defaultCornerRadius = ResourceHelper.GetResourceInternal<CornerRadius>("DefaultCornerRadius");
-
-        CornerRadiusDict = new Dictionary<Orientation, Dictionary<ChildLocation, CornerRadius>>
-        {
-            [Orientation.Horizontal] = new()
-            {
-                [ChildLocation.Single] = defaultCornerRadius,
-                [ChildLocation.First] = new CornerRadius(defaultCornerRadius.TopLeft, 0, 0, defaultCornerRadius.BottomLeft),
-                [ChildLocation.Middle] = new CornerRadius(),
-                [ChildLocation.Last] = new CornerRadius(0, defaultCornerRadius.TopRight, defaultCornerRadius.BottomRight, 0)
-            },
-            [Orientation.Vertical] = new()
-            {
-                [ChildLocation.Single] = defaultCornerRadius,
-                [ChildLocation.First] = new CornerRadius(defaultCornerRadius.TopLeft, defaultCornerRadius.TopRight, 0, 0),
-                [ChildLocation.Middle] = new CornerRadius(),
-                [ChildLocation.Last] = new CornerRadius(0, 0, defaultCornerRadius.BottomRight, defaultCornerRadius.BottomLeft)
-            }
-        };
     }
 
     protected override void OnVisualChildrenChanged(DependencyObject visualAdded, DependencyObject visualRemoved)
@@ -89,14 +64,16 @@ public class ElementGroup : ItemsControl
         }
 
         var orientation = Orientation;
+        // 用的时候再取：放在静态构造函数里会在样式文件解析到一半时回头读同一个文件，后面的样式跟着加载失败
+        var radius = ResourceHelper.GetResourceInternal<CornerRadius>("DefaultCornerRadius");
 
         if (count == 1)
         {
-            UpdateChildCornerRadius(visibleChildren[0], CornerRadiusDict[orientation][ChildLocation.Single]);
+            UpdateChildCornerRadius(visibleChildren[0], GetCornerRadius(radius, orientation, ChildLocation.Single));
         }
         else
         {
-            UpdateChildCornerRadius(visibleChildren[0], CornerRadiusDict[orientation][ChildLocation.First]);
+            UpdateChildCornerRadius(visibleChildren[0], GetCornerRadius(radius, orientation, ChildLocation.First));
 
             var childMargin = orientation == Orientation.Horizontal
                 ? new Thickness(-1, 0, 0, 0)
@@ -106,14 +83,24 @@ public class ElementGroup : ItemsControl
             {
                 var child = visibleChildren[childIndex];
                 child.SetCurrentValue(MarginProperty, childMargin);
-                UpdateChildCornerRadius(child, CornerRadiusDict[orientation][ChildLocation.Middle]);
+                UpdateChildCornerRadius(child, GetCornerRadius(radius, orientation, ChildLocation.Middle));
             }
 
             var lastChild = visibleChildren[count - 1];
             lastChild.SetCurrentValue(MarginProperty, childMargin);
-            UpdateChildCornerRadius(lastChild, CornerRadiusDict[orientation][ChildLocation.Last]);
+            UpdateChildCornerRadius(lastChild, GetCornerRadius(radius, orientation, ChildLocation.Last));
         }
     }
+
+    private static CornerRadius GetCornerRadius(CornerRadius radius, Orientation orientation, ChildLocation location) => location switch
+    {
+        ChildLocation.Single => radius,
+        ChildLocation.First when orientation == Orientation.Horizontal => new CornerRadius(radius.TopLeft, 0, 0, radius.BottomLeft),
+        ChildLocation.First => new CornerRadius(radius.TopLeft, radius.TopRight, 0, 0),
+        ChildLocation.Last when orientation == Orientation.Horizontal => new CornerRadius(0, radius.TopRight, radius.BottomRight, 0),
+        ChildLocation.Last => new CornerRadius(0, 0, radius.BottomRight, radius.BottomLeft),
+        _ => new CornerRadius()
+    };
 
     private List<UIElement> GetVisibleChildrenCount()
     {

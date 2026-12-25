@@ -33,6 +33,8 @@ namespace PF.UI.Controls
         private bool _isNonClientAreaCollapsed;
 
         // Loaded 之后上面这些暂存值才有效
+        private readonly bool _defaultStyleReady = WindowDefaultStyle.Ensure(typeof(Window), ResourceToken.WindowWin10);
+
         private bool _isStateCaptured;
 
         private WindowState _tempWindowState;
@@ -46,11 +48,6 @@ namespace PF.UI.Controls
         #endregion
 
         #region ctor
-
-        static Window()
-        {
-            StyleProperty.OverrideMetadata(typeof(Window), new FrameworkPropertyMetadata(ResourceHelper.GetResourceInternal<Style>(ResourceToken.WindowWin10)));
-        }
 
         public Window()
         {

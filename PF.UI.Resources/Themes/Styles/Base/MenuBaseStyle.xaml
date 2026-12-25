@@ -438,7 +438,7 @@
 
     <Style x:Key="MenuBaseStyle" TargetType="Menu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="pf:MenuAttach.ItemPadding" Value="{StaticResource DefaultControlPadding}" />
+        <Setter Property="pf:MenuAttach.ItemPadding" Value="{DynamicResource ControlPadding}" />
         <Setter Property="pf:MenuAttach.PopupVerticalOffset" Value="-9" />
         <Setter Property="pf:MenuAttach.PopupHorizontalOffset" Value="10" />
         <Setter Property="OverridesDefaultStyle" Value="True" />
