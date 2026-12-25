@@ -100,6 +100,7 @@
     <!-- 顶缘高光：按钮、卡片上沿盖一条半透明白线；浮层边框顶边直接用算好的不透明色 -->
     <Color x:Key="ControlElevationBorderColor">#29FFFFFF</Color>
     <Color x:Key="FloatingBorderTopColor">#5F656E</Color>
+    <Color x:Key="FloatingBorderColor">#484D54</Color>
     <!-- ── 3.1 起新增：侧边菜单的微立体效果（分组卡片、当前项的渐变，顶缘高光，底部投影）── -->
     <Color x:Key="MenuCardTopColor">#31353B</Color>
     <Color x:Key="MenuCardBottomColor">#22252A</Color>

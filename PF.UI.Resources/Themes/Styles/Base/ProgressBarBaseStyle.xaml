@@ -24,6 +24,7 @@
                 <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
                     <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
                     <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="Minimum" RelativeSource="{RelativeSource Self}" />
                 </MultiBinding>
             </Setter.Value>
         </Setter>
@@ -389,6 +390,7 @@
                 <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
                     <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
                     <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="Minimum" RelativeSource="{RelativeSource Self}" />
                 </MultiBinding>
             </Setter.Value>
         </Setter>
@@ -411,6 +413,7 @@
                 <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
                     <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
                     <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+                    <Binding Path="Minimum" RelativeSource="{RelativeSource Self}" />
                 </MultiBinding>
             </Setter.Value>
         </Setter>

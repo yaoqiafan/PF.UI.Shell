@@ -58,13 +58,22 @@ public class MouseHook
     private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
         if (nCode < 0) return InteropMethods.CallNextHookEx(HookId, nCode, wParam, lParam);
-        var hookStruct = (InteropValues.MOUSEHOOKSTRUCT) Marshal.PtrToStructure(lParam, typeof(InteropValues.MOUSEHOOKSTRUCT))!;
-        StatusChanged?.Invoke(null, new MouseHookEventArgs
+        IntPtr next;
+        try
         {
-            MessageType = (MouseHookMessageType) wParam,
-            Point = new InteropValues.POINT(hookStruct.pt.X, hookStruct.pt.Y)
-        });
+            var hookStruct = (InteropValues.MOUSEHOOKSTRUCT) Marshal.PtrToStructure(lParam, typeof(InteropValues.MOUSEHOOKSTRUCT))!;
+            StatusChanged?.Invoke(null, new MouseHookEventArgs
+            {
+                MessageType = (MouseHookMessageType) wParam,
+                Point = new InteropValues.POINT(hookStruct.pt.X, hookStruct.pt.Y)
+            });
+        }
+        finally
+        {
+            // 订阅方抛异常时也要把消息传给后面的钩子
+            next = InteropMethods.CallNextHookEx(HookId, nCode, wParam, lParam);
+        }
 
-        return InteropMethods.CallNextHookEx(HookId, nCode, wParam, lParam);
+        return next;
     }
 }

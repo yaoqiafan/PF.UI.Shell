@@ -15,14 +15,10 @@
                         <Setter.Value>
                             <ControlTemplate>
                                 <Rectangle
-                                    Margin="-4"
-                                    Opacity=".6"
-                                    RadiusX="4"
-                                    RadiusY="4"
-                                    SnapsToDevicePixels="true"
-                                    Stroke="{DynamicResource SecondaryBorderBrush}"
-                                    StrokeDashArray="1 1"
-                                    StrokeThickness="2" />
+                                    Margin="-3"
+                                    RadiusX="6"
+                                    RadiusY="6"
+                                    Style="{StaticResource RectangleFocusVisual}" />
                             </ControlTemplate>
                         </Setter.Value>
                     </Setter>

@@ -104,7 +104,7 @@ BRUSHES = [
     ("ControlElevationBorderBrush", "S", "ControlElevationBorderColor"),
     # 输入框边框：三边默认色，底边 1 px 用强边框色；浮层边框：顶边 1 px 提亮
     ("InputBorderBrush", "E", ("Bottom", "BorderStrongColor", "BorderColor")),
-    ("FloatingBorderBrush", "E", ("Top", "FloatingBorderTopColor", "BorderColor")),
+    ("FloatingBorderBrush", "E", ("Top", "FloatingBorderTopColor", "FloatingBorderColor")),
     # ── 3.1 起新增：侧边菜单的微立体效果 ──
     ("MenuCardBrush", "G", ("0,0", "0,1", [("0", "MenuCardTopColor"), ("1", "MenuCardBottomColor")])),
     ("MenuActiveBrush", "G", ("0,0", "0,1", [("0", "MenuActiveTopColor"), ("1", "MenuActiveBottomColor")])),

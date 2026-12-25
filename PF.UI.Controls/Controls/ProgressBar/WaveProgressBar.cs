@@ -43,13 +43,14 @@ public class WaveProgressBar : RangeBase
 
     private void UpdateWave(double value)
     {
-        if (_waveElement == null || MathHelper.IsVerySmall(Maximum)) return;
+        var range = Maximum - Minimum;
+        if (_waveElement == null || MathHelper.IsVerySmall(range)) return;
 
         // 每次从元素上取：波浪动画启动时若变换被冻结会被克隆替换，缓存的旧实例改了也不生效
         var translateTransform = GetWaveTranslateTransform();
         if (translateTransform == null) return;
 
-        var scale = 1 - value / Maximum;
+        var scale = 1 - (value - Minimum) / range;
         var y = _translateTransformYRange * scale + TranslateTransformMinY;
         translateTransform.Y = y;
     }

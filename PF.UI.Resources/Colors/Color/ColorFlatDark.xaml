@@ -89,7 +89,8 @@
     <Color x:Key="WarningTintColor">#26E09A00</Color>
     <Color x:Key="DangerTintColor">#26D62E3D</Color>
     <Color x:Key="ControlElevationBorderColor">#00FFFFFF</Color>
-    <Color x:Key="FloatingBorderTopColor">#34383E</Color>
+    <Color x:Key="FloatingBorderTopColor">#484D54</Color>
+    <Color x:Key="FloatingBorderColor">#484D54</Color>
     <Color x:Key="MenuCardTopColor">#181A1C</Color>
     <Color x:Key="MenuCardBottomColor">#181A1C</Color>
     <Color x:Key="MenuActiveTopColor">#222529</Color>

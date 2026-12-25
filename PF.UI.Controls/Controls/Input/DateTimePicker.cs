@@ -194,6 +194,11 @@ public class DateTimePicker : Control
             var time = dp.SelectedDateTime.Value;
             dp.SetTextInternal(dp.DateTimeToString(time));
         }
+        else if (!string.IsNullOrEmpty(dp.Text))
+        {
+            // 程序或绑定把值设为空：文字也要清掉，不然还显示旧值，失去焦点时又会写回去
+            dp.SetTextInternal(string.Empty);
+        }
 
         dp.RaiseEvent(new FunctionEventArgs<DateTime?>(SelectedDateTimeChangedEvent, dp)
         {

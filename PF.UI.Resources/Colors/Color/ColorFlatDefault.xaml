@@ -73,6 +73,7 @@
     <Color x:Key="DangerTintColor">#1FD42D3B</Color>
     <Color x:Key="ControlElevationBorderColor">#00FFFFFF</Color>
     <Color x:Key="FloatingBorderTopColor">#CBD2C5</Color>
+    <Color x:Key="FloatingBorderColor">#CBD2C5</Color>
     <Color x:Key="MenuCardTopColor">#F5F7F2</Color>
     <Color x:Key="MenuCardBottomColor">#F5F7F2</Color>
     <Color x:Key="MenuActiveTopColor">#E5EFE9</Color>

@@ -94,8 +94,8 @@
         <GradientStop Offset="1" Color="#2E3136" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="FloatingBorderBrush" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,2">
-        <GradientStop Offset="0.5" Color="#34383E" />
-        <GradientStop Offset="1" Color="#2E3136" />
+        <GradientStop Offset="0.5" Color="#484D54" />
+        <GradientStop Offset="1" Color="#484D54" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="MenuCardBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#181A1C" />

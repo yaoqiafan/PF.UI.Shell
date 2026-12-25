@@ -2855,6 +2855,7 @@ Themes\Styles\Custom\Window.xaml
         <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
           <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
           <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Minimum" RelativeSource="{RelativeSource Self}" />
         </MultiBinding>
       </Setter.Value>
     </Setter>
@@ -7919,6 +7920,7 @@ Themes\Styles\Custom\Window.xaml
         <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
           <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
           <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Minimum" RelativeSource="{RelativeSource Self}" />
         </MultiBinding>
       </Setter.Value>
     </Setter>
@@ -8018,6 +8020,7 @@ Themes\Styles\Custom\Window.xaml
         <MultiBinding Converter="{StaticResource Number2PercentageConverter}" StringFormat="{}{0:F0} %">
           <Binding Path="Value" RelativeSource="{RelativeSource Self}" />
           <Binding Path="Maximum" RelativeSource="{RelativeSource Self}" />
+          <Binding Path="Minimum" RelativeSource="{RelativeSource Self}" />
         </MultiBinding>
       </Setter.Value>
     </Setter>
@@ -8083,7 +8086,7 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
     <Setter Property="VerticalAlignment" Value="Center" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Padding" Value="6,0,0,0" />
@@ -8114,7 +8117,7 @@ Themes\Styles\Custom\Window.xaml
               <ColumnDefinition />
             </Grid.ColumnDefinitions>
             <Border Width="16" Height="16" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Background="{TemplateBinding Background}" CornerRadius="8">
-              <Ellipse x:Name="optionMark" Grid.Column="0" Width="8" Height="8" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="White" RenderTransformOrigin="0.5,0.5">
+              <Ellipse x:Name="optionMark" Grid.Column="0" Width="8" Height="8" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" RenderTransformOrigin="0.5,0.5">
                 <Ellipse.RenderTransform>
                   <TransformGroup>
                     <ScaleTransform ScaleX="0" ScaleY="0" />
@@ -11405,7 +11408,7 @@ Themes\Styles\Custom\Window.xaml
           <Setter Property="Control.Template">
             <Setter.Value>
               <ControlTemplate>
-                <Rectangle Margin="-4" Opacity=".6" RadiusX="4" RadiusY="4" SnapsToDevicePixels="true" Stroke="{DynamicResource SecondaryBorderBrush}" StrokeDashArray="1 1" StrokeThickness="2" />
+                <Rectangle Margin="-3" RadiusX="6" RadiusY="6" Style="{StaticResource RectangleFocusVisual}" />
               </ControlTemplate>
             </Setter.Value>
           </Setter>
