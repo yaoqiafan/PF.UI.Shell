@@ -2,6 +2,8 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 
 namespace PF.UI.Controls;
 
@@ -40,6 +42,18 @@ public class ElasticPadding : Decorator
             Math.Max(0, constraint.Height - vertical));
         child.Measure(available);
 
+        // 触摸密度只加大能长高的按钮：写死了大小、放不下时先退回标准内边距，内容与标准密度一样大
+        if (ThemeManager.Density == UIDensity.Touch
+            && (child.DesiredSize.Height >= available.Height - 0.01 || child.DesiredSize.Width >= available.Width - 0.01)
+            && TryFindResource("ControlPadding") is Thickness densityPadding && densityPadding == padding)
+        {
+            vertical = Math.Min(vertical, 10);
+            available = new Size(
+                Math.Max(0, constraint.Width - Math.Min(horizontal, 20)),
+                Math.Max(0, constraint.Height - vertical));
+            child.Measure(available);
+        }
+
         // DesiredSize 会被截到可用高度以内，看不出文字放不下；高度用满时再核对一行文字实际要多高，
         // 不够就让出上下内边距。只看文字：没设大小的图标会撑满可用高度，不能跟着放大。
         if (vertical > 0 && child.DesiredSize.Height >= available.Height - 0.01)
@@ -54,7 +68,7 @@ public class ElasticPadding : Decorator
         // 不能超过可用大小：否则 WPF 按期望大小排版再从左上角裁剪，内边距没有机会收缩，文字会偏下
         return new Size(
             Math.Min(constraint.Width, child.DesiredSize.Width + horizontal),
-            Math.Min(constraint.Height, child.DesiredSize.Height + vertical));
+            Math.Min(constraint.Height, child.DesiredSize.Height + padding.Top + padding.Bottom));
     }
 
     /// <summary>内容里可见文字的最大单行高度，没有文字时为 0。</summary>
