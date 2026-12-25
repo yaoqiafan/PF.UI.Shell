@@ -46,6 +46,7 @@ public abstract class AdornerElement : Control, IDisposable
     public static AdornerElement GetInstance(DependencyObject element)
         => (AdornerElement) element.GetValue(InstanceProperty);
 
+    /// <summary>内部用：是否作为附加实例使用。</summary>
     public static readonly DependencyProperty IsInstanceProperty = DependencyProperty.RegisterAttached(
         "IsInstance", typeof(bool), typeof(AdornerElement), new PropertyMetadata(ValueBoxes.TrueBox));
 

@@ -29,6 +29,12 @@ namespace PF.UI.Views
         private static readonly string StyleFilePath =
             Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "style.txt");
 
+        private static readonly string AccentFilePath =
+            Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "accent.txt");
+
+        private static readonly string DensityFilePath =
+            Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "density.txt");
+
         public MainWindow()
         {
             // 在 InitializeComponent 之前加载持久化的主题
@@ -37,6 +43,9 @@ namespace PF.UI.Views
             var saved = ReadSaved(ThemeFilePath);
             _isDarkTheme = saved == "Dark";
             ((App)Application.Current).UpdateSkin(saved ?? "Default");
+            ThemeManager.ApplyAccent(ParseColor(ReadSaved(AccentFilePath)));
+            if (Enum.TryParse<UIDensity>(ReadSaved(DensityFilePath), out var density) && Enum.IsDefined(density))
+                ThemeManager.ApplyDensity(density);
 
             InitializeComponent();
             ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
@@ -101,6 +110,82 @@ namespace PF.UI.Views
             var flat = ThemeManager.Style == UIStyle.Flat;
             StyleIcon.Kind = flat ? PackIconKind.LayersOutline : PackIconKind.Layers;
             StyleBtn.ToolTip = flat ? "当前：扁平，点击切换到微浮雕" : "当前：微浮雕，点击切换到扁平";
+        }
+
+        // ─── 品牌主色与界面密度 ───────────────────────────────────────────
+
+        private static readonly (string Name, string? Color)[] Accents =
+        {
+            ("默认（绿）", null), ("蓝", "#1D6FD8"), ("靛蓝", "#4F5BD5"), ("紫", "#7A4FC9"),
+            ("青", "#0E8BA8"), ("橙", "#D9660A"), ("石墨", "#4A5563")
+        };
+
+        private static readonly (string Name, UIDensity Density)[] Densities =
+        {
+            ("紧凑（控件高 28）", UIDensity.Compact), ("标准（控件高 30）", UIDensity.Standard), ("触摸（控件高 44）", UIDensity.Touch)
+        };
+
+        private void LookBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var menu = new ContextMenu { PlacementTarget = LookBtn, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+
+            foreach (var (name, text) in Accents)
+            {
+                var color = ParseColor(text);
+                var item = new MenuItem
+                {
+                    Header = new StackPanel
+                    {
+                        Orientation = Orientation.Horizontal,
+                        Children =
+                        {
+                            new Border
+                            {
+                                Width = 14, Height = 14, CornerRadius = new CornerRadius(7), Margin = new Thickness(0, 0, 8, 0),
+                                Background = new SolidColorBrush(color ?? Color.FromRgb(0x02, 0xAD, 0x8B))
+                            },
+                            new TextBlock { Text = "主色：" + name, VerticalAlignment = VerticalAlignment.Center }
+                        }
+                    },
+                    IsChecked = ThemeManager.Accent == color
+                };
+                item.Click += (_, _) =>
+                {
+                    ThemeTransition.Apply(color, LookBtn);
+                    Save(AccentFilePath, text ?? string.Empty);
+                };
+                menu.Items.Add(item);
+            }
+
+            menu.Items.Add(new Separator());
+
+            foreach (var (name, density) in Densities)
+            {
+                var item = new MenuItem { Header = "密度：" + name, IsChecked = ThemeManager.Density == density };
+                item.Click += (_, _) =>
+                {
+                    ThemeManager.ApplyDensity(density);
+                    Save(DensityFilePath, density.ToString());
+                };
+                menu.Items.Add(item);
+            }
+
+            menu.IsOpen = true;
+        }
+
+        /// <summary>空或写坏的颜色返回 null，也就是默认主色。</summary>
+        private static Color? ParseColor(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+                return null;
+            try
+            {
+                return (Color)ColorConverter.ConvertFromString(text)!;
+            }
+            catch (FormatException)
+            {
+                return null;
+            }
         }
 
         // ─── 语言切换 ─────────────────────────────────────────────────────

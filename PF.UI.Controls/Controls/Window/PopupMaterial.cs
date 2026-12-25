@@ -65,6 +65,7 @@ namespace PF.UI.Controls
 
         #region UseMaterial：单个控件覆盖全局开关
 
+        /// <summary>弹出层是否使用半透明材质；null（默认）表示跟随全局设置。</summary>
         public static readonly DependencyProperty UseMaterialProperty = DependencyProperty.RegisterAttached(
             "UseMaterial", typeof(bool?), typeof(PopupMaterial),
             new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.Inherits, OnUseMaterialChanged));

@@ -43,6 +43,23 @@
                        VerticalAlignment="Center"
                        IsHitTestVisible="False" />
 
+            <!-- 主色与密度：点开后在菜单里选，立即生效 -->
+            <Button x:Name="LookBtn"
+                    pf:RippleAssist.IsCentered="True"
+                    Width="36" Height="36"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,140,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="LookBtn_Click"
+                    ToolTip="品牌主色与界面密度">
+                <pf:PackIcon Kind="PaletteOutline"
+                             Width="20" Height="20"
+                             Foreground="{DynamicResource PrimaryTextBrush}" />
+            </Button>
+
             <!-- 语言切换按钮：zh-CN ↔ en-US 热切换 -->
             <Button x:Name="LangBtn"
                     pf:RippleAssist.IsCentered="True"

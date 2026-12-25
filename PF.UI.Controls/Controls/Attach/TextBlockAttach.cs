@@ -9,6 +9,7 @@ namespace PF.UI.Controls;
 
 public class TextBlockAttach
 {
+    /// <summary>文字显示不全时自动用完整文字做提示，默认 False。</summary>
     public static readonly DependencyProperty AutoTooltipProperty = DependencyProperty.RegisterAttached(
         "AutoTooltip", typeof(bool), typeof(TextBlockAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnAutoTooltipChanged));
 

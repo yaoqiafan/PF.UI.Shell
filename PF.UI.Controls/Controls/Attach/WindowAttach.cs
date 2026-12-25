@@ -10,6 +10,7 @@ namespace PF.UI.Controls;
 
 public static class WindowAttach
 {
+    /// <summary>按住这个元素可以拖动所在窗口，默认 False。</summary>
     public static readonly DependencyProperty IsDragElementProperty = DependencyProperty.RegisterAttached(
         "IsDragElement", typeof(bool), typeof(WindowAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnIsDragElementChanged));
 
@@ -42,6 +43,7 @@ public static class WindowAttach
         }
     }
 
+    /// <summary>加在 Window 上：不响应 Alt+F4，默认 False。</summary>
     public static readonly DependencyProperty IgnoreAltF4Property = DependencyProperty.RegisterAttached(
         "IgnoreAltF4", typeof(bool), typeof(WindowAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnIgnoreAltF4Changed));
 
@@ -74,6 +76,7 @@ public static class WindowAttach
     public static bool GetIgnoreAltF4(DependencyObject element)
         => (bool) element.GetValue(IgnoreAltF4Property);
 
+    /// <summary>加在 Window 上，默认 True；设为 False 时不出现在任务栏和任务管理器的应用列表里。要在窗口显示之前设置。</summary>
     public static readonly DependencyProperty ShowInTaskManagerProperty = DependencyProperty.RegisterAttached(
         "ShowInTaskManager", typeof(bool), typeof(WindowAttach), new PropertyMetadata(ValueBoxes.TrueBox, OnShowInTaskManagerChanged));
 
@@ -112,6 +115,7 @@ public static class WindowAttach
     public static bool GetShowInTaskManager(DependencyObject element)
         => (bool) element.GetValue(ShowInTaskManagerProperty);
 
+    /// <summary>加在 Window 上：关闭窗口时改为隐藏，默认 False。程序退出前要先设回 False，否则窗口关不掉。</summary>
     public static readonly DependencyProperty HideWhenClosingProperty = DependencyProperty.RegisterAttached(
         "HideWhenClosing", typeof(bool), typeof(WindowAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnHideWhenClosingChanged));
 
@@ -146,6 +150,7 @@ public static class WindowAttach
     public static bool GetHideWhenClosing(DependencyObject element)
         => (bool) element.GetValue(HideWhenClosingProperty);
 
+    /// <summary>加在控件库的 Window 上：内容延伸到标题栏下面，默认 False。</summary>
     public static readonly DependencyProperty ExtendContentToNonClientAreaProperty = DependencyProperty.RegisterAttached(
         "ExtendContentToNonClientArea", typeof(bool), typeof(WindowAttach), new PropertyMetadata(ValueBoxes.FalseBox));
 

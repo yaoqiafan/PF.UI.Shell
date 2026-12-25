@@ -6,6 +6,7 @@ namespace PF.UI.Controls;
 
 public class PanelElement
 {
+    /// <summary>加在 Panel 上：子元素增减或换位时的移动动画。</summary>
     public static readonly DependencyProperty FluidMoveBehaviorProperty = DependencyProperty.RegisterAttached(
         "FluidMoveBehavior", typeof(FluidMoveBehavior), typeof(PanelElement), new PropertyMetadata(default(FluidMoveBehavior), OnFluidMoveBehaviorChanged));
 

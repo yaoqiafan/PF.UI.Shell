@@ -6,6 +6,7 @@ namespace PF.UI.Controls;
 
 public class ImageAttach
 {
+    /// <summary>图片加载失败时改为显示的图片。</summary>
     public static readonly DependencyProperty SourceFailedProperty = DependencyProperty.RegisterAttached(
         "SourceFailed", typeof(ImageSource), typeof(ImageAttach), new FrameworkPropertyMetadata(default(ImageSource), FrameworkPropertyMetadataOptions.Inherits, OnSourceFailedChanged));
 

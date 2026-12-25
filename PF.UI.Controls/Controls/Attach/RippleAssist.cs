@@ -7,6 +7,7 @@ public static class RippleAssist
 {
     #region ClipToBounds
 
+    /// <summary>水波纹是否限制在控件范围内，默认 True。</summary>
     public static readonly DependencyProperty ClipToBoundsProperty = DependencyProperty.RegisterAttached(
         "ClipToBounds", typeof(bool), typeof(RippleAssist),
         new FrameworkPropertyMetadata(true, FrameworkPropertyMetadataOptions.Inherits));
@@ -18,6 +19,7 @@ public static class RippleAssist
 
     #region IsCentered
 
+    /// <summary>水波纹从控件中心扩散，默认 False（从点击处扩散）。适合图标按钮。</summary>
     public static readonly DependencyProperty IsCenteredProperty = DependencyProperty.RegisterAttached(
         "IsCentered", typeof(bool), typeof(RippleAssist),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits));
@@ -29,6 +31,7 @@ public static class RippleAssist
 
     #region IsDisabled
 
+    /// <summary>关闭水波纹，默认 False。控件样式里请用 IsRippleEnabled，它会同步到这里。</summary>
     public static readonly DependencyProperty IsDisabledProperty = DependencyProperty.RegisterAttached(
         "IsDisabled", typeof(bool), typeof(RippleAssist),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits));
@@ -40,6 +43,7 @@ public static class RippleAssist
 
     #region RippleSizeMultiplier
 
+    /// <summary>水波纹大小的倍数，默认 1。</summary>
     public static readonly DependencyProperty RippleSizeMultiplierProperty = DependencyProperty.RegisterAttached(
         "RippleSizeMultiplier", typeof(double), typeof(RippleAssist),
         new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.Inherits));
@@ -51,6 +55,7 @@ public static class RippleAssist
 
     #region Feedback
 
+    /// <summary>水波纹的颜色。</summary>
     public static readonly DependencyProperty FeedbackProperty = DependencyProperty.RegisterAttached(
         "Feedback", typeof(Brush), typeof(RippleAssist),
         new FrameworkPropertyMetadata(default(Brush), FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsRender, OnFeedbackChanged));
@@ -68,6 +73,7 @@ public static class RippleAssist
 
     #region RippleOnTop
 
+    /// <summary>水波纹画在内容上面，默认 False（画在内容下面）。</summary>
     public static readonly DependencyProperty RippleOnTopProperty = DependencyProperty.RegisterAttached(
         "RippleOnTop", typeof(bool), typeof(RippleAssist),
         new FrameworkPropertyMetadata(false, FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsRender));

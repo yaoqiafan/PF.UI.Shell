@@ -9,6 +9,6 @@ public enum UIStyle
     /// <summary>微浮雕（默认）：按钮、菜单卡片微微凸起，带顶缘高光和底部投影。</summary>
     Emboss,
 
-    /// <summary>扁平：纯色块、无高光和投影，侧边菜单沿用 2.x 的外观。</summary>
+    /// <summary>扁平：纯色块、无高光和投影，侧边菜单为整行底色加左侧色条。</summary>
     Flat
 }

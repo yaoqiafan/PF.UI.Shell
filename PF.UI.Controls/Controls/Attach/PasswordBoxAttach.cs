@@ -6,12 +6,14 @@ namespace PF.UI.Controls
     public class PasswordBoxAttach
     {
         // ---------- 密码长度相关 ----------
+        /// <summary>当前密码的长度，IsMonitoring 为 True 时更新，供水印等判断是否为空。</summary>
         public static readonly DependencyProperty PasswordLengthProperty = DependencyProperty.RegisterAttached(
             "PasswordLength", typeof(int), typeof(PasswordBoxAttach), new PropertyMetadata(ValueBoxes.Int0Box));
 
         public static void SetPasswordLength(DependencyObject element, int value) => element.SetValue(PasswordLengthProperty, value);
         public static int GetPasswordLength(DependencyObject element) => (int)element.GetValue(PasswordLengthProperty);
 
+        /// <summary>密码变化时是否更新 PasswordLength，默认 False。</summary>
         public static readonly DependencyProperty IsMonitoringProperty = DependencyProperty.RegisterAttached(
             "IsMonitoring", typeof(bool), typeof(PasswordBoxAttach),
             new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits, OnIsMonitoringChanged));
@@ -20,6 +22,7 @@ namespace PF.UI.Controls
         public static bool GetIsMonitoring(DependencyObject element) => (bool)element.GetValue(IsMonitoringProperty);
 
         // ---------- 密码绑定相关 ----------
+        /// <summary>密码内容，用于绑定；要把输入写回来，还需设 Attach="True" 且绑定为 TwoWay。密码会以明文保存在内存中。</summary>
         public static readonly DependencyProperty PasswordProperty = DependencyProperty.RegisterAttached(
             "Password", typeof(string), typeof(PasswordBoxAttach),
             new FrameworkPropertyMetadata(string.Empty, OnPasswordPropertyChanged));
@@ -27,6 +30,7 @@ namespace PF.UI.Controls
         public static void SetPassword(DependencyObject dp, string value) => dp.SetValue(PasswordProperty, value);
         public static string GetPassword(DependencyObject dp) => (string)dp.GetValue(PasswordProperty);
 
+        /// <summary>密码变化时是否写回 Password，默认 False。</summary>
         public static readonly DependencyProperty AttachProperty = DependencyProperty.RegisterAttached(
             "Attach", typeof(bool), typeof(PasswordBoxAttach), new PropertyMetadata(false, OnAttachChanged));
 

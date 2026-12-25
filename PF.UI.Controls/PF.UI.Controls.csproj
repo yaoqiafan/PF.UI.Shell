@@ -17,13 +17,16 @@ v3.3.0 — 修复与键盘、关闭动画时的表现补全
 - GlowWindow 默认套用 WindowGlow 样式，发光为主题色。
 - DialogOverlay 还开着时再次 Show：前一次等待以空结果结束，原来会一直等下去。
 [新增]
+- ThemeTransition.Apply(颜色, 起点元素)：换品牌主色时播放圆形扩散动画。
 - WallpaperBackdrop.Detach()：换成别的背景前停止跟随窗口和壁纸。
 [修复 — 窗口]
+- 程序还没创建过控件库窗口就先用到 DialogWindowStyle 等窗口样式，或先用到 ElementGroup 的样式时，不再抛 TypeInitializationException，之后的样式也能正常加载。
 - GlowWindow 一显示发光就报错（引用了不存在的图片）；发光改由代码生成。
 - 副屏在主屏上方或左侧时，拖 GlowWindow 边框不再抛溢出异常。
 - 全屏、隐藏标题栏与最大化交替切换后，标题栏高度不再变成 0。
 - 远程桌面连上或断开后，窗口材质会重新应用。
 [修复 — 输入]
+- DateTimePicker、TimePicker：值被程序设为空时，框里的文字同步清空。
 - DateTimeSegmentBox：值为空时只是点进去再离开，不再写入默认日期；只读时也不再显示默认日期。
 - SearchComboBox：搜索时已选中的项不再被取消并写回空值；DisplayMemberPath 支持 Dept.Name 这样的多级路径。
 - CheckComboBox、SearchComboBox：关闭下拉时只释放自己的鼠标捕获。

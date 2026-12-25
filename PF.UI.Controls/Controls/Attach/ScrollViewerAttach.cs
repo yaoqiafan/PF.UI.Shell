@@ -9,19 +9,23 @@ namespace PF.UI.Controls;
 
 public class ScrollViewerAttach
 {
+    /// <summary>滚动条平时隐藏，鼠标移入时出现，默认 True。</summary>
     public static readonly DependencyProperty AutoHideProperty = DependencyProperty.RegisterAttached(
         "AutoHide", typeof(bool), typeof(ScrollViewerAttach),
         new FrameworkPropertyMetadata(ValueBoxes.TrueBox, FrameworkPropertyMetadataOptions.Inherits));
 
+    /// <summary>滚轮滚动的方向，默认 Vertical；设为 Horizontal 时滚轮左右滚动。</summary>
     public static readonly DependencyProperty OrientationProperty = DependencyProperty.RegisterAttached(
         "Orientation", typeof(Orientation), typeof(ScrollViewerAttach),
         new FrameworkPropertyMetadata(ValueBoxes.VerticalBox, FrameworkPropertyMetadataOptions.Inherits,
             OnOrientationChanged));
 
+    /// <summary>不处理滚轮，交给外层的 ScrollViewer。用于滚动页面里嵌套的列表、表格，默认 False。</summary>
     public static readonly DependencyProperty IsDisabledProperty = DependencyProperty.RegisterAttached(
         "IsDisabled", typeof(bool), typeof(ScrollViewerAttach),
         new PropertyMetadata(ValueBoxes.FalseBox, OnIsDisabledChanged));
 
+    /// <summary>鼠标移到滚动条上时是否变粗，默认 True。</summary>
     public static readonly DependencyProperty IsHoverResizingEnabledProperty = DependencyProperty.RegisterAttached(
         "IsHoverResizingEnabled", typeof(bool), typeof(ScrollViewerAttach),
         new FrameworkPropertyMetadata(ValueBoxes.TrueBox, FrameworkPropertyMetadataOptions.Inherits));

@@ -5,6 +5,7 @@ namespace PF.UI.Controls;
 
 public class BackgroundSwitchElement
 {
+    /// <summary>鼠标悬停时的背景，由支持它的样式读取。</summary>
     public static readonly DependencyProperty MouseHoverBackgroundProperty = DependencyProperty.RegisterAttached(
         "MouseHoverBackground", typeof(Brush), typeof(BackgroundSwitchElement), new FrameworkPropertyMetadata(Brushes.Transparent, FrameworkPropertyMetadataOptions.Inherits));
 
@@ -12,6 +13,7 @@ public class BackgroundSwitchElement
 
     public static Brush GetMouseHoverBackground(DependencyObject element) => (Brush) element.GetValue(MouseHoverBackgroundProperty);
 
+    /// <summary>鼠标按下时的背景，由支持它的样式读取。</summary>
     public static readonly DependencyProperty MouseDownBackgroundProperty = DependencyProperty.RegisterAttached(
         "MouseDownBackground", typeof(Brush), typeof(BackgroundSwitchElement), new FrameworkPropertyMetadata(Brushes.Transparent, FrameworkPropertyMetadataOptions.Inherits));
 

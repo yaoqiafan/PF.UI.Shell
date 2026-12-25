@@ -49,6 +49,7 @@ public class Empty : ContentControl
         set => SetValue(LogoProperty, value);
     }
 
+    /// <summary>加在列表、表格上：没有数据时显示空状态，默认 False。</summary>
     public static readonly DependencyProperty ShowEmptyProperty = DependencyProperty.RegisterAttached(
         "ShowEmpty", typeof(bool), typeof(Empty), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits));
 

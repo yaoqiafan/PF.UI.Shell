@@ -8,6 +8,7 @@ namespace PF.UI.Controls;
 
 public class TagContainer : ItemsControl
 {
+    /// <summary>标签是否显示关闭按钮，默认 True。</summary>
     public static readonly DependencyProperty ShowCloseButtonProperty = DependencyProperty.RegisterAttached(
         "ShowCloseButton", typeof(bool), typeof(TagContainer), new FrameworkPropertyMetadata(ValueBoxes.TrueBox,
             FrameworkPropertyMetadataOptions.Inherits));

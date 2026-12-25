@@ -20,6 +20,7 @@ public class ListBoxAttach
 
     public static bool GetFadeInNewItems(DependencyObject element) => (bool) element.GetValue(FadeInNewItemsProperty);
 
+    /// <summary>多选列表的选中项，可双向绑定。列表里选择变化时会写回一个新数组，不是修改原来的集合。</summary>
     public static readonly DependencyProperty SelectedItemsProperty = DependencyProperty.RegisterAttached(
         "SelectedItems", typeof(IList), typeof(ListBoxAttach),
         new FrameworkPropertyMetadata(default(IList), FrameworkPropertyMetadataOptions.BindsTwoWayByDefault,
@@ -31,6 +32,7 @@ public class ListBoxAttach
     public static IList GetSelectedItems(DependencyObject element)
         => (IList) element.GetValue(SelectedItemsProperty);
 
+    /// <summary>内部用：正在回写 SelectedItems，避免循环更新。</summary>
     public static readonly DependencyProperty InternalActionProperty = DependencyProperty.RegisterAttached(
         "InternalAction", typeof(bool), typeof(ListBoxAttach), new PropertyMetadata(ValueBoxes.FalseBox));
 

@@ -20,6 +20,7 @@ public class FlexPanel : Panel
 
     #region Item
 
+    /// <summary>排列次序，数字小的在前，默认 0。</summary>
     public static readonly DependencyProperty OrderProperty = DependencyProperty.RegisterAttached(
         "Order", typeof(int), typeof(FlexPanel),
         new FrameworkPropertyMetadata(ValueBoxes.Int0Box, OnItemPropertyChanged));
@@ -30,6 +31,7 @@ public class FlexPanel : Panel
     public static int GetOrder(DependencyObject element)
         => (int) element.GetValue(OrderProperty);
 
+    /// <summary>有剩余空间时的放大比例，默认 0（不放大）。</summary>
     public static readonly DependencyProperty FlexGrowProperty = DependencyProperty.RegisterAttached(
         "FlexGrow", typeof(double), typeof(FlexPanel),
         new FrameworkPropertyMetadata(ValueBoxes.Double0Box, OnItemPropertyChanged),
@@ -41,6 +43,7 @@ public class FlexPanel : Panel
     public static double GetFlexGrow(DependencyObject element)
         => (double) element.GetValue(FlexGrowProperty);
 
+    /// <summary>空间不够时的缩小比例，默认 1；0 表示不缩小。</summary>
     public static readonly DependencyProperty FlexShrinkProperty = DependencyProperty.RegisterAttached(
         "FlexShrink", typeof(double), typeof(FlexPanel),
         new FrameworkPropertyMetadata(ValueBoxes.Double1Box, OnItemPropertyChanged),
@@ -52,6 +55,7 @@ public class FlexPanel : Panel
     public static double GetFlexShrink(DependencyObject element)
         => (double) element.GetValue(FlexShrinkProperty);
 
+    /// <summary>沿主轴方向的初始大小；默认 NaN，按内容大小。</summary>
     public static readonly DependencyProperty FlexBasisProperty = DependencyProperty.RegisterAttached(
         "FlexBasis", typeof(double), typeof(FlexPanel),
         new FrameworkPropertyMetadata(double.NaN, OnItemPropertyChanged));
@@ -62,6 +66,7 @@ public class FlexPanel : Panel
     public static double GetFlexBasis(DependencyObject element)
         => (double) element.GetValue(FlexBasisProperty);
 
+    /// <summary>单独设置这个元素在交叉轴上的对齐，默认跟随面板。</summary>
     public static readonly DependencyProperty AlignSelfProperty = DependencyProperty.RegisterAttached(
         "AlignSelf", typeof(FlexItemAlignment), typeof(FlexPanel),
         new FrameworkPropertyMetadata(default(FlexItemAlignment), OnItemPropertyChanged));

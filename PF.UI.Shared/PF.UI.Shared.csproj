@@ -7,14 +7,18 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
-v3.3.0 — 修复与外观补全，与 PF.UI.Controls / PF.UI.Resources 同步版本号
+v3.3.0 — 新增品牌主色与界面密度，另有修复；与 PF.UI.Controls / PF.UI.Resources 同步版本号
+[新增]
+- ThemeManager.ApplyAccent(颜色)：换品牌主色，传 null 恢复默认的绿色。按钮、选中、焦点、进度条等一起变，文字颜色自动调整保证看得清；切换主题或风格后仍然保留。成功、警告、危险、信息这几种状态色不变。
+- ThemeManager.ApplyDensity(UIDensity)：界面密度，Compact 紧凑（控件高 28）/ Standard 标准（30，默认，与原来一样）/ Touch 触摸（44）。
+  页面里写死的 Height、Padding 和 *.Small 样式不跟随；想跟随的改用 DynamicResource 引用 DefaultControlHeight、ControlPadding、TableRowHeight 等键。
 [修复]
 - ThemeManager：只在 App.xaml 里合并了深色或扁平色板、没调用过 ApplyTheme 的程序，第一次切换风格或主题时会变回浅色微浮雕；现在先按已合并的色板认出当前外观。
 - ResourceHelper：从多个 UI 线程取资源不再抛跨线程异常；没有 Application 时返回空，不再报空引用。
 - WindowHelper.GetActiveWindow：不再给还没显示的窗口提前创建句柄（之后就不能再设 AllowsTransparency）。
 - 任务栏自动隐藏的判断：任务栏只设了"总在最前"时不再误判为自动隐藏。
 - TouchDragMoveWindowHelper：停用时释放鼠标捕获，不会再出现窗口里的按钮点不到。
-- MouseHook：多停一次不会把别处还在用的钩子卸掉。
+- MouseHook：多停一次不会把别处还在用的钩子卸掉；某个订阅方抛异常时，鼠标消息仍会传给其他程序。
 - LanguageManager.FailedDictionaries 只保留最近一次切换的失败项。
 [其他]
 - 包内附带 XML 注释文档，写代码时能看到成员说明。

@@ -18,6 +18,7 @@ namespace PF.UI.Controls;
 /// </summary>
 public static class NumberRoll
 {
+    /// <summary>要显示的数字，变化时从当前显示的值滚动到新值。</summary>
     public static readonly DependencyProperty ValueProperty = DependencyProperty.RegisterAttached(
         "Value", typeof(double), typeof(NumberRoll), new PropertyMetadata(double.NaN, OnValueChanged));
 

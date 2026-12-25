@@ -116,6 +116,7 @@ public class Skeleton : FrameworkElement
         set => SetValue(FillProperty, value);
     }
 
+    /// <summary>骨架屏是否播放流光动画，默认 True。会传给子元素，设在外层即可统一关闭。</summary>
     public static readonly DependencyProperty ShimmerEnabledProperty = DependencyProperty.RegisterAttached(
         "ShimmerEnabled", typeof(bool), typeof(Skeleton),
         new FrameworkPropertyMetadata(ValueBoxes.TrueBox, FrameworkPropertyMetadataOptions.Inherits, OnShimmerEnabledChanged));

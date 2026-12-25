@@ -28,6 +28,7 @@ public class Growl : Control
     private const string ElementButtonClose = "PART_ButtonClose";
     private const int MinWaitTime = 2;
 
+    /// <summary>加在 Panel 上：把它作为 Growl 消息的容器。</summary>
     public static readonly DependencyProperty GrowlParentProperty = DependencyProperty.RegisterAttached(
         "GrowlParent", typeof(bool), typeof(Growl), new PropertyMetadata(ValueBoxes.FalseBox, (o, args) =>
         {
@@ -36,6 +37,7 @@ public class Growl : Control
                 SetGrowlPanel(panel);
             }
         }));
+    /// <summary>新消息的加入方式。</summary>
     public static readonly DependencyProperty ShowModeProperty = DependencyProperty.RegisterAttached(
         "ShowMode", typeof(GrowlShowMode), typeof(Growl),
         new FrameworkPropertyMetadata(default(GrowlShowMode), FrameworkPropertyMetadataOptions.Inherits));
@@ -51,10 +53,13 @@ public class Growl : Control
         nameof(IconBrush), typeof(Brush), typeof(Growl), new PropertyMetadata(default(Brush)));
     public static readonly DependencyProperty TypeProperty = DependencyProperty.Register(
         nameof(Type), typeof(InfoType), typeof(Growl), new PropertyMetadata(default(InfoType)));
+    /// <summary>消息标记：带同一标记发出的消息只显示在对应的容器里。</summary>
     public static readonly DependencyProperty TokenProperty = DependencyProperty.RegisterAttached(
         "Token", typeof(string), typeof(Growl), new PropertyMetadata(default(string), OnTokenChanged));
+    /// <summary>询问消息中取消按钮的文字。</summary>
     public static readonly DependencyProperty CancelStrProperty = DependencyProperty.Register(
         nameof(CancelStr), typeof(string), typeof(Growl), new PropertyMetadata(default(string)));
+    /// <summary>询问消息中确认按钮的文字。</summary>
     public static readonly DependencyProperty ConfirmStrProperty = DependencyProperty.Register(
         nameof(ConfirmStr), typeof(string), typeof(Growl), new PropertyMetadata(default(string)));
     private static readonly DependencyProperty IsCreatedAutomaticallyProperty = DependencyProperty.RegisterAttached(

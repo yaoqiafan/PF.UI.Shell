@@ -145,7 +145,7 @@ dotnet add package PF.UI.Shared --version 3.3.0
 ### 深浅主题与表面色阶
 
 <p align="center">
-  <img src="docs/images/theme-palette.svg" alt="PF.UI 3.0 浅色与深色主题色板及表面色阶" width="100%" />
+  <img src="docs/images/theme-palette.svg" alt="PF.UI 四种外观：微浮雕与扁平，各有浅色和深色" width="100%" />
 </p>
 
 运行时切换主题只需调用一行代码，**仅原地替换色板字典，不重载 `Themes/Default.xaml`**，切换无卡顿：
@@ -160,7 +160,7 @@ ThemeManager.ApplyTheme(ThemeMode.System);  // 跟随 Windows 系统深浅设置
 
 // 界面风格（3.2），与深浅主题互相独立，共四种组合
 ThemeManager.ApplyStyle(UIStyle.Emboss);    // 微浮雕（默认）
-ThemeManager.ApplyStyle(UIStyle.Flat);      // 扁平：2.x 的配色和侧边菜单外观
+ThemeManager.ApplyStyle(UIStyle.Flat);      // 扁平：纯色块，无高光和投影
 ThemeTransition.Apply(UIStyle.Flat, button); // 同上，并从 button 处播放圆形扩散动画
 ```
 
@@ -171,6 +171,21 @@ using PF.UI.Controls;
 
 ThemeTransition.Apply(ThemeMode.Dark, ThemeButton);  // ThemeButton：触发切换的按钮
 ```
+
+#### 品牌主色与界面密度（3.3）
+
+```csharp
+ThemeManager.ApplyAccent(Color.FromRgb(0x1D, 0x6F, 0xD8));  // 换品牌主色，与主题、风格互相独立
+ThemeManager.ApplyAccent(null);                             // 恢复默认的绿色
+ThemeTransition.Apply(Colors.SteelBlue, button);            // 换主色并播放扩散动画
+
+ThemeManager.ApplyDensity(UIDensity.Touch);                 // 控件高度：Compact 28 / Standard 30（默认）/ Touch 44
+```
+
+- 主色只影响强调色：按钮、选中、焦点、进度条等。文字颜色会自动调整保证看得清；成功、警告、危险、信息的颜色不变。
+- 文字直接压在 `PrimaryBrush` 上时，前景用 `PrimaryFillTextBrush`；压在主按钮底色 `DarkPrimaryBrush` 上时用 `OnPrimaryBrush`。
+- 密度通过 `DefaultControlHeight`、`ControlPadding`、`TableRowHeight` 等尺寸键生效。页面里写死的高度和 `*.Small` 样式不会跟着变，需要跟随时用 `DynamicResource` 引用这些键。
+- 两者都不会自己保存，程序启动时按保存的设置调用一次即可。
 
 #### 主题自定义工作流
 
@@ -188,7 +203,7 @@ PF.UI.Resources/
     └── Default.xaml              ← XAMLTools.MSBuild 构建期自动合并产物（勿手改）
 ```
 
-修改 `Colors/Color/*.xaml` 后，在仓库根目录执行以下命令同步生成两套一一对应的冻结画刷字典（缺键会自动报错）：
+修改 `Colors/Color/*.xaml` 后，在仓库根目录执行以下命令同步生成四套一一对应的冻结画刷字典（缺键会自动报错）：
 
 ```powershell
 python tools/generate-palette.py

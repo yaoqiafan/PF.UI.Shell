@@ -5,6 +5,7 @@ namespace PF.UI.Controls;
 
 public class ToggleButtonAttach
 {
+    /// <summary>开关上显示“|”和“○”标记，不靠颜色也能区分开和关，默认 False。</summary>
     public static readonly DependencyProperty ShowLabelProperty = DependencyProperty.RegisterAttached(
         "ShowLabel", typeof(bool), typeof(ToggleButtonAttach), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits));
 

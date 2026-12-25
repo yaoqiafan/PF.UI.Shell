@@ -7,6 +7,7 @@ namespace PF.UI.Controls;
 
 public class MenuItemAttach
 {
+    /// <summary>同一组内的可勾选菜单项只能勾选一个，效果与单选按钮相同。</summary>
     public static readonly DependencyProperty GroupNameProperty =
         DependencyProperty.RegisterAttached("GroupName", typeof(string), typeof(MenuItemAttach),
             new PropertyMetadata(string.Empty, OnGroupNameChanged));

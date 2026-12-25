@@ -69,6 +69,7 @@ public class InfoElement : TitleElement
     public static string GetRegexPattern(DependencyObject element)
         => (string) element.GetValue(RegexPatternProperty);
 
+    /// <summary>是否提供清除按钮，默认 False。按钮只在有内容、非只读，且鼠标悬停或有键盘焦点时出现。</summary>
     public static readonly DependencyProperty ShowClearButtonProperty = DependencyProperty.RegisterAttached(
         "ShowClearButton", typeof(bool), typeof(InfoElement), new PropertyMetadata(ValueBoxes.FalseBox));
 
@@ -78,6 +79,7 @@ public class InfoElement : TitleElement
     public static bool GetShowClearButton(DependencyObject element)
         => (bool) element.GetValue(ShowClearButtonProperty);
 
+    /// <summary>日期、时间等选择类控件是否只读，默认 False。</summary>
     public static readonly DependencyProperty IsReadOnlyProperty = DependencyProperty.RegisterAttached(
         "IsReadOnly", typeof(bool), typeof(InfoElement), new PropertyMetadata(ValueBoxes.FalseBox));
 

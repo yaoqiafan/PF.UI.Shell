@@ -24,7 +24,7 @@ dotnet add package PF.UI.Shared
 | `Tools/ValidationRule/` | WPF 校验规则（`RegexRule`、`NoBlankTextRule`） |
 | `Drawing/` | 几何图形展平、路径辅助、贝塞尔曲线工具 |
 | `Media/` | `GeometryEffect`、`GeometrySource<T>`、Arc 几何 |
-| `Data/Enum/` | 共享枚举（如 `ThemeMode`、`SkinType`） |
+| `Data/Enum/` | 共享枚举（如 `ThemeMode`、`UIStyle`、`UIDensity`、`SkinType`） |
 
 ## 常用入口
 
@@ -36,6 +36,8 @@ using PF.UI.Shared.Tools;
 
 ThemeManager.ApplyTheme(ThemeMode.Dark);              // Light / Dark / System（跟随 Windows）
 ThemeManager.ApplyStyle(UIStyle.Flat);                // Emboss 微浮雕（默认）/ Flat 扁平，与深浅互相独立
+ThemeManager.ApplyAccent(Colors.SteelBlue);           // 品牌主色，null 恢复默认；Colors 在 System.Windows.Media
+ThemeManager.ApplyDensity(UIDensity.Touch);           // Compact / Standard（默认）/ Touch 界面密度
 LanguageManager.Apply("en-US", syncCulture: true);    // syncCulture 让日期控件的月份、星期一起切换
 AnimationAssist.ForceDisabled = true;                 // 关闭循环动画、一次性动画和水波纹，悬停变色等短过渡保留（弱显卡工控机）
 ```

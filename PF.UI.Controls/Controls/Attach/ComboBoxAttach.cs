@@ -5,6 +5,7 @@ namespace PF.UI.Controls;
 
 public class ComboBoxAttach
 {
+    /// <summary>下拉框收起时能否用滚轮切换选项，默认 True。放在可滚动页面里、怕误改时设为 False。</summary>
     public static readonly DependencyProperty IsMouseWheelEnabledProperty = DependencyProperty.RegisterAttached(
         "IsMouseWheelEnabled", typeof(bool), typeof(ComboBoxAttach), new PropertyMetadata(ValueBoxes.TrueBox, OnIsMouseWheelEnabledChanged));
 

@@ -9,6 +9,7 @@ namespace PF.UI.Controls;
 
 public class BorderElement
 {
+    /// <summary>控件的圆角。会传给子元素，嵌套的控件需要不同圆角时要自己再设一次。</summary>
     public static readonly DependencyProperty CornerRadiusProperty = DependencyProperty.RegisterAttached(
         "CornerRadius", typeof(CornerRadius), typeof(BorderElement), new FrameworkPropertyMetadata(default(CornerRadius), FrameworkPropertyMetadataOptions.Inherits));
 
@@ -16,6 +17,7 @@ public class BorderElement
 
     public static CornerRadius GetCornerRadius(DependencyObject element) => (CornerRadius) element.GetValue(CornerRadiusProperty);
 
+    /// <summary>加在 Border 上：圆角始终取宽高较小值的一半，画成圆形或胶囊形。</summary>
     public static readonly DependencyProperty CircularProperty = DependencyProperty.RegisterAttached(
         "Circular", typeof(bool), typeof(BorderElement), new PropertyMetadata(ValueBoxes.FalseBox, OnCircularChanged));
 
@@ -48,6 +50,7 @@ public class BorderElement
     public static bool GetCircular(DependencyObject element)
         => (bool) element.GetValue(CircularProperty);
 
+    /// <summary>输入框获得焦点时是否播放动画，默认 True；设为 False 时直接显示整圈主色边框。</summary>
     public static readonly DependencyProperty IsFocusAnimationEnabledProperty =
         DependencyProperty.RegisterAttached(
             "IsFocusAnimationEnabled",

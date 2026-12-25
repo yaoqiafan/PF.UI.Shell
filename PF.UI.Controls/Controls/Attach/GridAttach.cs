@@ -6,6 +6,7 @@ namespace PF.UI.Controls;
 
 public class GridAttach
 {
+    /// <summary>给 RowDefinition 或 ColumnDefinition 起名，供 RowName、ColumnName 引用。</summary>
     public static readonly DependencyProperty NameProperty = DependencyProperty.RegisterAttached(
         "Name", typeof(string), typeof(GridAttach), new PropertyMetadata(default(string)));
 
@@ -15,6 +16,7 @@ public class GridAttach
     public static string GetName(DependencyObject element)
         => (string) element.GetValue(NameProperty);
 
+    /// <summary>按名称指定所在行，代替 Grid.Row。元素已放进 Grid 后设置才有效；找不到同名的行时不改变位置。</summary>
     public static readonly DependencyProperty RowNameProperty = DependencyProperty.RegisterAttached(
         "RowName", typeof(string), typeof(GridAttach), new PropertyMetadata(default(string), OnRowNameChanged));
 
@@ -54,6 +56,7 @@ public class GridAttach
     public static string GetRowName(DependencyObject element)
         => (string) element.GetValue(RowNameProperty);
 
+    /// <summary>按名称指定所在列，代替 Grid.Column。元素已放进 Grid 后设置才有效；找不到同名的列时不改变位置。</summary>
     public static readonly DependencyProperty ColumnNameProperty = DependencyProperty.RegisterAttached(
         "ColumnName", typeof(string), typeof(GridAttach), new PropertyMetadata(default(string), OnColumnNameChanged));
 

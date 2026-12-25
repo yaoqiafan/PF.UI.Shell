@@ -5,6 +5,7 @@ namespace PF.UI.Controls;
 
 public class GridViewAttach
 {
+    /// <summary>加在 ListView 上：GridView 列头的最小高度。</summary>
     public static readonly DependencyProperty ColumnHeaderHeightProperty = DependencyProperty.RegisterAttached(
         "ColumnHeaderHeight", typeof(double), typeof(GridViewAttach), new PropertyMetadata(ValueBoxes.Double0Box));
 

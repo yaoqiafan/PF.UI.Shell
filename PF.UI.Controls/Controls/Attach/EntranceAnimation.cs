@@ -19,6 +19,7 @@ namespace PF.UI.Controls;
 /// </summary>
 public static class EntranceAnimation
 {
+    /// <summary>加在 Panel 上，打开子元素依次入场的动画，默认 False。</summary>
     public static readonly DependencyProperty IsEnabledProperty = DependencyProperty.RegisterAttached(
         "IsEnabled", typeof(bool), typeof(EntranceAnimation),
         new PropertyMetadata(ValueBoxes.FalseBox, OnIsEnabledChanged));

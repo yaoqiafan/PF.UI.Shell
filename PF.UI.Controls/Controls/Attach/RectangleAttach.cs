@@ -8,6 +8,7 @@ namespace PF.UI.Controls;
 
 public class RectangleAttach
 {
+    /// <summary>加在 Rectangle 上：圆角始终取宽高较小值的一半，画成圆形或胶囊形。</summary>
     public static readonly DependencyProperty CircularProperty = DependencyProperty.RegisterAttached(
         "Circular", typeof(bool), typeof(RectangleAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnCircularChanged));
 

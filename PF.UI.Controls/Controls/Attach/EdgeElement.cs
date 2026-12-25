@@ -5,6 +5,7 @@ namespace PF.UI.Controls;
 
 public class EdgeElement
 {
+    /// <summary>显示在内容左侧的附加内容，例如列表项前的图标。</summary>
     public static readonly DependencyProperty LeftContentProperty = DependencyProperty.RegisterAttached(
         "LeftContent", typeof(object), typeof(EdgeElement), new PropertyMetadata(default(object), OnEdgeContentChanged));
 
@@ -12,6 +13,7 @@ public class EdgeElement
 
     public static object GetLeftContent(DependencyObject element) => element.GetValue(LeftContentProperty);
 
+    /// <summary>是否显示附加内容。设置附加内容后会自动更新，一般不用手动设。</summary>
     public static readonly DependencyProperty ShowEdgeContentProperty = DependencyProperty.RegisterAttached(
         "ShowEdgeContent", typeof(bool), typeof(EdgeElement), new PropertyMetadata(ValueBoxes.FalseBox));
 

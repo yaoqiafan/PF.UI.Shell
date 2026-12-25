@@ -47,8 +47,15 @@
 		<NoWarn>$(NoWarn);CS1591</NoWarn>
 		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
-v3.3.0 — 样式修复与键盘操作补全
+v3.3.0 — 支持品牌主色与界面密度，样式修复与键盘操作补全
+[升级须知]
+- 自己整份复制过色板的，要补上新键：FloatingBorderColor、PrimaryFillTextColor / PrimaryFillTextBrush、EmbossShadowSoftBrush、EmbossShadowFadeBrush。
+- RadioButtonBaseStyle 默认改为撑满所在位置；直接用这个样式又没写 HorizontalAlignment 的，点击范围会变宽。默认的单选按钮不受影响。
+[新增]
+- 尺寸键（随 ThemeManager.ApplyDensity 变化）：ControlPadding、TableRowHeight、TableHeaderHeight、IndicatorSize、RadioIndicatorSize、SwitchHeight、InputIconSize 等，内置样式改为用 DynamicResource 引用。
+- PrimaryFillTextBrush：直接压在 PrimaryBrush 上的文字用它，换品牌主色后仍看得清。
 [外观变更]
+- 深色扁平风格下，弹出层的边线调亮。
 - ListBox、ListView、TreeView 去掉选中时的延迟遮罩，选中立即变色。
 - 扁平风格：列表选中色 ItemActiveVividBrush 由 #02AD8B 加深为 #01856A，白字更清楚。
 - 与按钮同款的单选按钮：选中框由 4 px 深色改为内缩的 1 px 细线，颜色跟随文字。
@@ -57,7 +64,7 @@ v3.3.0 — 样式修复与键盘操作补全
 [修复]
 - 图标切换按钮只设一个图标时，选中后图标不再消失。
 - 日期、时间、日期时间选择框校验出错时显示红色边框。
-- 环形、波浪进度条的百分比按 Maximum 计算，例如 50 / 200 显示 25%，原来显示 50%。
+- 环形、波浪进度条的百分比按 Minimum 和 Maximum 计算，例如 50 / 200 显示 25%，原来显示 50%。
 - 输入框的清除按钮在键盘进入时也显示；没有内容或只读时隐藏。
 - ComboBox、AutoCompleteTextBox 用键盘上下移动时高亮当前项；多选、搜索下拉项和单选按钮补上键盘焦点框。
 - SearchBar 的搜索按钮不再占用 Tab 顺序。
@@ -68,7 +75,7 @@ v3.3.0 — 样式修复与键盘操作补全
 - 用 Show() 打开、或开在自己的线程上时，加载完能正常关闭。
 - 显示期间切换主题，半透明底色会跟着变。
 [性能]
-- 列表、表格行、卡片的投影改用现成的半透明画刷，不再逐项叠加透明度。色板新增 EmbossShadowSoftBrush、EmbossShadowFadeBrush；自己整份复制过色板的要补上这两个键。
+- 列表、表格行、卡片的投影改用现成的半透明画刷，不再逐项叠加透明度。
 [其他]
 - README 增加"画刷怎么选"；包内附带 XML 注释文档。
 

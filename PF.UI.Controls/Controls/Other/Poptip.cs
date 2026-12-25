@@ -30,6 +30,7 @@ public class Poptip : AdornerElement
         _popup.SetBinding(DataContextProperty, new Binding(DataContextProperty.Name) { Source = this });
     }
 
+    /// <summary>触发方式，默认 Hover（鼠标悬停）。</summary>
     public static readonly DependencyProperty HitModeProperty = DependencyProperty.RegisterAttached(
         "HitMode", typeof(HitMode), typeof(Poptip), new PropertyMetadata(HitMode.Hover));
 
@@ -45,6 +46,7 @@ public class Poptip : AdornerElement
         set => SetValue(HitModeProperty, value);
     }
 
+    /// <summary>气泡的内容。</summary>
     public static readonly DependencyProperty ContentProperty = DependencyProperty.RegisterAttached(
         "Content", typeof(object), typeof(Poptip), new PropertyMetadata(default, OnContentChanged));
 
@@ -97,6 +99,7 @@ public class Poptip : AdornerElement
         set => SetValue(ContentTemplateSelectorProperty, value);
     }
 
+    /// <summary>气泡的垂直偏移。</summary>
     public static readonly DependencyProperty VerticalOffsetProperty = DependencyProperty.RegisterAttached(
         "VerticalOffset", typeof(double), typeof(Poptip), new PropertyMetadata(ValueBoxes.Double0Box));
 
@@ -116,6 +119,7 @@ public class Poptip : AdornerElement
         set => SetValue(VerticalOffsetProperty, value);
     }
 
+    /// <summary>气泡的水平偏移。</summary>
     public static readonly DependencyProperty HorizontalOffsetProperty = DependencyProperty.RegisterAttached(
         "HorizontalOffset", typeof(double), typeof(Poptip), new PropertyMetadata(ValueBoxes.Double0Box));
 
@@ -135,6 +139,7 @@ public class Poptip : AdornerElement
         set => SetValue(HorizontalOffsetProperty, value);
     }
 
+    /// <summary>气泡相对目标的位置，默认 Top。</summary>
     public static readonly DependencyProperty PlacementTypeProperty = DependencyProperty.RegisterAttached(
         "PlacementType", typeof(PlacementType), typeof(Poptip), new PropertyMetadata(PlacementType.Top));
 
@@ -150,6 +155,7 @@ public class Poptip : AdornerElement
         set => SetValue(PlacementTypeProperty, value);
     }
 
+    /// <summary>气泡是否打开。</summary>
     public static readonly DependencyProperty IsOpenProperty = DependencyProperty.RegisterAttached(
         "IsOpen", typeof(bool), typeof(Poptip), new PropertyMetadata(ValueBoxes.FalseBox, OnIsOpenChanged));
 

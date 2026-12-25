@@ -23,6 +23,7 @@ public class DataGridAttach
 
     public static bool GetFadeInNewRows(DependencyObject element) => (bool) element.GetValue(FadeInNewRowsProperty);
 
+    /// <summary>让自动生成和手写的文本、下拉、勾选列使用下面几个 *ColumnStyle 指定的样式。控件库的 DataGrid 样式已打开。</summary>
     public static readonly DependencyProperty ApplyDefaultStyleProperty = DependencyProperty.RegisterAttached(
         "ApplyDefaultStyle", typeof(bool), typeof(DataGridAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnApplyDefaultStyleChanged));
 
@@ -191,6 +192,7 @@ public class DataGridAttach
     public static bool GetApplyDefaultStyle(DependencyObject element)
         => (bool) element.GetValue(ApplyDefaultStyleProperty);
 
+    /// <summary>文本列显示时的样式（TargetType 为 TextBlock）。</summary>
     public static readonly DependencyProperty TextColumnStyleProperty = DependencyProperty.RegisterAttached(
         "TextColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnTextColumnStyleChanged));
 
@@ -206,6 +208,7 @@ public class DataGridAttach
 
     public static Style GetTextColumnStyle(DependencyObject element) => (Style) element.GetValue(TextColumnStyleProperty);
 
+    /// <summary>文本列编辑时的样式（TargetType 为 TextBox）。</summary>
     public static readonly DependencyProperty EditingTextColumnStyleProperty = DependencyProperty.RegisterAttached(
         "EditingTextColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnTextColumnStyleChanged));
 
@@ -213,6 +216,7 @@ public class DataGridAttach
 
     public static Style GetEditingTextColumnStyle(DependencyObject element) => (Style) element.GetValue(EditingTextColumnStyleProperty);
 
+    /// <summary>下拉列显示时的样式（TargetType 为 ComboBox）。</summary>
     public static readonly DependencyProperty ComboBoxColumnStyleProperty = DependencyProperty.RegisterAttached(
         "ComboBoxColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnComboBoxColumnStyleChanged));
 
@@ -228,6 +232,7 @@ public class DataGridAttach
 
     public static Style GetComboBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(ComboBoxColumnStyleProperty);
 
+    /// <summary>下拉列编辑时的样式（TargetType 为 ComboBox）。</summary>
     public static readonly DependencyProperty EditingComboBoxColumnStyleProperty = DependencyProperty.RegisterAttached(
         "EditingComboBoxColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnComboBoxColumnStyleChanged));
 
@@ -235,6 +240,7 @@ public class DataGridAttach
 
     public static Style GetEditingComboBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(EditingComboBoxColumnStyleProperty);
 
+    /// <summary>勾选列显示时的样式（TargetType 为 CheckBox）。</summary>
     public static readonly DependencyProperty CheckBoxColumnStyleProperty = DependencyProperty.RegisterAttached(
         "CheckBoxColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnCheckBoxColumnStyleChanged));
 
@@ -250,6 +256,7 @@ public class DataGridAttach
 
     public static Style GetCheckBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(CheckBoxColumnStyleProperty);
 
+    /// <summary>勾选列编辑时的样式（TargetType 为 CheckBox）。</summary>
     public static readonly DependencyProperty EditingCheckBoxColumnStyleProperty = DependencyProperty.RegisterAttached(
         "EditingCheckBoxColumnStyle", typeof(Style), typeof(DataGridAttach), new PropertyMetadata(default(Style), OnCheckBoxColumnStyleChanged));
 
@@ -257,6 +264,7 @@ public class DataGridAttach
 
     public static Style GetEditingCheckBoxColumnStyle(DependencyObject element) => (Style) element.GetValue(EditingCheckBoxColumnStyleProperty);
 
+    /// <summary>在行头显示行号，默认 False。</summary>
     public static DependencyProperty ShowRowNumberProperty = DependencyProperty.RegisterAttached("ShowRowNumber",
         typeof(bool), typeof(DataGridAttach),
         new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.Inherits, OnShowRowNumberChanged));
@@ -344,6 +352,7 @@ public class DataGridAttach
             }
         }
     }
+    /// <summary>点击表格空白处时取消全部选中，默认 False。</summary>
     public static readonly DependencyProperty CanUnselectAllWithBlankAreaProperty = DependencyProperty.RegisterAttached(
         "CanUnselectAllWithBlankArea", typeof(bool), typeof(DataGridAttach), new PropertyMetadata(ValueBoxes.FalseBox, OnCanUnselectAllWithBlankAreaChanged));
 
@@ -377,6 +386,7 @@ public class DataGridAttach
     public static bool GetCanUnselectAllWithBlankArea(DependencyObject element)
         => (bool) element.GetValue(CanUnselectAllWithBlankAreaProperty);
 
+    /// <summary>是否显示左上角的全选按钮，默认 True。</summary>
     public static readonly DependencyProperty ShowSelectAllButtonProperty = DependencyProperty.RegisterAttached(
         "ShowSelectAllButton", typeof(bool), typeof(DataGridAttach), new PropertyMetadata(ValueBoxes.TrueBox));
 
@@ -386,6 +396,7 @@ public class DataGridAttach
     public static bool GetShowSelectAllButton(DependencyObject element)
         => (bool) element.GetValue(ShowSelectAllButtonProperty);
 
+    /// <summary>点列头按“升序、降序、不排序”三态循环，默认 False（只有升序和降序）。</summary>
     public static readonly DependencyProperty IsTristateSortingEnabledProperty = DependencyProperty.RegisterAttached(
         "IsTristateSortingEnabled", typeof(bool), typeof(DataGridAttach), new PropertyMetadata(
             ValueBoxes.FalseBox, OnIsTristateSortingEnabledChanged));

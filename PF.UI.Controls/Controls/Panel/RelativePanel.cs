@@ -20,6 +20,7 @@ public class RelativePanel : Panel
 
     #region Panel alignment
 
+    /// <summary>左边与面板左边对齐。</summary>
     public static readonly DependencyProperty AlignLeftWithPanelProperty = DependencyProperty.RegisterAttached(
         "AlignLeftWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -29,6 +30,7 @@ public class RelativePanel : Panel
     public static bool GetAlignLeftWithPanel(DependencyObject element)
         => (bool) element.GetValue(AlignLeftWithPanelProperty);
 
+    /// <summary>上边与面板上边对齐。</summary>
     public static readonly DependencyProperty AlignTopWithPanelProperty = DependencyProperty.RegisterAttached(
         "AlignTopWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -38,6 +40,7 @@ public class RelativePanel : Panel
     public static bool GetAlignTopWithPanel(DependencyObject element)
         => (bool) element.GetValue(AlignTopWithPanelProperty);
 
+    /// <summary>右边与面板右边对齐。</summary>
     public static readonly DependencyProperty AlignRightWithPanelProperty = DependencyProperty.RegisterAttached(
         "AlignRightWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -47,6 +50,7 @@ public class RelativePanel : Panel
     public static bool GetAlignRightWithPanel(DependencyObject element)
         => (bool) element.GetValue(AlignRightWithPanelProperty);
 
+    /// <summary>下边与面板下边对齐。</summary>
     public static readonly DependencyProperty AlignBottomWithPanelProperty = DependencyProperty.RegisterAttached(
         "AlignBottomWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -60,6 +64,7 @@ public class RelativePanel : Panel
 
     #region Sibling alignment
 
+    /// <summary>左边与指定元素的左边对齐。</summary>
     public static readonly DependencyProperty AlignLeftWithProperty = DependencyProperty.RegisterAttached(
         "AlignLeftWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -70,6 +75,7 @@ public class RelativePanel : Panel
     public static UIElement GetAlignLeftWith(DependencyObject element)
         => (UIElement) element.GetValue(AlignLeftWithProperty);
 
+    /// <summary>上边与指定元素的上边对齐。</summary>
     public static readonly DependencyProperty AlignTopWithProperty = DependencyProperty.RegisterAttached(
         "AlignTopWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -80,6 +86,7 @@ public class RelativePanel : Panel
     public static UIElement GetAlignTopWith(DependencyObject element)
         => (UIElement) element.GetValue(AlignTopWithProperty);
 
+    /// <summary>右边与指定元素的右边对齐。</summary>
     public static readonly DependencyProperty AlignRightWithProperty = DependencyProperty.RegisterAttached(
         "AlignRightWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -90,6 +97,7 @@ public class RelativePanel : Panel
     public static UIElement GetAlignRightWith(DependencyObject element)
         => (UIElement) element.GetValue(AlignRightWithProperty);
 
+    /// <summary>下边与指定元素的下边对齐。</summary>
     public static readonly DependencyProperty AlignBottomWithProperty = DependencyProperty.RegisterAttached(
         "AlignBottomWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -104,6 +112,7 @@ public class RelativePanel : Panel
 
     #region Sibling positional
 
+    /// <summary>放在指定元素的左侧。</summary>
     public static readonly DependencyProperty LeftOfProperty = DependencyProperty.RegisterAttached(
         "LeftOf", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -114,6 +123,7 @@ public class RelativePanel : Panel
     public static UIElement GetLeftOf(DependencyObject element)
         => (UIElement) element.GetValue(LeftOfProperty);
 
+    /// <summary>放在指定元素的上方。</summary>
     public static readonly DependencyProperty AboveProperty = DependencyProperty.RegisterAttached(
         "Above", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -124,6 +134,7 @@ public class RelativePanel : Panel
     public static UIElement GetAbove(DependencyObject element)
         => (UIElement) element.GetValue(AboveProperty);
 
+    /// <summary>放在指定元素的右侧。</summary>
     public static readonly DependencyProperty RightOfProperty = DependencyProperty.RegisterAttached(
         "RightOf", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -134,6 +145,7 @@ public class RelativePanel : Panel
     public static UIElement GetRightOf(DependencyObject element)
         => (UIElement) element.GetValue(RightOfProperty);
 
+    /// <summary>放在指定元素的下方。</summary>
     public static readonly DependencyProperty BelowProperty = DependencyProperty.RegisterAttached(
         "Below", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -148,6 +160,7 @@ public class RelativePanel : Panel
 
     #region Center alignment
 
+    /// <summary>在面板内水平居中。</summary>
     public static readonly DependencyProperty AlignHorizontalCenterWithPanelProperty = DependencyProperty.RegisterAttached(
         "AlignHorizontalCenterWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -157,6 +170,7 @@ public class RelativePanel : Panel
     public static bool GetAlignHorizontalCenterWithPanel(DependencyObject element)
         => (bool) element.GetValue(AlignHorizontalCenterWithPanelProperty);
 
+    /// <summary>在面板内垂直居中。</summary>
     public static readonly DependencyProperty AlignVerticalCenterWithPanelProperty = DependencyProperty.RegisterAttached(
         "AlignVerticalCenterWithPanel", typeof(bool), typeof(RelativePanel), new FrameworkPropertyMetadata(ValueBoxes.FalseBox, FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -166,6 +180,7 @@ public class RelativePanel : Panel
     public static bool GetAlignVerticalCenterWithPanel(DependencyObject element)
         => (bool) element.GetValue(AlignVerticalCenterWithPanelProperty);
 
+    /// <summary>与指定元素水平居中对齐。</summary>
     public static readonly DependencyProperty AlignHorizontalCenterWithProperty = DependencyProperty.RegisterAttached(
         "AlignHorizontalCenterWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 
@@ -176,6 +191,7 @@ public class RelativePanel : Panel
     public static UIElement GetAlignHorizontalCenterWith(DependencyObject element)
         => (UIElement) element.GetValue(AlignHorizontalCenterWithProperty);
 
+    /// <summary>与指定元素垂直居中对齐。</summary>
     public static readonly DependencyProperty AlignVerticalCenterWithProperty = DependencyProperty.RegisterAttached(
         "AlignVerticalCenterWith", typeof(UIElement), typeof(RelativePanel), new FrameworkPropertyMetadata(default(UIElement), FrameworkPropertyMetadataOptions.AffectsParentMeasure));
 

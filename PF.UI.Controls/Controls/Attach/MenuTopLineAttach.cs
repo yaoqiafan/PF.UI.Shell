@@ -8,6 +8,7 @@ namespace PF.UI.Controls;
 
 public class MenuTopLineAttach
 {
+    /// <summary>菜单模板内部用：顶部连接线对应的弹出层。</summary>
     public static readonly DependencyProperty PopupProperty = DependencyProperty.RegisterAttached(
         "Popup", typeof(Popup), typeof(MenuTopLineAttach), new PropertyMetadata(default(Popup), OnPopupChanged));
 
@@ -93,6 +94,7 @@ public class MenuTopLineAttach
     public static Popup GetPopup(DependencyObject element)
         => (Popup) element.GetValue(PopupProperty);
 
+    /// <summary>菜单模板内部用：菜单项对应的顶部连接线。</summary>
     public static readonly DependencyProperty TopLineProperty = DependencyProperty.RegisterAttached(
         "TopLine", typeof(FrameworkElement), typeof(MenuTopLineAttach), new PropertyMetadata(default(FrameworkElement)));
 
