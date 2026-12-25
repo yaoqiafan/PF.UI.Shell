@@ -72,27 +72,33 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SearchComboBoxItem">
-                    <Border
-                        x:Name="Bd"
-                        Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='1,0,1,0'}"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        SnapsToDevicePixels="true">
-                        <ContentPresenter
-                            MinHeight="{TemplateBinding MinHeight}"
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                    </Border>
+                    <Grid>
+                        <Border
+                            x:Name="Bd"
+                            Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='1,0,1,0'}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            SnapsToDevicePixels="true">
+                            <ContentPresenter
+                                MinHeight="{TemplateBinding MinHeight}"
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" Visibility="Collapsed" />
+                        <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Surface3Brush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
+                            <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveBrush}" />
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                            <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

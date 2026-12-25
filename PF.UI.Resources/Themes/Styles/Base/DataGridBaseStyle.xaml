@@ -51,6 +51,10 @@
             </Setter.Value>
         </Setter>
         <Style.Triggers>
+            <!--  编辑时收窄单元格内边距，让输入框尽量占满（左侧留 4，不压到行卡片的边框）；加上输入框自己的内边距，文字位置不跳  -->
+            <Trigger Property="IsEditing" Value="True">
+                <Setter Property="Padding" Value="4,0,2,0" />
+            </Trigger>
             <!--
                 选中态判断改用普通属性触发器：SelectionUnit 与所在行的选中状态由 DataGrid 样式和行样式
                 写入可继承附加属性（DataGridAttach.SelectionUnit / IsRowSelected），
@@ -62,7 +66,7 @@
                     <Condition Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource RowActiveBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
             </MultiTrigger>
@@ -73,7 +77,7 @@
                     <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
                 </MultiTrigger.Conditions>
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource RowActiveBrush}" />
                 <Setter Property="BorderBrush" Value="{DynamicResource PrimarySolidBrush}" />
                 <Setter Property="BorderThickness" Value="1" />
             </MultiTrigger>
@@ -96,8 +100,10 @@
                 <MultiTrigger.Conditions>
                     <Condition Property="IsSelected" Value="true" />
                     <Condition Property="Selector.IsSelectionActive" Value="false" />
+                    <!--  整行选中时底色由行画，单元格不再盖一层  -->
+                    <Condition Property="pf:DataGridAttach.IsRowSelected" Value="False" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
         </Style.Triggers>
@@ -114,22 +120,49 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </SelectiveScrollingGrid.RowDefinitions>
-            <!--  背景层：跨两列撑满整行，底部 1 px 分隔线；选中时左侧 3 px 主色条（3.0 起）  -->
+            <!--
+                背景层：形状取自色板。微浮雕是独立的圆角卡片（投影 + 描边 + 顶缘高光），行与行之间留间隙；
+                扁平风格整行铺满，只有底部 1 px 分隔线。选中时换底色、描边，左侧加色条。
+            -->
+            <Border
+                x:Name="RowShadow"
+                Grid.RowSpan="2"
+                Grid.ColumnSpan="2"
+                Margin="3,3,3,0"
+                Background="{DynamicResource EmbossShadowBrush}"
+                CornerRadius="6"
+                IsHitTestVisible="False"
+                Opacity="0.5" />
             <Border
                 x:Name="DGR_Border"
                 Grid.RowSpan="2"
                 Grid.ColumnSpan="2"
+                Margin="{DynamicResource RowBlockMargin}"
                 Background="{TemplateBinding Background}"
-                BorderBrush="{DynamicResource SecondaryBorderBrush}"
-                BorderThickness="0,0,0,1"
+                BorderBrush="{DynamicResource RowStrokeBrush}"
+                BorderThickness="{DynamicResource RowBlockBorderThickness}"
+                CornerRadius="{DynamicResource RowBlockCornerRadius}"
+                SnapsToDevicePixels="True" />
+            <Border
+                x:Name="RowHighlight"
+                Grid.RowSpan="2"
+                Grid.ColumnSpan="2"
+                Height="1"
+                Margin="8,2,8,0"
+                VerticalAlignment="Top"
+                Background="{DynamicResource EmbossHighlightBrush}"
+                IsHitTestVisible="False"
                 SnapsToDevicePixels="True" />
             <Border
                 x:Name="SelectionBar"
                 Grid.RowSpan="2"
                 Grid.ColumnSpan="2"
                 Width="3"
+                Margin="{DynamicResource RowBarMargin}"
                 HorizontalAlignment="Left"
-                Background="{DynamicResource PrimarySolidBrush}"
+                Background="{DynamicResource RowBarBrush}"
+                CornerRadius="{DynamicResource RowBarCornerRadius}"
+                IsHitTestVisible="False"
                 Visibility="Collapsed" />
             <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
             <pf:Ripple
@@ -156,17 +189,19 @@
         <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="True">
                 <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+                <Setter TargetName="RowShadow" Property="Opacity" Value="1" />
+                <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
     <Style x:Key="DataGridRowStyle" TargetType="DataGridRow">
         <!--  字体从 DataGrid 继承，不在每个行 / 单元格上重复设置  -->
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource RowBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="true" />
-        <!--  3.0 起去掉行间距，行与行之间用底部分隔线  -->
-        <Setter Property="Margin" Value="0" />
+        <!--  行间隙取自色板：微浮雕留间隙，扁平风格为 0（行与行之间用底部分隔线）  -->
+        <Setter Property="Margin" Value="{DynamicResource RowMargin}" />
         <Setter Property="Padding" Value="0,6" />
         <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
         <Setter Property="pf:DataGridAttach.IsRowSelected" Value="False" />
@@ -194,22 +229,49 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="Auto" />
                         </SelectiveScrollingGrid.RowDefinitions>
-                        <!--  背景层：跨两列撑满整行，底部 1 px 分隔线；选中时左侧 3 px 主色条（3.0 起）  -->
+                        <!--
+                            背景层：形状取自色板。微浮雕是独立的圆角卡片（投影 + 描边 + 顶缘高光），行与行之间留间隙；
+                            扁平风格整行铺满，只有底部 1 px 分隔线。选中时换底色、描边，左侧加色条。
+                        -->
+                        <Border
+                            x:Name="RowShadow"
+                            Grid.RowSpan="2"
+                            Grid.ColumnSpan="2"
+                            Margin="3,3,3,0"
+                            Background="{DynamicResource EmbossShadowBrush}"
+                            CornerRadius="6"
+                            IsHitTestVisible="False"
+                            Opacity="0.5" />
                         <Border
                             x:Name="DGR_Border"
                             Grid.RowSpan="2"
                             Grid.ColumnSpan="2"
+                            Margin="{DynamicResource RowBlockMargin}"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{DynamicResource SecondaryBorderBrush}"
-                            BorderThickness="0,0,0,1"
+                            BorderBrush="{DynamicResource RowStrokeBrush}"
+                            BorderThickness="{DynamicResource RowBlockBorderThickness}"
+                            CornerRadius="{DynamicResource RowBlockCornerRadius}"
+                            SnapsToDevicePixels="True" />
+                        <Border
+                            x:Name="RowHighlight"
+                            Grid.RowSpan="2"
+                            Grid.ColumnSpan="2"
+                            Height="1"
+                            Margin="8,2,8,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource EmbossHighlightBrush}"
+                            IsHitTestVisible="False"
                             SnapsToDevicePixels="True" />
                         <Border
                             x:Name="SelectionBar"
                             Grid.RowSpan="2"
                             Grid.ColumnSpan="2"
                             Width="3"
+                            Margin="{DynamicResource RowBarMargin}"
                             HorizontalAlignment="Left"
-                            Background="{DynamicResource PrimarySolidBrush}"
+                            Background="{DynamicResource RowBarBrush}"
+                            CornerRadius="{DynamicResource RowBarCornerRadius}"
+                            IsHitTestVisible="False"
                             Visibility="Collapsed" />
                         <DataGridCellsPresenter
                             Grid.Row="0"
@@ -232,6 +294,8 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="RowShadow" Property="Opacity" Value="1" />
+                            <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -239,11 +303,11 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="true">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
             </Trigger>
             <!--  选中：主色浅底 + 左侧主色条，文字保持正文色（原先是主色渐变底配 TextIconBrush，浅色主题下黑字压主色）  -->
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource RowActiveBrush}" />
                 <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                 <Setter Property="pf:DataGridAttach.IsRowSelected" Value="True" />
             </Trigger>
@@ -257,7 +321,7 @@
                     <Condition Property="IsSelected" Value="true" />
                     <Condition Property="Selector.IsSelectionActive" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
         </Style.Triggers>
@@ -501,7 +565,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItem.Small}" />
         <Setter Property="MinHeight" Value="20" />
-        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Padding" Value="4,0" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
@@ -532,7 +596,7 @@
         TargetType="TextBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="MinHeight" Value="20" />
-        <Setter Property="Padding" Value="6,0" />
+        <Setter Property="Padding" Value="4,0" />
         <Setter Property="pf:TitleElement.MarginOnTheLeft" Value="0,3,6,0" />
         <Setter Property="pf:TitleElement.MarginOnTheTop" Value="6,0,0,1" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />

@@ -1,0 +1,75 @@
+﻿<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+
+    <!--
+        列表项 / 树节点 / 下拉项共用的凸起层，盖在项的底色上面，只画线不挡鼠标。
+        颜色取自色板：扁平风格下全部透明，看不出这一层。圆角从所在的项继承（BorderElement.CornerRadius）。
+    -->
+    <Style x:Key="ItemChromeStyle" TargetType="Control">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ItemStrokeBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Grid>
+                        <Border
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+                        <Border
+                            Height="1"
+                            Margin="5,1,5,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource EmbossHighlightBrush}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  选中：描边换主色系，左侧加短色条  -->
+    <Style
+        x:Key="ItemActiveChromeStyle"
+        BasedOn="{StaticResource ItemChromeStyle}"
+        TargetType="Control">
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ItemActiveStrokeBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Grid>
+                        <Border
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+                        <Border
+                            Height="1"
+                            Margin="5,1,5,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource EmbossHighlightBrush}" />
+                        <Border
+                            Width="2"
+                            MaxHeight="20"
+                            Margin="2,6"
+                            HorizontalAlignment="Left"
+                            Background="{DynamicResource ItemBarBrush}"
+                            CornerRadius="1" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!--  卡片底部的投影，画在项与项的间隙里  -->
+    <Style x:Key="ItemShadowStyle" TargetType="Border">
+        <Setter Property="Margin" Value="0,2,0,-1" />
+        <Setter Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
+        <Setter Property="CornerRadius" Value="5" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Opacity" Value="0.5" />
+    </Style>
+</ResourceDictionary>

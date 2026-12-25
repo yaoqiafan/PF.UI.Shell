@@ -10,37 +10,37 @@
     <Color x:Key="DeepDarkPrimaryColor">#E6F7F2</Color>
     <!-- 状态色：Light 改为浅色背景（用于亮色主题下的容器底色），主色和 Dark 保持饱和度 -->
     <Color x:Key="LightDangerColor">#FDECEE</Color>
-    <Color x:Key="DangerColor">#E81123</Color>
-    <Color x:Key="DarkDangerColor">#A80000</Color>
+    <Color x:Key="DangerColor">#D42D3B</Color>
+    <Color x:Key="DarkDangerColor">#A61B27</Color>
     <Color x:Key="LightWarningColor">#FFF8E0</Color>
-    <Color x:Key="WarningColor">#FFB900</Color>
-    <Color x:Key="DarkWarningColor">#CC9400</Color>
+    <Color x:Key="WarningColor">#DC9200</Color>
+    <Color x:Key="DarkWarningColor">#B87A00</Color>
     <Color x:Key="LightInfoColor">#E5F1FB</Color>
-    <Color x:Key="InfoColor">#0078D4</Color>
-    <Color x:Key="DarkInfoColor">#005A9E</Color>
+    <Color x:Key="InfoColor">#1D70BF</Color>
+    <Color x:Key="DarkInfoColor">#115191</Color>
     <Color x:Key="LightSuccessColor">#E3F4EA</Color>
-    <Color x:Key="SuccessColor">#10893E</Color>
-    <Color x:Key="DarkSuccessColor">#0A5C29</Color>
+    <Color x:Key="SuccessColor">#128246</Color>
+    <Color x:Key="DarkSuccessColor">#0B6334</Color>
     <!-- 文字色：反转 -->
-    <Color x:Key="PrimaryTextColor">#232B24</Color>
-    <Color x:Key="SecondaryTextColor">#465047</Color>
-    <Color x:Key="ThirdlyTextColor">#465146</Color>
+    <Color x:Key="PrimaryTextColor">#1F2621</Color>
+    <Color x:Key="SecondaryTextColor">#515B53</Color>
+    <Color x:Key="ThirdlyTextColor">#676F68</Color>
     <Color x:Key="ReverseTextColor">#FFFFFF</Color>
-    <Color x:Key="TextIconColor">#0A0A0A</Color>
+    <Color x:Key="TextIconColor">#161D18</Color>
     <!-- 边框：使用更浅的灰阶 -->
-    <Color x:Key="BorderColor">#8F9D88</Color>
-    <Color x:Key="SecondaryBorderColor">#A9B5A2</Color>
-    <!-- 背景层级：淡橄榄绿，与品牌绿同一色系，页面底色最深、面板较浅 -->
-    <Color x:Key="BackgroundColor">#C6CFC1</Color>
-    <Color x:Key="RegionColor">#E1E7DC</Color>
-    <Color x:Key="SecondaryRegionColor">#D3DBCD</Color>
-    <Color x:Key="ThirdlyRegionColor">#C2CCBB</Color>
+    <Color x:Key="BorderColor">#B0BBB0</Color>
+    <Color x:Key="SecondaryBorderColor">#C7D0C5</Color>
+    <!-- 背景层级：暖青瓷色（G > R > B），与品牌绿同一色系，页面底色最深、面板较浅 -->
+    <Color x:Key="BackgroundColor">#D7DDD2</Color>
+    <Color x:Key="RegionColor">#E4E9E0</Color>
+    <Color x:Key="SecondaryRegionColor">#DCE2D7</Color>
+    <Color x:Key="ThirdlyRegionColor">#D5DCD0</Color>
     <!-- 标题：主标题用深色，副标题保持品牌色 -->
-    <Color x:Key="TitleColor">#0A0A0A</Color>
+    <Color x:Key="TitleColor">#161D18</Color>
     <Color x:Key="SecondaryTitleColor">#02AD8B</Color>
     <!-- 默认/Accent：Default 变浅，Accent 保持品牌色 -->
-    <Color x:Key="DefaultColor">#BDC8B6</Color>
-    <Color x:Key="DarkDefaultColor">#C9D3C3</Color>
+    <Color x:Key="DefaultColor">#D5DCD0</Color>
+    <Color x:Key="DarkDefaultColor">#E3E8DE</Color>
     <Color x:Key="AccentColor">#02AD8B</Color>
     <Color x:Key="DarkAccentColor">#01856A</Color>
     <!-- 遮罩：黑色半透明（亮色主题下叠加遮罩仍用黑色才有视觉压暗效果） -->
@@ -49,55 +49,94 @@
     <system:UInt32 x:Key="BlurGradientValue">0xCCFFFFFF</system:UInt32>
     <!-- 1.3 起新增，不改变上面各键的含义 -->
     <!-- 表面色阶：Surface0 画布 → Surface1 卡片（最浅）→ Surface2/3 卡片内的分区、表头、悬停 -->
-    <Color x:Key="Surface0Color">#BEC8B8</Color>
-    <Color x:Key="Surface1Color">#E7ECE3</Color>
-    <Color x:Key="Surface2Color">#DAE1D5</Color>
-    <Color x:Key="Surface3Color">#C8D1C2</Color>
+    <Color x:Key="Surface0Color">#D7DDD2</Color>
+    <Color x:Key="Surface1Color">#EFF2EB</Color>
+    <Color x:Key="Surface2Color">#E3E8DE</Color>
+    <Color x:Key="Surface3Color">#D5DCD0</Color>
     <!-- 彩色填充上的前景（按 WCAG 对比度逐色选定）：警告用深色字，主色、危险、信息、成功用白字。
          主色按钮的底色用深一档的 DarkPrimaryColor #01856A，配白字对比度 4.6 -->
     <Color x:Key="OnPrimaryColor">#FFFFFF</Color>
     <Color x:Key="OnDangerColor">#FFFFFF</Color>
-    <Color x:Key="OnWarningColor">#0A0A0A</Color>
+    <Color x:Key="OnWarningColor">#1F2621</Color>
     <Color x:Key="OnInfoColor">#FFFFFF</Color>
     <Color x:Key="OnSuccessColor">#FFFFFF</Color>
     <!-- 键盘焦点描边：亮底上用深一档的主色，保证 3:1 对比度 -->
     <Color x:Key="FocusColor">#01856A</Color>
     <!-- ── 3.0 起新增 ── -->
     <!-- 悬停、强调用的边框：对白底（深色对卡片）约 3:1，比默认边框更显眼；SecondaryBorderColor 留作分隔线 -->
-    <Color x:Key="BorderStrongColor">#62705B</Color>
+    <Color x:Key="BorderStrongColor">#6F7C71</Color>
     <!-- 状态色当文字用：对卡片底色至少 4.5:1（状态色本身用于填充，当文字对比度不够） -->
-    <Color x:Key="AccentTextColor">#005443</Color>
-    <Color x:Key="WarningTextColor">#614400</Color>
-    <Color x:Key="DangerTextColor">#980813</Color>
-    <Color x:Key="InfoTextColor">#00477D</Color>
-    <Color x:Key="SuccessTextColor">#06531F</Color>
+    <Color x:Key="AccentTextColor">#005A47</Color>
+    <Color x:Key="WarningTextColor">#7A4F00</Color>
+    <Color x:Key="DangerTextColor">#A61B27</Color>
+    <Color x:Key="InfoTextColor">#115191</Color>
+    <Color x:Key="SuccessTextColor">#0B6334</Color>
     <!-- 标题栏按钮：悬停用淡色叠层，关闭按钮用系统红 -->
     <Color x:Key="TitleButtonHoverColor">#14000000</Color>
     <Color x:Key="CloseButtonHoverColor">#E81123</Color>
     <!-- 弹出层材质开启时（PopupMaterial）：Growl 的半透明底与高光描边、对话框遮罩的浅色雾面 -->
-    <Color x:Key="FloatingTintColor">#D9FFFFFF</Color>
+    <Color x:Key="FloatingTintColor">#D9F6F8F3</Color>
     <Color x:Key="FloatingHighlightColor">#B3FFFFFF</Color>
-    <Color x:Key="FloatingScrimColor">#99E1E7DC</Color>
+    <Color x:Key="FloatingScrimColor">#99E4E9E0</Color>
     <!-- 浮层表面（ToolTip、右键菜单、子菜单、下拉层、Poptip、对话框、Growl）：浅色用比卡片更浅的底，靠描边和阴影浮起 -->
-    <Color x:Key="FloatingSurfaceColor">#ECF0E9</Color>
+    <Color x:Key="FloatingSurfaceColor">#F6F8F3</Color>
 
     <!-- 状态色浅底：状态色 13% 不透明度，给 Label、状态胶囊当底色，文字配对应的 *TextColor -->
     <Color x:Key="PrimaryTintColor">#2102AD8B</Color>
-    <Color x:Key="SuccessTintColor">#2110893E</Color>
-    <Color x:Key="InfoTintColor">#210078D4</Color>
-    <Color x:Key="WarningTintColor">#21FFB900</Color>
-    <Color x:Key="DangerTintColor">#21E81123</Color>
+    <Color x:Key="SuccessTintColor">#21128246</Color>
+    <Color x:Key="InfoTintColor">#211D70BF</Color>
+    <Color x:Key="WarningTintColor">#26DC9200</Color>
+    <Color x:Key="DangerTintColor">#21D42D3B</Color>
     <!-- 顶缘高光：按钮、卡片上沿盖一条半透明白线；浮层边框顶边直接用算好的不透明色 -->
-    <Color x:Key="ControlElevationBorderColor">#38FFFFFF</Color>
-    <Color x:Key="FloatingBorderTopColor">#B3BEAC</Color>
+    <Color x:Key="ControlElevationBorderColor">#38FFFFFA</Color>
+    <Color x:Key="FloatingBorderTopColor">#FFFFFA</Color>
     <!-- ── 3.1 起新增：侧边菜单的微立体效果（分组卡片、当前项的渐变，顶缘高光，底部投影）── -->
-    <Color x:Key="MenuCardTopColor">#EFF3EC</Color>
-    <Color x:Key="MenuCardBottomColor">#D6DED0</Color>
-    <Color x:Key="MenuActiveTopColor">#DDEAE2</Color>
-    <Color x:Key="MenuActiveBottomColor">#C6DBD0</Color>
+    <Color x:Key="MenuCardTopColor">#F6F8F3</Color>
+    <Color x:Key="MenuCardBottomColor">#DDE4D8</Color>
+    <Color x:Key="MenuActiveTopColor">#E3EFE9</Color>
+    <Color x:Key="MenuActiveBottomColor">#C8DDD3</Color>
     <!-- 二级菜单当前页：与分组同色系，更深更饱和 -->
-    <Color x:Key="MenuItemActiveTopColor">#A6DBCA</Color>
-    <Color x:Key="MenuItemActiveBottomColor">#7CC3AD</Color>
-    <Color x:Key="EmbossHighlightColor">#B3FFFFFF</Color>
-    <Color x:Key="EmbossShadowColor">#2E1E2A1E</Color>
+    <Color x:Key="MenuItemActiveTopColor">#C2E5D9</Color>
+    <Color x:Key="MenuItemActiveBottomColor">#9ED2C1</Color>
+    <Color x:Key="EmbossHighlightColor">#EBFFFFFA</Color>
+    <Color x:Key="EmbossShadowColor">#2E262E24</Color>
+
+    <!-- ── 3.2 起新增：表格的表头、悬停行、选中行（扁平风格下为纯色）── -->
+    <Color x:Key="TableHeaderTopColor">#EAEFE5</Color>
+    <Color x:Key="TableHeaderBottomColor">#D4DDD0</Color>
+    <Color x:Key="RowTopColor">#F7F9F4</Color>
+    <Color x:Key="RowBottomColor">#E4EBE0</Color>
+    <Color x:Key="RowStrokeColor">#B8C3B5</Color>
+    <!-- 网格线：微浮雕的行是独立卡片，默认不再画横线 -->
+    <Color x:Key="RowGridLineColor">#00FFFFFF</Color>
+    <Color x:Key="RowHoverTopColor">#E9F2EC</Color>
+    <Color x:Key="RowHoverBottomColor">#D4E4DC</Color>
+    <Color x:Key="RowActiveTopColor">#C7E7DC</Color>
+    <Color x:Key="RowActiveBottomColor">#A8D8C8</Color>
+    <Color x:Key="RowActiveStrokeColor">#6BA996</Color>
+    <Color x:Key="RowBarColor">#017A62</Color>
+    <!-- 行的形状：微浮雕是留间隙的圆角卡片，选中时加短色条；扁平是整行铺满，选中时加通高色条 -->
+    <Thickness x:Key="RowMargin">0,2,0,0</Thickness>
+    <Thickness x:Key="RowBlockMargin">3,1,3,2</Thickness>
+    <CornerRadius x:Key="RowBlockCornerRadius">5</CornerRadius>
+    <Thickness x:Key="RowBlockBorderThickness">1</Thickness>
+    <Thickness x:Key="RowBarMargin">4,8,0,9</Thickness>
+    <CornerRadius x:Key="RowBarCornerRadius">1.5</CornerRadius>
+    <!-- 列表、树、下拉项：微浮雕与表格行一致；扁平是纯色块（描边、色条、表头底透明） -->
+    <Color x:Key="ItemTopColor">#F7F9F4</Color>
+    <Color x:Key="ItemBottomColor">#E4EBE0</Color>
+    <Color x:Key="ItemStrokeColor">#B8C3B5</Color>
+    <Color x:Key="ItemHoverTopColor">#E9F2EC</Color>
+    <Color x:Key="ItemHoverBottomColor">#D4E4DC</Color>
+    <Color x:Key="PopupItemHoverTopColor">#E9F2EC</Color>
+    <Color x:Key="PopupItemHoverBottomColor">#D4E4DC</Color>
+    <Color x:Key="ItemActiveTopColor">#C7E7DC</Color>
+    <Color x:Key="ItemActiveBottomColor">#A8D8C8</Color>
+    <Color x:Key="ItemActiveVividTopColor">#C7E7DC</Color>
+    <Color x:Key="ItemActiveVividBottomColor">#A8D8C8</Color>
+    <Color x:Key="ItemActiveTextColor">#1F2621</Color>
+    <Color x:Key="ItemActiveStrokeColor">#6BA996</Color>
+    <Color x:Key="ItemBarColor">#017A62</Color>
+    <Color x:Key="ListHeaderTopColor">#EAEFE5</Color>
+    <Color x:Key="ListHeaderBottomColor">#D4DDD0</Color>
 </ResourceDictionary>

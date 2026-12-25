@@ -202,7 +202,7 @@ public abstract class SlidingIndicator : FrameworkElement
             return;
         }
 
-        if (refind || _selected is { IsLoaded: false })
+        if (refind || _selected != null && PresentationSource.FromVisual(_selected) == null)
         {
             _selected = FindSelected(_host);
         }

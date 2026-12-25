@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-生成色板画刷：把 PF.UI.Resources/Colors/Color/ColorDefault.xaml、ColorDark.xaml 里的颜色值
-写死进 PF.UI.Resources/Colors/Default.xaml、Dark.xaml 的画刷里（可冻结）。
+生成色板画刷：把 PF.UI.Resources/Colors/Color/Color*.xaml 里的颜色值写死进 PF.UI.Resources/Colors/ 下同名色板的画刷里（可冻结）。
+共四份：微浮雕风格 Default（浅）/ Dark（深），扁平风格 FlatDefault（浅）/ FlatDark（深）。
 
 为什么要写死：画刷若用 {DynamicResource XxxColor} 引用颜色，换掉色板字典后画刷不会重新取值，
 主题切换只能整体重载 Themes/Default.xaml（慢）。画刷本身放进色板字典、颜色写死后，
@@ -10,7 +10,7 @@
 
 用法：改了颜色或下方 BRUSHES 后，在仓库根目录运行
     python tools/generate-palette.py
-两份色板的画刷键由同一份 BRUSHES 生成，保证一一对应；缺颜色键会直接报错。
+四份色板的画刷键由同一份 BRUSHES 生成，保证一一对应；缺颜色键会直接报错。
 """
 import pathlib
 import re
@@ -110,6 +110,26 @@ BRUSHES = [
     ("MenuItemActiveBrush", "G", ("0,0", "0,1", [("0", "MenuItemActiveTopColor"), ("1", "MenuItemActiveBottomColor")])),
     ("EmbossHighlightBrush", "S", "EmbossHighlightColor"),
     ("EmbossShadowBrush", "S", "EmbossShadowColor"),
+    # ── 3.2 起新增：表格 ──
+    ("TableHeaderBrush", "G", ("0,0", "0,1", [("0", "TableHeaderTopColor"), ("1", "TableHeaderBottomColor")])),
+    ("RowBrush", "G", ("0,0", "0,1", [("0", "RowTopColor"), ("1", "RowBottomColor")])),
+    ("RowStrokeBrush", "S", "RowStrokeColor"),
+    ("RowGridLineBrush", "S", "RowGridLineColor"),
+    ("RowHoverBrush", "G", ("0,0", "0,1", [("0", "RowHoverTopColor"), ("1", "RowHoverBottomColor")])),
+    ("RowActiveBrush", "G", ("0,0", "0,1", [("0", "RowActiveTopColor"), ("1", "RowActiveBottomColor")])),
+    ("RowActiveStrokeBrush", "S", "RowActiveStrokeColor"),
+    ("RowBarBrush", "S", "RowBarColor"),
+    # 列表、树、下拉项
+    ("ItemBrush", "G", ("0,0", "0,1", [("0", "ItemTopColor"), ("1", "ItemBottomColor")])),
+    ("ItemHoverBrush", "G", ("0,0", "0,1", [("0", "ItemHoverTopColor"), ("1", "ItemHoverBottomColor")])),
+    ("PopupItemHoverBrush", "G", ("0,0", "0,1", [("0", "PopupItemHoverTopColor"), ("1", "PopupItemHoverBottomColor")])),
+    ("ItemActiveBrush", "G", ("0,0", "0,1", [("0", "ItemActiveTopColor"), ("1", "ItemActiveBottomColor")])),
+    ("ItemActiveVividBrush", "G", ("0,0", "0,1", [("0", "ItemActiveVividTopColor"), ("1", "ItemActiveVividBottomColor")])),
+    ("ListHeaderBrush", "G", ("0,0", "0,1", [("0", "ListHeaderTopColor"), ("1", "ListHeaderBottomColor")])),
+    ("ItemStrokeBrush", "S", "ItemStrokeColor"),
+    ("ItemActiveTextBrush", "S", "ItemActiveTextColor"),
+    ("ItemActiveStrokeBrush", "S", "ItemActiveStrokeColor"),
+    ("ItemBarBrush", "S", "ItemBarColor"),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"
@@ -163,7 +183,7 @@ def write(palette, color_file):
     <!--
         色板：颜色键（Color/{color_file}）+ 全部与主题相关的画刷。
         画刷的颜色写死并冻结，切换主题时 ThemeManager 只替换本字典，样式里的 DynamicResource 原地更新。
-        两份色板（Default.xaml / Dark.xaml）的画刷键一一对应。
+        四份色板（Default / Dark / FlatDefault / FlatDark）的画刷键一一对应。
     -->
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/PF.UI.Resources;component/Colors/Color/{color_file}" />
@@ -179,9 +199,10 @@ def write(palette, color_file):
 
 
 if __name__ == "__main__":
-    a = read_colors(COLORS / "Color" / "ColorDefault.xaml")
-    b = read_colors(COLORS / "Color" / "ColorDark.xaml")
-    if set(a) != set(b):
-        sys.exit(f"两份颜色键不一致：只在浅色 {sorted(set(a) - set(b))}，只在深色 {sorted(set(b) - set(a))}")
-    write("Default.xaml", "ColorDefault.xaml")
-    write("Dark.xaml", "ColorDark.xaml")
+    palettes = ["Default", "Dark", "FlatDefault", "FlatDark"]
+    keys = {p: set(read_colors(COLORS / "Color" / f"Color{p}.xaml")) for p in palettes}
+    for p in palettes[1:]:
+        if keys[p] != keys["Default"]:
+            sys.exit(f"Color{p}.xaml 与 ColorDefault.xaml 的颜色键不一致：缺 {sorted(keys['Default'] - keys[p])}，多 {sorted(keys[p] - keys['Default'])}")
+    for p in palettes:
+        write(f"{p}.xaml", f"Color{p}.xaml")

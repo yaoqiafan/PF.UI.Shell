@@ -3,6 +3,7 @@ using PF.UI.Models;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools;
 using PF.UI.ViewModels;
+using PF.UI.Views.Controls;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -25,15 +26,21 @@ namespace PF.UI.Views
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "PF.UI", "theme.txt");
 
+        private static readonly string StyleFilePath =
+            Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "style.txt");
+
         public MainWindow()
         {
             // 在 InitializeComponent 之前加载持久化的主题
-            var saved = ReadSavedTheme();
+            if (ReadSaved(StyleFilePath) == nameof(UIStyle.Flat))
+                ThemeManager.ApplyStyle(UIStyle.Flat);
+            var saved = ReadSaved(ThemeFilePath);
             _isDarkTheme = saved == "Dark";
             ((App)Application.Current).UpdateSkin(saved ?? "Default");
 
             InitializeComponent();
             ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
+            UpdateStyleButton();
             VersionText.Text = GetVersionText();
 
             // Prism 自动装配的 DataContext 在 InitializeComponent 期间已设置
@@ -70,7 +77,30 @@ namespace PF.UI.Views
                 ((App)Application.Current).UpdateSkin(name);
                 ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
             });
-            SaveTheme(name);
+            Save(ThemeFilePath, name);
+        }
+
+        // ─── 界面风格切换 ─────────────────────────────────────────────────
+
+        private void ToggleStyleBtn_Click(object sender, RoutedEventArgs e)
+        {
+            PF.UI.Diagnostics.PerfLog.SetPhase("切换界面风格");
+            var style = ThemeManager.Style == UIStyle.Flat ? UIStyle.Emboss : UIStyle.Flat;
+
+            // 与切换主题同一个扩散动画，圆心在这个按钮
+            ThemeTransition.Run(StyleBtn, () =>
+            {
+                ThemeManager.ApplyStyle(style);
+                UpdateStyleButton();
+            });
+            Save(StyleFilePath, style.ToString());
+        }
+
+        private void UpdateStyleButton()
+        {
+            var flat = ThemeManager.Style == UIStyle.Flat;
+            StyleIcon.Kind = flat ? PackIconKind.LayersOutline : PackIconKind.Layers;
+            StyleBtn.ToolTip = flat ? "当前：扁平，点击切换到微浮雕" : "当前：微浮雕，点击切换到扁平";
         }
 
         // ─── 语言切换 ─────────────────────────────────────────────────────
@@ -89,23 +119,23 @@ namespace PF.UI.Views
 
         // ─── 主题持久化 ──────────────────────────────────────────────────
 
-        private static string? ReadSavedTheme()
+        private static string? ReadSaved(string path)
         {
             try
             {
-                return File.Exists(ThemeFilePath) ? File.ReadAllText(ThemeFilePath).Trim() : null;
+                return File.Exists(path) ? File.ReadAllText(path).Trim() : null;
             }
             catch { return null; }
         }
 
-        private static void SaveTheme(string name)
+        private static void Save(string path, string value)
         {
             try
             {
-                var dir = Path.GetDirectoryName(ThemeFilePath);
+                var dir = Path.GetDirectoryName(path);
                 if (dir != null && !Directory.Exists(dir))
                     Directory.CreateDirectory(dir);
-                File.WriteAllText(ThemeFilePath, name);
+                File.WriteAllText(path, value);
             }
             catch { }
         }
@@ -114,19 +144,13 @@ namespace PF.UI.Views
 
         private void HamburgerBtn_Click(object sender, RoutedEventArgs e)
         {
-            NavDrawer.IsOpen = !NavDrawer.IsOpen;
-        }
-
-        private void NavDrawer_Opened(object sender, RoutedEventArgs e)
-        {
-            HamburgerIcon.Kind = PackIconKind.MenuOpen;
-            NavSearchBar.Focus();
-        }
-
-        private void NavDrawer_Closed(object sender, RoutedEventArgs e)
-        {
-            HamburgerIcon.Kind = PackIconKind.Menu;
-            NavSearchBar.Text = string.Empty;
+            var show = NavPanel.Visibility != Visibility.Visible;
+            NavPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            HamburgerIcon.Kind = show ? PackIconKind.MenuOpen : PackIconKind.Menu;
+            if (show)
+                NavSearchBar.Focus();
+            else
+                NavSearchBar.Text = string.Empty;
         }
 
         // ─── 导航菜单构建与搜索过滤 ──────────────────────────────────────
@@ -143,15 +167,15 @@ namespace PF.UI.Views
 
             foreach (var group in vm.NavGroups)
             {
-                // 组标题：标准字号 + 半粗体，与子项形成层级对比
+                // 字号、图标大小、分组间距与 PF.AutoFramework 主窗口一致
                 var header = new SideMenuItem
                 {
                     Header = group.Title,
                     DataContext = group,
-                    Icon = CreateIcon(group.Icon, 18),
-                    FontWeight = FontWeights.SemiBold
+                    FontSize = 15,
+                    Margin = new Thickness(0, 0, 0, 4),
+                    Icon = NavMenuIcon.CreateGroup(group.Icon)
                 };
-                header.SetResourceReference(FontSizeProperty, "FontSize.Body.Standard");
                 // 组展开状态与模型双向同步（VM 导航时自动展开所在组）
                 BindingOperations.SetBinding(header, SideMenuItem.IsExpandedProperty,
                     new Binding(nameof(NavGroup.IsExpanded)) { Source = group, Mode = BindingMode.TwoWay });
@@ -159,17 +183,14 @@ namespace PF.UI.Views
                 var children = new List<(SideMenuItem, NavItem)>();
                 foreach (var nav in group.Children)
                 {
-                    // 子项：小字号 + 左缩进，区别于组标题
                     var item = new SideMenuItem
                     {
                         Header = nav.Title,
                         DataContext = nav,
-                        Icon = CreateIcon(nav.Icon, 16),
-                        ToolTip = nav.Description,
-                        FontWeight = FontWeights.Normal,
-                        Padding = new Thickness(24, 0, 0, 0)
+                        FontSize = 14,
+                        ToolTip = nav.Description
                     };
-                    item.SetResourceReference(FontSizeProperty, "FontSize.Body.Small");
+                    NavMenuIcon.AttachPage(item, nav.Icon);
                     header.Items.Add(item);
                     children.Add((item, nav));
                 }
@@ -185,14 +206,6 @@ namespace PF.UI.Views
                     entry.Header.SwitchPanelArea(entry.Group.IsExpanded);
             }, DispatcherPriority.Loaded);
         }
-
-        private static PackIcon CreateIcon(PackIconKind kind, double size) => new()
-        {
-            Kind = kind,
-            Width = size,
-            Height = size,
-            VerticalAlignment = VerticalAlignment.Center
-        };
 
         private void NavSearchBar_TextChanged(object sender, TextChangedEventArgs e)
             => ApplyNavFilter(NavSearchBar.Text);

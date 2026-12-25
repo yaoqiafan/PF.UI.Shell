@@ -30,7 +30,7 @@
                     Click="HamburgerBtn_Click"
                     ToolTip="展开/折叠侧边栏">
                 <pf:PackIcon x:Name="HamburgerIcon"
-                             Kind="Menu"
+                             Kind="MenuOpen"
                              Width="20" Height="20"
                              Foreground="{DynamicResource PrimaryTextBrush}" />
             </Button>
@@ -48,7 +48,7 @@
                     Width="36" Height="36"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
-                    Margin="0,0,52,0"
+                    Margin="0,0,96,0"
                     Background="Transparent"
                     BorderThickness="0"
                     Cursor="Hand"
@@ -61,6 +61,26 @@
                                Text="中"
                                FontSize="14" FontWeight="SemiBold"
                                Foreground="{DynamicResource PrimaryTextBrush}" />
+                </pf:Ripple>
+            </Button>
+
+            <!-- 界面风格切换按钮：微浮雕 ↔ 扁平，与深浅主题互相独立 -->
+            <Button x:Name="StyleBtn"
+                    Width="36" Height="36"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,52,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="ToggleStyleBtn_Click">
+                <pf:Ripple pf:RippleAssist.IsCentered="True"
+                           HorizontalContentAlignment="Center"
+                           VerticalContentAlignment="Center">
+                    <pf:PackIcon x:Name="StyleIcon"
+                                 Kind="Layers"
+                                 Width="20" Height="20"
+                                 Foreground="{DynamicResource PrimaryTextBrush}" />
                 </pf:Ripple>
             </Button>
 
@@ -87,89 +107,79 @@
         </Grid>
     </pf:Window.NonClientAreaContent>
 
-    <pf:DrawerContainer>
-        <Grid>
-            <!-- ===== 抽屉侧边栏 ===== -->
-            <pf:Drawer x:Name="NavDrawer"
-                       Dock="Left"
-                       ShowMode="Cover"
-                       IsOpen="True"
-                       ShowMask="True"
-                       MaskCanClose="True"
-                       MaskBrush="#40000000"
-                       Opened="NavDrawer_Opened"
-                       Closed="NavDrawer_Closed">
-                <Grid x:Name="NavPanel" Width="auto"
-                      Background="{DynamicResource Surface1Brush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== 侧边栏：结构、尺寸与 PF.AutoFramework 主窗口一致（带边框的面板 + 页头 + SideMenu） ===== -->
+        <Grid x:Name="NavPanel" Background="{DynamicResource RegionBrush}">
+            <Border Margin="5"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1">
+                <Grid Width="240">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
-                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <!-- Logo + 搜索区 -->
-                    <Border Grid.Row="0"
+                    <!-- 菜单页头 -->
+                    <Border Padding="12,7"
+                            Background="{DynamicResource SecondaryRegionBrush}"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,0,0,1">
-                        <Grid Margin="16,14,16,12">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <!-- Logo 行 -->
-                            <StackPanel Orientation="Horizontal">
-                                <Border Width="34" Height="34" CornerRadius="8"
-                                        Background="{DynamicResource PrimaryBrush}">
-                                    <pf:PackIcon Kind="CubeOutline" Width="20" Height="20"
-                                                 Foreground="White"
-                                                 HorizontalAlignment="Center"
-                                                 VerticalAlignment="Center" />
-                                </Border>
-                                <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="PF.UI" FontSize="14" FontWeight="Bold"
-                                               Foreground="{DynamicResource PrimaryTextBrush}" />
-                                    <TextBlock Text="控件演示库" FontSize="10"
-                                               Foreground="{DynamicResource ThirdlyTextBrush}" />
-                                </StackPanel>
-                            </StackPanel>
-                            <!-- 搜索栏 -->
-                            <pf:SearchBar x:Name="NavSearchBar"
-                                          Grid.Row="1"
-                                          Margin="0,10,0,0"
-                                          pf:InfoElement.Placeholder="搜索导航..."
-                                          IsRealTime="True"
-                                          TextChanged="NavSearchBar_TextChanged" />
-                        </Grid>
+                        <StackPanel Orientation="Horizontal">
+                            <pf:PackIcon Kind="Menu" Width="16" Height="16"
+                                         VerticalAlignment="Center"
+                                         Foreground="{DynamicResource AccentTextBrush}" />
+                            <TextBlock Text="功能导航"
+                                       Margin="8,0,0,0"
+                                       VerticalAlignment="Center"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource SecondaryTextBrush}" />
+                        </StackPanel>
                     </Border>
+
+                    <!-- 搜索栏 -->
+                    <pf:SearchBar x:Name="NavSearchBar"
+                                  Grid.Row="1"
+                                  Margin="6,8,6,0"
+                                  pf:InfoElement.Placeholder="搜索导航..."
+                                  IsRealTime="True"
+                                  TextChanged="NavSearchBar_TextChanged" />
 
                     <!-- 导航菜单（SideMenuItem 树由代码后台从 NavGroups 构建） -->
                     <pf:SideMenu x:Name="NavMenu"
-                                 Grid.Row="1"
-                                 Width="240"
+                                 Grid.Row="2"
+                                 Margin="0,8,0,4"
                                  AutoSelect="False"
+                                 BorderThickness="0"
                                  ExpandMode="Freedom"
                                  SelectedItem="{Binding SelectedItem, Mode=TwoWay}" />
 
                     <!-- 底部版本 -->
-                    <Border Grid.Row="2" Padding="14,8"
+                    <Border Grid.Row="3" Padding="12,6"
                             BorderBrush="{DynamicResource BorderBrush}"
                             BorderThickness="0,1,0,0">
                         <TextBlock x:Name="VersionText"
-                                   FontSize="9.5"
+                                   FontSize="11"
                                    Foreground="{DynamicResource ThirdlyTextBrush}" />
                     </Border>
                 </Grid>
-            </pf:Drawer>
-
-                <!-- ===== 主内容区 ===== -->
-            <Border x:Name="RootGrid"
-                    BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="0,1,0,0">
-                <!-- Prism Region -->
-                <!--  切页过渡（3.0）：淡入 + 上移 12 px，跟随 AnimationAssist  -->
-                <pf:TransitioningContentControl TransitionMode="FadeSlideUp"
-                                prism:RegionManager.RegionName="DemoRegion" />
             </Border>
         </Grid>
-    </pf:DrawerContainer>
+
+        <!-- ===== 主内容区 ===== -->
+        <Border x:Name="RootGrid"
+                Grid.Column="1"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="1,1,0,0">
+            <!--  切页过渡（3.0）：淡入 + 上移 12 px，跟随 AnimationAssist  -->
+            <pf:TransitioningContentControl TransitionMode="FadeSlideUp"
+                            prism:RegionManager.RegionName="DemoRegion" />
+        </Border>
+    </Grid>
 </pf:Window>

@@ -35,6 +35,7 @@ using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools;
 
 ThemeManager.ApplyTheme(ThemeMode.Dark);              // Light / Dark / System（跟随 Windows）
+ThemeManager.ApplyStyle(UIStyle.Flat);                // Emboss 微浮雕（默认）/ Flat 扁平，与深浅互相独立
 LanguageManager.Apply("en-US", syncCulture: true);    // syncCulture 让日期控件的月份、星期一起切换
 AnimationAssist.ForceDisabled = true;                 // 关闭库内全部动画（弱显卡工控机）
 ```

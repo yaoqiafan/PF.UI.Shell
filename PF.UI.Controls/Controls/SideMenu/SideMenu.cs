@@ -123,7 +123,26 @@ namespace PF.UI.Controls
         protected override void Refresh()
         {
             base.Refresh();
-            Init();
+            if (!_restyling)
+            {
+                Init();
+            }
+        }
+
+        /// <summary>只换子项样式（例如切换界面风格）：选中和展开都不变，不重新初始化。</summary>
+        private bool _restyling;
+
+        protected override void OnItemContainerStyleChanged(DependencyPropertyChangedEventArgs e)
+        {
+            _restyling = true;
+            try
+            {
+                base.OnItemContainerStyleChanged(e);
+            }
+            finally
+            {
+                _restyling = false;
+            }
         }
 
         private void Init()

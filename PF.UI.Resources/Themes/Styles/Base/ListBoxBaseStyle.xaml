@@ -16,7 +16,7 @@
         <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
         <Setter Property="HorizontalContentAlignment" Value="{Binding HorizontalContentAlignment, RelativeSource={RelativeSource AncestorType=ItemsControl}}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ItemBrush}" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Margin" Value="0,0,0,2" />
@@ -25,31 +25,37 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border
-                        x:Name="Bd"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
-                        SnapsToDevicePixels="true"
-                        ClipToBounds="True">
-                        <Grid>
-                            <!--  延迟遮罩层：选中后在涟漪动画期间遮住高亮背景，使涟漪在浅色背景上清晰展开  -->
-                            <Border
-                                x:Name="DelayOverlay"
-                                Background="{DynamicResource RegionBrush}"
-                                IsHitTestVisible="False"
-                                Opacity="0" />
-                            <pf:Ripple
-                                CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
-                                <ContentPresenter
-                                    Margin="{TemplateBinding Padding}"
-                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            </pf:Ripple>
-                        </Grid>
-                    </Border>
+                    <Grid>
+                        <Border Style="{StaticResource ItemShadowStyle}" />
+                        <Border
+                            x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            SnapsToDevicePixels="true"
+                            ClipToBounds="True">
+                            <Grid>
+                                <!--  延迟遮罩层：选中后在涟漪动画期间遮住高亮背景，使涟漪在浅色背景上清晰展开  -->
+                                <Border
+                                    x:Name="DelayOverlay"
+                                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                    Background="{DynamicResource ItemBrush}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0" />
+                                <pf:Ripple
+                                    CornerRadius="{Binding (pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ContentPresenter
+                                        Margin="{TemplateBinding Padding}"
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                        SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                </pf:Ripple>
+                                <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
+                                <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="true">
                             <Trigger.EnterActions>
@@ -73,6 +79,7 @@
                             <Trigger.ExitActions>
                                 <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
                             </Trigger.ExitActions>
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -80,18 +87,18 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="true">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="true">
-                <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
-                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ItemActiveBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsSelected" Value="true" />
                     <Condition Property="Selector.IsSelectionActive" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
             <Trigger Property="IsEnabled" Value="false">
@@ -101,34 +108,40 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
-                            <Border
-                                x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                SnapsToDevicePixels="true"
-                                ClipToBounds="True">
-                                <Grid>
-                                    <Border
-                                        x:Name="DelayOverlay"
-                                        Background="{DynamicResource RegionBrush}"
-                                        IsHitTestVisible="False"
-                                        Opacity="0" />
-                                    <pf:Ripple>
-                                        <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
-                                            <ContentControl
-                                                Width="16"
-                                                Height="16"
-                                                Content="{Binding Path=(pf:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
-                                            <ContentPresenter
-                                                Margin="6,0,0,0"
-                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                        </StackPanel>
-                                    </pf:Ripple>
-                                </Grid>
-                            </Border>
+                            <Grid>
+                                <Border Style="{StaticResource ItemShadowStyle}" />
+                                <Border
+                                    x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    SnapsToDevicePixels="true"
+                                    ClipToBounds="True">
+                                    <Grid>
+                                        <Border
+                                            x:Name="DelayOverlay"
+                                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                            Background="{DynamicResource ItemBrush}"
+                                            IsHitTestVisible="False"
+                                            Opacity="0" />
+                                        <pf:Ripple>
+                                            <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
+                                                <ContentControl
+                                                    Width="16"
+                                                    Height="16"
+                                                    Content="{Binding Path=(pf:EdgeElement.LeftContent), RelativeSource={RelativeSource TemplatedParent}}" />
+                                                <ContentPresenter
+                                                    Margin="6,0,0,0"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                            </StackPanel>
+                                        </pf:Ripple>
+                                        <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
+                                        <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsSelected" Value="true">
                                     <Trigger.EnterActions>
@@ -151,6 +164,7 @@
                                     <Trigger.ExitActions>
                                         <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
                                     </Trigger.ExitActions>
+                                    <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

@@ -11,7 +11,7 @@
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="GridLinesVisibility" Value="None" />
         <!--  默认不显示网格线；打开时用主题边框色（WPF 默认是纯黑）  -->
-        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource RowGridLineBrush}" />
         <Setter Property="VerticalGridLinesBrush" Value="{DynamicResource BorderBrush}" />
         <!--  只在表格内用 Display 文字模式（小字号更锐利）；全局不设，避免缩放中的文字发虚、抖动  -->
         <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
@@ -70,9 +70,19 @@
                                         <Border
                                             Grid.Row="0"
                                             Grid.ColumnSpan="3"
-                                            Background="{DynamicResource SecondaryRegionBrush}"
+                                            Background="{DynamicResource TableHeaderBrush}"
                                             BorderBrush="{DynamicResource BorderBrush}"
-                                            BorderThickness="0,0,0,1" />
+                                            BorderThickness="0,0,0,1"
+                                            CornerRadius="3,3,0,0" />
+                                        <!--  表头顶缘高光（扁平风格下透明）  -->
+                                        <Border
+                                            Grid.Row="0"
+                                            Grid.ColumnSpan="3"
+                                            Height="1"
+                                            Margin="3,0"
+                                            VerticalAlignment="Top"
+                                            Background="{DynamicResource EmbossHighlightBrush}"
+                                            IsHitTestVisible="False" />
                                         <Button
                                             Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType=DataGrid}, Converter={StaticResource DoubleMinConverter}}"
                                             Height="auto"
@@ -179,6 +189,11 @@
         BasedOn="{StaticResource DataGridCellStyle}"
         TargetType="DataGridCell">
         <Setter Property="Padding" Value="6,0" />
+        <Style.Triggers>
+            <Trigger Property="IsEditing" Value="True">
+                <Setter Property="Padding" Value="4,0,0,0" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style

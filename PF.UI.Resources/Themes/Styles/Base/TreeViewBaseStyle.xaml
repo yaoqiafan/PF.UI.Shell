@@ -69,7 +69,8 @@
                             <Grid>
                                 <Border
                                     x:Name="DelayOverlay"
-                                    Background="{DynamicResource SecondaryRegionBrush}"
+                                    CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                                    Background="{DynamicResource ItemHoverBrush}"
                                     IsHitTestVisible="False"
                                     Opacity="0" />
                                 <pf:Ripple>
@@ -88,13 +89,16 @@
                                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                     </DockPanel>
                                 </pf:Ripple>
+                                <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" Visibility="Collapsed" />
+                                <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
                             </Grid>
                         </Border>
                         <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger SourceName="Bd" Property="IsMouseOver" Value="true">
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemHoverBrush}" />
+                            <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
                         </Trigger>
                         <Trigger Property="IsExpanded" Value="false">
                             <Setter TargetName="ItemsHost" Property="Visibility" Value="Collapsed" />
@@ -127,15 +131,16 @@
                             <Trigger.ExitActions>
                                 <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
                             </Trigger.ExitActions>
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
-                            <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
                         </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsSelected" Value="true" />
                                 <Condition Property="IsSelectionActive" Value="false" />
                             </MultiTrigger.Conditions>
-                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemHoverBrush}" />
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                         </MultiTrigger>
                         <Trigger Property="IsEnabled" Value="false">

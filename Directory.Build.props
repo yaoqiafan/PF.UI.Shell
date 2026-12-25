@@ -21,7 +21,7 @@
       （见 Directory.Build.targets 的 PFExactProjectReferenceVersions），版本错配时 NuGet 直接报错。
       字体包（PF.UI.Fonts.*）与模板无关，版本号仍在各自 .csproj 中独立声明。
     -->
-    <PFUIVersion>3.1.0</PFUIVersion>
+    <PFUIVersion>3.2.0</PFUIVersion>
 
     <!-- NU1507：本机配置了多个包源（nuget.org + 公司源）时的提示，不影响还原结果 -->
     <NoWarn>$(NoWarn);NU1507</NoWarn>

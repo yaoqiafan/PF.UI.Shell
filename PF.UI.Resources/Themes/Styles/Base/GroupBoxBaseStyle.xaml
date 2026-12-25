@@ -83,7 +83,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TableHeaderBrush}" />
         <Setter Property="pf:TitleElement.TitlePlacement" Value="Top" />
         <Setter Property="pf:TitleElement.Padding" Value="4 0" />
         <Setter Property="pf:TitleElement.MinHeight" Value="{StaticResource DefaultControlHeight}" />

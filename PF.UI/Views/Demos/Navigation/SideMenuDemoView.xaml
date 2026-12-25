@@ -13,7 +13,7 @@
              prism:ViewModelLocator.AutoWireViewModel="True">
 
     <controls:DemoPage Title="侧边菜单 SideMenu"
-                       Subtitle="SideMenu · ShowOne · Freedom · SideMenuAccordion">
+                       Subtitle="SideMenu · ShowOne · Freedom · SideMenuAccordion · SideMenuFlat">
         <StackPanel>
             <TextBlock Text="侧边菜单" FontSize="16" FontWeight="Bold"
                        Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,12" />
@@ -89,6 +89,10 @@
                                 <StackPanel Margin="0,0,10,8">
                                 <pf:SideMenu Style="{StaticResource SideMenuAccordion}" Width="200" Height="160"><pf:SideMenuItem Header="产线管理"><pf:SideMenuItem Header="产线 A" /><pf:SideMenuItem Header="产线 B" /></pf:SideMenuItem><pf:SideMenuItem Header="设备管理"><pf:SideMenuItem Header="PLC 列表" /></pf:SideMenuItem></pf:SideMenu>
                                 <TextBlock Text="SideMenuAccordion" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
+                                </StackPanel>
+                                <StackPanel Margin="0,0,10,8">
+                                <pf:SideMenu Style="{StaticResource SideMenuFlat}" Width="200" Height="190"><pf:SideMenuItem Header="产线管理"><pf:SideMenuItem Header="产线 A" /><pf:SideMenuItem Header="产线 B" /></pf:SideMenuItem><pf:SideMenuItem Header="设备管理"><pf:SideMenuItem Header="PLC 列表" /></pf:SideMenuItem></pf:SideMenu>
+                                <TextBlock Text="SideMenuFlat（固定扁平，不随界面风格变化）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                 </StackPanel>
                             </WrapPanel>
                         </StackPanel>

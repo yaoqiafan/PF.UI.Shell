@@ -7,6 +7,13 @@
     <IsPackable>true</IsPackable>
     <Version>$(PFUIVersion)</Version>
     <PackageReleaseNotes>
+v3.2.0 — 新增界面风格切换（微浮雕 / 扁平）
+[新增]
+- ThemeTransition.Apply(UIStyle, origin)：切换界面风格并播放圆形扩散动画。
+[修复 — SideMenu]
+- 运行中更换 ItemContainerStyle 或模板时，已展开的分组会收起、ShowOne 模式会丢掉选中页；现在展开和选中都保持不变。
+- 更换 ItemContainerStyle 后，已展开分组里的菜单项点击无反应、分组展开动画消失（WPF 把取下再装回的项一直标成未加载）；现在按是否仍在窗口里判断。
+
 v3.1.0 — SkeletonPanel 新增 ShowDelay（骨架延迟出现，默认 0 = 与 3.0.0 相同）、EntryDelay（页面打开时先显示骨架的毫秒数，切页动画播完再生成内容，默认 0 = 不占位）与只读属性 IsPlaceholderVisible；加载期间内容不响应鼠标。
 [SideMenu]
 - 分组展开、收起改为高度 + 透明度动画（220 / 170 ms，可中途反向）；跟随 AnimationAssist，ExpandAnimation.IsEnabled=False 可单独关闭。

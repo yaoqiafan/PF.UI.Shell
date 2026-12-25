@@ -2,7 +2,8 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared">
     
     <Style
         x:Key="SideMenuItemBaseStyle"
@@ -395,6 +396,212 @@
         </Setter>
     </Style>
 
+    <!--
+        扁平风格（UIStyle.Flat）：2.x 时期的侧边菜单外观。分组是整块灰底、右侧圆角，子项左侧 4 px 色条。
+        没有卡片、投影和滑动底块；SideMenu 的默认样式按 ThemeManager.Style 自动选用，也可以用 SideMenuFlat 固定成扁平。
+    -->
+    <Style
+        x:Key="SideMenuItemFlatBaseStyle"
+        BasedOn="{StaticResource BaseStyle}"
+        TargetType="pf:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+        <Setter Property="Role" Value="Item" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:SideMenuItem">
+                    <Border Name="BorderRoot" Background="{TemplateBinding Background}">
+                        <Grid>
+                            <Rectangle
+                                Width="4"
+                                HorizontalAlignment="Left"
+                                Fill="{TemplateBinding BorderBrush}"
+                                IsHitTestVisible="False" />
+                            <DockPanel Margin="{TemplateBinding Padding}" Background="Transparent">
+                                <ContentControl Name="PresenterIcon" Width="50" Margin="4,0,0,0" Focusable="False">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
+                                </ContentControl>
+                                <ContentPresenter
+                                    Name="PresenterHeader"
+                                    Margin="6,0,0,0"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    ContentSource="Header" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="26,0,0,0" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource MenuItemActiveBrush}" />
+                            <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
+                            <Setter TargetName="PresenterHeader" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style
+        x:Key="SideMenuItemHeaderFlatBaseStyle"
+        BasedOn="{StaticResource BaseStyle}"
+        TargetType="pf:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemFlatBaseStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:SideMenuItem">
+                    <Border Name="BorderRoot" Background="{TemplateBinding Background}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition MinHeight="48" />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Border
+                                Name="BorderBack"
+                                Margin="0,0,3,0"
+                                Background="{DynamicResource BorderBrush}"
+                                CornerRadius="0,4,4,0" />
+                            <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                <Path
+                                    Name="PathArrow"
+                                    Width="14"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    Data="{StaticResource DownGeometry}"
+                                    DockPanel.Dock="Right"
+                                    Fill="{DynamicResource TextIconBrush}"
+                                    IsHitTestVisible="False"
+                                    Stretch="Uniform" />
+                                <ContentControl Name="PresenterIcon" Width="40" Margin="5,0,0,0" Focusable="False">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
+                                </ContentControl>
+                                <ContentPresenter
+                                    Name="PresenterHeader"
+                                    Margin="6,0,0,0"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    ContentSource="Header" />
+                            </DockPanel>
+                            <StackPanel
+                                x:Name="PART_Panel"
+                                Grid.Row="1"
+                                Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pf:SideMenu}}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
+                        </Trigger>
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter TargetName="PathArrow" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                        </Trigger>
+                        <Trigger Property="IsCurrent" Value="True">
+                            <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
+                            <Setter TargetName="PresenterHeader" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
+                        </Trigger>
+                        <Trigger SourceName="PanelHeader" Property="IsMouseOver" Value="True">
+                            <Setter TargetName="BorderBack" Property="Background" Value="{DynamicResource BackgroundBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style
+        x:Key="SideMenuItemHeaderFlatAccordionBaseStyle"
+        BasedOn="{StaticResource BaseStyle}"
+        TargetType="pf:SideMenuItem">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemFlatBaseStyle}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:SideMenuItem">
+                    <Border Name="BorderRoot" Background="{TemplateBinding Background}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition MinHeight="48" />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <Border
+                                Name="BorderBack"
+                                Margin="0,0,3,0"
+                                Background="{DynamicResource BorderBrush}"
+                                CornerRadius="0,4,4,0" />
+                            <DockPanel Name="PanelHeader" Margin="{TemplateBinding Padding}" Background="Transparent">
+                                <Path
+                                    Name="PathArrow"
+                                    Width="14"
+                                    Margin="0,0,10,0"
+                                    VerticalAlignment="Center"
+                                    Data="{StaticResource DownGeometry}"
+                                    DockPanel.Dock="Right"
+                                    Fill="{DynamicResource TextIconBrush}"
+                                    IsHitTestVisible="False"
+                                    Stretch="Uniform" />
+                                <ContentControl Name="PresenterIcon" Width="40" Margin="5,0,0,0" Focusable="False">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" ContentSource="Icon" />
+                                </ContentControl>
+                                <ContentPresenter
+                                    Name="PresenterHeader"
+                                    Margin="6,0,0,0"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    ContentSource="Header" />
+                            </DockPanel>
+                            <ScrollViewer
+                                Grid.Row="1"
+                                Height="{Binding PanelAreaLength, RelativeSource={RelativeSource AncestorType=pf:SideMenu}}"
+                                Visibility="{Binding Visibility, ElementName=PART_Panel}">
+                                <StackPanel x:Name="PART_Panel" Visibility="Collapsed" />
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Icon" Value="{x:Null}">
+                            <Setter TargetName="PresenterIcon" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="PresenterHeader" Property="Margin" Value="12,0,0,0" />
+                        </Trigger>
+                        <Trigger Property="HasItems" Value="False">
+                            <Setter TargetName="PathArrow" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="PathArrow" Property="pf:ExpandAnimation.ArrowAngle" Value="180" />
+                        </Trigger>
+                        <Trigger Property="IsCurrent" Value="True">
+                            <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
+                            <Setter TargetName="PresenterHeader" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
+                        </Trigger>
+                        <Trigger SourceName="PanelHeader" Property="IsMouseOver" Value="True">
+                            <Setter TargetName="BorderBack" Property="Background" Value="{DynamicResource BackgroundBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
     <Style x:Key="SideMenuBaseStyle" TargetType="pf:SideMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
@@ -426,6 +633,13 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <!--  扁平风格：换分组和子项的样式，关掉滑动底块  -->
+            <DataTrigger Binding="{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}" Value="True">
+                <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatBaseStyle}" />
+                <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>

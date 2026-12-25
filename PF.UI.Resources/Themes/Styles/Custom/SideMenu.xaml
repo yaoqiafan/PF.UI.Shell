@@ -2,10 +2,21 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
-    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
+    xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls"
+    xmlns:tools="clr-namespace:PF.UI.Shared.Tools;assembly=PF.UI.Shared">
    
     <Style BasedOn="{StaticResource SideMenuBaseStyle}" TargetType="pf:SideMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    </Style>
+
+    <!--  固定扁平外观，不随界面风格变化（默认样式在 UIStyle.Flat 下已自动使用同一套）  -->
+    <Style
+        x:Key="SideMenuFlat"
+        BasedOn="{StaticResource SideMenuBaseStyle}"
+        TargetType="pf:SideMenu">
+        <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatBaseStyle}" />
+        <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
     </Style>
 
     <Style
@@ -38,6 +49,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}" Value="True">
+                <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatAccordionBaseStyle}" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>

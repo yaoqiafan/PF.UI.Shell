@@ -45,6 +45,28 @@
 		<IsPackable>true</IsPackable>
 		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
+v3.2.0 — 新增扁平风格色板和侧边菜单样式，四份色板重新配色
+[行为变更 — 颜色，画刷键名不变]
+- 浅色微浮雕：窗口底色 #BEC8B8 → #D7DDD2，卡片 #E7ECE3 → #EFF2EB，边框 #8F9D88 → #B0BBB0；深色微浮雕：去掉绿灰偏色，选中项改为更暗的翡翠色。
+- 扁平风格：浅色为暖青纸色（画布 #E8ECE3、卡片 #F5F7F2），深色为炭黑（#111214、#181A1C），不是 2.x 的纯白 / 纯黑。
+- 状态色降低饱和度：成功 #128246，警告 #DC9200（深色 #E09A00），危险 #D42D3B（深色 #D62E3D），信息 #1D70BF（深色 #1975C9）。
+[新增]
+- 色板 Colors/FlatDefault.xaml（浅色）、Colors/FlatDark.xaml（深色），由 ThemeManager.ApplyStyle(UIStyle.Flat) 选用，画刷键与原来两份一致。
+- 样式 SideMenuFlat：固定扁平外观的侧边菜单。SideMenu 默认样式和 SideMenuAccordion 随界面风格自动切换。
+- Shield 的受光层在扁平风格下不显示。
+[修复 — DataGrid]
+- 编辑单元格时输入框四周留白过多，窄列里内容显示不全；现在输入框占满单元格，文字位置与非编辑时一致。
+[外观变更 — 列表、树、下拉项，仅微浮雕风格]
+- ListBox / ListView 的每一项是圆角卡片；TreeView 节点、ComboBox / AutoCompleteTextBox / SearchComboBox 选项选中时为凸起块，与表格选中行一致。选中项文字改用正文色（原先是白字）：项模板里按选中状态自己写死白字的要改掉。
+- ListView 表头、Expander、GroupBox、PropertyGrid 分组标题与表格表头同一渐变；菜单与多选下拉的悬停底色跟着统一。
+- 扁平风格取值不变；仅 AutoCompleteTextBox 选项由直角改为跟随控件圆角。
+- 色板新增 ItemBrush、ItemStrokeBrush、ItemHoverBrush、PopupItemHoverBrush、ItemActiveBrush、ItemActiveVividBrush、ItemActiveTextBrush、ItemActiveStrokeBrush、ItemBarBrush、ListHeaderBrush。
+[外观变更 — DataGrid，仅微浮雕风格]
+- 表头改为渐变加顶缘高光；每行是独立的圆角卡片，行间留约 5 px 间隙（行高仍为 40，另加 2 px 间距；Small 不加）；悬停、选中换底色，选中加左侧短色条。
+- HorizontalGridLinesBrush 默认值在微浮雕下为透明（卡片之间不需要横线）；程序显式设置的仍按程序的画。
+- 整行选中且表格失去焦点时，单元格不再各盖一层底色。
+- 色板新增 TableHeaderBrush、RowBrush、RowStrokeBrush、RowGridLineBrush、RowHoverBrush、RowActiveBrush、RowActiveStrokeBrush、RowBarBrush，扁平风格下为原来的纯色。
+
 v3.1.0 — 浅色主题降低亮度，深色主题拉开层次
 [行为变更] 浅色色板：由近白改为淡橄榄绿：窗口底色 #F3F4F6 → #BEC8B8、页面底色 BackgroundBrush #FFFFFF → #C6CFC1、面板 RegionBrush #F7F7F7 → #E1E7DC，
   SecondaryRegion / ThirdlyRegion / Surface1～3 同步调整，边框 BorderBrush 改为 #8F9D88，次要文字和状态文字同步加深以保证对比度；画刷键名不变。

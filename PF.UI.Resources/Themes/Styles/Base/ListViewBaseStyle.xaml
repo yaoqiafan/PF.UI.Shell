@@ -38,7 +38,7 @@
                     <pf:SimplePanel SnapsToDevicePixels="true">
                         <Border
                             x:Name="HeaderBorder"
-                            Background="Transparent"
+                            Background="{DynamicResource ListHeaderBrush}"
                             BorderBrush="{TemplateBinding BorderBrush}">
                             <ContentPresenter
                                 x:Name="HeaderContent"
@@ -59,7 +59,7 @@
 
     <Style x:Key="ListViewItemBaseStyle" TargetType="ListViewItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ItemBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="SnapsToDevicePixels" Value="true" />
@@ -71,28 +71,34 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListViewItem">
-                    <Border
-                        x:Name="Bd"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="4"
-                        SnapsToDevicePixels="true"
-                        ClipToBounds="True">
-                        <Grid>
-                            <Border
-                                x:Name="DelayOverlay"
-                                Background="{DynamicResource RegionBrush}"
-                                IsHitTestVisible="False"
-                                Opacity="0" />
-                            <pf:Ripple CornerRadius="4">
-                                <GridViewRowPresenter
-                                    Margin="{TemplateBinding Padding}"
-                                    Columns="{TemplateBinding GridView.ColumnCollection}"
-                                    Content="{TemplateBinding Content}" />
-                            </pf:Ripple>
-                        </Grid>
-                    </Border>
+                    <Grid>
+                        <Border Style="{StaticResource ItemShadowStyle}" />
+                        <Border
+                            x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="4"
+                            SnapsToDevicePixels="true"
+                            ClipToBounds="True">
+                            <Grid>
+                                <Border
+                                    x:Name="DelayOverlay"
+                                    CornerRadius="4"
+                                    Background="{DynamicResource ItemBrush}"
+                                    IsHitTestVisible="False"
+                                    Opacity="0" />
+                                <pf:Ripple CornerRadius="4">
+                                    <GridViewRowPresenter
+                                        Margin="{TemplateBinding Padding}"
+                                        Columns="{TemplateBinding GridView.ColumnCollection}"
+                                        Content="{TemplateBinding Content}" />
+                                </pf:Ripple>
+                                <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                                <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                            </Grid>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="true">
                             <Trigger.EnterActions>
@@ -115,6 +121,7 @@
                             <Trigger.ExitActions>
                                 <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
                             </Trigger.ExitActions>
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -122,47 +129,53 @@
         </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="true">
-                <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="True">
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ItemActiveVividBrush}" />
+                <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
                     <Condition Property="IsSelected" Value="true" />
                     <Condition Property="Selector.IsSelectionActive" Value="false" />
                 </MultiTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource DarkDefaultBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
             <Trigger Property="GridView.ColumnCollection" Value="{x:Null}">
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="ListViewItem">
-                            <Border
-                                x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="4"
-                                SnapsToDevicePixels="true"
-                                ClipToBounds="True">
-                                <Grid>
-                                    <Border
-                                        x:Name="DelayOverlay"
-                                        Background="{DynamicResource RegionBrush}"
-                                        IsHitTestVisible="False"
-                                        Opacity="0" />
-                                    <pf:Ripple CornerRadius="4">
-                                        <ContentPresenter
-                                            Margin="{TemplateBinding Padding}"
-                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                                    </pf:Ripple>
-                                </Grid>
-                            </Border>
+                            <Grid>
+                                <Border Style="{StaticResource ItemShadowStyle}" />
+                                <Border
+                                    x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="4"
+                                    SnapsToDevicePixels="true"
+                                    ClipToBounds="True">
+                                    <Grid>
+                                        <Border
+                                            x:Name="DelayOverlay"
+                                            CornerRadius="4"
+                                            Background="{DynamicResource ItemBrush}"
+                                            IsHitTestVisible="False"
+                                            Opacity="0" />
+                                        <pf:Ripple CornerRadius="4">
+                                            <ContentPresenter
+                                                Margin="{TemplateBinding Padding}"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                                        </pf:Ripple>
+                                        <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                                        <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsSelected" Value="true">
                                     <Trigger.EnterActions>
@@ -185,6 +198,7 @@
                                     <Trigger.ExitActions>
                                         <RemoveStoryboard BeginStoryboardName="SelectionDelaySB" />
                                     </Trigger.ExitActions>
+                                    <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

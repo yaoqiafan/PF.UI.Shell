@@ -7,6 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
+using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools;
 using PF.UI.Shared.Tools.Interop;
 // .NET 9 起 WPF 自带 System.Windows.ThemeMode，与本库同名
@@ -39,6 +40,13 @@ public static class ThemeTransition
     /// <param name="durationMs">扩散时间（毫秒）。</param>
     public static void Apply(ThemeMode mode, FrameworkElement origin, double durationMs = 500) =>
         Run(origin, () => ThemeManager.ApplyTheme(mode), durationMs);
+
+    /// <summary>切换界面风格（微浮雕 / 扁平）并播放扩散动画，深浅主题不变。</summary>
+    /// <param name="style">目标风格。</param>
+    /// <param name="origin">圆心所在的元素，一般是被点击的按钮。</param>
+    /// <param name="durationMs">扩散时间（毫秒）。</param>
+    public static void Apply(UIStyle style, FrameworkElement origin, double durationMs = 500) =>
+        Run(origin, () => ThemeManager.ApplyStyle(style), durationMs);
 
     /// <summary>
     ///     执行 <paramref name="change" />（切换主题等会改变外观的操作），并从 <paramref name="origin" /> 处扩散出新外观。

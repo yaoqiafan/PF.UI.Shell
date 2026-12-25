@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media;
 using Microsoft.Win32;
@@ -10,8 +11,9 @@ using ThemeMode = PF.UI.Shared.Data.ThemeMode;
 namespace PF.UI.Shared.Tools;
 
 /// <summary>
-///     主题管理：切换深浅主题时只替换色板字典（Colors/Default.xaml ↔ Colors/Dark.xaml），
-///     不重载 Themes/Default.xaml。色板里的画刷颜色写死并冻结，样式里的 {DynamicResource XxxBrush} 原地更新。
+///     主题管理：深浅主题（<see cref="ThemeMode"/>）与界面风格（<see cref="UIStyle"/>）互相独立，共四份色板
+///     （Colors/Default、Dark、FlatDefault、FlatDark）。切换时只替换色板字典，不重载 Themes/Default.xaml；
+///     色板里的画刷颜色写死并冻结，样式里的 {DynamicResource XxxBrush} 原地更新。
 /// </summary>
 /// <remarks>
 ///     <para>
@@ -20,6 +22,7 @@ namespace PF.UI.Shared.Tools;
 ///     </para>
 ///     <para>
 ///         用法：<c>ThemeManager.ApplyTheme(ThemeMode.Dark);</c>，跟随系统：<c>ThemeManager.ApplyTheme(ThemeMode.System);</c>。
+///         界面风格：<c>ThemeManager.ApplyStyle(UIStyle.Flat);</c>。
 ///         pf:Window 会订阅 <see cref="ThemeChanged"/>，同步 Win11 深色标题栏。
 ///     </para>
 /// </remarks>
@@ -27,6 +30,8 @@ public static class ThemeManager
 {
     private const string PalettePathLight = "Colors/Default.xaml";
     private const string PalettePathDark = "Colors/Dark.xaml";
+    private const string PalettePathFlatLight = "Colors/FlatDefault.xaml";
+    private const string PalettePathFlatDark = "Colors/FlatDark.xaml";
     private const string PaletteUriFormat = "pack://application:,,,/PF.UI.Resources;component/{0}";
 
     private static bool _isFollowingSystem;
@@ -37,7 +42,13 @@ public static class ThemeManager
     /// <summary>当前实际使用的是否为深色色板（<see cref="ThemeMode.System"/> 时按系统设置算）。</summary>
     public static bool IsDark { get; private set; }
 
-    /// <summary>色板替换完成后触发（在 UI 线程上）。</summary>
+    /// <summary>当前界面风格，默认 <see cref="UIStyle.Emboss"/>。</summary>
+    public static UIStyle Style { get; private set; } = UIStyle.Emboss;
+
+    /// <summary>供 XAML 触发器绑定界面风格：<c>{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}</c>。</summary>
+    public static ThemeState State { get; } = new();
+
+    /// <summary>色板替换完成后触发（在 UI 线程上），深浅主题和界面风格变化都会触发。</summary>
     public static event EventHandler ThemeChanged;
 
     /// <summary>
@@ -65,6 +76,21 @@ public static class ThemeManager
         ApplyTheme(skin == SkinType.Dark ? ThemeMode.Dark : ThemeMode.Light, resources);
 
     /// <summary>
+    ///     应用界面风格，深浅主题不变。<paramref name="resources"/> 默认是 Application.Current.Resources。
+    ///     可以在建主窗口之前调用，也可以运行中切换；要播放扩散动画用 ThemeTransition.Apply。
+    /// </summary>
+    public static void ApplyStyle(UIStyle style, ResourceDictionary resources = null)
+    {
+        if (Style != style)
+        {
+            Style = style;
+            State.Raise();
+        }
+
+        ApplyPalette(Mode == ThemeMode.System ? !IsSystemInLightMode() : IsDark, resources);
+    }
+
+    /// <summary>
     ///     按某个元素能找到的 BackgroundColor 判断它当前处在深色还是浅色色板下。
     ///     不使用 ThemeManager、仍用旧写法切换皮肤的程序也能得到正确结果。
     /// </summary>
@@ -89,7 +115,9 @@ public static class ThemeManager
             return;
         }
 
-        var path = dark ? PalettePathDark : PalettePathLight;
+        var path = Style == UIStyle.Flat
+            ? dark ? PalettePathFlatDark : PalettePathFlatLight
+            : dark ? PalettePathDark : PalettePathLight;
         var (owner, index, current) = FindPalette(resources);
 
         if (current != null && IsPalette(current, path))
@@ -125,7 +153,8 @@ public static class ThemeManager
         for (var i = 0; i < merged.Count; i++)
         {
             var child = merged[i];
-            if (IsPalette(child, PalettePathLight) || IsPalette(child, PalettePathDark))
+            if (IsPalette(child, PalettePathLight) || IsPalette(child, PalettePathDark) ||
+                IsPalette(child, PalettePathFlatLight) || IsPalette(child, PalettePathFlatDark))
             {
                 return (dictionary, i, child);
             }
@@ -198,5 +227,28 @@ public static class ThemeManager
                 ApplyPalette(!IsSystemInLightMode(), null);
             }
         }));
+    }
+
+    /// <summary>XAML 绑定用的界面风格状态，见 <see cref="State"/>。</summary>
+    public sealed class ThemeState : INotifyPropertyChanged
+    {
+        internal ThemeState()
+        {
+        }
+
+        /// <summary>同 <see cref="ThemeManager.Style"/>。</summary>
+        public UIStyle Style => ThemeManager.Style;
+
+        /// <summary>当前是扁平风格。</summary>
+        public bool IsFlat => ThemeManager.Style == UIStyle.Flat;
+
+        /// <inheritdoc />
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        internal void Raise()
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Style)));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsFlat)));
+        }
     }
 }

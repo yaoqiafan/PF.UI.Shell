@@ -207,7 +207,7 @@
                                     <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                                 <Trigger Property="IsHighlighted" Value="True">
-                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource Surface3Brush}" />
+                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
                                     <Setter TargetName="menuHeaderContainer" Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                                 </Trigger>
                                 <Trigger Property="IsSubmenuOpen" Value="True">
@@ -288,11 +288,11 @@
                                     <Setter TargetName="Icon" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                                 <Trigger Property="IsHighlighted" Value="True">
-                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource Surface3Brush}" />
+                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
                                     <Setter TargetName="menuHeaderContainer" Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                                 </Trigger>
                                 <Trigger Property="IsSubmenuOpen" Value="True">
-                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource Surface3Brush}" />
+                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
                                     <Setter TargetName="menuHeaderContainer" Property="TextElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                                 </Trigger>
                                 <MultiTrigger>
@@ -300,7 +300,7 @@
                                         <Condition Property="IsHighlighted" Value="True" />
                                         <Condition Property="IsEnabled" Value="False" />
                                     </MultiTrigger.Conditions>
-                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource Surface3Brush}" />
+                                    <Setter TargetName="templateRoot" Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
                                     <Setter TargetName="templateRoot" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
                                 </MultiTrigger>
                             </ControlTemplate.Triggers>
@@ -428,7 +428,7 @@
                 </Setter>
             </Trigger>
             <Trigger Property="IsHighlighted" Value="True">
-                <Setter Property="Background" Value="{DynamicResource Surface3Brush}" />
+                <Setter Property="Background" Value="{DynamicResource PopupItemHoverBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
                 <Setter Property="Opacity" Value=".4" />

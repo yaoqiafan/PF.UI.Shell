@@ -40,7 +40,7 @@ Custom WPF control library. Controls are grouped in `Controls/` by category: `At
 Theme resource library. Key behavior:
 - `XAMLTools.MSBuild` merges all `Themes/**/**/*.xaml` → `Themes/Default.xaml` at build time. Edit individual XAML files under `Themes/`, not `Default.xaml` directly.
 - `Themes/Basic/` defines numbered primitives: `01_Brushes`, `02_Converters`, `03_Effects`, `04_Fonts`, `05_Geometries`, `07_Paths`, `09_Sizes`, `10_Behaviors`, `11_ControlBaseStyle`.
-- `Colors/Default.xaml` and `Colors/Dark.xaml` define the light/dark color schemes.
+- `Colors/Default.xaml` and `Colors/Dark.xaml` define the light/dark color schemes of the default `UIStyle.Emboss` look; `Colors/FlatDefault.xaml` and `Colors/FlatDark.xaml` are the same keys for `UIStyle.Flat`. All four are generated from `Colors/Color/Color*.xaml` by `tools/generate-palette.py`; keep the keys identical.
 - Ships Source Han Sans SC in 7 weights as embedded `Resource` items (required for NuGet packaging).
 - Packaged as NuGet on Release.
 

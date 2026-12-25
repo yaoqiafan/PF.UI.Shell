@@ -93,9 +93,48 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
 
         UpdateIsCurrent();
 
-        if (IsLoaded)
+        if (_keepExpanded)
+        {
+            SwitchPanelArea(IsExpanded);
+        }
+        else if (IsLoaded)
         {
             SwitchPanelArea(ExpandMode == ExpandMode.ShowAll || IsSelected);
+        }
+    }
+
+    /// <summary>正在换样式或模板（例如切换界面风格）：保持原来的展开状态，不按选中状态重算。</summary>
+    private bool _keepExpanded;
+
+    public override void OnApplyTemplate()
+    {
+        // 第一次套模板时 ItemsHost 为空，仍按原来的规则决定是否展开
+        if (ItemsHost == null)
+        {
+            base.OnApplyTemplate();
+            return;
+        }
+
+        StopPanelAnimation(PanelViewport!);
+        KeepExpanded(base.OnApplyTemplate);
+    }
+
+    protected override void OnItemContainerStyleChanged(DependencyPropertyChangedEventArgs e) =>
+        KeepExpanded(() => base.OnItemContainerStyleChanged(e));
+
+    private void KeepExpanded(Action change)
+    {
+        var suppressed = SuppressPanelAnimation;
+        SuppressPanelAnimation = true;
+        _keepExpanded = true;
+        try
+        {
+            change();
+        }
+        finally
+        {
+            _keepExpanded = false;
+            SuppressPanelAnimation = suppressed;
         }
     }
 
@@ -273,7 +312,9 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
         PendingItems.Clear();
         foreach (var item in items)
         {
-            if (!item.IsLoaded || !item.IsEnabled)
+            // 等待期间被移出界面的不再执行。不能用 IsLoaded：切换界面风格会把菜单项取下再装回，
+            // 已展开分组里的项此后 IsLoaded 一直是 False，点击会被全部丢掉
+            if (PresentationSource.FromVisual(item) == null || !item.IsEnabled)
             {
                 continue;
             }
@@ -389,7 +430,7 @@ public class SideMenuItem : HeaderedSimpleItemsControl, ISelectable, ICommandSou
         var fromOpacity = _panelTarget == null ? (isShow ? 0 : 1) : panel.Opacity;
         StopPanelAnimation(panel);
 
-        if (SuppressPanelAnimation || !IsLoaded || !IsVisible || ActualWidth <= 0
+        if (SuppressPanelAnimation || PresentationSource.FromVisual(this) == null || !IsVisible || ActualWidth <= 0
             || !AnimationAssist.IsEnabled || !ExpandAnimation.GetIsEnabled(this))
         {
             ItemsHost.Show(isShow);
