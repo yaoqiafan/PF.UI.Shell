@@ -61,11 +61,19 @@
     <ControlTemplate x:Key="SliderThumb" TargetType="Thumb">
         <pf:AxleCanvas>
             <Border
+                Canvas.Bottom="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -91,11 +99,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Bottom="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -122,11 +138,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Bottom="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -153,11 +177,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Right="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -184,11 +216,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Right="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -399,12 +439,13 @@
         TargetType="Slider">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
-        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SliderTrackBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="Template" Value="{StaticResource SliderHorizontal}" />
         <Style.Triggers>
             <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Background" Value="{DynamicResource SliderTrackVerticalBrush}" />
                 <Setter Property="Template" Value="{StaticResource SliderVertical}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
@@ -790,14 +831,23 @@
     </Style>
 
     <ControlTemplate x:Key="PreviewSliderThumb" TargetType="Thumb">
-        <Border
-            Name="BorderDot"
-            Width="18"
-            Height="18"
-            Background="{DynamicResource Surface1Brush}"
-            BorderBrush="{DynamicResource PrimaryBrush}"
-            BorderThickness="2"
-            CornerRadius="9" />
+            <Grid>
+            <Border
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
+                Name="BorderDot"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonBrush}"
+                BorderBrush="{DynamicResource PrimaryBrush}"
+                BorderThickness="2"
+                CornerRadius="9" />
+            </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
@@ -884,11 +934,12 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
         <Setter Property="IsMoveToPointEnabled" Value="True" />
-        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SliderTrackBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Template" Value="{StaticResource PreviewSliderHorizontal}" />
         <Style.Triggers>
             <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Background" Value="{DynamicResource SliderTrackVerticalBrush}" />
                 <Setter Property="Template" Value="{StaticResource PreviewSliderVertical}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
@@ -902,14 +953,23 @@
     <!--  region RangeSlider  -->
 
     <ControlTemplate x:Key="RangeSliderThumb" TargetType="pf:RangeThumb">
-        <Border
-            Name="BorderDot"
-            Width="18"
-            Height="18"
-            Background="{DynamicResource Surface1Brush}"
-            BorderBrush="{DynamicResource PrimaryBrush}"
-            BorderThickness="2"
-            CornerRadius="9" />
+            <Grid>
+            <Border
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
+                Name="BorderDot"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonBrush}"
+                BorderBrush="{DynamicResource PrimaryBrush}"
+                BorderThickness="2"
+                CornerRadius="9" />
+            </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
@@ -931,11 +991,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Bottom="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -962,11 +1030,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Bottom="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -993,11 +1069,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Right="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -1024,11 +1108,19 @@
                 Opacity="0"
                 Style="{StaticResource SliderTipLabelStyle}" />
             <Border
+                Canvas.Right="0"
+                Width="18"
+                Height="18"
+                Background="{DynamicResource ButtonShadowBrush}"
+                CornerRadius="9"
+                IsHitTestVisible="False"
+                RenderTransform="1,0,0,1,0,1.5" />
+            <Border
                 Name="BorderDot"
                 Canvas.Right="0"
                 Width="18"
                 Height="18"
-                Background="{DynamicResource Surface1Brush}"
+                Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
@@ -1312,12 +1404,13 @@
         TargetType="pf:RangeSlider">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
-        <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SliderTrackBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="Template" Value="{StaticResource RangeSliderHorizontal}" />
         <Style.Triggers>
             <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Background" Value="{DynamicResource SliderTrackVerticalBrush}" />
                 <Setter Property="Template" Value="{StaticResource RangeSliderVertical}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">

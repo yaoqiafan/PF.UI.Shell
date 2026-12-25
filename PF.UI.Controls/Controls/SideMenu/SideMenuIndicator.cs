@@ -26,6 +26,19 @@ public class SideMenuIndicator : SlidingIndicator
     /// <summary>色条到菜单左边的距离，等于菜单项圆角块的左外边距。</summary>
     private const double Inset = 6;
 
+    /// <summary>
+    ///     扁平外观（3.2），设在 SideMenu 上、可继承：底块铺满整行、直角，只画 <see cref="BlockFill" />；
+    ///     色条贴左边、与菜单项等高。模板里要放两个：底块在菜单项下面，色条（不设 BlockFill）在菜单项上面，才不会被各项自己的灰色竖条盖住。
+    /// </summary>
+    public static readonly DependencyProperty IsFlatProperty = DependencyProperty.RegisterAttached(
+        "IsFlat", typeof(bool), typeof(SideMenuIndicator),
+        new FrameworkPropertyMetadata(ValueBoxes.FalseBox,
+            FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsRender));
+
+    public static void SetIsFlat(DependencyObject element, bool value) => element.SetValue(IsFlatProperty, ValueBoxes.BooleanBox(value));
+
+    public static bool GetIsFlat(DependencyObject element) => (bool) element.GetValue(IsFlatProperty);
+
     private static DependencyProperty RegisterBrush(string name) => DependencyProperty.Register(
         name, typeof(Brush), typeof(SideMenuIndicator),
         new FrameworkPropertyMetadata(default(Brush), FrameworkPropertyMetadataOptions.AffectsRender));
@@ -133,7 +146,12 @@ public class SideMenuIndicator : SlidingIndicator
     protected override Rect GetShape(FrameworkElement item, Rect b, out CornerRadius radius)
     {
         Rect shape;
-        if (BlockFill == null)
+        if (GetIsFlat(this))
+        {
+            radius = new CornerRadius(0);
+            shape = BlockFill == null ? new Rect(b.Left, b.Top, System.Math.Min(BarWidth, b.Width), b.Height) : b;
+        }
+        else if (BlockFill == null)
         {
             radius = new CornerRadius(BarWidth / 2);
             var height = System.Math.Min(BarHeight, b.Height);
@@ -160,6 +178,12 @@ public class SideMenuIndicator : SlidingIndicator
 
     protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius)
     {
+        if (GetIsFlat(this))
+        {
+            drawingContext.DrawRectangle(BlockFill ?? Fill, null, shape);
+            return;
+        }
+
         if (BlockFill == null)
         {
             drawingContext.DrawRoundedRectangle(Fill, null, shape, radius.TopLeft, radius.TopLeft);

@@ -17,9 +17,9 @@
         <Setter Property="Background" Value="Transparent" />
         <!--  3.1：底块与分组同宽，层级靠图标和文字向右缩进 14 区分  -->
         <Setter Property="MinHeight" Value="40" />
-        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="False" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满；切页不等涟漪（SideMenu.SelectionDelay 默认 0）  -->
+        <!--  3.2：选中底块滑动已经是点击反馈，默认不再放涟漪；需要时把 IsRippleEnabled 设回 True，下面两项仍有效  -->
         <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
         <Setter Property="Template">
             <Setter.Value>
@@ -161,9 +161,9 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemBaseStyle}" />
-        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
+        <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="False" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
-        <!--  3.0：点击即切页，涟漪 0.15 秒内铺满；切页不等涟漪（SideMenu.SelectionDelay 默认 0）  -->
+        <!--  3.2：选中底块滑动已经是点击反馈，默认不再放涟漪；需要时把 IsRippleEnabled 设回 True，下面两项仍有效  -->
         <Setter Property="pf:RippleAssist.ReleaseFillDuration" Value="150" />
         <Setter Property="Template">
             <Setter.Value>
@@ -398,7 +398,7 @@
 
     <!--
         扁平风格（UIStyle.Flat）：2.x 时期的侧边菜单外观。分组是整块灰底、右侧圆角，子项左侧 4 px 色条。
-        没有卡片、投影和滑动底块；SideMenu 的默认样式按 ThemeManager.Style 自动选用，也可以用 SideMenuFlat 固定成扁平。
+        没有卡片和投影，选中底色和色条同样滑动；SideMenu 的默认样式按 ThemeManager.Style 自动选用，也可以用 SideMenuFlat 固定成扁平。
     -->
     <Style
         x:Key="SideMenuItemFlatBaseStyle"
@@ -448,6 +448,15 @@
                             <Setter TargetName="PresenterHeader" Property="TextElement.FontWeight" Value="Bold" />
                             <Setter TargetName="PresenterHeader" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
                         </Trigger>
+                        <!--  有共享滑动指示时，底色和色条由 SideMenuIndicator 画  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsActive), RelativeSource={RelativeSource AncestorType=pf:SideMenu}}" Value="True" />
+                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                        </MultiDataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -609,6 +618,7 @@
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderBaseStyle}" />
+        <Setter Property="pf:SideMenuIndicator.IsFlat" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SideMenu">
@@ -627,17 +637,24 @@
                                     BlockStroke="{DynamicResource BorderBrush}"
                                     Fill="{DynamicResource AccentTextBrush}" />
                                 <StackPanel x:Name="PART_Panel" />
+                                <!--  扁平外观的左侧色条，在菜单项上面  -->
+                                <pf:SideMenuIndicator x:Name="FlatBar" BarWidth="4" />
                             </Grid>
                         </ScrollViewer>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="pf:SideMenuIndicator.IsFlat" Value="True">
+                            <Setter TargetName="FlatBar" Property="Fill" Value="{DynamicResource PrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
         <Style.Triggers>
-            <!--  扁平风格：换分组和子项的样式，关掉滑动底块  -->
+            <!--  扁平风格：换分组和子项的样式，滑动底块改成整行直角、色条贴左  -->
             <DataTrigger Binding="{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}" Value="True">
                 <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatBaseStyle}" />
-                <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
+                <Setter Property="pf:SideMenuIndicator.IsFlat" Value="True" />
             </DataTrigger>
         </Style.Triggers>
     </Style>

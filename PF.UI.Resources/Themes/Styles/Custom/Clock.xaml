@@ -13,7 +13,7 @@
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Width" Value="28" />
         <Setter Property="Height" Value="28" />
-        <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:ClockRadioButton">
@@ -205,9 +205,32 @@
 
     <Style
         x:Key="ClockListBoxItemStyle"
-        BasedOn="{StaticResource ListBoxItemBaseStyle}"
+        BasedOn="{StaticResource BaseStyle}"
         TargetType="ListBoxItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <!--  时分秒是密排的滚轮，不用列表的卡片式行：透明底，选中为圆角色块  -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border
+                        Margin="4,1"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{StaticResource DefaultCornerRadius}">
+                        <ContentPresenter
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="true">
                 <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
@@ -254,6 +277,7 @@
         BasedOn="{StaticResource ListBoxBaseStyle}"
         TargetType="ListBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="MaxHeight" Value="180" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
         <Setter Property="BorderThickness" Value="0" />

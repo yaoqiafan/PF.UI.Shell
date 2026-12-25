@@ -18,13 +18,15 @@
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:SplitButton">
                     <pf:SimplePanel x:Name="templateRoot">
+                            <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                         <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
+                        <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
                         <Border
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"

@@ -19,56 +19,124 @@
             <Setter.Value>
                 <ControlTemplate TargetType="pf:Card">
                     <Grid>
-                    <Border
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-                            <Border
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="0,0,0,1"
-                                Visibility="{TemplateBinding Header,
-                                                             Converter={StaticResource Object2VisibilityConverter}}">
-                                <ContentPresenter
-                                    ContentSource="Header"
-                                    ContentStringFormat="{TemplateBinding HeaderStringFormat}"
-                                    ContentTemplate="{TemplateBinding HeaderTemplate}"
-                                    ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" />
-                            </Border>
-                            <ContentPresenter Grid.Row="1" />
-                            <Border
-                                Grid.Row="2"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="0,1,0,0"
-                                Visibility="{TemplateBinding Footer,
-                                                             Converter={StaticResource Object2VisibilityConverter}}">
-                                <ContentPresenter
-                                    ContentSource="Footer"
-                                    ContentStringFormat="{TemplateBinding FooterStringFormat}"
-                                    ContentTemplate="{TemplateBinding FooterTemplate}"
-                                    ContentTemplateSelector="{TemplateBinding FooterTemplateSelector}" />
-                            </Border>
+                        <!--  微浮雕：底部两层错开的投影，只露出卡片下沿；扁平风格下颜色透明  -->
+                        <Grid x:Name="Shadow" IsHitTestVisible="False">
+                            <Border Margin="1,8,1,-3" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Opacity="0.6" />
+                            <Border Margin="0,8,0,-1.5" Background="{DynamicResource EmbossShadowBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
                         </Grid>
-                    </Border>
-                    <!--  顶缘高光  -->
-                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                        <Border
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <!--  头：微浮雕是与表格表头同一渐变的凸起条  -->
+                                <Border
+                                    x:Name="HeaderPart"
+                                    Background="{DynamicResource ListHeaderBrush}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="0,0,0,1"
+                                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,1,0,0'}"
+                                    Visibility="{TemplateBinding Header, Converter={StaticResource Object2VisibilityConverter}}">
+                                    <ContentPresenter
+                                        x:Name="HeaderContent"
+                                        ContentSource="Header"
+                                        ContentStringFormat="{TemplateBinding HeaderStringFormat}"
+                                        ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                        ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}" />
+                                </Border>
+                                <!--  头投在内容区上沿的影子，垫在内容下面  -->
+                                <Border
+                                    x:Name="HeaderShadow"
+                                    Grid.Row="1"
+                                    Height="4"
+                                    VerticalAlignment="Top"
+                                    Background="{DynamicResource EmbossShadowBrush}"
+                                    IsHitTestVisible="False"
+                                    Visibility="{Binding Visibility, ElementName=HeaderPart}">
+                                    <Border.OpacityMask>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Offset="0" Color="#B3000000" />
+                                            <GradientStop Offset="1" Color="#00000000" />
+                                        </LinearGradientBrush>
+                                    </Border.OpacityMask>
+                                </Border>
+                                <ContentPresenter Grid.Row="1" />
+                                <!--  尾：微浮雕是略凹的一层，上沿加一条高光  -->
+                                <Border
+                                    x:Name="FooterPart"
+                                    Grid.Row="2"
+                                    Background="{DynamicResource CardFooterBrush}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="0,1,0,0"
+                                    CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,0,1,1'}"
+                                    Visibility="{TemplateBinding Footer, Converter={StaticResource Object2VisibilityConverter}}">
+                                    <Grid>
+                                        <Border
+                                            x:Name="FooterHighlight"
+                                            Height="1"
+                                            VerticalAlignment="Top"
+                                            Background="{DynamicResource EmbossHighlightBrush}"
+                                            IsHitTestVisible="False"
+                                            Opacity="0.7" />
+                                        <ContentPresenter
+                                            x:Name="FooterContent"
+                                            ContentSource="Footer"
+                                            ContentStringFormat="{TemplateBinding FooterStringFormat}"
+                                            ContentTemplate="{TemplateBinding FooterTemplate}"
+                                            ContentTemplateSelector="{TemplateBinding FooterTemplateSelector}" />
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <!--  顶缘高光：画在边框线里面一格，不盖边框  -->
+                        <Border
+                            x:Name="TopHighlight"
+                            Height="1"
+                            Margin="7,1,7,0"
+                            VerticalAlignment="Top"
+                            Background="{DynamicResource EmbossHighlightBrush}"
+                            IsHitTestVisible="False" />
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <!--  透明底或没有边框的不画高光  -->
+                        <!--  纯文字的头尾补内边距；自带布局的不动  -->
+                        <Trigger Property="IsTextHeader" Value="True">
+                            <Setter TargetName="HeaderContent" Property="Margin" Value="12,8" />
+                            <Setter TargetName="HeaderContent" Property="TextElement.FontWeight" Value="SemiBold" />
+                        </Trigger>
+                        <Trigger Property="IsTextFooter" Value="True">
+                            <Setter TargetName="FooterContent" Property="Margin" Value="12,7" />
+                            <Setter TargetName="FooterContent" Property="TextElement.Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+                        </Trigger>
+                        <!--  透明底或没有边框的不画立体效果  -->
                         <Trigger Property="Background" Value="Transparent">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="HeaderShadow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FooterHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="HeaderPart" Property="Background" Value="Transparent" />
+                            <Setter TargetName="FooterPart" Property="Background" Value="Transparent" />
                         </Trigger>
                         <Trigger Property="Background" Value="{x:Null}">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="HeaderShadow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FooterHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="HeaderPart" Property="Background" Value="Transparent" />
+                            <Setter TargetName="FooterPart" Property="Background" Value="Transparent" />
                         </Trigger>
                         <Trigger Property="BorderThickness" Value="0">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="HeaderShadow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FooterHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="HeaderPart" Property="Background" Value="Transparent" />
+                            <Setter TargetName="FooterPart" Property="Background" Value="Transparent" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

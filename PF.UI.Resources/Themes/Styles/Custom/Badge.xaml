@@ -7,7 +7,8 @@
 
     <Style BasedOn="{StaticResource BadgeBaseStyle}" TargetType="pf:Badge">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryTextBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource RegionBrush}" />
     </Style>
 
     <Style
@@ -16,7 +17,7 @@
         TargetType="pf:Badge">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnPrimaryBrush}" />
     </Style>
 
     <Style
@@ -25,7 +26,7 @@
         TargetType="pf:Badge">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnSuccessBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnSuccessBrush}" />
     </Style>
 
     <Style
@@ -34,7 +35,7 @@
         TargetType="pf:Badge">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnInfoBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnInfoBrush}" />
     </Style>
 
     <Style
@@ -43,7 +44,7 @@
         TargetType="pf:Badge">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnWarningBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnWarningBrush}" />
     </Style>
 
     <Style
@@ -52,7 +53,7 @@
         TargetType="pf:Badge">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnDangerBrush}" />
     </Style>
 
 </ResourceDictionary>

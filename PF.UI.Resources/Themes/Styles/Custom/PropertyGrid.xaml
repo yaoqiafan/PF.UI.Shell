@@ -54,12 +54,12 @@
             </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-                <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
             </Trigger>
             <Trigger Property="IsSelected" Value="true">
-                <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
-                <Setter Property="TextElement.Foreground" Value="{DynamicResource TextIconBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </Trigger>
         </Style.Triggers>
     </Style>

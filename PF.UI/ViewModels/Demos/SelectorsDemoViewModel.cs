@@ -145,7 +145,7 @@ namespace PF.UI.ViewModels.Demos
 <pf:NumericUpDown Value=""3.14""
                   Minimum=""0"" Maximum=""10""
                   Increment=""0.01"" DecimalPlaces=""2""
-                  ValueFormat=""{}{0:F2}"" />
+                  ValueFormat=""F2"" />
 
 <!-- 带标题的扩展样式 -->
 <pf:NumericUpDown Style=""{StaticResource NumericUpDownExtend}""

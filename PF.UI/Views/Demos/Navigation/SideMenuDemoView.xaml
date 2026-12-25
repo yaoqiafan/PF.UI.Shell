@@ -87,12 +87,12 @@
                             <TextBlock Text="SideMenuAccordion：同时只展开一组，子项缩进更深" FontSize="11" TextWrapping="Wrap" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,8" />
                             <WrapPanel>
                                 <StackPanel Margin="0,0,10,8">
+                                <TextBlock Text="SideMenuAccordion" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
                                 <pf:SideMenu Style="{StaticResource SideMenuAccordion}" Width="200" Height="160"><pf:SideMenuItem Header="产线管理"><pf:SideMenuItem Header="产线 A" /><pf:SideMenuItem Header="产线 B" /></pf:SideMenuItem><pf:SideMenuItem Header="设备管理"><pf:SideMenuItem Header="PLC 列表" /></pf:SideMenuItem></pf:SideMenu>
-                                <TextBlock Text="SideMenuAccordion" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                 </StackPanel>
                                 <StackPanel Margin="0,0,10,8">
+                                <TextBlock Text="SideMenuFlat（固定扁平，不随界面风格变化）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,6" />
                                 <pf:SideMenu Style="{StaticResource SideMenuFlat}" Width="200" Height="190"><pf:SideMenuItem Header="产线管理"><pf:SideMenuItem Header="产线 A" /><pf:SideMenuItem Header="产线 B" /></pf:SideMenuItem><pf:SideMenuItem Header="设备管理"><pf:SideMenuItem Header="PLC 列表" /></pf:SideMenuItem></pf:SideMenu>
-                                <TextBlock Text="SideMenuFlat（固定扁平，不随界面风格变化）" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                                 </StackPanel>
                             </WrapPanel>
                         </StackPanel>

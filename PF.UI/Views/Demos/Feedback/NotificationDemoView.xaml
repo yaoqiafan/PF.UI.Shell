@@ -71,7 +71,7 @@
                                                 <!-- 12 方向展示 -->
                                                 <TextBlock Text="PlacementType — 12 方向定位" FontSize="13" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,8" />
-                                                <Grid Width="360" HorizontalAlignment="Left" Margin="0,0,0,8">
+                                                <Grid Width="460" HorizontalAlignment="Left" Margin="0,0,0,8">
                                                     <Grid.RowDefinitions>
                                                         <RowDefinition Height="Auto" />
                                                         <RowDefinition Height="Auto" />

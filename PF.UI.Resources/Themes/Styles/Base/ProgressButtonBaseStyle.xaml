@@ -30,12 +30,14 @@
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="pf:ProgressButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="ProgressStyle" Value="{StaticResource ProgressBarFlat4ProgressButton}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="pf:ProgressButton">
-                    <Border
+                    <Grid>
+                            <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
+                            <Border
                         x:Name="Chrome"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -69,6 +71,8 @@
                             </pf:ElasticPadding>
                         </pf:SimplePanel>
                     </Border>
+                            <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
+                        </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value=".9" />

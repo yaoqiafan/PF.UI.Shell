@@ -29,7 +29,7 @@
         </Setter>
         <Setter Property="Height" Value="20" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ProgressTrackBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
@@ -57,7 +57,7 @@
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <pf:SimplePanel>
                             <Rectangle x:Name="PART_Track" />
-                            <TextBlock
+                            <TextBlock x:Name="TrackText"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
                                 Foreground="{TemplateBinding Foreground}"
@@ -71,13 +71,14 @@
                                 <pf:SimplePanel>
                                     <Border x:Name="Indicator" Background="{TemplateBinding Foreground}">
                                         <Border Width="{Binding ActualWidth, ElementName=TemplateRoot}">
-                                            <TextBlock
+                                            <TextBlock x:Name="FillText"
                                                 HorizontalAlignment="Center"
                                                 VerticalAlignment="Center"
                                                 Foreground="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}"
                                                 Text="{Binding Path=(pf:VisualElement.Text), RelativeSource={RelativeSource TemplatedParent}}" />
                                         </Border>
                                     </Border>
+                                    <Border x:Name="FillRelief" Background="{DynamicResource ButtonReliefBrush}" IsHitTestVisible="False" />
                                     <Rectangle
                                         x:Name="PART_GlowRect"
                                         Width="100"
@@ -110,6 +111,7 @@
                         </Trigger>
                         <Trigger Property="IsIndeterminate" Value="true">
                             <Setter TargetName="Indicator" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FillRelief" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="PART_GlowRect" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Animation" Property="Visibility" Value="Visible" />
                         </Trigger>
@@ -127,6 +129,11 @@
                                 <StopStoryboard BeginStoryboardName="BeginIndeterminate" />
                             </MultiDataTrigger.ExitActions>
                         </MultiDataTrigger>
+                        <!--  细条放不下文字，不显示百分比  -->
+                        <DataTrigger Binding="{Binding ActualHeight, ElementName=TemplateRoot, Converter={StaticResource ThinLength2BooleanConverter}, ConverterParameter=14}" Value="True">
+                            <Setter TargetName="TrackText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="FillText" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -137,7 +144,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Height" Value="20" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-        <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ProgressTrackBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">

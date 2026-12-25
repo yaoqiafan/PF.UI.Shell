@@ -85,7 +85,7 @@
         <Setter Property="Padding" Value="{StaticResource DefaultInputPadding}" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InputBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -123,4 +123,48 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
     </Style>
 
+    <!--  按钮下缘的投影（微浮雕）。放在按钮模板最底层；透明底、按下、禁用时不画。扁平风格下画刷透明  -->
+    <Style x:Key="ButtonShadowStyle" TargetType="Border">
+        <Setter Property="Margin" Value="0,2,0,-2" />
+        <Setter Property="Background" Value="{DynamicResource ButtonShadowBrush}" />
+        <Setter Property="CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" Value="{x:Static Brushes.Transparent}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsPressed, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!--
+        实心彩色按钮的立体感（微浮雕）：上亮下暗的明暗层加上下边线，盖在按钮面上。只对不透明的纯色底生效；
+        按下、选中时换成顶部内阴影，看起来被按进去。扁平风格下画刷全透明
+    -->
+    <Style x:Key="ButtonReliefStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource ButtonReliefBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ButtonEdgeBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,1" />
+        <Setter Property="CornerRadius" Value="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsPressed, RelativeSource={RelativeSource TemplatedParent}}" Value="True">
+                <Setter Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
+                <Setter Property="BorderBrush" Value="{x:Null}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Background, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource SolidBrush2VisibilityConverter}}" Value="{x:Static Visibility.Collapsed}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding IsEnabled, RelativeSource={RelativeSource TemplatedParent}}" Value="False">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>

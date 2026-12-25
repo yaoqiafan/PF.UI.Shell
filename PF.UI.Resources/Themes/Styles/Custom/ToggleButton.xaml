@@ -10,12 +10,12 @@
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="Transparent" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -41,6 +41,8 @@
         <Setter Property="Padding" Value="6,1" />
         <Setter Property="pf:IconElement.Height" Value="12" />
     </Style>
+
+    <Style BasedOn="{StaticResource ToggleButtonDefault}" TargetType="pf:ContextMenuToggleButton" />
 
     <Style BasedOn="{StaticResource ToggleButtonDefault}" TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -157,11 +159,11 @@
         BasedOn="{StaticResource ToggleButtonIconBaseStyle}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -640,11 +642,15 @@
         BasedOn="{StaticResource ToggleButtonBaseStyle}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <Border
+                    <Grid>
+                            <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
+                            <Border
                         x:Name="Chrome"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -683,6 +689,8 @@
                             </Viewbox>
                         </StackPanel>
                     </Border>
+                            <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
+                        </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter Property="Opacity" Value=".9" />
@@ -715,12 +723,13 @@
         BasedOn="{StaticResource ToggleButtonLoadingPrimary}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
                 <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
@@ -734,6 +743,8 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnSuccessBrush}" />
     </Style>
 
     <Style
@@ -742,6 +753,8 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnInfoBrush}" />
     </Style>
 
     <Style
@@ -750,6 +763,8 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnWarningBrush}" />
     </Style>
 
     <Style
@@ -758,6 +773,8 @@
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Background" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnDangerBrush}" />
     </Style>
 
 </ResourceDictionary>

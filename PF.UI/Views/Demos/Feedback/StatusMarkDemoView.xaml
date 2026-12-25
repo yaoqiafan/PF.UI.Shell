@@ -39,29 +39,29 @@
                                                            FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
                                                 <TextBlock Text="文字角标 (默认)" FontSize="11" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                                <WrapPanel Margin="0,0,0,12">
-                                                    <pf:Badge Text="新" ShowBadge="True" BadgeMargin="0,-6,-6,0" Margin="0,0,24,0">
+                                                <WrapPanel Margin="0,8,0,12">
+                                                    <pf:Badge Text="新" ShowBadge="True" BadgeMargin="0,-10,-12,0" Margin="0,0,40,0">
                                                         <Button Content="消息通知" />
                                                     </pf:Badge>
-                                                    <pf:Badge Text="99+" ShowBadge="True" Background="{DynamicResource DangerBrush}" BadgeMargin="0,-6,-6,0" Margin="0,0,24,0">
+                                                    <pf:Badge Text="99+" ShowBadge="True" Style="{StaticResource BadgeDanger}" BadgeMargin="0,-10,-28,0" Margin="0,0,52,0">
                                                         <pf:PackIcon Kind="Bell" Width="20" Height="20" />
                                                     </pf:Badge>
-                                                    <pf:Badge Text="热" ShowBadge="True" Background="{DynamicResource DangerBrush}" BadgeMargin="0,-6,-6,0">
+                                                    <pf:Badge Text="热" ShowBadge="True" Style="{StaticResource BadgeDanger}" BadgeMargin="0,-10,-18,0" Margin="0,0,40,0">
                                                         <pf:PackIcon Kind="Tag" Width="20" Height="20" />
                                                     </pf:Badge>
                                                 </WrapPanel>
 
                                                 <TextBlock Text="数字角标（Maximum 控制封顶值）" FontSize="11" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
-                                                <WrapPanel Margin="0,0,0,12">
-                                                    <pf:Badge Value="3" Maximum="99" ShowBadge="True" BadgeMargin="0,-6,-6,0" Margin="0,0,24,0">
+                                                <WrapPanel Margin="0,8,0,12">
+                                                    <pf:Badge Value="3" Maximum="99" ShowBadge="True" BadgeMargin="0,-10,-12,0" Margin="0,0,40,0">
                                                         <Button Content="通知" />
                                                     </pf:Badge>
                                                     <pf:Badge Value="128" Maximum="99" ShowBadge="True"
-                                                              Background="{DynamicResource DangerBrush}" BadgeMargin="0,-6,-6,0" Margin="0,0,24,0">
+                                                              Style="{StaticResource BadgeDanger}" BadgeMargin="0,-10,-28,0" Margin="0,0,52,0">
                                                         <pf:PackIcon Kind="Heart" Width="20" Height="20" />
                                                     </pf:Badge>
-                                                    <pf:Badge Value="8" Maximum="10" ShowBadge="True" Background="{DynamicResource SuccessBrush}" BadgeMargin="0,-6,-6,0">
+                                                    <pf:Badge Value="8" Maximum="10" ShowBadge="True" Style="{StaticResource BadgeSuccess}" BadgeMargin="0,-10,-18,0" Margin="0,0,40,0">
                                                         <pf:PackIcon Kind="Star" Width="20" Height="20" />
                                                     </pf:Badge>
                                                 </WrapPanel>
@@ -69,16 +69,16 @@
                                                 <TextBlock Text="状态圆点 Dot / Processing" FontSize="11" FontWeight="SemiBold"
                                                            Foreground="{DynamicResource SecondaryTextBrush}" Margin="0,0,0,6" />
                                                 <WrapPanel Margin="0,0,0,4">
-                                                    <pf:Badge Status="Dot" ShowBadge="True" Background="{DynamicResource SuccessBrush}" BadgeMargin="0,-4,-4,0" Margin="0,0,20,0">
+                                                    <pf:Badge Status="Dot" ShowBadge="True" Style="{StaticResource BadgeSuccess}" BadgeMargin="0,-4,-10,0" Margin="0,0,20,0">
                                                         <TextBlock Text="在线" VerticalAlignment="Center" />
                                                     </pf:Badge>
-                                                    <pf:Badge Status="Dot" ShowBadge="True" Background="{DynamicResource DangerBrush}" BadgeMargin="0,-4,-4,0" Margin="0,0,20,0">
+                                                    <pf:Badge Status="Dot" ShowBadge="True" Style="{StaticResource BadgeDanger}" BadgeMargin="0,-4,-10,0" Margin="0,0,20,0">
                                                         <TextBlock Text="离线" VerticalAlignment="Center" />
                                                     </pf:Badge>
-                                                    <pf:Badge Status="Processing" ShowBadge="True" Background="{DynamicResource WarningBrush}" BadgeMargin="0,-4,-4,0" Margin="0,0,20,0">
+                                                    <pf:Badge Status="Processing" ShowBadge="True" Style="{StaticResource BadgeWarning}" BadgeMargin="0,-4,-10,0" Margin="0,0,20,0">
                                                         <TextBlock Text="处理中" VerticalAlignment="Center" />
                                                     </pf:Badge>
-                                                    <pf:Badge Status="Dot" ShowBadge="True" Background="{DynamicResource InfoBrush}" BadgeMargin="0,-4,-4,0">
+                                                    <pf:Badge Status="Dot" ShowBadge="True" Style="{StaticResource BadgeInfo}" BadgeMargin="0,-4,-10,0">
                                                         <TextBlock Text="待审" VerticalAlignment="Center" />
                                                     </pf:Badge>
                                                 </WrapPanel>
@@ -122,23 +122,23 @@
                             <TextBlock Text="Badge 状态色" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryTextBrush}" Margin="0,0,0,6" />
                             <WrapPanel>
                             <StackPanel Margin="0,0,10,8">
-                            <pf:Badge Style="{StaticResource BadgePrimary}" Value="8" BadgeMargin="0,-6,-6,0"><Button Content="主要" /></pf:Badge>
+                            <pf:Badge Style="{StaticResource BadgePrimary}" Value="8" BadgeMargin="0,-6,-12,0" Margin="0,2,8,0"><Button Content="主要" /></pf:Badge>
                             <TextBlock Text="BadgePrimary" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                             </StackPanel>
                             <StackPanel Margin="0,0,10,8">
-                            <pf:Badge Style="{StaticResource BadgeSuccess}" Value="8" BadgeMargin="0,-6,-6,0"><Button Content="成功" /></pf:Badge>
+                            <pf:Badge Style="{StaticResource BadgeSuccess}" Value="8" BadgeMargin="0,-6,-12,0" Margin="0,2,8,0"><Button Content="成功" /></pf:Badge>
                             <TextBlock Text="BadgeSuccess" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                             </StackPanel>
                             <StackPanel Margin="0,0,10,8">
-                            <pf:Badge Style="{StaticResource BadgeInfo}" Value="8" BadgeMargin="0,-6,-6,0"><Button Content="信息" /></pf:Badge>
+                            <pf:Badge Style="{StaticResource BadgeInfo}" Value="8" BadgeMargin="0,-6,-12,0" Margin="0,2,8,0"><Button Content="信息" /></pf:Badge>
                             <TextBlock Text="BadgeInfo" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                             </StackPanel>
                             <StackPanel Margin="0,0,10,8">
-                            <pf:Badge Style="{StaticResource BadgeWarning}" Value="8" BadgeMargin="0,-6,-6,0"><Button Content="警告" /></pf:Badge>
+                            <pf:Badge Style="{StaticResource BadgeWarning}" Value="8" BadgeMargin="0,-6,-12,0" Margin="0,2,8,0"><Button Content="警告" /></pf:Badge>
                             <TextBlock Text="BadgeWarning" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                             </StackPanel>
                             <StackPanel Margin="0,0,10,8">
-                            <pf:Badge Style="{StaticResource BadgeDanger}" Value="8" BadgeMargin="0,-6,-6,0"><Button Content="危险" /></pf:Badge>
+                            <pf:Badge Style="{StaticResource BadgeDanger}" Value="8" BadgeMargin="0,-6,-12,0" Margin="0,2,8,0"><Button Content="危险" /></pf:Badge>
                             <TextBlock Text="BadgeDanger" FontSize="10" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,2,0,0" />
                             </StackPanel>
                             </WrapPanel>

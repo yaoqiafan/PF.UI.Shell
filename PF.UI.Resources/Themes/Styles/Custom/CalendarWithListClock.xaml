@@ -13,7 +13,7 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Margin" Value="8,0" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />

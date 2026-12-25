@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -112,6 +113,16 @@ public abstract class SlidingIndicator : FrameworkElement
             return;
         }
 
+        if (_host.GetValue(PeersProperty) is not List<SlidingIndicator> peers)
+        {
+            _host.SetValue(PeersProperty, peers = new List<SlidingIndicator>());
+        }
+
+        if (!peers.Contains(this))
+        {
+            peers.Add(this);
+        }
+
         Attach(_host);
         LayoutUpdated += OnLayoutUpdated;
         UpdateActive();
@@ -121,6 +132,7 @@ public abstract class SlidingIndicator : FrameworkElement
     {
         if (_host != null)
         {
+            (_host.GetValue(PeersProperty) as List<SlidingIndicator>)?.Remove(this);
             Detach(_host);
             _host.ClearValue(IsActiveProperty);
         }
@@ -163,10 +175,29 @@ public abstract class SlidingIndicator : FrameworkElement
         _pending = true;
         Dispatcher.BeginInvoke(new Action(() =>
         {
+            if (!_pending)
+            {
+                return;
+            }
+
+            // 同一宿主有多个指示条时（扁平侧边菜单的底块和色条）一起开始，否则中间隔一帧，滑动时会错开
+            var peers = _host?.GetValue(PeersProperty) as List<SlidingIndicator>;
+            foreach (var indicator in peers?.ToArray() ?? new[] { this })
+            {
+                if (indicator._pending)
+                {
+                    indicator._pending = false;
+                    indicator.Update(true, true);
+                }
+            }
+
             _pending = false;
-            Update(true, true);
         }), DispatcherPriority.Loaded);
     }
+
+    /// <summary>同一宿主模板里正在工作的指示条。</summary>
+    private static readonly DependencyProperty PeersProperty = DependencyProperty.RegisterAttached(
+        "Peers", typeof(List<SlidingIndicator>), typeof(SlidingIndicator));
 
     private void OnLayoutUpdated(object? sender, EventArgs e)
     {

@@ -49,8 +49,8 @@ namespace PF.UI.ViewModels.Demos
 </pf:Badge>
 
 <!-- 状态圆点 -->
-<pf:Badge Status=""Success"" ShowBadge=""True"" />
-<pf:Badge Status=""Danger"" ShowBadge=""True"" />";
+<pf:Badge Status=""Dot"" Style=""{StaticResource BadgeSuccess}"" ShowBadge=""True"" />
+<pf:Badge Status=""Dot"" Style=""{StaticResource BadgeDanger}"" ShowBadge=""True"" />";
 
         public const string XamlCard = @"<!-- Card — 容器卡片 -->
 <pf:Card Header=""Card Header"" Footer=""Footer"">
@@ -93,19 +93,19 @@ namespace PF.UI.ViewModels.Demos
 <!-- 绑定设备状态时可用 DataTrigger 切换 Style，或在 ViewModel 里给出状态名 -->";
 
         public const string XamlEmpty = @"<!-- Empty — 空状态 -->
-<pf:Empty Description=""暂无数据"">
+<pf:Empty pf:Empty.ShowEmpty=""True"" Description=""暂无数据"">
     <Button Content=""重新加载"" />
 </pf:Empty>
 
 <!-- 使用 Logo 自定义图标 -->
-<pf:Empty Description=""没有找到匹配结果""
+<pf:Empty pf:Empty.ShowEmpty=""True"" Description=""没有找到匹配结果""
           Logo=""{StaticResource SearchGeometry}"">
     <Button Content=""清除筛选"" />
 </pf:Empty>
 
 <!-- ShowEmpty 附加属性动态切换 -->
 <Grid>
-    <pf:Empty Description=""数据为空""
+    <pf:Empty pf:Empty.ShowEmpty=""True"" Description=""数据为空""
               pf:Empty.ShowEmpty=""True"" />
     <TextBlock Text=""有数据时显示此内容""
                pf:Empty.ShowEmpty=""False"" />

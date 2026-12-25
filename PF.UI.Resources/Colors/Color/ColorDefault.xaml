@@ -128,6 +128,12 @@
     <Color x:Key="ItemStrokeColor">#B8C3B5</Color>
     <Color x:Key="ItemHoverTopColor">#E9F2EC</Color>
     <Color x:Key="ItemHoverBottomColor">#D4E4DC</Color>
+    <Color x:Key="SliderTrackTopColor">#8F9C8E</Color>
+    <Color x:Key="SliderTrackBottomColor">#C6D0C2</Color>
+    <Color x:Key="ProgressTrackTopColor">#BFCABB</Color>
+    <Color x:Key="ProgressTrackBottomColor">#E6ECE2</Color>
+    <Color x:Key="PopupItemTopColor">#F7F9F4</Color>
+    <Color x:Key="PopupItemBottomColor">#E4EBE0</Color>
     <Color x:Key="PopupItemHoverTopColor">#E9F2EC</Color>
     <Color x:Key="PopupItemHoverBottomColor">#D4E4DC</Color>
     <Color x:Key="ItemActiveTopColor">#C7E7DC</Color>
@@ -139,4 +145,22 @@
     <Color x:Key="ItemBarColor">#017A62</Color>
     <Color x:Key="ListHeaderTopColor">#EAEFE5</Color>
     <Color x:Key="ListHeaderBottomColor">#D4DDD0</Color>
+    <!-- 卡片底栏：微浮雕是略凹的一层，扁平不另画底色 -->
+    <Color x:Key="CardFooterColor">#E3E8DE</Color>
+    <!-- 默认按钮：微浮雕是凸起的渐变；输入框：微浮雕顶部有一道内阴影，略微内凹。扁平都是纯色 -->
+    <Color x:Key="ButtonTopColor">#F7F9F4</Color>
+    <Color x:Key="ButtonBottomColor">#E0E7DB</Color>
+    <Color x:Key="ButtonHoverTopColor">#FBFCF9</Color>
+    <Color x:Key="ButtonHoverBottomColor">#E7EDE2</Color>
+    <Color x:Key="ButtonReliefTopColor">#3DFFFFFF</Color>
+    <Color x:Key="ButtonReliefBottomColor">#38000000</Color>
+    <Color x:Key="ButtonEdgeTopColor">#73FFFFFF</Color>
+    <Color x:Key="ButtonEdgeBottomColor">#59000000</Color>
+    <Color x:Key="ButtonPressedShadeColor">#4D000000</Color>
+    <Color x:Key="ButtonShadowColor">#57262E24</Color>
+    <Color x:Key="TabActiveTopColor">#F7F9F4</Color>
+    <Color x:Key="TabActiveBottomColor">#DCE2D7</Color>
+    <Color x:Key="TabLineColor">#02AD8B</Color>
+    <Color x:Key="InputShadeColor">#B4C0B0</Color>
+    <Color x:Key="InputColor">#F1F4EE</Color>
 </ResourceDictionary>

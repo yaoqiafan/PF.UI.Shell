@@ -23,7 +23,7 @@
         x:Key="BorderTipPrimary"
         BasedOn="{StaticResource BorderTipBaseStyle}"
         TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter Property="Background" Value="{DynamicResource PrimaryTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
     </Style>
 
@@ -31,7 +31,7 @@
         x:Key="BorderTipDanger"
         BasedOn="{StaticResource BorderTipBaseStyle}"
         TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource LightDangerBrush}" />
+        <Setter Property="Background" Value="{DynamicResource DangerTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource DangerBrush}" />
     </Style>
 
@@ -39,7 +39,7 @@
         x:Key="BorderTipWarning"
         BasedOn="{StaticResource BorderTipBaseStyle}"
         TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource LightWarningBrush}" />
+        <Setter Property="Background" Value="{DynamicResource WarningTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBrush}" />
     </Style>
 
@@ -47,7 +47,7 @@
         x:Key="BorderTipInfo"
         BasedOn="{StaticResource BorderTipBaseStyle}"
         TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource LightInfoBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InfoTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InfoBrush}" />
     </Style>
 
@@ -55,7 +55,7 @@
         x:Key="BorderTipSuccess"
         BasedOn="{StaticResource BorderTipBaseStyle}"
         TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource LightSuccessBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SuccessTintBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource SuccessBrush}" />
     </Style>
 

@@ -164,7 +164,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <pf:SimplePanel>
+                    <Grid>
+                            <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
+                            <pf:SimplePanel>
                         <pf:SimplePanel.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding RelativeSource="{RelativeSource Self}" Path="ActualWidth" />
@@ -210,7 +212,14 @@
                             CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Visibility="Collapsed" />
                     </pf:SimplePanel>
+                            <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
+                        </Grid>
                     <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
+                                <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
+                            </Trigger>
                         <Trigger Property="IsChecked" Value="true">
                             <Setter TargetName="BorderChecked" Property="Visibility" Value="Visible" />
                         </Trigger>
@@ -248,17 +257,20 @@
         TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0}" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="pf:BorderElement.CornerRadius" Value="0" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="pf:VisualElement.HighlightBrush" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="pf:RippleAssist.IsRippleEnabled" Value="True" />
         <Setter Property="pf:RippleAssist.Feedback" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                    <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                     <Border
+                        x:Name="Chrome"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
@@ -293,6 +305,9 @@
                             </Border>
                         </pf:Ripple>
                     </Border>
+                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                    <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="ContentPresenterMain" Property="Visibility" Value="Collapsed" />
@@ -302,6 +317,10 @@
                             <Setter TargetName="ContentPresenterMain" Property="Margin" Value="0" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Chrome" Property="Background" Value="{DynamicResource InputBrush}" />
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="BorderHighlight" Property="BorderBrush" Value="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -330,7 +349,7 @@
         BasedOn="{StaticResource BaseStyle}"
         TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -347,6 +366,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
+                    <Grid>
+                    <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                     <Border
                         x:Name="BorderRoot"
                         Background="{TemplateBinding Background}"
@@ -378,11 +399,18 @@
                             </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
+                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                    <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" Visibility="{Binding Background, ElementName=BorderRoot, Converter={StaticResource SolidBrush2VisibilityConverter}}" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="true">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
+                            <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
                             <Setter TargetName="BorderRoot" Property="BorderBrush" Value="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="BorderRoot" Property="Background" Value="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="PathMain" Property="Fill" Value="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
@@ -418,7 +446,7 @@
                 <Setter Property="Margin" Value="0,-1,0,0" />
             </DataTrigger>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>

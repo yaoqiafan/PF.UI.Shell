@@ -68,7 +68,7 @@
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemSliding}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
-        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="Template">
             <Setter.Value>
@@ -100,7 +100,8 @@
                                 Orientation="Horizontal" />
                         </pf:SlidingTabContainer>
                         <Border
-                            x:Name="contentPanel"
+                        x:Name="contentPanel"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Grid.Row="1"
                             Grid.Column="0"
                             Margin="0,6,0,0"
@@ -175,6 +176,13 @@
                         Background="{TemplateBinding Background}"
                         ClipToBounds="true"
                         SnapsToDevicePixels="true">
+                        <Grid.Clip>
+                            <MultiBinding Converter="{StaticResource BorderClipConverter}">
+                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="(pf:BorderElement.CornerRadius)" RelativeSource="{RelativeSource TemplatedParent}" />
+                            </MultiBinding>
+                        </Grid.Clip>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="ColumnDefinition0" />
                             <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
@@ -194,7 +202,8 @@
                             KeyboardNavigation.TabNavigation="Once"
                             Rows="1" />
                         <Border
-                            x:Name="contentPanel"
+                        x:Name="contentPanel"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Grid.Row="1"
                             Grid.Column="0"
                             HorizontalAlignment="Stretch"
@@ -305,9 +314,10 @@
     <Style x:Key="TabControlCapsule" TargetType="TabControl">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="pf:TitleElement.BorderBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource InputBrush}" />
         <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
         <Setter Property="ItemContainerStyleSelector">
             <Setter.Value>
@@ -322,6 +332,13 @@
                         Background="{TemplateBinding Background}"
                         ClipToBounds="true"
                         SnapsToDevicePixels="true">
+                        <Grid.Clip>
+                            <MultiBinding Converter="{StaticResource BorderClipConverter}">
+                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="(pf:BorderElement.CornerRadius)" RelativeSource="{RelativeSource TemplatedParent}" />
+                            </MultiBinding>
+                        </Grid.Clip>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="ColumnDefinition0" />
                             <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
@@ -343,7 +360,8 @@
                             KeyboardNavigation.TabNavigation="Once"
                             Rows="1" />
                         <Border
-                            x:Name="contentPanel"
+                        x:Name="contentPanel"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                             Grid.Row="1"
                             Grid.Column="0"
                             Margin="0,6,0,0"

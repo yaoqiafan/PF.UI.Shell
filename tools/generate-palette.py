@@ -22,6 +22,7 @@ COLORS = ROOT / "PF.UI.Resources" / "Colors"
 # (画刷键, 类型, 参数)
 #   S: 纯色，参数为颜色键
 #   G: 线性渐变，参数为 (StartPoint, EndPoint, [(Offset, 颜色键), ...])
+#   I: 顶部内阴影，参数为 (顶边颜色键, 其余颜色键)；用绝对坐标，阴影固定 6 px，与控件高度无关
 #   E: 单边强调的 1 px 边框，参数为 (Top 或 Bottom, 这条边的颜色键, 其余边的颜色键)；用绝对坐标，与控件高度无关
 H = ("0,0", "1,0")   # 水平
 V = ("0,1", "0,0")   # 自下而上
@@ -122,6 +123,10 @@ BRUSHES = [
     # 列表、树、下拉项
     ("ItemBrush", "G", ("0,0", "0,1", [("0", "ItemTopColor"), ("1", "ItemBottomColor")])),
     ("ItemHoverBrush", "G", ("0,0", "0,1", [("0", "ItemHoverTopColor"), ("1", "ItemHoverBottomColor")])),
+    ("SliderTrackBrush", "G", ("0,0", "0,1", [("0", "SliderTrackTopColor"), ("1", "SliderTrackBottomColor")])),
+    ("SliderTrackVerticalBrush", "G", ("0,0", "1,0", [("0", "SliderTrackTopColor"), ("1", "SliderTrackBottomColor")])),
+    ("ProgressTrackBrush", "G", ("0,0", "0,1", [("0", "ProgressTrackTopColor"), ("1", "ProgressTrackBottomColor")])),
+    ("PopupItemBrush", "G", ("0,0", "0,1", [("0", "PopupItemTopColor"), ("1", "PopupItemBottomColor")])),
     ("PopupItemHoverBrush", "G", ("0,0", "0,1", [("0", "PopupItemHoverTopColor"), ("1", "PopupItemHoverBottomColor")])),
     ("ItemActiveBrush", "G", ("0,0", "0,1", [("0", "ItemActiveTopColor"), ("1", "ItemActiveBottomColor")])),
     ("ItemActiveVividBrush", "G", ("0,0", "0,1", [("0", "ItemActiveVividTopColor"), ("1", "ItemActiveVividBottomColor")])),
@@ -130,6 +135,19 @@ BRUSHES = [
     ("ItemActiveTextBrush", "S", "ItemActiveTextColor"),
     ("ItemActiveStrokeBrush", "S", "ItemActiveStrokeColor"),
     ("ItemBarBrush", "S", "ItemBarColor"),
+    ("CardFooterBrush", "S", "CardFooterColor"),
+    # 按钮与输入框
+    ("ButtonBrush", "G", ("0,0", "0,1", [("0", "ButtonTopColor"), ("1", "ButtonBottomColor")])),
+    ("ButtonHoverBrush", "G", ("0,0", "0,1", [("0", "ButtonHoverTopColor"), ("1", "ButtonHoverBottomColor")])),
+    # 实心彩色按钮：叠在按钮面上的明暗层、上下边线、按下时的内阴影、下沿投影；"~键" 表示同色全透明
+    ("ButtonReliefBrush", "G", ("0,0", "0,1", [("0", "ButtonReliefTopColor"), ("0.5", "~ButtonReliefTopColor"), ("0.5", "~ButtonReliefBottomColor"), ("1", "ButtonReliefBottomColor")])),
+    ("ButtonEdgeBrush", "G", ("0,0", "0,1", [("0", "ButtonEdgeTopColor"), ("0.5", "~ButtonEdgeTopColor"), ("0.5", "~ButtonEdgeBottomColor"), ("1", "ButtonEdgeBottomColor")])),
+    ("ButtonPressedBrush", "I", ("ButtonPressedShadeColor", "~ButtonPressedShadeColor")),
+    ("ButtonShadowBrush", "S", "ButtonShadowColor"),
+    # 带关闭按钮的选项卡：选中页底色与顶边主色线
+    ("TabActiveBrush", "G", ("0,0", "0,1", [("0", "TabActiveTopColor"), ("1", "TabActiveBottomColor")])),
+    ("TabLineBrush", "S", "TabLineColor"),
+    ("InputBrush", "I", ("InputShadeColor", "InputColor")),
 ]
 
 BEGIN = "<!--#region 画刷（由 tools/generate-palette.py 生成，勿手改）-->"
@@ -143,6 +161,7 @@ def read_colors(path):
 
 def render(colors, src):
     out = []
+    colors = {**colors, **{"~" + k: "#00" + v[-6:] for k, v in colors.items()}}
     for key, kind, arg in BRUSHES:
         if kind == "S":
             if arg not in colors:
@@ -160,6 +179,14 @@ def render(colors, src):
                 out.append("        </LinearGradientBrush.RelativeTransform>")
             out.append(f'        <GradientStop Offset="0.5" Color="{colors[edge]}" />')
             out.append(f'        <GradientStop Offset="1" Color="{colors[rest]}" />')
+            out.append("    </LinearGradientBrush>")
+        elif kind == "I":
+            for ckey in arg:
+                if ckey not in colors:
+                    sys.exit(f"{src.name} 缺少颜色键 {ckey}（画刷 {key}）")
+            out.append(f'    <LinearGradientBrush x:Key="{key}" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,6">')
+            out.append(f'        <GradientStop Offset="0" Color="{colors[arg[0]]}" />')
+            out.append(f'        <GradientStop Offset="1" Color="{colors[arg[1]]}" />')
             out.append("    </LinearGradientBrush>")
         else:
             start, end, stops = arg

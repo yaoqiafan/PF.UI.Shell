@@ -18,7 +18,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
-                    <pf:SimplePanel>
+                    <Grid>
+                            <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
+                            <pf:SimplePanel>
                         <pf:SimplePanel.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding RelativeSource="{RelativeSource Self}" Path="ActualWidth" />
@@ -66,7 +68,14 @@
                             IsHitTestVisible="False"
                             Visibility="Collapsed" />
                     </pf:SimplePanel>
+                            <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
+                        </Grid>
                     <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
+                                <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
+                            </Trigger>
                         <Trigger Property="IsChecked" Value="true">
                             <Setter TargetName="BorderChecked" Property="Visibility" Value="Visible" />
                         </Trigger>
@@ -119,6 +128,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
                     <pf:SimplePanel>
+                        <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                         <Border
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
@@ -143,9 +153,22 @@
                                 </pf:ElasticPadding>
                             </pf:Ripple>
                         </Border>
+                        <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                        <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
                     </pf:SimplePanel>
                     <ControlTemplate.Triggers>
+                        <Trigger Property="Background" Value="Transparent">
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <Trigger Property="BorderThickness" Value="0">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
                         <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
+                            <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
                             <Setter TargetName="PathIcon" Property="Data" Value="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=(pf:IconSwitchElement.GeometrySelected)}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -412,7 +435,7 @@
         BasedOn="{StaticResource BaseStyle}"
         TargetType="ToggleButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -427,6 +450,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
+                    <Grid>
+                    <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                     <Border
                         x:Name="BorderRoot"
                         Background="{TemplateBinding Background}"
@@ -458,11 +483,18 @@
                             </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
+                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                    <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" Visibility="{Binding Background, ElementName=BorderRoot, Converter={StaticResource SolidBrush2VisibilityConverter}}" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource PrimaryBrush}" />
                         </Trigger>
                         <Trigger Property="IsChecked" Value="true">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Background" Value="{DynamicResource ButtonPressedBrush}" />
+                            <Setter TargetName="Relief" Property="BorderBrush" Value="{x:Null}" />
                             <Setter TargetName="BorderRoot" Property="BorderBrush" Value="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="BorderRoot" Property="Background" Value="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="PathMain" Property="Fill" Value="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
@@ -490,7 +522,7 @@
                 <Setter Property="Margin" Value="0,-1,0,0" />
             </DataTrigger>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>

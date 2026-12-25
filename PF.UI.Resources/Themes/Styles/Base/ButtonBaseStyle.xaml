@@ -85,7 +85,7 @@
     -->
     <Style x:Key="ButtonStateLayerBaseStyle" BasedOn="{StaticResource ButtonBaseStyle}" TargetType="Button">
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
@@ -95,6 +95,8 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid>
+                        <!--  下缘投影  -->
+                        <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
@@ -140,6 +142,7 @@
                             </pf:Ripple>
                         </Grid>
                     </Border>
+                    <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
                     <!--  顶缘高光  -->
                     <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
                     </Grid>
@@ -152,7 +155,9 @@
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                         <Trigger Property="BorderThickness" Value="0">
-                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
+                                <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="ContentPresenterMain" Property="Visibility" Value="Collapsed" />
@@ -275,7 +280,7 @@
         BasedOn="{StaticResource BaseStyle}"
         TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="VerticalAlignment" Value="Center" />
@@ -290,6 +295,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
+                    <Grid>
+                    <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
                     <Border
                         x:Name="BorderRoot"
                         Background="{TemplateBinding Background}"
@@ -322,6 +329,9 @@
                             </pf:ElasticPadding>
                         </pf:Ripple>
                     </Border>
+                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                    <Border x:Name="Relief" Style="{StaticResource ButtonReliefStyle}" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
@@ -346,7 +356,7 @@
                 <Setter Property="Margin" Value="0,-1,0,0" />
             </DataTrigger>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>

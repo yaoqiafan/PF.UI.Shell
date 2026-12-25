@@ -16,7 +16,7 @@
         TargetType="pf:SideMenu">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SideMenuItemHeaderFlatBaseStyle}" />
-        <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
+        <Setter Property="pf:SideMenuIndicator.IsFlat" Value="True" />
     </Style>
 
     <Style
@@ -44,8 +44,15 @@
                                 BlockStroke="{DynamicResource BorderBrush}"
                                 Fill="{DynamicResource AccentTextBrush}" />
                             <StackPanel x:Name="PART_Panel" />
+                            <!--  扁平外观的左侧色条，在菜单项上面  -->
+                            <pf:SideMenuIndicator x:Name="FlatBar" BarWidth="4" />
                         </Grid>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="pf:SideMenuIndicator.IsFlat" Value="True">
+                            <Setter TargetName="FlatBar" Property="Fill" Value="{DynamicResource PrimaryBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

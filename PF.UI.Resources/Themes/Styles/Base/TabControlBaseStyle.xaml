@@ -91,11 +91,19 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemStyle}" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabControl">
                     <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+                        <Grid.Clip>
+                            <MultiBinding Converter="{StaticResource BorderClipConverter}">
+                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="(pf:BorderElement.CornerRadius)" RelativeSource="{RelativeSource TemplatedParent}" />
+                            </MultiBinding>
+                        </Grid.Clip>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition x:Name="ColumnDefinition0" />
                             <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
@@ -105,7 +113,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <RowDefinition x:Name="RowDefinition1" Height="*" />
                         </Grid.RowDefinitions>
                         <TabPanel x:Name="headerPanel" Background="Transparent" Grid.Column="0" IsItemsHost="true" Margin="0" Grid.Row="0"/>
-                        <Border x:Name="contentPanel" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource BorderBrush}" Background="{TemplateBinding Background}" Grid.Column="0" Grid.Row="1">
+                        <Border x:Name="contentPanel" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{DynamicResource BorderBrush}" Background="{TemplateBinding Background}" Grid.Column="0" Grid.Row="1">
                             <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent" Margin="0" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         </Border>
                         <!--  共享选中指示条（3.0）：切换标签时滑过去；pf:TabIndicator.IsAnimated=False 时回到每个标签自己画下划线  -->
@@ -147,7 +155,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
     <Style x:Key="TabItemCapsuleBaseStyle" TargetType="TabItem">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualRadius0Margin0}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
@@ -161,6 +169,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
+                    <Grid>
+                    <Border x:Name="Shadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
                     <Border
                         x:Name="BorderRoot"
                         Background="{TemplateBinding Background}"
@@ -172,12 +182,18 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
                         </pf:Ripple>
                     </Border>
+                    <Border x:Name="TopHighlight" BorderBrush="{DynamicResource ControlElevationBorderBrush}" BorderThickness="0,1,0,0" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+                    <Border x:Name="Inset" Background="{DynamicResource ButtonPressedBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" TargetName="BorderRoot" />
+                            <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" TargetName="BorderRoot" />
                             <Setter Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" TargetName="contentPresenter" />
                         </Trigger>
                         <Trigger Property="IsSelected" Value="true">
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Inset" Property="Visibility" Value="{Binding Background, ElementName=BorderRoot, Converter={StaticResource SolidBrush2VisibilityConverter}}" />
                             <Setter Property="BorderBrush" Value="{Binding Path=(pf:TitleElement.BorderBrush),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
                             <Setter Property="Background" Value="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
                             <Setter Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" TargetName="contentPresenter" />
@@ -230,11 +246,13 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <Border Grid.ColumnSpan="3" BorderThickness="{TemplateBinding BorderThickness}" x:Name="mainBorder" BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" Margin="0">
-                            <Border Margin="0,0,0,-1" x:Name="innerBorder" Background="{DynamicResource RegionBrush}" Visibility="Collapsed" />
+                            <Border Margin="0,0,0,-1" x:Name="innerBorder" Background="{DynamicResource TabActiveBrush}" Visibility="Collapsed" />
                         </Border>
                         <Path x:Name="PathMain" Margin="10,0,0,0" Grid.Column="0" Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" Data="{TemplateBinding pf:IconElement.Geometry}" />
                         <ContentPresenter Grid.Column="1" x:Name="contentPresenter" ContentSource="Header" Focusable="False" HorizontalAlignment="Stretch" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
                         <Border Name="BorderMask" Grid.Column="1" HorizontalAlignment="Right" Width="20" Background="{TemplateBinding Background}" Margin="0,0,1,1" OpacityMask="{StaticResource TabItemOverflowMaskBrush}" />
+                        <!--  选中页顶边的主色线（扁平风格下透明）；放在渐隐遮罩之后，免得被盖住一截  -->
+                        <Border x:Name="ActiveLine" Grid.ColumnSpan="3" Height="2" VerticalAlignment="Top" Background="{DynamicResource TabLineBrush}" IsHitTestVisible="False" Visibility="Collapsed" />
                         <Button Grid.Column="2" Focusable="False" Command="pf:ControlCommands.Close" Visibility="{TemplateBinding ShowCloseButton,Converter={StaticResource Boolean2VisibilityConverter}}" Background="Transparent" Style="{StaticResource ButtonCustom}" Width="28">
                             <Path Fill="{DynamicResource PrimaryTextBrush}" Width="8" Height="8" Style="{StaticResource ClosePathStyle}" />
                         </Button>
@@ -243,7 +261,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                         <Trigger Property="IsSelected" Value="true">
                             <Setter Property="Panel.ZIndex" Value="1" />
                             <Setter Property="Visibility" TargetName="innerBorder" Value="Visible" />
-                            <Setter Property="Background" TargetName="BorderMask" Value="{DynamicResource RegionBrush}" />
+                            <Setter Property="Visibility" TargetName="ActiveLine" Value="Visible" />
+                            <Setter Property="Background" TargetName="BorderMask" Value="{DynamicResource TabActiveBrush}" />
                         </Trigger>
                         <Trigger Property="pf:IconElement.Geometry" Value="{x:Null}">
                             <Setter Property="Visibility" Value="Collapsed" TargetName="PathMain" />
@@ -261,9 +280,16 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
     </Style>
 
     <ControlTemplate x:Key="TabControlPlusTemplate" TargetType="pf:TabControl">
-        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+        <Border CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
             <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
-                <Grid.ColumnDefinitions>
+                        <Grid.Clip>
+                            <MultiBinding Converter="{StaticResource BorderClipConverter}">
+                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="(pf:BorderElement.CornerRadius)" RelativeSource="{RelativeSource TemplatedParent}" />
+                            </MultiBinding>
+                        </Grid.Clip>
+                        <Grid.ColumnDefinitions>
                     <ColumnDefinition x:Name="ColumnDefinition0" />
                     <ColumnDefinition x:Name="ColumnDefinition1" Width="0" />
                 </Grid.ColumnDefinitions>
@@ -294,9 +320,16 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
     </ControlTemplate>
 
     <ControlTemplate x:Key="TabControlPlusScrollableTemplate" TargetType="pf:TabControl">
-        <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
+        <Border CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
             <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
-                <Grid.ColumnDefinitions>
+                        <Grid.Clip>
+                            <MultiBinding Converter="{StaticResource BorderClipConverter}">
+                                <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="ActualHeight" RelativeSource="{RelativeSource Self}" />
+                                <Binding Path="(pf:BorderElement.CornerRadius)" RelativeSource="{RelativeSource TemplatedParent}" />
+                            </MultiBinding>
+                        </Grid.Clip>
+                        <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition />
                     <ColumnDefinition Width="Auto" />
@@ -350,6 +383,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource TabItemPlusBaseStyle}" />
         <Setter Property="Template" Value="{StaticResource TabControlPlusTemplate}" />
         <Style.Triggers>

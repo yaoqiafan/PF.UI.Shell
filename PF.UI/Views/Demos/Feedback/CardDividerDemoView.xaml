@@ -38,23 +38,18 @@
                                                 <TextBlock Text="Card 继承自 ContentControl，支持 Header 和 Footer"
                                                            FontSize="11" Foreground="{DynamicResource ThirdlyTextBrush}" Margin="0,0,0,10" />
 
-                                                <UniformGrid Columns="2" Margin="0,0,0,4">
-                                                    <pf:Card Header="Card Header" Margin="0,0,8,0"
-                                                             Background="{DynamicResource RegionBrush}"
-                                                             BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                                                             MinHeight="80">
-                                                        <StackPanel>
-                                                            <TextBlock Text="卡片内容区域" Margin="6,4"
-                                                                       Foreground="{DynamicResource PrimaryTextBrush}" />
-                                                        </StackPanel>
+                                                <UniformGrid Columns="3" Margin="0,0,0,6">
+                                                    <pf:Card Margin="0,0,10,0" MinHeight="110">
+                                                        <TextBlock Text="只有内容的卡片" Margin="12,10"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
                                                     </pf:Card>
-                                                    <pf:Card Header="标题" Footer="Footer 信息"
-                                                             Background="{DynamicResource RegionBrush}"
-                                                             BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
-                                                             MinHeight="80">
-                                                        <TextBlock Text="带 Header 和 Footer 的卡片"
-                                                                   Margin="6,4"
-                                                                   Foreground="{DynamicResource SecondaryTextBrush}" />
+                                                    <pf:Card Header="Card Header" Margin="0,0,10,0" MinHeight="110">
+                                                        <TextBlock Text="带 Header 的卡片" Margin="12,10"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                    </pf:Card>
+                                                    <pf:Card Header="标题" Footer="Footer 信息" MinHeight="110">
+                                                        <TextBlock Text="带 Header 和 Footer 的卡片" Margin="12,10"
+                                                                   Foreground="{DynamicResource PrimaryTextBrush}" />
                                                     </pf:Card>
                                                 </UniformGrid>
 
@@ -112,14 +107,14 @@
                                                 <UniformGrid Columns="2" Margin="0,0,0,4">
                                                     <Border Background="{DynamicResource SecondaryRegionBrush}"
                                                             CornerRadius="6" MinHeight="100" Margin="0,0,8,0">
-                                                        <pf:Empty Description="暂无数据" Padding="12">
+                                                        <pf:Empty pf:Empty.ShowEmpty="True" Description="暂无数据" Padding="12">
                                                             <Button Content="重新加载" Margin="0,8,0,0"
                                                                     HorizontalAlignment="Center" />
                                                         </pf:Empty>
                                                     </Border>
                                                     <Border Background="{DynamicResource SecondaryRegionBrush}"
                                                             CornerRadius="6" MinHeight="100">
-                                                        <pf:Empty Description="没有找到匹配结果" Padding="12">
+                                                        <pf:Empty pf:Empty.ShowEmpty="True" Description="没有找到匹配结果" Padding="12">
                                                             <Button Content="清除筛选" Margin="0,8,0,0"
                                                                     HorizontalAlignment="Center" />
                                                         </pf:Empty>

@@ -31,7 +31,7 @@
         <Setter Property="Focusable" Value="False" />
         <Setter Property="ItemsPanel" Value="{StaticResource ButtonGroupHorizontalUniformItemsPanelTemplate}" />
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource PrimaryBrush}" />
-        <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource InputBrush}" />
         <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource PrimaryBrush}" />
         <!--  3.0：加共享选中描边层（单选按钮组切换时描边滑过去）；原先用 ItemsControl 默认模板  -->
         <Setter Property="Template">

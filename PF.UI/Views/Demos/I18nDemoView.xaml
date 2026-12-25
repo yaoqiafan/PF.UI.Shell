@@ -271,7 +271,7 @@
                                             <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
                                                     CornerRadius="8" Padding="4" Width="260" Height="120"
                                                     HorizontalAlignment="Left">
-                                                <pf:Empty />
+                                                <pf:Empty pf:Empty.ShowEmpty="True" />
                                             </Border>
                                         </StackPanel>
                                     </Border>

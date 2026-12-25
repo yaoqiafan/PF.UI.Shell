@@ -148,6 +148,7 @@
         <Setter Property="MinTitleWidth" Value="120" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Padding" Value="10" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <!--  只在属性表内用 Display 文字模式（小字号更锐利）  -->
@@ -158,7 +159,8 @@
                     <Border
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}">
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                         <Grid Margin="{TemplateBinding Padding}">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />

@@ -263,7 +263,7 @@
                 Grid.Column="2"
                 Height="36"
                 VerticalAlignment="Center"
-                Background="{DynamicResource RegionBrush}"
+                Background="{DynamicResource InputBrush}"
                 BorderBrush="{DynamicResource InputBorderBrush}"
                 BorderThickness="1"
                 CornerRadius="{DynamicResource DefaultCornerRadius}"
@@ -466,7 +466,7 @@
             <Border
                 x:Name="border"
                 Height="32"
-                Background="{DynamicResource RegionBrush}"
+                Background="{DynamicResource InputBrush}"
                 BorderBrush="{DynamicResource InputBorderBrush}"
                 BorderThickness="1"
                 CornerRadius="16">
@@ -1290,7 +1290,7 @@
 
     <!--  输入框外框：聚焦时自己显示焦点效果（两个框各管各的）  -->
     <Style x:Key="DateTimeSelectorFieldStyle" TargetType="Border">
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InputBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="CornerRadius" Value="{DynamicResource DefaultCornerRadius}" />
@@ -1911,7 +1911,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border
                         x:Name="Chip"
-                        Background="{DynamicResource RegionBrush}"
+                        Background="{DynamicResource InputBrush}"
                         BorderBrush="{DynamicResource InputBorderBrush}"
                         BorderThickness="1"
                         CornerRadius="{DynamicResource CornerRadius.Medium}">

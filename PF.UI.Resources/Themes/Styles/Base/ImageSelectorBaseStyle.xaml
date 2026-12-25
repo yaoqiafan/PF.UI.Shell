@@ -10,7 +10,7 @@
         <Setter Property="Stretch" Value="UniformToFill" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="StrokeThickness" Value="1" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource InputBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="StrokeDashArray" Value="2,2" />
         <Setter Property="pf:IconSwitchElement.Geometry" Value="{StaticResource AddGeometry}" />
@@ -35,7 +35,7 @@
                                 <Border
                                     Width="30"
                                     Height="30"
-                                    Background="{TemplateBinding Background}"
+                        Background="{DynamicResource ButtonBrush}"
                                     Style="{StaticResource BorderCircular}">
                                     <pf:ToggleBlock IsChecked="{TemplateBinding HasValue}">
                                         <pf:ToggleBlock.CheckedContent>

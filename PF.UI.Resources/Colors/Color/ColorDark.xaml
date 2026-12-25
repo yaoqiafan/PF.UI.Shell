@@ -138,8 +138,14 @@
     <Color x:Key="ItemStrokeColor">#3F444B</Color>
     <Color x:Key="ItemHoverTopColor">#343940</Color>
     <Color x:Key="ItemHoverBottomColor">#2A2E34</Color>
-    <Color x:Key="PopupItemHoverTopColor">#343940</Color>
-    <Color x:Key="PopupItemHoverBottomColor">#2A2E34</Color>
+    <Color x:Key="SliderTrackTopColor">#0C0E10</Color>
+    <Color x:Key="SliderTrackBottomColor">#4A5058</Color>
+    <Color x:Key="ProgressTrackTopColor">#0A0B0D</Color>
+    <Color x:Key="ProgressTrackBottomColor">#2A2E33</Color>
+    <Color x:Key="PopupItemTopColor">#3A3F46</Color>
+    <Color x:Key="PopupItemBottomColor">#2F3339</Color>
+    <Color x:Key="PopupItemHoverTopColor">#454B53</Color>
+    <Color x:Key="PopupItemHoverBottomColor">#393E45</Color>
     <Color x:Key="ItemActiveTopColor">#1F4039</Color>
     <Color x:Key="ItemActiveBottomColor">#17302B</Color>
     <Color x:Key="ItemActiveVividTopColor">#1F4039</Color>
@@ -149,4 +155,22 @@
     <Color x:Key="ItemBarColor">#3BD9B6</Color>
     <Color x:Key="ListHeaderTopColor">#33373D</Color>
     <Color x:Key="ListHeaderBottomColor">#24272C</Color>
+    <!-- 卡片底栏：微浮雕是略凹的一层，扁平不另画底色 -->
+    <Color x:Key="CardFooterColor">#272A2E</Color>
+    <!-- 默认按钮：微浮雕是凸起的渐变；输入框：微浮雕顶部有一道内阴影，略微内凹。扁平都是纯色 -->
+    <Color x:Key="ButtonTopColor">#31353B</Color>
+    <Color x:Key="ButtonBottomColor">#24272C</Color>
+    <Color x:Key="ButtonHoverTopColor">#383D43</Color>
+    <Color x:Key="ButtonHoverBottomColor">#2A2E33</Color>
+    <Color x:Key="ButtonReliefTopColor">#38FFFFFF</Color>
+    <Color x:Key="ButtonReliefBottomColor">#4D000000</Color>
+    <Color x:Key="ButtonEdgeTopColor">#66FFFFFF</Color>
+    <Color x:Key="ButtonEdgeBottomColor">#80000000</Color>
+    <Color x:Key="ButtonPressedShadeColor">#73000000</Color>
+    <Color x:Key="ButtonShadowColor">#B8000000</Color>
+    <Color x:Key="TabActiveTopColor">#31353B</Color>
+    <Color x:Key="TabActiveBottomColor">#24272B</Color>
+    <Color x:Key="TabLineColor">#02AD8B</Color>
+    <Color x:Key="InputShadeColor">#000000</Color>
+    <Color x:Key="InputColor">#101214</Color>
 </ResourceDictionary>

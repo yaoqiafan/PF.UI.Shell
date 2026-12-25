@@ -138,6 +138,22 @@
         <GradientStop Offset="0" Color="#EBF2EC" />
         <GradientStop Offset="1" Color="#EBF2EC" />
     </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SliderTrackBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#CBD2C5" />
+        <GradientStop Offset="1" Color="#CBD2C5" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SliderTrackVerticalBrush" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Offset="0" Color="#CBD2C5" />
+        <GradientStop Offset="1" Color="#CBD2C5" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ProgressTrackBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#EDF0E8" />
+        <GradientStop Offset="1" Color="#EDF0E8" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PopupItemBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+    </LinearGradientBrush>
     <LinearGradientBrush x:Key="PopupItemHoverBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Offset="0" Color="#E2E6DC" />
         <GradientStop Offset="1" Color="#E2E6DC" />
@@ -158,5 +174,40 @@
     <SolidColorBrush x:Key="ItemActiveTextBrush" o:Freeze="True" Color="#FFFFFF" />
     <SolidColorBrush x:Key="ItemActiveStrokeBrush" o:Freeze="True" Color="#00FFFFFF" />
     <SolidColorBrush x:Key="ItemBarBrush" o:Freeze="True" Color="#00FFFFFF" />
+    <SolidColorBrush x:Key="CardFooterBrush" o:Freeze="True" Color="#00FFFFFF" />
+    <LinearGradientBrush x:Key="ButtonBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#F5F7F2" />
+        <GradientStop Offset="1" Color="#F5F7F2" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonHoverBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#EDF0E8" />
+        <GradientStop Offset="1" Color="#EDF0E8" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonReliefBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonEdgeBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#00FFFFFF" />
+        <GradientStop Offset="0.5" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ButtonPressedBrush" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,6">
+        <GradientStop Offset="0" Color="#00FFFFFF" />
+        <GradientStop Offset="1" Color="#00FFFFFF" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="ButtonShadowBrush" o:Freeze="True" Color="#00FFFFFF" />
+    <LinearGradientBrush x:Key="TabActiveBrush" o:Freeze="True" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Offset="0" Color="#F5F7F2" />
+        <GradientStop Offset="1" Color="#F5F7F2" />
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="TabLineBrush" o:Freeze="True" Color="#00FFFFFF" />
+    <LinearGradientBrush x:Key="InputBrush" o:Freeze="True" MappingMode="Absolute" StartPoint="0,0" EndPoint="0,6">
+        <GradientStop Offset="0" Color="#F5F7F2" />
+        <GradientStop Offset="1" Color="#F5F7F2" />
+    </LinearGradientBrush>
     <!--#endregion 画刷-->
 </ResourceDictionary>

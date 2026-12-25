@@ -32,7 +32,7 @@
                 <Border.RenderTransform>
                     <ScaleTransform />
                 </Border.RenderTransform>
-                <ContentPresenter Margin="{TemplateBinding Padding}" ContentSource="Text" />
+                <ContentPresenter Margin="{TemplateBinding Padding}" ContentSource="Text" TextElement.Foreground="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
             </Border>
         </pf:SimplePanel>
         <ControlTemplate.Triggers>
@@ -164,7 +164,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource TextIconBrush}" />
+        <!--  角标文字的颜色。不用 Foreground：它会传给被包住的内容，彩色角标里的普通文字会跟着变白  -->
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource TextIconBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource RegionBrush}" />
         <Setter Property="Padding" Value="6,2" />

@@ -10,6 +10,8 @@
 v3.2.0 — 新增界面风格切换（微浮雕 / 扁平）
 [新增]
 - ThemeTransition.Apply(UIStyle, origin)：切换界面风格并播放圆形扩散动画。
+- SideMenuIndicator.IsFlat（附加属性，设在 SideMenu 上）：滑动指示改为整行直角底色加贴左色条。
+- Card 新增只读属性 IsTextHeader、IsTextFooter。
 [修复 — SideMenu]
 - 运行中更换 ItemContainerStyle 或模板时，已展开的分组会收起、ShowOne 模式会丢掉选中页；现在展开和选中都保持不变。
 - 更换 ItemContainerStyle 后，已展开分组里的菜单项点击无反应、分组展开动画消失（WPF 把取下再装回的项一直标成未加载）；现在按是否仍在窗口里判断。

@@ -29,7 +29,7 @@
                 </Style>
             </Setter.Value>
         </Setter>
-        <Setter Property="Background" Value="White" />
+        <Setter Property="Background" Value="{DynamicResource InputBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -62,8 +62,8 @@
                         <Border
                             Width="18"
                             Height="18"
-                            Background="{DynamicResource ControlDefultBrush}"
-                            CornerRadius="10" />
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="9" />
                         <Grid
                             x:Name="markGrid"
                             Grid.Column="0"
@@ -77,7 +77,7 @@
                                 Data="{StaticResource CheckedGeometry}"
                                 FlowDirection="LeftToRight"
                                 Stretch="Uniform"
-                                Stroke="{DynamicResource TextIconBrush}"
+                                Stroke="{DynamicResource OnPrimaryBrush}"
                                 StrokeDashArray="8,8"
                                 StrokeDashOffset="8"
                                 StrokeThickness="2"
@@ -95,7 +95,7 @@
                             Height="18"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="5" />
+                            CornerRadius="9" />
                         <ContentPresenter
                             x:Name="contentPresenter"
                             Grid.Column="1"
@@ -136,7 +136,7 @@
                                 <BeginStoryboard Storyboard="{StaticResource StoryboardCheckedFalse}" />
                             </Trigger.ExitActions>
                             <Setter TargetName="indeterminateMark" Property="Opacity" Value="0" />
-                            <Setter Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter TargetName="border" Property="Visibility" Value="Collapsed" />
                         </Trigger>
@@ -160,11 +160,11 @@
         BasedOn="{StaticResource RadioButtonSameAsButtonBaseStyle}"
         TargetType="RadioButton">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter Property="Background" Value="{DynamicResource ButtonBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
+                <Setter Property="Background" Value="{DynamicResource ButtonHoverBrush}" />
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
                 <Setter Property="Background" Value="{DynamicResource BorderBrush}" />

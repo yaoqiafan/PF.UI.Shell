@@ -1006,7 +1006,8 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="Padding" Value="{StaticResource DefaultControlPadding}" />
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource PopupItemBrush}" />
+        <Setter Property="Margin" Value="0,0,0,2" />
         <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="MinHeight" Value="{StaticResource DefaultControlHeight}" />
@@ -1017,6 +1018,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ComboBoxItem">
                     <Grid>
+                        <Border Style="{StaticResource ItemShadowStyle}" />
                         <Border
                             x:Name="Bd"
                             Background="{TemplateBinding Background}"
@@ -1032,7 +1034,7 @@
                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             </pf:Ripple>
                         </Border>
-                        <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" Visibility="Collapsed" />
+                        <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
                         <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
                     </Grid>
                     <ControlTemplate.Triggers>
@@ -1050,6 +1052,7 @@
                             </MultiTrigger.Conditions>
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemActiveVividBrush}" />
                             <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
                             <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
                         </MultiTrigger>
                     </ControlTemplate.Triggers>
