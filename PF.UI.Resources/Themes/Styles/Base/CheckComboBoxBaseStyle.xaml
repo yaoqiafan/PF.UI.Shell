@@ -30,7 +30,7 @@
                             <ContentPresenter
                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                 VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                RecognizesAccessKey="True"
+                                RecognizesAccessKey="False"
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                             <Button
                                 Name="ButtonClose"

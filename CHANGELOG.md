@@ -4,6 +4,51 @@
 
 ## PF.UI.Resources
 
+### 3.2.0 — 新增扁平风格色板和侧边菜单样式，四份色板重新配色
+[行为变更 — 颜色，画刷键名不变]
+- 浅色微浮雕：窗口底色 #BEC8B8 → #D7DDD2，卡片 #E7ECE3 → #EFF2EB，边框 #8F9D88 → #B0BBB0；深色微浮雕：去掉绿灰偏色，选中项改为更暗的翡翠色。
+- 扁平风格：浅色为暖青纸色（画布 #E8ECE3、卡片 #F5F7F2），深色为炭黑（#111214、#181A1C），不是 2.x 的纯白 / 纯黑。
+- 状态色降低饱和度：成功 #128246，警告 #DC9200（深色 #E09A00），危险 #D42D3B（深色 #D62E3D），信息 #1D70BF（深色 #1975C9）。
+[新增]
+- 色板 Colors/FlatDefault.xaml（浅色）、Colors/FlatDark.xaml（深色），由 ThemeManager.ApplyStyle(UIStyle.Flat) 选用，画刷键与原来两份一致。
+- 扁平侧边菜单的选中底色和左侧色条同样滑动切换（pf:SlidingIndicator.IsAnimated=False 关闭）。
+- 侧边菜单默认不再放点击涟漪（选中底块滑动已是反馈）；要恢复，在菜单项样式里设 pf:RippleAssist.IsRippleEnabled=True。
+- 样式 SideMenuFlat：固定扁平外观的侧边菜单。SideMenu 默认样式和 SideMenuAccordion 随界面风格自动切换。
+- Shield 的受光层在扁平风格下不显示。
+[修复 — DataGrid]
+- 编辑单元格时输入框四周留白过多，窄列里内容显示不全；现在输入框占满单元格，文字位置与非编辑时一致。
+[外观变更 — 列表、树、下拉项，仅微浮雕风格]
+- ListBox / ListView 的每一项是圆角卡片；TreeView 节点、ComboBox / AutoCompleteTextBox / SearchComboBox 选项选中时为凸起块，与表格选中行一致。选中项文字改用正文色（原先是白字）：项模板里按选中状态自己写死白字的要改掉。
+- ListView 表头、Expander、GroupBox、PropertyGrid 分组标题与表格表头同一渐变；菜单与多选下拉的悬停底色跟着统一。
+- 扁平风格取值不变；仅 AutoCompleteTextBox 选项由直角改为跟随控件圆角。
+- 色板新增 ItemBrush、ItemStrokeBrush、ItemHoverBrush、PopupItemHoverBrush、ItemActiveBrush、ItemActiveVividBrush、ItemActiveTextBrush、ItemActiveStrokeBrush、ItemBarBrush、ListHeaderBrush。
+[外观变更 — Card]
+- 微浮雕：底部投影、顶缘高光（不再盖住上边框）；Header 为与表格表头同一渐变的凸起条并向内容区投影，Footer 为略凹的底栏。透明底或无边框的卡片不画立体效果。扁平不变。
+- 纯文字的 Header / Footer 自动补内边距，Header 加粗；用模板或自带布局的不受影响。色板新增 CardFooterBrush。
+[外观变更 — 按钮与输入框，仅微浮雕风格]
+- 默认按钮改为凸起的渐变底，按钮、切换按钮、按钮式单选、连发、分裂、进度、加载中按钮加下缘投影；按下、选中、禁用、透明底或（Button）无边框时不画投影。
+- 实心彩色按钮叠加上亮下暗的明暗层和上下边线（ButtonReliefStyle），按下、选中时换成顶部内阴影；只对不透明的纯色底生效。
+- 图标切换、图标单选、按钮组、分页、胶囊选项卡同样处理：未选中凸起，选中凹陷；带关闭按钮的选项卡选中页为渐变底加顶边主色线（TabActiveBrush / TabLineBrush）。
+- 下拉框、多选下拉框、搜索下拉框、自动完成的每个下拉项改为单独凸起（PopupItemBrush），项之间留 2 px 间隙；扁平风格只多了间隙。
+- 滑块、区间滑块、预览滑块和进度条的轨道改为浅凹槽（SliderTrackBrush / SliderTrackVerticalBrush / ProgressTrackBrush），滑块圆钮凸起；扁平风格不变。
+- 进度条高度小于 14 时不再显示百分比文字（原来会压在细条上看不清）。
+- 时钟选中的小时由红色改为主题色；角标默认底色加深、文字改浅色，直接设 Background 时也看得清。
+- 角标的文字颜色不再传给被包住的内容（原来彩色角标里的普通文字会跟着变成白色）。自定义角标文字颜色改设 pf:TitleElement.Foreground，直接设 Foreground 只影响内容。
+- 默认单选按钮由固定的蓝色渐变改为跟随主题：未选为凹面、选中为主题色；评分的空星加深一档。
+- 选项卡内容区、属性表外框、图标单选改为 4 px 圆角（两种风格都生效）；要直角设 pf:BorderElement.CornerRadius="0"。
+- 文本框、下拉框、数字框、日期时间框等输入控件顶部加一道内阴影，略微内凹。扁平风格保持纯色。色板新增 ButtonBrush、ButtonHoverBrush、InputBrush。
+[修复]
+- 列表时钟（日期时间弹层的时、分、秒列）恢复为密排滚轮，不再套用列表的卡片式行。
+- BorderTip* 底色改用与 Label 一致的 *TintBrush，浅色下不再发白、深色下不再过艳。
+- ToggleButtonLoading* 彩色按钮改用 On*Brush 前景色，原来是深色字看不清；主色底改为 DarkPrimaryBrush。
+- ComboBoxCapsule 选中项与按钮组统一为深主色底白字；CalendarWithListClock 标题栏与 CalendarWithClock 统一。
+- ContextMenuButton、ContextMenuToggleButton 补上隐式样式，不再显示系统默认外观。
+[外观变更 — DataGrid，仅微浮雕风格]
+- 表头改为渐变加顶缘高光；每行是独立的圆角卡片，行间留约 5 px 间隙（行高仍为 40，另加 2 px 间距；Small 不加）；悬停、选中换底色，选中加左侧短色条。
+- HorizontalGridLinesBrush 默认值在微浮雕下为透明（卡片之间不需要横线）；程序显式设置的仍按程序的画。
+- 整行选中且表格失去焦点时，单元格不再各盖一层底色。
+- 色板新增 TableHeaderBrush、RowBrush、RowStrokeBrush、RowGridLineBrush、RowHoverBrush、RowActiveBrush、RowActiveStrokeBrush、RowBarBrush，扁平风格下为原来的纯色。
+
 ### 3.1.0 — 浅色主题降低亮度，深色主题拉开层次
 [行为变更] 浅色色板：由近白改为淡橄榄绿：窗口底色 #F3F4F6 → #BEC8B8、页面底色 BackgroundBrush #FFFFFF → #C6CFC1、面板 RegionBrush #F7F7F7 → #E1E7DC，
   SecondaryRegion / ThirdlyRegion / Surface1～3 同步调整，边框 BorderBrush 改为 #8F9D88，次要文字和状态文字同步加深以保证对比度；画刷键名不变。
@@ -289,6 +334,15 @@ WindowWin10 样式默认窗体描边（PrimaryBrush 1px，按整窗尺寸绘制�
 
 ## PF.UI.Controls
 
+### 3.2.0 — 新增界面风格切换（微浮雕 / 扁平）
+[新增]
+- ThemeTransition.Apply(UIStyle, origin)：切换界面风格并播放圆形扩散动画。
+- SideMenuIndicator.IsFlat（附加属性，设在 SideMenu 上）：滑动指示改为整行直角底色加贴左色条。
+- Card 新增只读属性 IsTextHeader、IsTextFooter。
+[修复 — SideMenu]
+- 运行中更换 ItemContainerStyle 或模板时，已展开的分组会收起、ShowOne 模式会丢掉选中页；现在展开和选中都保持不变。
+- 更换 ItemContainerStyle 后，已展开分组里的菜单项点击无反应、分组展开动画消失（WPF 把取下再装回的项一直标成未加载）；现在按是否仍在窗口里判断。
+
 ### 3.1.0 — SkeletonPanel 新增 ShowDelay（骨架延迟出现，默认 0 = 与 3.0.0 相同）、EntryDelay（页面打开时先显示骨架的毫秒数，切页动画播完再生成内容，默认 0 = 不占位）与只读属性 IsPlaceholderVisible；加载期间内容不响应鼠标。
 [SideMenu]
 - 分组展开、收起改为高度 + 透明度动画（220 / 170 ms，可中途反向）；跟随 AnimationAssist，ExpandAnimation.IsEnabled=False 可单独关闭。
@@ -544,6 +598,12 @@ WindowWin10 样式默认窗体描边（PrimaryBrush 1px，按整窗尺寸绘制�
 ### 1.0.0 - 初始版本
 
 ## PF.UI.Shared
+
+### 3.2.0 — 新增界面风格：微浮雕（默认，与 3.1.0 外观相同）/ 扁平（2.x 的配色和侧边菜单）
+[新增]
+- 枚举 UIStyle（Emboss / Flat）；ThemeManager.Style、ThemeManager.ApplyStyle(style)，与深浅主题互相独立，共四种组合。
+- ThemeManager.State：供 XAML 触发器绑定当前风格（Style / IsFlat）。
+- ThemeChanged 在切换界面风格时也会触发。不调用 ApplyStyle 的程序外观和行为不变。
 
 ### 3.1.0 — 与 PF.UI.Controls / PF.UI.Resources 同步版本号。
 [行为变更] ResourceHelper.GetResourceInternal 先用程序已载入的资源，找不到才单独载入整套主题（正常启动不再多载入一份）。

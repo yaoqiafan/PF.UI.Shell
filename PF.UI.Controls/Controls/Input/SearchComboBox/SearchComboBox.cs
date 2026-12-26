@@ -28,6 +28,12 @@ public class SearchComboBox : ListBox
 
     private bool _isInternalAction;
 
+    // 鼠标在选中项标签上按下、还没松开
+    private bool _isTagPressed;
+
+    // 本次按下开始时下拉是否已打开
+    private bool _wasOpenOnPress;
+
     // 过滤只作用于本控件私有的视图，不改 ItemsSource 的共享默认视图
     // （同一集合绑在别的列表上时，那边不会被一起过滤）
     private IEnumerable _userItemsSource;
@@ -68,20 +74,11 @@ public class SearchComboBox : ListBox
             // 等本次鼠标事件处理完再释放捕获
             ctl.Dispatcher.BeginInvoke(new Action(() => MouseCaptureHelper.Release(ctl)), DispatcherPriority.Input);
 
-            ctl._isInternalAction = true;
-            ctl.SetCurrentValue(SearchTextProperty, string.Empty);
-            ctl._isInternalAction = false;
-
-            // 关闭下拉时一并清空搜索框和过滤，避免防抖计时器在关闭后才触发
+            // 关闭下拉时一并清空搜索框和过滤，避免防抖计时器在关闭后才触发。
+            // 必须等本次鼠标事件处理完再清：点选某一项时 ListBox 先抢走鼠标捕获（弹层随即关闭、走到这里），
+            // 然后才选中这一项；在这里立即刷新列表会让被点的那一项脱离列表，选中丢失
             ctl._filterTimer?.Stop();
-            if (ctl._searchBox != null && !string.IsNullOrEmpty(ctl._searchBox.Text))
-            {
-                ctl._searchBox.Text = string.Empty;
-            }
-            else
-            {
-                ctl.RefreshFilter();
-            }
+            ctl.Dispatcher.BeginInvoke(new Action(ctl.ClearSearch), DispatcherPriority.Input);
         }
         else
         {
@@ -189,6 +186,13 @@ public class SearchComboBox : ListBox
             _searchBox.TextChanged -= SearchBox_TextChanged;
         }
        
+        if (_panel != null)
+        {
+            _panel.MouseLeftButtonDown -= Panel_MouseLeftButtonDown;
+            _panel.MouseLeftButtonUp -= Panel_MouseLeftButtonUp;
+            _panel.MouseLeave -= Panel_MouseLeave;
+        }
+
         _panel = GetTemplateChild(ElementPanel) as Panel;
         _searchBox = GetTemplateChild(ElementSearchBox) as System.Windows.Controls.TextBox;
 
@@ -198,6 +202,9 @@ public class SearchComboBox : ListBox
         }
         if (_panel != null)
         {
+            _panel.MouseLeftButtonDown += Panel_MouseLeftButtonDown;
+            _panel.MouseLeftButtonUp += Panel_MouseLeftButtonUp;
+            _panel.MouseLeave += Panel_MouseLeave;
             UpdateTags();
         }
        
@@ -206,6 +213,29 @@ public class SearchComboBox : ListBox
 
     
     
+    // 选中项标签盖在展开按钮上面，点在文字上时由这里打开下拉。
+    // 要求按下和松开都在标签上；点标签的关闭按钮时事件已被按钮处理，不会走到这里。
+    // 下拉已打开时，弹层在按下的隧道阶段就关闭了，等事件到标签时已看不出原来开着，
+    // 所以在隧道阶段先记下来，否则松开时会又把它打开
+    protected override void OnPreviewMouseLeftButtonDown(MouseButtonEventArgs e)
+    {
+        _wasOpenOnPress = IsDropDownOpen;
+        base.OnPreviewMouseLeftButtonDown(e);
+    }
+
+    private void Panel_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => _isTagPressed = !_wasOpenOnPress;
+
+    private void Panel_MouseLeave(object sender, MouseEventArgs e) => _isTagPressed = false;
+
+    private void Panel_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+    {
+        if (!_isTagPressed) return;
+
+        _isTagPressed = false;
+        SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.TrueBox);
+        e.Handled = true;
+    }
+
     protected override void OnSelectionChanged(SelectionChangedEventArgs e)
     {
         UpdateSelectedDisplay();
@@ -307,6 +337,29 @@ public class SearchComboBox : ListBox
                 return new ListCollectionView(list);
             default:
                 return new CollectionView(source);
+        }
+    }
+
+    /// <summary>
+    ///     清空搜索文字并恢复全部项；没有搜索内容时不刷新列表
+    /// </summary>
+    private void ClearSearch()
+    {
+        _filterTimer?.Stop();
+
+        if (string.IsNullOrEmpty(_searchBox?.Text) && string.IsNullOrEmpty(SearchText)) return;
+
+        _isInternalAction = true;
+        SetCurrentValue(SearchTextProperty, string.Empty);
+        _isInternalAction = false;
+
+        if (_searchBox != null && !string.IsNullOrEmpty(_searchBox.Text))
+        {
+            _searchBox.Text = string.Empty; // 由 TextChanged 恢复全部项
+        }
+        else
+        {
+            RefreshFilter();
         }
     }
 

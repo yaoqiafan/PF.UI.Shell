@@ -17000,7 +17000,7 @@ Themes\Styles\Custom\Window.xaml
                   </ContentPresenter.Resources>
                 </ContentPresenter>
               </Border>
-              <ContentPresenter Margin="{TemplateBinding Padding}" Grid.Column="1" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+              <ContentPresenter Margin="{TemplateBinding Padding}" Grid.Column="1" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
               <Button Focusable="False" Name="ButtonClose" Padding="0" BorderThickness="0" pf:IconElement.Width="8" Visibility="{TemplateBinding ShowCloseButton,Converter={StaticResource Boolean2VisibilityConverter}}" Command="pf:ControlCommands.Close" Margin="0,0,6,0" Width="16" Grid.Column="2" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource DeleteGeometry}" Foreground="{TemplateBinding Foreground}" />
             </Grid>
           </Border>
@@ -18735,7 +18735,7 @@ Themes\Styles\Custom\Window.xaml
                 <ColumnDefinition />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
               <Button Name="ButtonClose" Grid.Column="1" Width="16" Height="16" Margin="10,0,0,0" Padding="0,4" pf:IconElement.Geometry="{StaticResource CloseGeometry}" Command="pf:ControlCommands.Close" Focusable="False" Foreground="{TemplateBinding Foreground}" Style="{StaticResource ButtonIcon}" Visibility="{TemplateBinding ShowCloseButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </Border>
@@ -18896,7 +18896,7 @@ Themes\Styles\Custom\Window.xaml
                 <ColumnDefinition />
                 <ColumnDefinition Width="Auto" />
               </Grid.ColumnDefinitions>
-              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="False" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
               <Button Name="ButtonClose" Grid.Column="1" Width="16" Height="16" Margin="10,0,0,0" Padding="0,4" pf:IconElement.Geometry="{StaticResource CloseGeometry}" Command="pf:ControlCommands.Close" Focusable="False" Foreground="{TemplateBinding Foreground}" Style="{StaticResource ButtonIcon}" Visibility="{TemplateBinding ShowCloseButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </Border>

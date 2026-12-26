@@ -8,7 +8,7 @@
 
 **面向现代桌面与工业上位机的企业级 WPF UI 组件库**
 
-[![Version](https://img.shields.io/badge/version-3.3.0-02AD8B?style=flat-square)](./Directory.Build.props)
+[![Version](https://img.shields.io/badge/version-3.3.1-02AD8B?style=flat-square)](./Directory.Build.props)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-512BD4?style=flat-square)](./Common.Desktop.props)
 [![Platform](https://img.shields.io/badge/platform-WPF%20%7C%20Windows-0078D4?style=flat-square)](#运行演示应用)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-0%20third--party-10893E?style=flat-square)](#架构与分包体系)
@@ -59,15 +59,15 @@
 
 | 项目 / NuGet 包 | 版本策略 | 说明 | 文档 |
 | :--- | :---: | :--- | :---: |
-| **`PF.UI.Shared`** | `3.3.0`（核心锁定） | 底层工具集：33 个转换器、`ThemeManager`、`LanguageManager`、`AnimationAssist`、颜色/DPI/视觉树帮助类、Win32 Interop | [文档](./PF.UI.Shared/README.md) |
-| **`PF.UI.Controls`** | `3.3.0`（核心锁定） | 自定义控件层：90+ 控件、28+ 附加属性、窗口材质、交互行为与命令（不含视觉模板） | [文档](./PF.UI.Controls/README.md) |
-| **`PF.UI.Resources`** | `3.3.0`（核心锁定） | 主题资源层：深浅色板、全部样式与 `ControlTemplate`、`GlobalFontFamily`、内置中英文文案、启动屏 `Splash` | [文档](./PF.UI.Resources/README.md) |
+| **`PF.UI.Shared`** | `3.3.1`（核心锁定） | 底层工具集：33 个转换器、`ThemeManager`、`LanguageManager`、`AnimationAssist`、颜色/DPI/视觉树帮助类、Win32 Interop | [文档](./PF.UI.Shared/README.md) |
+| **`PF.UI.Controls`** | `3.3.1`（核心锁定） | 自定义控件层：90+ 控件、28+ 附加属性、窗口材质、交互行为与命令（不含视觉模板） | [文档](./PF.UI.Controls/README.md) |
+| **`PF.UI.Resources`** | `3.3.1`（核心锁定） | 主题资源层：深浅色板、全部样式与 `ControlTemplate`、`GlobalFontFamily`、内置中英文文案、启动屏 `Splash` | [文档](./PF.UI.Resources/README.md) |
 | **`PF.UI.Fonts.SourceHan`** | 独立版本（可选） | 思源黑体 SC（无衬线 · 7 字重 · ~111 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.SourceHan/README.md) |
 | **`PF.UI.Fonts.SourceHanSerif`** | 独立版本（可选） | 思源宋体 SC（衬线 · 7 字重 · ~162 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.SourceHanSerif/README.md) |
 | **`PF.UI.Fonts.LXGW`** | 独立版本（可选） | 霞鹜文楷（楷体 · 3 字重 · ~76 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.LXGW/README.md) |
 | **`PF.UI`** | 不打包 | Prism 9 + DryIoc 演示应用，包含 65 个演示页与发版「回归点检」页 | [文档](./PF.UI/README.md) |
 
-> **精确版本锁定（v3.0 起）**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 的代码与 XAML 模板强绑定，三包共享 `Directory.Build.props` 中的 `PFUIVersion`，打包时自动写入精确版本依赖（`[3.3.0]`），防止只升级单个包导致运行时模板错配。
+> **精确版本锁定（v3.0 起）**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 的代码与 XAML 模板强绑定，三包共享 `Directory.Build.props` 中的 `PFUIVersion`，打包时自动写入精确版本依赖（`[3.3.1]`），防止只升级单个包导致运行时模板错配。
 
 ---
 
@@ -76,9 +76,9 @@
 ### 1. 安装核心 NuGet 包
 
 ```powershell
-dotnet add package PF.UI.Controls --version 3.3.0
-dotnet add package PF.UI.Resources --version 3.3.0
-dotnet add package PF.UI.Shared --version 3.3.0
+dotnet add package PF.UI.Controls --version 3.3.1
+dotnet add package PF.UI.Resources --version 3.3.1
+dotnet add package PF.UI.Shared --version 3.3.1
 
 # 可选：按需安装一套开源嵌入式字体（黑 / 宋 / 楷三选一，不装则零配置使用系统字体）
 # dotnet add package PF.UI.Fonts.SourceHan
@@ -400,9 +400,9 @@ dotnet run --project PF.UI -f net10.0-windows
 ```powershell
 dotnet build -c Release
 # 生成产物（核心三包默认同时内含 lib/net8.0-windows 与 lib/net10.0-windows，字体包只含 net8.0-windows）：
-#   nupkg/PF.UI.Shared.3.3.0.nupkg
-#   nupkg/PF.UI.Controls.3.3.0.nupkg
-#   nupkg/PF.UI.Resources.3.3.0.nupkg
+#   nupkg/PF.UI.Shared.3.3.1.nupkg
+#   nupkg/PF.UI.Controls.3.3.1.nupkg
+#   nupkg/PF.UI.Resources.3.3.1.nupkg
 #   nupkg/PF.UI.Fonts.*.nupkg
 ```
 
@@ -414,7 +414,7 @@ dotnet build -c Release
 <summary><strong>点击展开：3.0 破坏性变更与完整迁移检查清单</strong></summary>
 
 ### 1. 版本号与依赖策略
-- `PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 统一为 `3.3.0` 且采用精确依赖 `[3.3.0]`，必须三包同步升级。
+- `PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 统一为 `3.3.1` 且采用精确依赖 `[3.3.1]`，必须三包同步升级。
 
 ### 2. 已移除的控件、资源与类型（升级前请全局检索）
 - **控件**：`pf:Chip`（改用 `pf:Tag`）、`PopupWindow`（改用 Prism 对话框或 `pf:Window`）、`pf:NotifyIcon`（改用 WinForms `NotifyIcon`）。

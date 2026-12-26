@@ -8,6 +8,12 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Version>$(PFUIVersion)</Version>
     <PackageReleaseNotes>
+v3.3.1 — 修复 SearchComboBox 鼠标点选无效
+[修复]
+- SearchComboBox：3.0.0 起用鼠标点下拉里的项，下拉直接关闭、选不中，绑定值也不更新（搜索后点选同样）。
+  原因是关闭下拉时立即刷新列表，被点的项还没选中就脱离了列表；改为等本次点击处理完再清空搜索。用到该控件的项目请升级。
+- SearchComboBox：选中后点在已选文字上打不开下拉，只能点右边空白处或箭头；现在点文字也能打开，点 × 仍是清除。
+
 v3.3.0 — 修复与键盘、关闭动画时的表现补全
 [升级须知 — 行为变更]
 - Pagination.PageIndex 改为默认双向绑定：翻页会写回数据源。绑到只读属性的要写明 Mode=OneWay，否则会报绑定错误。
@@ -46,17 +52,6 @@ v3.3.0 — 修复与键盘、关闭动画时的表现补全
 - Skeleton：占位隐藏后停止光带动画，不再空转。
 [其他]
 - 包内附带 XML 注释文档。
-
-v3.2.0 — 新增界面风格切换（微浮雕 / 扁平）
-[新增]
-- ThemeTransition.Apply(UIStyle, origin)：切换界面风格并播放圆形扩散动画。
-- SideMenuIndicator.IsFlat（附加属性，设在 SideMenu 上）：滑动指示改为整行直角底色加贴左色条。
-- Card 新增只读属性 IsTextHeader、IsTextFooter。
-[修复 — SideMenu]
-- 运行中更换 ItemContainerStyle 或模板时，已展开的分组会收起、ShowOne 模式会丢掉选中页；现在展开和选中都保持不变。
-- 更换 ItemContainerStyle 后，已展开分组里的菜单项点击无反应、分组展开动画消失（WPF 把取下再装回的项一直标成未加载）；现在按是否仍在窗口里判断。
-
-
 
 更早的版本见仓库根目录 CHANGELOG.md。
     </PackageReleaseNotes>

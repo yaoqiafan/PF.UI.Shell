@@ -7,6 +7,8 @@
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<Version>$(PFUIVersion)</Version>
 		<PackageReleaseNotes>
+v3.3.1 — 随 PF.UI.Controls 3.3.1 同步版本号，本包无改动
+
 v3.3.0 — 新增品牌主色与界面密度，另有修复；与 PF.UI.Controls / PF.UI.Resources 同步版本号
 [新增]
 - ThemeManager.ApplyAccent(颜色)：换品牌主色，传 null 恢复默认的绿色。按钮、选中、焦点、进度条等一起变，文字颜色自动调整保证看得清；切换主题或风格后仍然保留。成功、警告、危险、信息这几种状态色不变。
@@ -22,14 +24,6 @@ v3.3.0 — 新增品牌主色与界面密度，另有修复；与 PF.UI.Controls
 - LanguageManager.FailedDictionaries 只保留最近一次切换的失败项。
 [其他]
 - 包内附带 XML 注释文档，写代码时能看到成员说明。
-
-v3.2.0 — 新增界面风格：微浮雕（默认，与 3.1.0 外观相同）/ 扁平（2.x 的配色和侧边菜单）
-[新增]
-- 枚举 UIStyle（Emboss / Flat）；ThemeManager.Style、ThemeManager.ApplyStyle(style)，与深浅主题互相独立，共四种组合。
-- ThemeManager.State：供 XAML 触发器绑定当前风格（Style / IsFlat）。
-- ThemeChanged 在切换界面风格时也会触发。不调用 ApplyStyle 的程序外观和行为不变。
-
-
 
 更早的版本见仓库根目录 CHANGELOG.md。
 		</PackageReleaseNotes>
