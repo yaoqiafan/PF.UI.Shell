@@ -7,10 +7,6 @@
 		<IsPackable>false</IsPackable>
 	</PropertyGroup>
   <ItemGroup>
-    <!-- 像素着色器字节码：由同目录的 .fx 编译得到，改了 .fx 要运行 build-shader.ps1 重新生成 -->
-    <Resource Include="Shaders\LiquidGlass.ps" />
-  </ItemGroup>
-  <ItemGroup>
     <PackageReference Include="Prism.DryIoc" />
   </ItemGroup>
   <ItemGroup>

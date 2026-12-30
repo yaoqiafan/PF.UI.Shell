@@ -1027,10 +1027,17 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="pf:ButtonGroup">
           <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" SnapsToDevicePixels="True">
             <Grid>
-              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-              <pf:ButtonGroupIndicator Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" />
+              <!--  液态玻璃的底槽，水滴在上面滑动  -->
+              <Border x:Name="LiquidTrack" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
+              <ItemsPresenter x:Name="Items" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+              <pf:ButtonGroupIndicator Backdrop="{Binding ElementName=Items}" Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" LiquidFill="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
             </Grid>
           </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+              <Setter TargetName="LiquidTrack" Property="Visibility" Value="Visible" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -3646,15 +3653,27 @@ Themes\Styles\Custom\Window.xaml
       <Label Name="LabelValue" Canvas.Bottom="28" Content="{Binding Value, RelativeSource={RelativeSource AncestorType=Slider}}" ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}" IsHitTestVisible="False" Opacity="0" Style="{StaticResource SliderTipLabelStyle}" />
       <Border Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
       <Border Name="BorderDot" Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+      <pf:SliderTip x:Name="Bubble" Canvas.Left="0" Canvas.Top="0" Fill="{DynamicResource DarkPrimaryBrush}" Knob="{Binding ElementName=BorderDot}" Target="{Binding ElementName=LabelValue}" Visibility="Collapsed" />
     </pf:AxleCanvas>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+        <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+        <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TipSliderThumbHorizontalBottom" TargetType="Thumb">
@@ -3662,15 +3681,27 @@ Themes\Styles\Custom\Window.xaml
       <Label Name="LabelValue" Canvas.Top="28" Content="{Binding Value, RelativeSource={RelativeSource AncestorType=Slider}}" ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}" IsHitTestVisible="False" Opacity="0" Style="{StaticResource SliderTipLabelStyle}" />
       <Border Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
       <Border Name="BorderDot" Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+      <pf:SliderTip x:Name="Bubble" Canvas.Left="0" Canvas.Top="0" Fill="{DynamicResource DarkPrimaryBrush}" Knob="{Binding ElementName=BorderDot}" Target="{Binding ElementName=LabelValue}" Visibility="Collapsed" />
     </pf:AxleCanvas>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+        <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+        <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TipSliderThumbVerticalLeft" TargetType="Thumb">
@@ -3678,15 +3709,27 @@ Themes\Styles\Custom\Window.xaml
       <Label Name="LabelValue" Canvas.Right="28" Content="{Binding Value, RelativeSource={RelativeSource AncestorType=Slider}}" ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}" IsHitTestVisible="False" Opacity="0" Style="{StaticResource SliderTipLabelStyle}" />
       <Border Canvas.Right="0" Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
       <Border Name="BorderDot" Canvas.Right="0" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+      <pf:SliderTip x:Name="Bubble" Canvas.Left="0" Canvas.Top="0" Fill="{DynamicResource DarkPrimaryBrush}" Knob="{Binding ElementName=BorderDot}" Target="{Binding ElementName=LabelValue}" Visibility="Collapsed" />
     </pf:AxleCanvas>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+        <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+        <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TipSliderThumbVerticalRight" TargetType="Thumb">
@@ -3694,15 +3737,27 @@ Themes\Styles\Custom\Window.xaml
       <Label Name="LabelValue" Canvas.Left="28" Content="{Binding Value, RelativeSource={RelativeSource AncestorType=Slider}}" ContentStringFormat="{Binding Path=(pf:TipElement.StringFormat), RelativeSource={RelativeSource AncestorType=Slider}}" IsHitTestVisible="False" Opacity="0" Style="{StaticResource SliderTipLabelStyle}" />
       <Border Canvas.Right="0" Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
       <Border Name="BorderDot" Canvas.Right="0" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+      <pf:SliderTip x:Name="Bubble" Canvas.Left="0" Canvas.Top="0" Fill="{DynamicResource DarkPrimaryBrush}" Knob="{Binding ElementName=BorderDot}" Target="{Binding ElementName=LabelValue}" Visibility="Collapsed" />
     </pf:AxleCanvas>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+        <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
       </Trigger>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+        <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+        <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+        <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="SliderHorizontal" TargetType="Slider">
@@ -4510,16 +4565,20 @@ Themes\Styles\Custom\Window.xaml
       </Grid.ColumnDefinitions>
       <Viewbox>
         <Grid Width="40" Height="20">
-          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" />
-          <Ellipse x:Name="labelOff" Width="6" Height="6" Margin="0,0,7,0" HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" StrokeThickness="1" Visibility="Collapsed" />
-          <Border x:Name="lightBorder" Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="10" Opacity="0">
-            <Rectangle x:Name="labelOn" Width="1" Height="6" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" Visibility="Collapsed" />
-          </Border>
+          <Grid x:Name="Rail">
+            <Border x:Name="offBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" />
+            <Ellipse x:Name="labelOff" Width="6" Height="6" Margin="0,0,7,0" HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" StrokeThickness="1" Visibility="Collapsed" />
+            <Border x:Name="lightBorder" Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="10" Opacity="0">
+              <Rectangle x:Name="labelOn" Width="1" Height="6" Margin="10,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" Visibility="Collapsed" />
+            </Border>
+          </Grid>
           <Ellipse x:Name="thumb" Width="12" Height="12" Margin="4,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource SecondaryTextBrush}">
             <Ellipse.RenderTransform>
               <TranslateTransform />
             </Ellipse.RenderTransform>
           </Ellipse>
+          <!--  只在液态玻璃质感下出现，代替上面的圆钮  -->
+          <pf:SwitchIndicator Backdrop="{Binding ElementName=Rail}" />
         </Grid>
       </Viewbox>
       <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
@@ -4540,6 +4599,10 @@ Themes\Styles\Custom\Window.xaml
         <Trigger.ExitActions>
           <BeginStoryboard Storyboard="{StaticResource StoryboardUnChecked}" />
         </Trigger.ExitActions>
+      </Trigger>
+      <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+        <Setter TargetName="thumb" Property="Visibility" Value="Collapsed" />
+        <Setter TargetName="offBorder" Property="Background" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="False">
         <Setter Property="Opacity" Value="0.4" />
@@ -4572,16 +4635,20 @@ Themes\Styles\Custom\Window.xaml
       </Grid.ColumnDefinitions>
       <Viewbox>
         <Grid Width="32" Height="16">
-          <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" />
-          <Ellipse x:Name="labelOff" Width="4" Height="4" Margin="0,0,6,0" HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" StrokeThickness="1" Visibility="Collapsed" />
-          <Border x:Name="lightBorder" Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="8" Opacity="0">
-            <Rectangle x:Name="labelOn" Width="1" Height="4" Margin="9,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" Visibility="Collapsed" />
-          </Border>
+          <Grid x:Name="Rail">
+            <Border x:Name="offBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" />
+            <Ellipse x:Name="labelOff" Width="4" Height="4" Margin="0,0,6,0" HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" StrokeThickness="1" Visibility="Collapsed" />
+            <Border x:Name="lightBorder" Background="{Binding Path=(pf:VisualElement.HighlightBrush), RelativeSource={RelativeSource TemplatedParent}}" CornerRadius="8" Opacity="0">
+              <Rectangle x:Name="labelOn" Width="1" Height="4" Margin="9,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource OnPrimaryBrush}" Visibility="Collapsed" />
+            </Border>
+          </Grid>
           <Ellipse x:Name="thumb" Width="10" Height="10" Margin="3,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Fill="{DynamicResource SecondaryTextBrush}">
             <Ellipse.RenderTransform>
               <TranslateTransform />
             </Ellipse.RenderTransform>
           </Ellipse>
+          <!--  只在液态玻璃质感下出现，代替上面的圆钮  -->
+          <pf:SwitchIndicator Backdrop="{Binding ElementName=Rail}" />
         </Grid>
       </Viewbox>
       <ContentPresenter x:Name="contentPresenter" Grid.Column="1" Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" Visibility="Collapsed" />
@@ -4602,6 +4669,10 @@ Themes\Styles\Custom\Window.xaml
         <Trigger.ExitActions>
           <BeginStoryboard Storyboard="{StaticResource StoryboardUnChecked}" />
         </Trigger.ExitActions>
+      </Trigger>
+      <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+        <Setter TargetName="thumb" Property="Visibility" Value="Collapsed" />
+        <Setter TargetName="offBorder" Property="Background" Value="{DynamicResource BorderStrongBrush}" />
       </Trigger>
       <Trigger Property="IsEnabled" Value="False">
         <Setter Property="Opacity" Value="0.4" />
@@ -4817,6 +4888,12 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style BasedOn="{StaticResource ButtonGroupBaseStyle}" TargetType="pf:ButtonGroup">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+    <Style.Triggers>
+      <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+        <Setter Property="pf:VisualElement.HighlightBackground" Value="{DynamicResource FloatingSurfaceBrush}" />
+        <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource AccentTextBrush}" />
+      </Trigger>
+    </Style.Triggers>
   </Style>
   <Style x:Key="ButtonGroupSolid" BasedOn="{StaticResource ButtonGroupBaseStyle}" TargetType="pf:ButtonGroup">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -4825,6 +4902,12 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:VisualElement.HighlightForeground" Value="{DynamicResource OnPrimaryBrush}" />
     <!--  填充型：滑动的只能是描边，填充块会被按钮底色挡住，所以不用共享指示，选中照旧整块切换（3.0）  -->
     <Setter Property="pf:SlidingIndicator.IsAnimated" Value="False" />
+    <Style.Triggers>
+      <!--  液态玻璃的水滴自带底色，填充型也能滑动  -->
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter Property="pf:SlidingIndicator.IsAnimated" Value="True" />
+      </DataTrigger>
+    </Style.Triggers>
   </Style>
   <Style x:Key="CalendarWithListClockBaseStyle" TargetType="pf:CalendarWithListClock">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -6164,12 +6247,19 @@ Themes\Styles\Custom\Window.xaml
               <RowDefinition x:Name="RowDefinition0" Height="Auto" />
               <RowDefinition x:Name="RowDefinition1" Height="*" />
             </Grid.RowDefinitions>
+            <!--  液态玻璃的底槽，水滴在上面滑动  -->
+            <Border x:Name="LiquidTrack" Width="{Binding ActualWidth, ElementName=headerPanel}" Height="{Binding ActualHeight, ElementName=headerPanel}" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="{Binding Path=(Grid.Row), ElementName=headerPanel}" Grid.Column="{Binding Path=(Grid.Column), ElementName=headerPanel}" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
             <UniformGrid x:Name="headerPanel" Grid.Row="0" Grid.Column="0" Margin="0" HorizontalAlignment="Center" VerticalAlignment="Center" Background="Transparent" IsItemsHost="true" KeyboardNavigation.DirectionalNavigation="Cycle" KeyboardNavigation.TabNavigation="Once" Rows="1" />
             <Border x:Name="contentPanel" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Grid.Row="1" Grid.Column="0" Margin="0,6,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
               <ContentPresenter x:Name="PART_SelectedContentHost" Margin="0" ContentSource="SelectedContent" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </Border>
+            <!--  只在液态玻璃质感下出现；标准质感由各标签自己画选中  -->
+            <pf:TabCapsuleIndicator Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Backdrop="{Binding ElementName=headerPanel}" LiquidFill="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}" />
           </Grid>
           <ControlTemplate.Triggers>
+            <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+              <Setter TargetName="LiquidTrack" Property="Visibility" Value="Visible" />
+            </Trigger>
             <Trigger Property="TabStripPlacement" Value="Bottom">
               <Setter TargetName="RowDefinition0" Property="Height" Value="*" />
               <Setter TargetName="RowDefinition1" Property="Height" Value="Auto" />
@@ -6207,12 +6297,25 @@ Themes\Styles\Custom\Window.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+    <Style.Triggers>
+      <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource FloatingSurfaceBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
+      </Trigger>
+    </Style.Triggers>
   </Style>
   <Style x:Key="TabControlCapsuleSolid" BasedOn="{StaticResource TabControlCapsule}" TargetType="TabControl">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="pf:TitleElement.BorderBrush" Value="{DynamicResource TitleBrush}" />
     <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
     <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+    <Style.Triggers>
+      <!--  盖回基样式的触发器：填充型的水滴仍是主色底、白字  -->
+      <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+        <Setter Property="pf:TitleElement.Background" Value="{DynamicResource TitleBrush}" />
+        <Setter Property="pf:TitleElement.Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+      </Trigger>
+    </Style.Triggers>
   </Style>
   <Style x:Key="TextBlockDefault" BasedOn="{StaticResource TextBlockBaseStyle}" TargetType="TextBlock">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -8371,6 +8474,14 @@ Themes\Styles\Custom\Window.xaml
               </MultiDataTrigger.Conditions>
               <Setter TargetName="BorderRoot" Property="BorderBrush" Value="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}" />
             </MultiDataTrigger>
+            <!--  液态玻璃：底色和边框由水滴画，自己只留文字和图标  -->
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:ButtonGroup}}" Value="True">
+              <Setter TargetName="BorderRoot" Property="Background" Value="Transparent" />
+              <Setter TargetName="BorderRoot" Property="BorderBrush" Value="Transparent" />
+              <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
             <Trigger Property="Content" Value="{x:Null}">
               <Setter TargetName="contentPresenter" Property="Visibility" Value="Collapsed" />
             </Trigger>
@@ -9075,7 +9186,7 @@ Themes\Styles\Custom\Window.xaml
             <ScrollViewer>
               <!--  共享选中色条（3.0）放在滚动内容里，随内容滚动；pf:SlidingIndicator.IsAnimated=False 时回到每项自己画  -->
               <Grid>
-                <pf:SideMenuIndicator BlockFill="{DynamicResource MenuItemActiveBrush}" BlockHighlight="{DynamicResource EmbossHighlightBrush}" BlockShadow="{DynamicResource EmbossShadowBrush}" BlockStroke="{DynamicResource BorderBrush}" Fill="{DynamicResource AccentTextBrush}" />
+                <pf:SideMenuIndicator x:Name="Block" Backdrop="{Binding ElementName=PART_Panel}" BlockFill="{DynamicResource MenuItemActiveBrush}" BlockHighlight="{DynamicResource EmbossHighlightBrush}" BlockShadow="{DynamicResource EmbossShadowBrush}" BlockStroke="{DynamicResource BorderBrush}" Fill="{DynamicResource AccentTextBrush}" />
                 <StackPanel x:Name="PART_Panel" />
                 <!--  扁平外观的左侧色条，在菜单项上面  -->
                 <pf:SideMenuIndicator x:Name="FlatBar" BarWidth="4" />
@@ -9085,6 +9196,10 @@ Themes\Styles\Custom\Window.xaml
           <ControlTemplate.Triggers>
             <Trigger Property="pf:SideMenuIndicator.IsFlat" Value="True">
               <Setter TargetName="FlatBar" Property="Fill" Value="{DynamicResource PrimaryBrush}" />
+            </Trigger>
+            <!--  液态玻璃：水滴自己把文字画进去，要放到菜单项上面  -->
+            <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+              <Setter TargetName="Block" Property="Panel.ZIndex" Value="1" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -9421,6 +9536,14 @@ Themes\Styles\Custom\Window.xaml
               <Setter Property="Background" Value="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
               <Setter Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" TargetName="contentPresenter" />
             </Trigger>
+            <!--  液态玻璃：底色和边框由水滴画，自己只留文字和图标  -->
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=TabControl}}" Value="True">
+              <Setter TargetName="BorderRoot" Property="Background" Value="Transparent" />
+              <Setter TargetName="BorderRoot" Property="BorderBrush" Value="Transparent" />
+              <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Inset" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
             <Trigger Property="TabStripPlacement" Value="Left">
               <Setter Property="Margin" Value="0,-1,0,0" />
             </Trigger>
@@ -12222,7 +12345,7 @@ Themes\Styles\Custom\Window.xaml
           <Border Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
             <!--  共享选中色条（3.0）  -->
             <Grid>
-              <pf:SideMenuIndicator BlockFill="{DynamicResource MenuItemActiveBrush}" BlockHighlight="{DynamicResource EmbossHighlightBrush}" BlockShadow="{DynamicResource EmbossShadowBrush}" BlockStroke="{DynamicResource BorderBrush}" Fill="{DynamicResource AccentTextBrush}" />
+              <pf:SideMenuIndicator x:Name="Block" Backdrop="{Binding ElementName=PART_Panel}" BlockFill="{DynamicResource MenuItemActiveBrush}" BlockHighlight="{DynamicResource EmbossHighlightBrush}" BlockShadow="{DynamicResource EmbossShadowBrush}" BlockStroke="{DynamicResource BorderBrush}" Fill="{DynamicResource AccentTextBrush}" />
               <StackPanel x:Name="PART_Panel" />
               <!--  扁平外观的左侧色条，在菜单项上面  -->
               <pf:SideMenuIndicator x:Name="FlatBar" BarWidth="4" />
@@ -12231,6 +12354,10 @@ Themes\Styles\Custom\Window.xaml
           <ControlTemplate.Triggers>
             <Trigger Property="pf:SideMenuIndicator.IsFlat" Value="True">
               <Setter TargetName="FlatBar" Property="Fill" Value="{DynamicResource PrimaryBrush}" />
+            </Trigger>
+            <!--  液态玻璃：水滴自己把文字画进去，要放到菜单项上面  -->
+            <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+              <Setter TargetName="Block" Property="Panel.ZIndex" Value="1" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

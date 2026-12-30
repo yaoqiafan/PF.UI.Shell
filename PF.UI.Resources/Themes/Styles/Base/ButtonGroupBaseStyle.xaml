@@ -44,10 +44,17 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         SnapsToDevicePixels="True">
                         <Grid>
-                            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            <pf:ButtonGroupIndicator Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" />
+                            <!--  液态玻璃的底槽，水滴在上面滑动  -->
+                            <Border x:Name="LiquidTrack" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
+                            <ItemsPresenter x:Name="Items" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            <pf:ButtonGroupIndicator Backdrop="{Binding ElementName=Items}" Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" LiquidFill="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Grid>
                     </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+                            <Setter TargetName="LiquidTrack" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

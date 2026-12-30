@@ -64,6 +64,11 @@ v3.3.0 — 修复与键盘、关闭动画时的表现补全
     <ProjectReference Include="..\PF.UI.Shared\PF.UI.Shared.csproj" />
   </ItemGroup>
 
+  <!-- 液态玻璃着色器的字节码：由同目录的 .fx 编译得到，改了 .fx 要运行 build-shader.ps1 重新生成 -->
+  <ItemGroup>
+    <Resource Include="Shaders\LiquidGlass.ps" />
+  </ItemGroup>
+
   <!-- 图标路径数据：按需读取，由 tools\packicon\generate-packicon-data.ps1 生成 -->
   <ItemGroup>
     <EmbeddedResource Include="Resources\PackIconData.bin" LogicalName="PF.UI.Controls.PackIconData.bin" />

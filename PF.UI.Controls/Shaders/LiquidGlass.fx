@@ -1,0 +1,105 @@
+// 液态玻璃像素着色器（ps_3_0）。改完运行同目录的 build-shader.ps1 重新生成 LiquidGlass.ps。
+//
+// 输入是“玻璃背后的画面”，输出是玻璃本体加投影。玻璃的形状是三个圆角矩形的平滑合并：
+// 两块水滴 A、B，加上连着它们的脖子 C。脖子变细、收到 0 时就断开。只要一块玻璃时让三个矩形相同。
+//
+// 长度单位都是 WPF 的设备无关像素（DIP），坐标原点在元素左上角。寄存器编号与 LiquidGlassEffect.cs 一致。
+
+sampler2D Backdrop : register(s0);
+
+float2 ElementSize : register(c0);  // 整个元素的大小（玻璃 + 四周留给投影的宽度）
+float4 BoxA        : register(c1);  // 圆角矩形 A：中心 xy，半宽、半高 zw
+float4 BoxB        : register(c2);  // 圆角矩形 B
+float4 Shape       : register(c3);  // A 的圆角，B 的圆角，合并范围（0 = 不融合），边缘弧面的宽度
+float4 Optics      : register(c4);  // 折射位移，色散比例，高光强度，投影强度
+float4 Finish      : register(c5);  // 投影淡出范围，投影下移，饱和度，外沿描暗强度
+float4 Tint        : register(c6);  // 盖在背景上面的着色，A 是浓度
+float4 FillTop     : register(c7);  // 垫在背景下面的底色（背景透明的地方露出来），上缘
+float4 FillBottom  : register(c8);  // 同上，下缘；A 不用
+float4 PixelStep   : register(c9);  // WPF 填入：相邻两个屏幕像素的 uv 差（ddx.xy, ddy.xy）
+float4 BoxC        : register(c10); // 脖子，两头总是半圆
+
+// 圆角矩形：xy 是边线的外法线，z 是有向距离（内部为负）
+float3 RoundedBox(float2 p, float4 box, float radius)
+{
+    float  r      = min(radius, min(box.z, box.w));
+    float2 o      = p - box.xy;
+    float2 q      = abs(o) - box.zw + r;
+    float2 corner = max(q, 0);
+    float  len    = length(corner);
+    float  d      = len + min(max(q.x, q.y), 0) - r;
+    float2 n      = len > 0.001 ? corner / max(len, 0.001) : (q.x > q.y ? float2(1, 0) : float2(0, 1));
+    return float3(n * (o >= 0 ? 1 : -1), d);
+}
+
+// 平滑合并。法线按同样的权重混合，正好是合并后距离场的梯度
+float3 SmoothUnion(float3 a, float3 b)
+{
+    float  k = max(Shape.z, 0.001);
+    float  h = saturate(0.5 + 0.5 * (b.z - a.z) / k);
+    float3 m = lerp(b, a, h);
+    return float3(m.xy, m.z - k * h * (1 - h));
+}
+
+float3 Merge(float2 p)
+{
+    float3 m = SmoothUnion(RoundedBox(p, BoxA, Shape.x), RoundedBox(p, BoxC, 10000));
+    m = SmoothUnion(m, RoundedBox(p, BoxB, Shape.y));
+    return float3(m.xy / max(length(m.xy), 0.001), m.z);
+}
+
+float4 main(float2 uv : TEXCOORD) : COLOR
+{
+    float2 p     = uv * ElementSize;
+    float3 m     = Merge(p);
+    float2 n     = m.xy;
+    float  d     = m.z;
+    float  pixel = max(length(PixelStep.xy * ElementSize), 0.05);
+    float  cover = saturate(0.5 - d / pixel);
+
+    // 弧面不能比圆角宽，否则四条边的弧面在角上相交，会出现一条折痕
+    float  bezel = max(min(Shape.w, max(min(Shape.x, min(BoxA.z, BoxA.w)), min(Shape.y, min(BoxB.z, BoxB.w)))), 0.5);
+
+    // 弧面剖面取 y = (1 - u^4)^(1/4)，u 从内侧的 0 到边线的 1。
+    // 由斜率得到入射角，再按折射率 1.5 算偏折；除以边线处的偏折，使折射参数就是最大位移。
+    float u    = saturate(1 + d / bezel);
+    float u2   = u * u;
+    float u3   = u2 * u;
+    float k    = max(1 - u2 * u2, 0);
+    float sinI = u3 / sqrt(max(u3 * u3 + k * sqrt(k), 1e-6));
+    float sinR = sinI / 1.5;
+    float cosI = sqrt(max(1 - sinI * sinI, 0));
+    float cosR = sqrt(1 - sinR * sinR);
+    float bend = (sinI * cosR - cosI * sinR) / (cosI * cosR + sinI * sinR) / 1.118;
+
+    // 凸面玻璃把光线折向中间，所以边上看到的是更靠里的内容。
+    // 取到的是预乘透明度的颜色，透明的部分补上底色
+    float2 shift = n * bend * Optics.x;
+    float4 red   = tex2D(Backdrop, (p - shift * (1 - Optics.y)) / ElementSize);
+    float4 green = tex2D(Backdrop, (p - shift) / ElementSize);
+    float4 blue  = tex2D(Backdrop, (p - shift * (1 + Optics.y)) / ElementSize);
+
+    float  top    = min(BoxA.y - BoxA.w, BoxB.y - BoxB.w);
+    float  bottom = max(BoxA.y + BoxA.w, BoxB.y + BoxB.w);
+    float3 fill   = lerp(FillTop.rgb, FillBottom.rgb, saturate((p.y - top) / max(bottom - top, 1)));
+    float3 color  = float3(red.r, green.g, blue.b) + fill * (1 - float3(red.a, green.a, blue.a));
+
+    float gray = dot(color, float3(0.299, 0.587, 0.114));
+    color = saturate(lerp(gray.xxx, color, Finish.z));
+    color = lerp(color, Tint.rgb, Tint.a);
+
+    // 高光：光从左上来，左上和右下两侧的边最亮，另加弧面内侧一圈很淡的亮边
+    float facing = dot(n, float2(-0.6, -0.8));
+    float glint  = facing * facing;
+    float rim    = saturate(1 + (d + 0.5) / 1.5);
+    float light  = Optics.z * (rim * (0.25 + 0.75 * glint) + u2 * u2 * (0.05 + 0.2 * glint));
+    color *= 1 - Finish.w * saturate(1 + d) * (1 - 0.6 * glint);
+    color += (1 - color) * saturate(light);
+
+    // 投影：向下偏移，在给定范围内淡出
+    float s      = Merge(p - float2(0, Finish.y)).z;
+    float fade   = saturate(1 - s / max(Finish.x, 1));
+    float shadow = Optics.w * 0.35 * fade * fade * (1 - cover);
+
+    return float4(color * cover, cover + shadow);
+}

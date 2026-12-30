@@ -10,7 +10,7 @@ namespace PF.UI.Views.Demos
 {
     /// <summary>
     ///     液态玻璃样板页：只看效果和帧率，没有业务数据，所以没有 ViewModel。
-    ///     玻璃在 Controls/LiquidGlass，着色器在 Shaders。
+    ///     玻璃在 PF.UI.Controls 的 Controls/LiquidGlass，着色器在它的 Shaders。
     /// </summary>
     public partial class LiquidGlassDemoView : UserControl
     {
@@ -22,12 +22,12 @@ namespace PF.UI.Views.Demos
                 <ScrollViewer x:Name="Page"> … </ScrollViewer>
 
                 <!-- 玻璃：放在背景后面声明，叠在上面 -->
-                <controls:LiquidGlass Backdrop="{Binding ElementName=Page}"
+                <pf:LiquidGlass Backdrop="{Binding ElementName=Page}"
                                       CornerRadius="32" Refraction="45" BlurRadius="5"
-                                      Dispersion="0.12" BezelWidth="26" TintOpacity="0.5"
+                                      Dispersion="0.12" BezelWidth="26" TintOpacity="0.72"
                                       HorizontalAlignment="Center" VerticalAlignment="Bottom">
                     … 按钮、文字 …
-                </controls:LiquidGlass>
+                </pf:LiquidGlass>
             </Grid>
             """;
 
@@ -59,6 +59,8 @@ namespace PF.UI.Views.Demos
         {
             LiquidGlassSupport.Changed -= OnSupportChanged;
             CompositionTarget.Rendering -= OnAutoScroll;
+            // 强制退回只用来在这一页预览，离开后恢复
+            LiquidGlassSupport.ForceFallback = false;
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateStatus();

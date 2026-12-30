@@ -198,6 +198,14 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <Setter Property="Background" Value="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
                             <Setter Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" TargetName="contentPresenter" />
                         </Trigger>
+                        <!--  液态玻璃：底色和边框由水滴画，自己只留文字和图标  -->
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=TabControl}}" Value="True">
+                            <Setter TargetName="BorderRoot" Property="Background" Value="Transparent" />
+                            <Setter TargetName="BorderRoot" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Inset" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                         <Trigger Property="TabStripPlacement" Value="Left">
                             <Setter Property="Margin" Value="0,-1,0,0" />
                         </Trigger>

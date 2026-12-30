@@ -25,6 +25,7 @@ namespace PF.UI.Shared.Tools;
 ///         界面风格：<c>ThemeManager.ApplyStyle(UIStyle.Flat);</c>。
 ///         品牌主色：<c>ThemeManager.ApplyAccent(Color.FromRgb(0x16, 0x77, 0xFF));</c>，传 null 恢复默认的绿色。
 ///         界面密度：<c>ThemeManager.ApplyDensity(UIDensity.Touch);</c>。
+///         控件质感：<c>ThemeManager.ApplyMaterial(UIMaterial.LiquidGlass);</c>。
 ///         pf:Window 会订阅 <see cref="ThemeChanged"/>，同步 Win11 深色标题栏。
 ///     </para>
 /// </remarks>
@@ -52,6 +53,9 @@ public static class ThemeManager
 
     /// <summary>当前的界面密度。</summary>
     public static UIDensity Density { get; private set; } = UIDensity.Standard;
+
+    /// <summary>当前的控件质感，默认 <see cref="UIMaterial.Standard"/>。</summary>
+    public static UIMaterial Material { get; private set; } = UIMaterial.Standard;
 
     /// <summary>供 XAML 触发器绑定界面风格：<c>{Binding IsFlat, Source={x:Static tools:ThemeManager.State}}</c>。</summary>
     public static ThemeState State { get; } = new();
@@ -151,6 +155,24 @@ public static class ThemeManager
             merged.Add(new DensityMetrics(density));
         }
     }
+
+    /// <summary>
+    ///     切换控件质感，已打开的界面立即更新；深浅主题、界面风格、主色和密度都不变，也不替换色板。
+    /// </summary>
+    /// <param name="material">目标质感。</param>
+    public static void ApplyMaterial(UIMaterial material)
+    {
+        if (Material == material)
+        {
+            return;
+        }
+
+        Material = material;
+        MaterialChanged?.Invoke(null, EventArgs.Empty);
+    }
+
+    /// <summary>控件质感变化后触发（在 UI 线程上）。</summary>
+    public static event EventHandler MaterialChanged;
 
     /// <summary>
     ///     按某个元素能找到的 BackgroundColor 判断它当前处在深色还是浅色色板下。

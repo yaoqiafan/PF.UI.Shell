@@ -1,6 +1,6 @@
 ﻿# 把 LiquidGlass.fx 编译成 LiquidGlass.ps（WPF 的 PixelShader 只认编译后的字节码）。
 # 用 Windows 自带的 d3dcompiler_47.dll，不需要装 Windows SDK。
-# 用法：powershell -ExecutionPolicy Bypass -File PF.UI\Shaders\build-shader.ps1
+# 用法：powershell -ExecutionPolicy Bypass -File PF.UI.Controls\Shaders\build-shader.ps1
 $ErrorActionPreference = 'Stop'
 
 Add-Type -TypeDefinition @'

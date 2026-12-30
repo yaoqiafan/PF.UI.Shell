@@ -115,15 +115,34 @@
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
+            <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+            <pf:SliderTip
+                x:Name="Bubble"
+                Canvas.Left="0"
+                Canvas.Top="0"
+                Fill="{DynamicResource DarkPrimaryBrush}"
+                Knob="{Binding ElementName=BorderDot}"
+                Target="{Binding ElementName=LabelValue}"
+                Visibility="Collapsed" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+                <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+                <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -154,15 +173,34 @@
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
+            <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+            <pf:SliderTip
+                x:Name="Bubble"
+                Canvas.Left="0"
+                Canvas.Top="0"
+                Fill="{DynamicResource DarkPrimaryBrush}"
+                Knob="{Binding ElementName=BorderDot}"
+                Target="{Binding ElementName=LabelValue}"
+                Visibility="Collapsed" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+                <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+                <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -193,15 +231,34 @@
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
+            <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+            <pf:SliderTip
+                x:Name="Bubble"
+                Canvas.Left="0"
+                Canvas.Top="0"
+                Fill="{DynamicResource DarkPrimaryBrush}"
+                Knob="{Binding ElementName=BorderDot}"
+                Target="{Binding ElementName=LabelValue}"
+                Visibility="Collapsed" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+                <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+                <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -232,15 +289,34 @@
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
+            <!--  只在液态玻璃质感下出现，代替 Label 自己的底  -->
+            <pf:SliderTip
+                x:Name="Bubble"
+                Canvas.Left="0"
+                Canvas.Top="0"
+                Fill="{DynamicResource DarkPrimaryBrush}"
+                Knob="{Binding ElementName=BorderDot}"
+                Target="{Binding ElementName=LabelValue}"
+                Visibility="Collapsed" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="LabelValue" Property="Opacity" Value="1" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
+                <Setter TargetName="Bubble" Property="IsOpen" Value="True" />
             </Trigger>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="Bubble" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Bubble" Property="Panel.ZIndex" Value="1" />
+                <Setter TargetName="LabelValue" Property="Panel.ZIndex" Value="2" />
+                <Setter TargetName="LabelValue" Property="Background" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="BorderBrush" Value="Transparent" />
+                <Setter TargetName="LabelValue" Property="Opacity" Value="{Binding TextOpacity, ElementName=Bubble}" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 

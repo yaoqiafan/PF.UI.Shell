@@ -176,8 +176,49 @@ public class SideMenuIndicator : SlidingIndicator
         return shape;
     }
 
+    /// <summary>底块变成水滴；单独的色条不变，见 <see cref="Draw" />。</summary>
+    protected override bool SupportsLiquid(FrameworkElement host) => BlockFill != null;
+
+    /// <summary>两种界面风格都用内缩的圆角块：水滴不能是直角、铺满整行。</summary>
+    protected override Rect GetLiquidShape(FrameworkElement item, Rect b, out CornerRadius radius)
+    {
+        radius = new CornerRadius(12);
+        var shape = new Rect(b.Left + Inset, b.Top + 2, System.Math.Max(0, b.Width - Inset * 2), System.Math.Max(0, b.Height - 4));
+        if ((item as SideMenuItem)?.FindParentItem()?.GetPanelBounds(this) is { } panel)
+        {
+            shape.Intersect(panel);
+            if (shape.IsEmpty)
+            {
+                shape = new Rect(b.Left + Inset, b.Top, 0, 0);
+            }
+        }
+
+        return shape;
+    }
+
+    private protected override LiquidLook GetLiquidLook(double motion)
+    {
+        var look = base.GetLiquidLook(motion);
+        look.Fill = BlockFill;
+        // 经过分组标题时背后不透明，底色看不见，加一点着色让水滴一路都是同一种颜色；停下时没有，不影响文字对比度
+        if (Fill is SolidColorBrush accent)
+        {
+            var color = accent.Color;
+            color.A = (byte) (60 * motion);
+            look.Tint = color;
+        }
+
+        return look;
+    }
+
     protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius)
     {
+        if (Host != null && GetIsLiquid(Host))
+        {
+            // 底块正在画水滴，色条不再叠在上面
+            return;
+        }
+
         if (GetIsFlat(this))
         {
             drawingContext.DrawRectangle(BlockFill ?? Fill, null, shape);

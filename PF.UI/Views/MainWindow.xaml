@@ -43,13 +43,30 @@
                        VerticalAlignment="Center"
                        IsHitTestVisible="False" />
 
+            <!-- 控件质感切换按钮：标准 ↔ 液态玻璃，与主题、风格、主色互相独立 -->
+            <Button x:Name="MaterialBtn"
+                    pf:RippleAssist.IsCentered="True"
+                    Width="36" Height="36"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    Margin="0,0,96,0"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="ToggleMaterialBtn_Click">
+                <pf:PackIcon x:Name="MaterialIcon"
+                             Kind="WaterOutline"
+                             Width="20" Height="20"
+                             Foreground="{DynamicResource PrimaryTextBrush}" />
+            </Button>
+
             <!-- 主色与密度：点开后在菜单里选，立即生效 -->
             <Button x:Name="LookBtn"
                     pf:RippleAssist.IsCentered="True"
                     Width="36" Height="36"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
-                    Margin="0,0,140,0"
+                    Margin="0,0,184,0"
                     Background="Transparent"
                     BorderThickness="0"
                     Cursor="Hand"
@@ -66,7 +83,7 @@
                     Width="36" Height="36"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Center"
-                    Margin="0,0,96,0"
+                    Margin="0,0,140,0"
                     Background="Transparent"
                     BorderThickness="0"
                     Cursor="Hand"

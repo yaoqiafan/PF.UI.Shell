@@ -20,8 +20,12 @@ namespace PF.UI.Controls;
 ///         <see cref="IsAnimatedProperty" />（可继承，设在宿主上）为 False 时指示条隐藏，回到每项自己画。
 ///         跟随 <see cref="AnimationAssist.IsEnabled" />：关闭时直接跳到新位置。
 ///     </para>
+///     <para>
+///         控件质感是液态玻璃时（<see cref="LiquidGlassSupport.IsActive" />），会液态效果的指示条改画一块玻璃水滴：
+///         切换时从旧项拉长、中间变细断开，再融进新项，见 SlidingIndicator.Liquid.cs。
+///     </para>
 /// </summary>
-public abstract class SlidingIndicator : FrameworkElement
+public abstract partial class SlidingIndicator : FrameworkElement
 {
     private FrameworkElement? _host;
 
@@ -124,7 +128,7 @@ public abstract class SlidingIndicator : FrameworkElement
         }
 
         Attach(_host);
-        LayoutUpdated += OnLayoutUpdated;
+        LiquidGlassSupport.Changed += OnLiquidSupportChanged;
         UpdateActive();
     }
 
@@ -135,9 +139,15 @@ public abstract class SlidingIndicator : FrameworkElement
             (_host.GetValue(PeersProperty) as List<SlidingIndicator>)?.Remove(this);
             Detach(_host);
             _host.ClearValue(IsActiveProperty);
+            if (_isLiquid)
+            {
+                _host.ClearValue(IsLiquidPropertyKey);
+            }
         }
 
-        LayoutUpdated -= OnLayoutUpdated;
+        LiquidGlassSupport.Changed -= OnLiquidSupportChanged;
+        TrackLayout(false);
+        ClearDrop();
         _host = null;
         _selected = null;
         _to = Rect.Empty;
@@ -150,8 +160,10 @@ public abstract class SlidingIndicator : FrameworkElement
             return;
         }
 
-        var active = GetIsAnimated(this);
+        UpdateLiquid();
+        var active = GetIsAnimated(this) && (_isLiquid || !IsLiquidOnly);
         Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+        TrackLayout(active);
         if (active)
         {
             SetIsActive(_host, true);
@@ -161,6 +173,26 @@ public abstract class SlidingIndicator : FrameworkElement
         else
         {
             _host.ClearValue(IsActiveProperty);
+        }
+    }
+
+    private bool _tracking;
+
+    private void TrackLayout(bool track)
+    {
+        if (_tracking == track)
+        {
+            return;
+        }
+
+        _tracking = track;
+        if (track)
+        {
+            LayoutUpdated += OnLayoutUpdated;
+        }
+        else
+        {
+            LayoutUpdated -= OnLayoutUpdated;
         }
     }
 
@@ -252,7 +284,7 @@ public abstract class SlidingIndicator : FrameworkElement
             return;
         }
 
-        var shape = GetShape(item!, bounds, out var radius);
+        var shape = _isLiquid ? GetLiquidShape(item!, bounds, out var radius) : GetShape(item!, bounds, out radius);
         if (shape == _to && radius == _toRadius)
         {
             return;
@@ -271,6 +303,12 @@ public abstract class SlidingIndicator : FrameworkElement
         if (animate && hadShape && AnimationAssist.IsEnabled)
         {
             // 从“正在显示的形状”出发（上一段过渡可能还没走完）
+            if (_isLiquid)
+            {
+                StartFlow(shape, radius);
+                return;
+            }
+
             _from = Current(out _fromRadius);
             _to = shape;
             _toRadius = radius;
@@ -332,6 +370,12 @@ public abstract class SlidingIndicator : FrameworkElement
 
     protected override void OnRender(DrawingContext drawingContext)
     {
+        if (_isLiquid)
+        {
+            RenderDrop();
+            return;
+        }
+
         if (_to.IsEmpty || Fill == null)
         {
             return;

@@ -32,6 +32,9 @@ namespace PF.UI.Views
         private static readonly string AccentFilePath =
             Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "accent.txt");
 
+        private static readonly string MaterialFilePath =
+            Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "material.txt");
+
         private static readonly string DensityFilePath =
             Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "density.txt");
 
@@ -47,9 +50,14 @@ namespace PF.UI.Views
             if (Enum.TryParse<UIDensity>(ReadSaved(DensityFilePath), out var density) && Enum.IsDefined(density))
                 ThemeManager.ApplyDensity(density);
 
+            if (Enum.TryParse<UIMaterial>(ReadSaved(MaterialFilePath), out var material) && Enum.IsDefined(material))
+                ThemeManager.ApplyMaterial(material);
+
             InitializeComponent();
             ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
             UpdateStyleButton();
+            UpdateMaterialButton();
+            LiquidGlassSupport.Changed += (_, _) => UpdateMaterialButton();
             VersionText.Text = GetVersionText();
 
             // Prism 自动装配的 DataContext 在 InitializeComponent 期间已设置
@@ -110,6 +118,29 @@ namespace PF.UI.Views
             var flat = ThemeManager.Style == UIStyle.Flat;
             StyleIcon.Kind = flat ? PackIconKind.LayersOutline : PackIconKind.Layers;
             StyleBtn.ToolTip = flat ? "当前：扁平，点击切换到微浮雕" : "当前：微浮雕，点击切换到扁平";
+        }
+
+        // ─── 控件质感切换 ─────────────────────────────────────────────────
+
+        private void ToggleMaterialBtn_Click(object sender, RoutedEventArgs e)
+        {
+            PF.UI.Diagnostics.PerfLog.SetPhase("切换控件质感");
+            var material = ThemeManager.Material == UIMaterial.LiquidGlass ? UIMaterial.Standard : UIMaterial.LiquidGlass;
+
+            // 与切换主题同一个扩散动画，圆心在这个按钮
+            ThemeTransition.Run(MaterialBtn, () => ThemeManager.ApplyMaterial(material));
+            Save(MaterialFilePath, material.ToString());
+        }
+
+        private void UpdateMaterialButton()
+        {
+            var liquid = ThemeManager.Material == UIMaterial.LiquidGlass;
+            MaterialIcon.Kind = liquid ? PackIconKind.Water : PackIconKind.WaterOutline;
+            MaterialBtn.ToolTip = !liquid
+                ? "控件质感：标准，点击切换到液态玻璃"
+                : LiquidGlassSupport.FallbackReason is { } reason
+                    ? $"控件质感：液态玻璃，但{reason}，暂时按标准显示。点击切换到标准"
+                    : "控件质感：液态玻璃，点击切换到标准";
         }
 
         // ─── 品牌主色与界面密度 ───────────────────────────────────────────

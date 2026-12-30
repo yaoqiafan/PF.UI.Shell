@@ -38,6 +38,8 @@
                         <!--  共享选中色条（3.0）  -->
                         <Grid>
                             <pf:SideMenuIndicator
+                                x:Name="Block"
+                                Backdrop="{Binding ElementName=PART_Panel}"
                                 BlockFill="{DynamicResource MenuItemActiveBrush}"
                                 BlockHighlight="{DynamicResource EmbossHighlightBrush}"
                                 BlockShadow="{DynamicResource EmbossShadowBrush}"
@@ -51,6 +53,10 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="pf:SideMenuIndicator.IsFlat" Value="True">
                             <Setter TargetName="FlatBar" Property="Fill" Value="{DynamicResource PrimaryBrush}" />
+                        </Trigger>
+                        <!--  液态玻璃：水滴自己把文字画进去，要放到菜单项上面  -->
+                        <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+                            <Setter TargetName="Block" Property="Panel.ZIndex" Value="1" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

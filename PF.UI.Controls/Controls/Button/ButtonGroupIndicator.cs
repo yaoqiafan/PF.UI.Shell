@@ -44,6 +44,18 @@ public class ButtonGroupIndicator : SlidingIndicator
         return b;
     }
 
+    protected override bool SupportsLiquid(FrameworkElement host) =>
+        host is ItemsControl group && group.Items.OfType<RadioButton>().Any();
+
+    protected override Rect GetLiquidShape(FrameworkElement item, Rect b, out CornerRadius radius)
+    {
+        radius = new CornerRadius(8);
+        b.Inflate(-2, -2);
+        return b;
+    }
+
+    private protected override LiquidLook GetLiquidLook(double motion) => GetCapsuleLook();
+
     protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius)
     {
         var pen = new Pen(Fill, 1);

@@ -3,9 +3,10 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Effects;
+using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
 
-namespace PF.UI.Views.Controls
+namespace PF.UI.Controls
 {
     /// <summary>
     ///     液态玻璃（样板）：把 <see cref="Backdrop" /> 在玻璃正后方的那一块画面取过来，先模糊，再由着色器折射。
@@ -42,6 +43,7 @@ namespace PF.UI.Views.Controls
         private readonly Rectangle _view;
         private readonly Border _lens;
         private readonly Border _fallback;
+        private double _pad;
 
         public LiquidGlass()
         {
@@ -225,10 +227,14 @@ namespace PF.UI.Views.Controls
         private void ArrangeLens(Size size)
         {
             var rect = new Rect(size);
-            rect.Inflate(_effect.Pad, _effect.Pad);
+            rect.Inflate(_pad, _pad);
             _lens.Measure(rect.Size);
             _lens.Arrange(rect);
             _effect.ElementSize = rect.Size;
+            var box = new Point4D(rect.Width / 2, rect.Height / 2, size.Width / 2, size.Height / 2);
+            _effect.BoxA = box;
+            _effect.BoxB = box;
+            _effect.BoxC = new Point4D(box.X, box.Y, 0, 0);
             _fallback.CornerRadius = new CornerRadius(Math.Min(CornerRadius, Math.Min(size.Width, size.Height) / 2));
         }
 
@@ -291,22 +297,23 @@ namespace PF.UI.Views.Controls
             _blur.Radius = blur;
             _view.Effect = blur >= 0.5 ? _blur : null;
 
-            _effect.Radius = Math.Max(CornerRadius, 0);
-            _effect.Refraction = Math.Max(Refraction, 0);
-            _effect.Bezel = Math.Max(BezelWidth, 0);
-            _effect.Dispersion = Dispersion;
-            _effect.Highlight = Highlight;
-            _effect.Shadow = Shadow;
+            var radius = Math.Max(CornerRadius, 0);
+            _effect.Shape = new Point4D(radius, radius, 0, Math.Max(BezelWidth, 0));
+            _effect.Optics = new Point4D(Math.Max(Refraction, 0), Dispersion, Highlight, Shadow);
+            // 略微提高饱和度，模糊之后颜色不发灰
+            _effect.Finish = new Point4D(20, 4, 1.2, 0);
 
             var color = ((Tint ?? GetValue(ThemeTintProperty)) as SolidColorBrush)?.Color ?? Colors.White;
+            _effect.FillTop = color;
+            _effect.FillBottom = color;
             color.A = (byte) Math.Round(255 * Math.Clamp(TintOpacity, 0, 1));
             _effect.Tint = color;
 
             // 模糊后的画面在最外一圈会变淡，多取一个模糊半径，玻璃范围内就不受影响
             var pad = Math.Max(ShadowExtent, Math.Ceiling(blur));
-            if (pad != _effect.Pad)
+            if (pad != _pad)
             {
-                _effect.Pad = pad;
+                _pad = pad;
                 InvalidateArrange();
             }
         }
@@ -323,7 +330,7 @@ namespace PF.UI.Views.Controls
                 return;
 
             var rect = new Rect(RenderSize);
-            rect.Inflate(_effect.Pad, _effect.Pad);
+            rect.Inflate(_pad, _pad);
             rect = TransformToVisual(parent).TransformBounds(rect);
             if (rect != _brush.Viewbox)
                 _brush.Viewbox = rect;

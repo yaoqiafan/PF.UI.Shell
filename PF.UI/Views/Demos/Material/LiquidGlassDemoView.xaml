@@ -47,7 +47,7 @@
         </Style>
 
         <!-- 四个参数由页面顶部的滑块统一调 -->
-        <Style x:Key="TunedGlass" TargetType="controls:LiquidGlass">
+        <Style x:Key="TunedGlass" TargetType="pf:LiquidGlass">
             <Setter Property="Refraction" Value="{Binding Value, ElementName=RefractionSlider}" />
             <Setter Property="BlurRadius" Value="{Binding Value, ElementName=BlurSlider}" />
             <Setter Property="Dispersion" Value="{Binding Value, ElementName=DispersionSlider}" />
@@ -94,7 +94,7 @@
                                 <pf:PackIcon Kind="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
                                              Width="20" Height="20" HorizontalAlignment="Center"
                                              Foreground="{TemplateBinding Foreground}" />
-                                <TextBlock Text="{TemplateBinding Content}" FontSize="11" Margin="0,2,0,0"
+                                <TextBlock Text="{TemplateBinding Content}" FontSize="12.5" FontWeight="SemiBold" Margin="0,1,0,0"
                                            HorizontalAlignment="Center" Foreground="{TemplateBinding Foreground}" />
                             </StackPanel>
                         </Grid>
@@ -114,7 +114,7 @@
 
         <!-- 圆钮：平时是白色实心，按住时变大并变成玻璃，透出下面的轨道。
              大小用 Margin 变，不用缩放变换，这样玻璃的取景位置会跟着更新 -->
-        <Style x:Key="GlassKnob" TargetType="controls:LiquidGlass">
+        <Style x:Key="GlassKnob" TargetType="pf:LiquidGlass">
             <Setter Property="CornerRadius" Value="40" />
             <Setter Property="Tint" Value="White" />
             <Setter Property="TintOpacity" Value="1" />
@@ -146,7 +146,7 @@
                                 <Border x:Name="OnRail" CornerRadius="16" Opacity="0" Background="{DynamicResource PrimaryBrush}" />
                             </Grid>
                             <Grid x:Name="Mover" Width="40" Height="26" Margin="3,0,0,0" HorizontalAlignment="Left">
-                                <controls:LiquidGlass x:Name="Knob" Style="{StaticResource GlassKnob}"
+                                <pf:LiquidGlass x:Name="Knob" Style="{StaticResource GlassKnob}"
                                                       Backdrop="{Binding ElementName=Rail}" />
                             </Grid>
                         </Grid>
@@ -211,7 +211,7 @@
                                         <Thumb.Template>
                                             <ControlTemplate TargetType="Thumb">
                                                 <Grid Width="40" Height="26" Background="Transparent">
-                                                    <controls:LiquidGlass x:Name="Knob" Style="{StaticResource GlassKnob}"
+                                                    <pf:LiquidGlass x:Name="Knob" Style="{StaticResource GlassKnob}"
                                                                           Backdrop="{Binding Tag, RelativeSource={RelativeSource AncestorType=Track}}" />
                                                 </Grid>
                                                 <ControlTemplate.Triggers>
@@ -236,7 +236,7 @@
     </UserControl.Resources>
 
     <controls:DemoPage Title="液态玻璃（样板）"
-                       Subtitle="边缘折射 · 色散 · 高光，用像素着色器实现；只在演示程序里，还没有放进控件库">
+                       Subtitle="边缘折射 · 色散 · 高光 · 水滴融合，用像素着色器实现">
         <controls:DemoPage.HeaderExtra>
             <Border CornerRadius="8" Padding="12,8" MinWidth="220"
                     Background="{DynamicResource SecondaryRegionBrush}">
@@ -353,12 +353,12 @@
                         </ScrollViewer>
 
                         <Canvas>
-                            <controls:LiquidGlass Style="{StaticResource TunedGlass}" Canvas.Left="60" Canvas.Top="150"
+                            <pf:LiquidGlass Style="{StaticResource TunedGlass}" Canvas.Left="60" Canvas.Top="150"
                                                   Width="300" Height="170" CornerRadius="44" TintOpacity="0.08" Cursor="SizeAll"
                                                   Backdrop="{Binding ElementName=ArtScroll}"
                                                   MouseLeftButtonDown="OnGlassMouseDown" MouseMove="OnGlassMouseMove"
                                                   MouseLeftButtonUp="OnGlassMouseUp" />
-                            <controls:LiquidGlass Style="{StaticResource TunedGlass}" Canvas.Left="480" Canvas.Top="190"
+                            <pf:LiquidGlass Style="{StaticResource TunedGlass}" Canvas.Left="480" Canvas.Top="190"
                                                   Width="140" Height="140" CornerRadius="70" TintOpacity="0" Cursor="SizeAll"
                                                   Backdrop="{Binding ElementName=ArtScroll}"
                                                   MouseLeftButtonDown="OnGlassMouseDown" MouseMove="OnGlassMouseMove"
@@ -400,32 +400,32 @@
                         </ScrollViewer>
 
                         <!-- 悬浮工具条 -->
-                        <controls:LiquidGlass Style="{StaticResource TunedGlass}" Backdrop="{Binding ElementName=ListScroll}"
+                        <pf:LiquidGlass Style="{StaticResource TunedGlass}" Backdrop="{Binding ElementName=ListScroll}"
                                               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,24,40"
-                                              CornerRadius="30" TintOpacity="0.5">
+                                              CornerRadius="30" TintOpacity="0.72">
                             <StackPanel Margin="7">
                                 <Button Style="{StaticResource GlassIconButton}" ToolTip="放大"><pf:PackIcon Kind="MagnifyPlusOutline" Width="22" Height="22" /></Button>
                                 <Button Style="{StaticResource GlassIconButton}" ToolTip="缩小"><pf:PackIcon Kind="MagnifyMinusOutline" Width="22" Height="22" /></Button>
                                 <Button Style="{StaticResource GlassIconButton}" ToolTip="测量"><pf:PackIcon Kind="Ruler" Width="22" Height="22" /></Button>
                                 <Button Style="{StaticResource GlassIconButton}" ToolTip="标注"><pf:PackIcon Kind="Pencil" Width="22" Height="22" /></Button>
                             </StackPanel>
-                        </controls:LiquidGlass>
+                        </pf:LiquidGlass>
 
                         <!-- 底部导航条和旁边的圆形按钮 -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,24">
-                            <controls:LiquidGlass Style="{StaticResource TunedGlass}" Backdrop="{Binding ElementName=ListScroll}"
-                                                  CornerRadius="32" TintOpacity="0.5" Height="64">
+                            <pf:LiquidGlass Style="{StaticResource TunedGlass}" Backdrop="{Binding ElementName=ListScroll}"
+                                                  CornerRadius="32" TintOpacity="0.72" Height="64">
                                 <StackPanel Orientation="Horizontal" Margin="6">
                                     <RadioButton Style="{StaticResource GlassNavItem}" Tag="{x:Static pf:PackIconKind.HomeOutline}" Content="总览" IsChecked="True" />
                                     <RadioButton Style="{StaticResource GlassNavItem}" Tag="{x:Static pf:PackIconKind.ChartLine}" Content="趋势" />
                                     <RadioButton Style="{StaticResource GlassNavItem}" Tag="{x:Static pf:PackIconKind.BellOutline}" Content="消息" />
                                     <RadioButton Style="{StaticResource GlassNavItem}" Tag="{x:Static pf:PackIconKind.CogOutline}" Content="设置" />
                                 </StackPanel>
-                            </controls:LiquidGlass>
-                            <controls:LiquidGlass Style="{StaticResource TunedGlass}" Backdrop="{Binding ElementName=ListScroll}"
-                                                  CornerRadius="32" TintOpacity="0.5" Width="64" Height="64" Margin="12,0,0,0">
+                            </pf:LiquidGlass>
+                            <pf:LiquidGlass Style="{StaticResource TunedGlass}" Backdrop="{Binding ElementName=ListScroll}"
+                                                  CornerRadius="32" TintOpacity="0.72" Width="64" Height="64" Margin="12,0,0,0">
                                 <Button Style="{StaticResource GlassIconButton}" ToolTip="搜索"><pf:PackIcon Kind="Magnify" Width="24" Height="24" /></Button>
-                            </controls:LiquidGlass>
+                            </pf:LiquidGlass>
                         </StackPanel>
                     </Grid>
                 </StackPanel>
@@ -451,8 +451,48 @@
                 </StackPanel>
             </Border>
 
-            <!-- ═══════════ 4. 用法 ═══════════ -->
-            <TextBlock Text="4. 用法与限制" Style="{StaticResource SectionTitle}" />
+            <!-- ═══════════ 4. 控件质感 ═══════════ -->
+            <TextBlock Text="4. 库里的控件：滑动聚合" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="这些是控件库原有的控件，没有单独写样式。点窗口右上角的水滴按钮切换控件质感：选液态玻璃后，切换时选中块会拉长、断开，再融进新的一项；左边的侧边菜单也一样。连续快速点几下，水滴会直接流向最后点的那一项。" />
+                    <WrapPanel Margin="0,4,0,10">
+                        <pf:ButtonGroup Width="340" Margin="0,0,24,14">
+                            <RadioButton Content="自动" IsChecked="True" />
+                            <RadioButton Content="手动" />
+                            <RadioButton Content="单步" />
+                            <RadioButton Content="维护" />
+                        </pf:ButtonGroup>
+                        <pf:ButtonGroup Width="340" Style="{StaticResource ButtonGroupSolid}" Margin="0,0,0,14">
+                            <RadioButton Content="班次 A" />
+                            <RadioButton Content="班次 B" IsChecked="True" />
+                            <RadioButton Content="班次 C" />
+                        </pf:ButtonGroup>
+                    </WrapPanel>
+                    <UniformGrid Columns="2" Margin="0,0,0,14">
+                        <TabControl Style="{StaticResource TabControlCapsule}" Height="96" Margin="0,0,12,0">
+                            <TabItem Header="温度曲线"><TextBlock Margin="14" Text="设定 185.0 ℃，实际 184.7 ℃" /></TabItem>
+                            <TabItem Header="压力曲线"><TextBlock Margin="14" Text="真空 -42 kPa" /></TabItem>
+                            <TabItem Header="运行日志"><TextBlock Margin="14" Text="07:16 配方已下发" /></TabItem>
+                        </TabControl>
+                        <TabControl Style="{StaticResource TabControlCapsuleSolid}" Height="96" Margin="12,0,0,0">
+                            <TabItem Header="参数"><TextBlock Margin="14" Text="速度 120 mm/s" /></TabItem>
+                            <TabItem Header="报警"><TextBlock Margin="14" Text="没有未处理的报警" /></TabItem>
+                            <TabItem Header="统计"><TextBlock Margin="14" Text="完成 412 / 800" /></TabItem>
+                        </TabControl>
+                    </UniformGrid>
+                    <DockPanel>
+                        <ToggleButton Style="{StaticResource ToggleButtonSwitch}" Content="真空吸附" IsChecked="True" Height="26" Margin="0,30,24,0" />
+                        <ToggleButton Style="{StaticResource ToggleButtonSwitch}" Content="安全门联锁" Margin="0,30,32,0" />
+                        <Slider Maximum="100" Value="55" Margin="0,40,0,0" VerticalAlignment="Center"
+                                pf:TipElement.Visibility="Visible" pf:TipElement.Placement="Top" pf:TipElement.StringFormat="0 mm/s" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════ 5. 用法 ═══════════ -->
+            <TextBlock Text="5. 用法与限制" Style="{StaticResource SectionTitle}" />
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"
