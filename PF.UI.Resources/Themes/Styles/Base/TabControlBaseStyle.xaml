@@ -198,14 +198,24 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <Setter Property="Background" Value="{Binding Path=(pf:TitleElement.Background),RelativeSource={RelativeSource TemplatedParent}}" TargetName="BorderRoot" />
                             <Setter Property="TextElement.Foreground" Value="{Binding Path=(pf:TitleElement.Foreground),RelativeSource={RelativeSource TemplatedParent}}" TargetName="contentPresenter" />
                         </Trigger>
-                        <!--  液态玻璃：底色和边框由水滴画，自己只留文字和图标  -->
+                        <!--  液态玻璃：底色和边框由水滴画，自己只留文字和图标；文字颜色也不跟着选中变，水滴盖到哪里由它换色  -->
                         <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=TabControl}}" Value="True">
                             <Setter TargetName="BorderRoot" Property="Background" Value="Transparent" />
                             <Setter TargetName="BorderRoot" Property="BorderBrush" Value="Transparent" />
                             <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Inset" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="BorderRoot" Property="CornerRadius" Value="8" />
+                            <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
                         </DataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=TabControl}}" Value="True" />
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="BorderRoot" Property="Background" Value="{DynamicResource ItemHoverBrush}" />
+                        </MultiDataTrigger>
                         <Trigger Property="TabStripPlacement" Value="Left">
                             <Setter Property="Margin" Value="0,-1,0,0" />
                         </Trigger>

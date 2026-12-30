@@ -47,7 +47,7 @@
                             <!--  液态玻璃的底槽，水滴在上面滑动  -->
                             <Border x:Name="LiquidTrack" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
                             <ItemsPresenter x:Name="Items" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                            <pf:ButtonGroupIndicator Backdrop="{Binding ElementName=Items}" Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" LiquidFill="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
+                            <pf:ButtonGroupIndicator Backdrop="{Binding ElementName=Items}" Fill="{Binding Path=(pf:VisualElement.HighlightBorderBrush), RelativeSource={RelativeSource TemplatedParent}}" LiquidFill="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" LiquidInk="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>

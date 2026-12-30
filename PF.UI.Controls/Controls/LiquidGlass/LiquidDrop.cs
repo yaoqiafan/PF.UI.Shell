@@ -14,6 +14,12 @@ internal struct LiquidLook
     /// <summary>盖在背景上面的着色，透明度是浓度。背景不透明时只有它能看见。</summary>
     public Color Tint;
 
+    /// <summary>水滴里文字换成的颜色；null 时不换。</summary>
+    public Brush? Ink;
+
+    /// <summary>文字原来的颜色，只换这个颜色，彩色图标和图片不动。</summary>
+    public Brush? InkSource;
+
     /// <summary>最外沿的折射位移。</summary>
     public double Refraction;
 
@@ -34,7 +40,7 @@ internal struct LiquidLook
 }
 
 /// <summary>
-///     会融合的玻璃水滴：两块圆角矩形，中间可以连一段脖子，接缝处圆滑过渡。
+///     会融合的玻璃水滴：三块圆角矩形，接缝处圆滑过渡。
 ///     只是一个绘图层，由 <see cref="SlidingIndicator" />、<see cref="SliderTip" /> 挂在自己下面，不参与布局。
 /// </summary>
 internal sealed class LiquidDrop : DrawingVisual
@@ -57,19 +63,13 @@ internal sealed class LiquidDrop : DrawingVisual
     /// <summary>画出水滴。</summary>
     /// <param name="owner">挂着这个绘图层的元素，坐标都以它为准。</param>
     /// <param name="backdrop">玻璃背后的元素，不能包含 owner；null 时只有底色。</param>
-    /// <param name="a">第一块。</param>
-    /// <param name="radiusA">第一块的圆角。</param>
-    /// <param name="b">第二块；只要一块时与 a 相同。</param>
-    /// <param name="radiusB">第二块的圆角。</param>
-    /// <param name="neck">连着两块的脖子；断开后或只有一块时传 Empty。</param>
-    /// <param name="merge">合并范围：接缝处圆滑过渡的大小；0 不融合。</param>
+    /// <param name="state">三块的位置、大小、圆角和合并范围。</param>
     /// <param name="look">外观。</param>
     /// <param name="reserve">动画期间预留的范围，避免每一帧都换大小；可以是 Empty。</param>
-    public void Render(FrameworkElement owner, FrameworkElement? backdrop, Rect a, double radiusA, Rect b, double radiusB,
-        Rect neck, double merge, in LiquidLook look, Rect reserve)
+    public void Render(FrameworkElement owner, FrameworkElement? backdrop, in LiquidState state, in LiquidLook look, Rect reserve)
     {
-        var region = Rect.Union(Rect.Union(a, b), reserve);
-        var margin = Math.Ceiling(look.ShadowSize + merge / 4 + 2);
+        var region = Rect.Union(Rect.Union(state.A, state.B), reserve);
+        var margin = Math.Ceiling(look.ShadowSize + state.Merge / 4 + 2);
         region.Inflate(margin, margin);
         region = SnapToDevice(owner, region);
         if (region.Width <= 0 || region.Height <= 0 || region.Width > MaxExtent || region.Height > MaxExtent)
@@ -100,16 +100,17 @@ internal sealed class LiquidDrop : DrawingVisual
         }
 
         _effect.ElementSize = region.Size;
-        _effect.BoxA = ToBox(a, region);
-        _effect.BoxB = ToBox(b, region);
-        _effect.BoxC = neck.IsEmpty
-            ? new Point4D(a.X + a.Width / 2 - region.X, a.Y + a.Height / 2 - region.Y, 0, 0)
-            : ToBox(neck, region);
-        _effect.Shape = new Point4D(radiusA, radiusB, merge, look.Bezel);
+        _effect.BoxA = ToBox(state.A, region);
+        _effect.BoxB = ToBox(state.B, region);
+        _effect.BoxC = ToBox(state.C, region);
+        _effect.Shape = new Point4D(state.RadiusA, state.RadiusB, state.Merge, look.Bezel);
         _effect.Optics = new Point4D(look.Refraction, 0.1, look.Highlight, look.Shadow);
         _effect.Finish = new Point4D(look.ShadowSize, look.ShadowSize / 5, 1, look.Edge);
         _effect.Tint = look.Tint;
         (_effect.FillTop, _effect.FillBottom) = GetColors(look.Fill);
+        var recolor = look is { Ink: SolidColorBrush, InkSource: SolidColorBrush };
+        _effect.Ink = recolor ? ((SolidColorBrush) look.Ink!).Color : Colors.Transparent;
+        _effect.InkSource = recolor ? ((SolidColorBrush) look.InkSource!).Color : Colors.Black;
         Effect = _effect;
     }
 

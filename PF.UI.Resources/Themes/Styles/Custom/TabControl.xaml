@@ -379,7 +379,7 @@
                                 SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                         </Border>
                         <!--  只在液态玻璃质感下出现；标准质感由各标签自己画选中  -->
-                        <pf:TabCapsuleIndicator Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Backdrop="{Binding ElementName=headerPanel}" LiquidFill="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}" />
+                        <pf:TabCapsuleIndicator Grid.Row="0" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="2" Backdrop="{Binding ElementName=headerPanel}" LiquidFill="{Binding Path=(pf:TitleElement.Background), RelativeSource={RelativeSource TemplatedParent}}" LiquidInk="{Binding Path=(pf:TitleElement.Foreground), RelativeSource={RelativeSource TemplatedParent}}" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">

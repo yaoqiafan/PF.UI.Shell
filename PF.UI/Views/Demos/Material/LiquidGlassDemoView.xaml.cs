@@ -52,6 +52,7 @@ namespace PF.UI.Views.Demos
             if (AutoScrollBox.IsChecked == true)
                 CompositionTarget.Rendering += OnAutoScroll;
             LiquidGlassSupport.ForceFallback = FallbackBox.IsChecked == true;
+            LiquidGlassSupport.Motion = _motion;
             UpdateStatus();
         }
 
@@ -59,8 +60,17 @@ namespace PF.UI.Views.Demos
         {
             LiquidGlassSupport.Changed -= OnSupportChanged;
             CompositionTarget.Rendering -= OnAutoScroll;
-            // 强制退回只用来在这一页预览，离开后恢复
+            // 强制退回和固定动效只用来在这一页预览，离开后恢复
             LiquidGlassSupport.ForceFallback = false;
+            LiquidGlassSupport.Motion = LiquidMotion.Random;
+        }
+
+        private LiquidMotion _motion = LiquidMotion.Random;
+
+        private void OnMotionChecked(object sender, RoutedEventArgs e)
+        {
+            if (e.OriginalSource is RadioButton { Tag: LiquidMotion motion })
+                LiquidGlassSupport.Motion = _motion = motion;
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateStatus();

@@ -11,7 +11,7 @@ namespace PF.UI.Controls;
 [TemplateVisualState(GroupName = "CommonStates", Name = TemplateStateNormal)]
 [TemplateVisualState(GroupName = "CommonStates", Name = TemplateStateMousePressed)]
 [TemplateVisualState(GroupName = "CommonStates", Name = TemplateStateMouseOut)]
-public class Ripple : ContentControl
+public partial class Ripple : ContentControl
 {
     public const string TemplateStateNormal = "Normal";
     public const string TemplateStateMousePressed = "MousePressed";
@@ -44,6 +44,12 @@ public class Ripple : ContentControl
             if (ripple._dimmed)
             {
                 ripple.Undim();
+                continue;
+            }
+
+            if (ripple._liquidPressed)
+            {
+                ripple.ReleaseLiquid();
                 continue;
             }
 
@@ -80,8 +86,13 @@ public class Ripple : ContentControl
             if (pos.X < 0 || pos.Y < 0 || pos.X >= ripple.ActualWidth || pos.Y >= ripple.ActualHeight)
             {
                 if (ripple._dimmed) ripple.Undim();
+                else if (ripple._liquidPressed) ripple.ReleaseLiquid();
                 else VisualStateManager.GoToState(ripple, TemplateStateMouseOut, true);
                 (toRemove ??= new List<Ripple>()).Add(ripple);
+            }
+            else if (ripple._liquidPressed)
+            {
+                ripple.MoveGlow(pos);
             }
         }
 
@@ -143,6 +154,10 @@ public class Ripple : ContentControl
                 SetCurrentValue(OpacityProperty, 0.6);
                 PressedInstances.Add(this);
             }
+        }
+        else if (!RippleAssist.GetIsDisabled(this) && LiquidGlassSupport.IsActive)
+        {
+            PressLiquid(e.GetPosition(this));
         }
         else if (!RippleAssist.GetIsDisabled(this))
         {

@@ -456,7 +456,18 @@
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="这些是控件库原有的控件，没有单独写样式。点窗口右上角的水滴按钮切换控件质感：选液态玻璃后，切换时选中块会拉长、断开，再融进新的一项；左边的侧边菜单也一样。连续快速点几下，水滴会直接流向最后点的那一项。" />
+                               Text="这些是控件库原有的控件，没有单独写样式。点窗口右上角的水滴按钮切换控件质感：选液态玻璃后，切换时选中块像水滴一样流到新的一项；左边的侧边菜单也一样。动效有五种，默认每次随机，也可以在下面固定一种逐个比较。连续快速点几下，水滴会直接流向最后点的那一项。" />
+                    <DockPanel Margin="0,4,0,14">
+                        <TextBlock Text="聚合动效" Width="72" VerticalAlignment="Center" />
+                        <pf:ButtonGroup x:Name="MotionGroup" Width="520" HorizontalAlignment="Left" RadioButton.Checked="OnMotionChecked">
+                            <RadioButton Content="随机" Tag="{x:Static pf:LiquidMotion.Random}" IsChecked="True" />
+                            <RadioButton Content="拉断" Tag="{x:Static pf:LiquidMotion.Split}" />
+                            <RadioButton Content="果冻" Tag="{x:Static pf:LiquidMotion.Stretch}" />
+                            <RadioButton Content="水珠" Tag="{x:Static pf:LiquidMotion.Beads}" />
+                            <RadioButton Content="凝珠" Tag="{x:Static pf:LiquidMotion.Condense}" />
+                            <RadioButton Content="搭桥" Tag="{x:Static pf:LiquidMotion.Bridge}" />
+                        </pf:ButtonGroup>
+                    </DockPanel>
                     <WrapPanel Margin="0,4,0,10">
                         <pf:ButtonGroup Width="340" Margin="0,0,24,14">
                             <RadioButton Content="自动" IsChecked="True" />
@@ -488,6 +499,14 @@
                         <Slider Maximum="100" Value="55" Margin="0,40,0,0" VerticalAlignment="Center"
                                 pf:TipElement.Visibility="Visible" pf:TipElement.Placement="Top" pf:TipElement.StringFormat="0 mm/s" />
                     </DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,18,0,8"
+                               Text="按钮：液态玻璃下没有水波纹，按下处亮起一团柔光，按钮轻轻压扁，松开弹回。切回标准质感再点，是原来的水波纹。" />
+                    <WrapPanel>
+                        <Button Content="启动" Width="120" Style="{StaticResource ButtonPrimary}" Margin="0,0,12,0" />
+                        <Button Content="复位" Width="120" Margin="0,0,12,0" />
+                        <Button Content="急停" Width="120" Style="{StaticResource ButtonDanger}" Margin="0,0,12,0" />
+                        <Button Content="保存当前配方并下发到设备" Width="260" />
+                    </WrapPanel>
                 </StackPanel>
             </Border>
 

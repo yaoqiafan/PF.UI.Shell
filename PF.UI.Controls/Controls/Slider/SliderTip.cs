@@ -160,7 +160,8 @@ public class SliderTip : FrameworkElement
             knob.Y + knob.Height / 2 + (target.Y + target.Height / 2 - knob.Y - knob.Height / 2) * t - bubble.Height / 2);
 
         _drop.Opacity = Math.Min(t * 5, 1);
-        _drop.Render(this, null, knob, knob.Height / 2, bubble, Math.Min(bubble.Height / 2, 10), GetNeck(knob, bubble, t), 14 * Math.Min(t * 4, 1), new LiquidLook
+        var state = new LiquidState(knob, knob.Height / 2, bubble, Math.Min(bubble.Height / 2, 10), GetNeck(knob, bubble, t), 14 * Math.Min(t * 4, 1), 0);
+        _drop.Render(this, null, state, new LiquidLook
         {
             Fill = Fill,
             Refraction = 0,

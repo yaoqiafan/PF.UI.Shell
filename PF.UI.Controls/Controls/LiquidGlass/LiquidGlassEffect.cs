@@ -8,7 +8,7 @@ namespace PF.UI.Controls;
 
 /// <summary>
 ///     液态玻璃着色器（Shaders/LiquidGlass.fx，ps_3_0）的包装：把套用元素的画面当作“玻璃背后”，
-///     画出两块圆角矩形平滑合并成的玻璃，带边缘折射、色散、高光和投影。
+///     画出三块圆角矩形平滑合并成的玻璃，带边缘折射、色散、高光和投影。
 ///     一般不直接用，由 <see cref="LiquidGlass" />、<see cref="LiquidDrop" /> 设置。
 /// </summary>
 /// <remarks>寄存器编号、每个分量的含义以 LiquidGlass.fx 为准。</remarks>
@@ -44,6 +44,8 @@ internal sealed class LiquidGlassEffect : ShaderEffect
         UpdateShaderValue(TintProperty);
         UpdateShaderValue(FillTopProperty);
         UpdateShaderValue(FillBottomProperty);
+        UpdateShaderValue(InkProperty);
+        UpdateShaderValue(InkSourceProperty);
     }
 
     public static readonly DependencyProperty BackdropProperty =
@@ -137,6 +139,24 @@ internal sealed class LiquidGlassEffect : ShaderEffect
     {
         get => (Color) GetValue(FillBottomProperty);
         set => SetValue(FillBottomProperty, value);
+    }
+
+    public static readonly DependencyProperty InkProperty = Register(nameof(Ink), 11, Colors.Transparent);
+
+    /// <summary>玻璃里的文字换成这个颜色，透明度是程度，0 不换。</summary>
+    public Color Ink
+    {
+        get => (Color) GetValue(InkProperty);
+        set => SetValue(InkProperty, value);
+    }
+
+    public static readonly DependencyProperty InkSourceProperty = Register(nameof(InkSource), 12, Colors.Black);
+
+    /// <summary>文字原来的颜色，只换和它接近的像素。</summary>
+    public Color InkSource
+    {
+        get => (Color) GetValue(InkSourceProperty);
+        set => SetValue(InkSourceProperty, value);
     }
 
     private static DependencyProperty Register<T>(string name, int register, T defaultValue) =>

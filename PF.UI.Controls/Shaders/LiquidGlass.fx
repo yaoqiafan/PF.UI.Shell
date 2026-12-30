@@ -1,7 +1,7 @@
 // 液态玻璃像素着色器（ps_3_0）。改完运行同目录的 build-shader.ps1 重新生成 LiquidGlass.ps。
 //
 // 输入是“玻璃背后的画面”，输出是玻璃本体加投影。玻璃的形状是三个圆角矩形的平滑合并：
-// 两块水滴 A、B，加上连着它们的脖子 C。脖子变细、收到 0 时就断开。只要一块玻璃时让三个矩形相同。
+// A、B、C，靠它们的位置和大小变化做出拉断、搭桥、汇聚等动效。不用的块放进别的块里，或收到 0。
 //
 // 长度单位都是 WPF 的设备无关像素（DIP），坐标原点在元素左上角。寄存器编号与 LiquidGlassEffect.cs 一致。
 
@@ -17,7 +17,9 @@ float4 Tint        : register(c6);  // 盖在背景上面的着色，A 是浓度
 float4 FillTop     : register(c7);  // 垫在背景下面的底色（背景透明的地方露出来），上缘
 float4 FillBottom  : register(c8);  // 同上，下缘；A 不用
 float4 PixelStep   : register(c9);  // WPF 填入：相邻两个屏幕像素的 uv 差（ddx.xy, ddy.xy）
-float4 BoxC        : register(c10); // 脖子，两头总是半圆
+float4 BoxC        : register(c10); // 圆角矩形 C，两头总是半圆：脖子、水珠或水桥
+float4 Ink         : register(c11); // 背景里的文字换成这个颜色，A 是程度，0 不换
+float4 InkSource   : register(c12); // 文字原来的颜色，A 不用
 
 // 圆角矩形：xy 是边线的外法线，z 是有向距离（内部为负）
 float3 RoundedBox(float2 p, float4 box, float radius)
@@ -82,7 +84,13 @@ float4 main(float2 uv : TEXCOORD) : COLOR
     float  top    = min(BoxA.y - BoxA.w, BoxB.y - BoxB.w);
     float  bottom = max(BoxA.y + BoxA.w, BoxB.y + BoxB.w);
     float3 fill   = lerp(FillTop.rgb, FillBottom.rgb, saturate((p.y - top) / max(bottom - top, 1)));
-    float3 color  = float3(red.r, green.g, blue.b) + fill * (1 - float3(red.a, green.a, blue.a));
+    float3 text   = float3(red.r, green.g, blue.b);
+
+    // 文字换色：只换和原色接近的像素，所以彩色图标和图片不变。半透明的边缘按比例比较，笔画边上不留旧颜色
+    float  match  = saturate(2.5 - 8 * length(green.rgb - InkSource.rgb * green.a) / max(green.a, 0.1));
+    text = lerp(text, Ink.rgb * float3(red.a, green.a, blue.a), Ink.a * match);
+
+    float3 color  = text + fill * (1 - float3(red.a, green.a, blue.a));
 
     float gray = dot(color, float3(0.299, 0.587, 0.114));
     color = saturate(lerp(gray.xxx, color, Finish.z));
