@@ -85,6 +85,13 @@ namespace PF.UI.ViewModels
                         Description = "动画开关 AnimationAssist 与各项动效（按实施计划分批加入）",
                         ViewName = nameof(MotionDemoView),
                         Icon = PackIconKind.MotionPlayOutline
+                    },
+                    new NavItem
+                    {
+                        Title = "液态玻璃（样板）",
+                        Description = "LiquidGlass 样板：边缘折射、色散、高光，看效果和帧率",
+                        ViewName = nameof(LiquidGlassDemoView),
+                        Icon = PackIconKind.Blur
                     }
                 }
             });
