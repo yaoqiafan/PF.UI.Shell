@@ -65,17 +65,23 @@ internal sealed class LiquidDrop : DrawingVisual
     /// <param name="backdrop">玻璃背后的元素，不能包含 owner；null 时只有底色。</param>
     /// <param name="state">三块的位置、大小、圆角和合并范围。</param>
     /// <param name="look">外观。</param>
-    /// <param name="reserve">动画期间预留的范围，避免每一帧都换大小；可以是 Empty。</param>
-    public void Render(FrameworkElement owner, FrameworkElement? backdrop, in LiquidState state, in LiquidLook look, Rect reserve)
+    /// <param name="reserve">动画期间预留的范围，避免每一帧都换大小；停着时是 <see cref="LiquidReserve.None" />。</param>
+    public void Render(FrameworkElement owner, FrameworkElement? backdrop, in LiquidState state, in LiquidLook look, in LiquidReserve reserve)
     {
-        var region = Rect.Union(Rect.Union(state.A, state.B), reserve);
-        var margin = Math.Ceiling(look.ShadowSize + state.Merge / 4 + 2);
+        var region = Rect.Union(Rect.Union(state.A, state.B), reserve.Area);
+        var margin = Math.Ceiling(look.ShadowSize + Math.Max(state.Merge, reserve.Merge) / 4 + 2);
         region.Inflate(margin, margin);
         region = SnapToDevice(owner, region);
         if (region.Width <= 0 || region.Height <= 0 || region.Width > MaxExtent || region.Height > MaxExtent)
         {
             Clear();
             return;
+        }
+
+        // 着色完全不透明时（停着的开关圆钮）背景看不见，断开引用，背景变化就不会带着这里重画
+        if (look.Tint.A == 255)
+        {
+            backdrop = null;
         }
 
         _brush.Visual = backdrop;
@@ -103,6 +109,7 @@ internal sealed class LiquidDrop : DrawingVisual
         _effect.BoxA = ToBox(state.A, region);
         _effect.BoxB = ToBox(state.B, region);
         _effect.BoxC = ToBox(state.C, region);
+        _effect.Blocks = state.IsSingle ? 1 : 3;
         _effect.Shape = new Point4D(state.RadiusA, state.RadiusB, state.Merge, look.Bezel);
         _effect.Optics = new Point4D(look.Refraction, 0.1, look.Highlight, look.Shadow);
         _effect.Finish = new Point4D(look.ShadowSize, look.ShadowSize / 5, 1, look.Edge);

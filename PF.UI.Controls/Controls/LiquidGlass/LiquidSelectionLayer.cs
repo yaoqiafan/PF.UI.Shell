@@ -268,7 +268,7 @@ internal sealed class LiquidSelectionLayer : Adorner
 
         var t = (double) GetValue(ProgressProperty);
         _drop.Opacity = _target == null ? 1 : 1 - LiquidFlow.Smooth((t - Settle) / (1 - Settle));
-        var reserve = t < 1 ? Rect.Union(Rect.Union(_from, _start.B), _to) : Rect.Empty;
+        var reserve = t < 1 ? LiquidFlow.Reserve(_start, _from, _to) : LiquidReserve.None;
         _drop.Render(this, _items, Flow(t), _look, reserve);
     }
 

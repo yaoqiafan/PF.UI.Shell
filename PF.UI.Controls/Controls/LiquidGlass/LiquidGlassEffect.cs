@@ -46,6 +46,7 @@ internal sealed class LiquidGlassEffect : ShaderEffect
         UpdateShaderValue(FillBottomProperty);
         UpdateShaderValue(InkProperty);
         UpdateShaderValue(InkSourceProperty);
+        UpdateShaderValue(BlocksProperty);
     }
 
     public static readonly DependencyProperty BackdropProperty =
@@ -157,6 +158,15 @@ internal sealed class LiquidGlassEffect : ShaderEffect
     {
         get => (Color) GetValue(InkSourceProperty);
         set => SetValue(InkSourceProperty, value);
+    }
+
+    public static readonly DependencyProperty BlocksProperty = Register(nameof(Blocks), 13, 1.0);
+
+    /// <summary>1 = 只有 A 一块，不算 B、C；3 = 三块合并。</summary>
+    public double Blocks
+    {
+        get => (double) GetValue(BlocksProperty);
+        set => SetValue(BlocksProperty, value);
     }
 
     private static DependencyProperty Register<T>(string name, int register, T defaultValue) =>

@@ -170,6 +170,6 @@ public class SliderTip : FrameworkElement
             Edge = 0.1,
             Shadow = 0.8,
             ShadowSize = 8
-        }, Rect.Union(knob, target));
+        }, new LiquidReserve(Rect.Union(knob, target), 14));
     }
 }

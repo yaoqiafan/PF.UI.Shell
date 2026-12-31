@@ -207,7 +207,7 @@ public abstract partial class SlidingIndicator
 
         var t = (double) GetValue(ProgressProperty);
         var state = Flow(t);
-        var reserve = t < 1 && !_from.IsEmpty ? Rect.Union(Rect.Union(_from, _start.B), _to) : Rect.Empty;
+        var reserve = t < 1 && !_from.IsEmpty ? LiquidFlow.Reserve(_start, _from, _to) : LiquidReserve.None;
         _drop.Render(this, backdrop, state, GetLiquidLook(state.Motion), reserve);
     }
 }

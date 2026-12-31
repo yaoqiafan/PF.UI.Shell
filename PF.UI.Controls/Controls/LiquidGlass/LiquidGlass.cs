@@ -44,6 +44,7 @@ namespace PF.UI.Controls
         private readonly Border _lens;
         private readonly Border _fallback;
         private double _pad;
+        private bool _glass;
 
         public LiquidGlass()
         {
@@ -54,7 +55,8 @@ namespace PF.UI.Controls
                 Effect = _effect,
                 IsHitTestVisible = false,
                 Visibility = Visibility.Collapsed,
-                Child = new Border { ClipToBounds = true, Child = _view }
+                // 透明底保证没有背景画面时，着色器收到的范围仍是这么大
+                Child = new Border { ClipToBounds = true, Background = Brushes.Transparent, Child = _view }
             };
 
             // 与库里 Growl 半透明材质同一组画刷
@@ -262,6 +264,8 @@ namespace PF.UI.Controls
         {
             LiquidGlassSupport.Changed -= OnSupportChanged;
             LayoutUpdated -= OnLayoutUpdated;
+            // 放开对背景的引用，重新加载时 UpdateMode 会接上
+            _brush.Visual = null;
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateMode();
@@ -289,10 +293,17 @@ namespace PF.UI.Controls
                 reason ??= "背景包含了玻璃自己";
 
             var glass = reason == null;
-            _brush.Visual = glass ? Backdrop : null;
+            _glass = glass;
             _lens.Visibility = glass ? Visibility.Visible : Visibility.Collapsed;
             _fallback.Visibility = glass ? Visibility.Collapsed : Visibility.Visible;
             SetValue(FallbackReasonPropertyKey, reason);
+            UpdateBackdrop();
+        }
+
+        /// <summary>着色完全不透明时背景看不见，断开引用，背景变化就不会带着玻璃重画。</summary>
+        private void UpdateBackdrop()
+        {
+            _brush.Visual = _glass && _effect.Tint.A < 255 ? Backdrop : null;
             UpdateViewbox();
         }
 
@@ -312,7 +323,11 @@ namespace PF.UI.Controls
             _effect.FillTop = color;
             _effect.FillBottom = color;
             color.A = (byte) Math.Round(255 * Math.Clamp(TintOpacity, 0, 1));
+            var opaque = color.A == 255;
+            var changed = opaque != (_effect.Tint.A == 255);
             _effect.Tint = color;
+            if (changed && IsLoaded)
+                UpdateBackdrop();
 
             // 模糊后的画面在最外一圈会变淡，多取一个模糊半径，玻璃范围内就不受影响
             var pad = Math.Max(ShadowExtent, Math.Ceiling(blur));

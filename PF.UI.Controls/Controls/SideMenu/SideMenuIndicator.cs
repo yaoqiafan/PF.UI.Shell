@@ -176,6 +176,9 @@ public class SideMenuIndicator : SlidingIndicator
         return shape;
     }
 
+    /// <summary>单独的色条：没有颜色（微浮雕），或者底块正在画水滴时，都没有东西可画。</summary>
+    protected override bool IsIdle => BlockFill == null && (Fill == null || Host != null && GetIsLiquid(Host));
+
     /// <summary>底块变成水滴；单独的色条不变，见 <see cref="Draw" />。</summary>
     protected override bool SupportsLiquid(FrameworkElement host) => BlockFill != null;
 

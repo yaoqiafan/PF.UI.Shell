@@ -42,6 +42,14 @@ public abstract partial class SlidingIndicator : FrameworkElement
         Focusable = false;
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
+        IsVisibleChanged += (_, _) => UpdateTracking();
+        SizeChanged += (_, _) =>
+        {
+            if (!TracksLayout)
+            {
+                Update(false, false);
+            }
+        };
     }
 
     #region 附加属性（设在宿主上）
@@ -78,7 +86,8 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
     public static readonly DependencyProperty FillProperty = DependencyProperty.Register(
         nameof(Fill), typeof(Brush), typeof(SlidingIndicator),
-        new FrameworkPropertyMetadata(default(Brush), FrameworkPropertyMetadataOptions.AffectsRender));
+        new FrameworkPropertyMetadata(default(Brush), FrameworkPropertyMetadataOptions.AffectsRender,
+            (d, _) => ((SlidingIndicator) d).UpdateTracking()));
 
     /// <summary>指示的颜色（条的填充，或描边的颜色）。</summary>
     public Brush Fill
@@ -108,6 +117,12 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
     /// <summary>画出当前形状。</summary>
     protected abstract void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius);
+
+    /// <summary>位置会不会随窗口里别处的布局变化。只取决于自己大小的（开关）返回 false，不监听全局的 LayoutUpdated。</summary>
+    protected virtual bool TracksLayout => true;
+
+    /// <summary>现在没有东西可画（例如水滴已经代替了色条）：不监听布局，也不播放动画。</summary>
+    protected virtual bool IsIdle => false;
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
@@ -146,6 +161,7 @@ public abstract partial class SlidingIndicator : FrameworkElement
         }
 
         LiquidGlassSupport.Changed -= OnLiquidSupportChanged;
+        _active = _working = false;
         TrackLayout(false);
         ClearDrop();
         _host = null;
@@ -162,18 +178,59 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
         UpdateLiquid();
         var active = GetIsAnimated(this) && (_isLiquid || !IsLiquidOnly);
+        _active = active;
         Visibility = active ? Visibility.Visible : Visibility.Collapsed;
-        TrackLayout(active);
         if (active)
         {
             SetIsActive(_host, true);
             _to = Rect.Empty;
-            Update(false, true);
         }
         else
         {
             _host.ClearValue(IsActiveProperty);
         }
+
+        UpdateTracking();
+        if (active)
+        {
+            Update(false, true);
+        }
+
+        // 色条画不画取决于同一菜单里的底块是不是水滴，谁先更新不一定，所以都重新看一次
+        foreach (var peer in (_host.GetValue(PeersProperty) as List<SlidingIndicator>)?.ToArray() ?? Array.Empty<SlidingIndicator>())
+        {
+            if (!ReferenceEquals(peer, this))
+            {
+                peer.UpdateTracking();
+            }
+        }
+    }
+
+    private bool _active;
+    private bool _working;
+
+    /// <summary>
+    ///     看不见（在折叠的页里）或没有东西可画时不监听布局：LayoutUpdated 是全局的，窗口里每排一次版都会叫醒所有监听者。
+    ///     重新开始时直接对齐，不从旧位置滑过来。
+    /// </summary>
+    private void UpdateTracking()
+    {
+        var working = _active && IsVisible && !IsIdle;
+        TrackLayout(working && TracksLayout);
+        if (_working == working)
+        {
+            return;
+        }
+
+        _working = working;
+        _to = Rect.Empty;
+        BeginAnimation(ProgressProperty, null);
+        if (working)
+        {
+            Update(false, true);
+        }
+
+        InvalidateVisual();
     }
 
     private bool _tracking;
@@ -260,7 +317,7 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
     private void Update(bool animate, bool refind)
     {
-        if (_host == null || Visibility != Visibility.Visible)
+        if (_host == null || !_working)
         {
             return;
         }

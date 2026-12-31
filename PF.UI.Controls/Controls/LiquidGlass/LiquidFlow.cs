@@ -7,7 +7,19 @@ namespace PF.UI.Controls;
 ///     某一时刻水滴的样子：三块圆角矩形平滑合并成一片，对应着色器的 A、B、C。C 两头总是半圆，用作脖子、水珠或水桥。
 ///     不用的块放在别的块里面，或者大小为 0。Merge 是合并范围，0 不融合；Motion 是流动的程度，停下时 0，流动中间最大到 1。
 /// </summary>
-internal readonly record struct LiquidState(Rect A, double RadiusA, Rect B, double RadiusB, Rect C, double Merge, double Motion);
+internal readonly record struct LiquidState(Rect A, double RadiusA, Rect B, double RadiusB, Rect C, double Merge, double Motion)
+{
+    /// <summary>
+    ///     其实只有 A 一块，着色器可以少算两块。要看位置，不能只看 Merge 是不是 0：搭桥的第一帧 Merge 是 0，但有两块。
+    /// </summary>
+    public bool IsSingle => A == B && RadiusA == RadiusB && C.Width <= 0 && Merge <= 0;
+}
+
+/// <summary>流动期间预留的范围，和这期间最大的合并范围。绘图层按它定大小，整段动画只定一次，不用每帧重新分配。</summary>
+internal readonly record struct LiquidReserve(Rect Area, double Merge)
+{
+    public static LiquidReserve None { get; } = new(Rect.Empty, 0);
+}
 
 /// <summary>各种 <see cref="LiquidMotion" /> 的形状变化。只有算式，不碰界面。</summary>
 /// <remarks>
@@ -66,6 +78,18 @@ internal static class LiquidFlow
     {
         A = Rect.Offset(state.A, delta), B = Rect.Offset(state.B, delta), C = Rect.Offset(state.C, delta)
     };
+
+    /// <summary>从 <paramref name="start" /> 流到 <paramref name="to" /> 途中要用到的范围。</summary>
+    public static LiquidReserve Reserve(in LiquidState start, Rect from, Rect to)
+    {
+        var area = Rect.Union(Rect.Union(from, to), Rect.Union(start.A, start.B));
+        // 果冻、凝珠到位时会过头 3 px 再弹回来
+        area.Inflate(4, 4);
+        return new LiquidReserve(area, Math.Max(start.Merge, Math.Min(to.Width, to.Height) * MaxMerge));
+    }
+
+    /// <summary>各种动效里合并范围占目标较窄一边的比例，最大的是搭桥。</summary>
+    private const double MaxMerge = 0.7;
 
     private readonly record struct Path(Rect From, Rect To, bool Vertical, double Radius)
     {

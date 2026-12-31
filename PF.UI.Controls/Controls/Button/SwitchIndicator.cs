@@ -14,6 +14,9 @@ public class SwitchIndicator : SlidingIndicator
 
     protected override bool SupportsLiquid(FrameworkElement host) => true;
 
+    /// <summary>圆钮的位置只取决于轨道大小和 IsChecked。</summary>
+    protected override bool TracksLayout => false;
+
     protected override void Attach(FrameworkElement host)
     {
         host.AddHandler(ToggleButton.CheckedEvent, new RoutedEventHandler(OnToggled));
