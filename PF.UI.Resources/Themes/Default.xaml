@@ -436,29 +436,16 @@ Themes\Styles\Custom\Window.xaml
     <StackPanel FocusVisualStyle="{x:Null}" />
   </ItemsPanelTemplate>
   <local:ButtonGroupItemStyleSelector x:Key="ButtonGroupItemStyleSelector" />
-  <ControlTemplate x:Key="ColorPickerSliderThumb" TargetType="{x:Type Thumb}">
-    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-      <!-- 外环（白色） -->
-      <Ellipse Width="20" Height="20" Fill="Transparent" Stroke="White" StrokeThickness="2.5" />
-      <!-- 光晕（悬浮时显示） -->
-      <Ellipse x:Name="shadow" Width="28" Height="28" Fill="White" Opacity="0" />
+  <ControlTemplate x:Key="ColorPickerPanelThumb" TargetType="{x:Type Thumb}">
+    <Grid>
+      <Ellipse x:Name="Ring" Width="20" Height="20" Margin="-10,-10,0,0" Fill="Transparent" Stroke="White" StrokeThickness="2" Opacity="{Binding KnobOpacity, ElementName=Lens}" />
+      <!-- 只在液态玻璃质感下、按住时出现；着色要很淡，免得看不准颜色 -->
+      <pf:LiquidThumb x:Name="Lens" Fill="White" StartOpacity="0.02" TintOpacity="0.02" Knob="{Binding ElementName=Ring}" />
     </Grid>
     <ControlTemplate.Triggers>
-      <Trigger Property="IsMouseOver" Value="True">
-        <Trigger.EnterActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="shadow" Storyboard.TargetProperty="Opacity" To=".2" Duration="0:0:0.15" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.EnterActions>
-        <Trigger.ExitActions>
-          <BeginStoryboard>
-            <Storyboard>
-              <DoubleAnimation Storyboard.TargetName="shadow" Storyboard.TargetProperty="Opacity" To=".0" Duration="0:0:0.15" />
-            </Storyboard>
-          </BeginStoryboard>
-        </Trigger.ExitActions>
+      <!-- 点在取色板空白处时只捕获鼠标、没有 IsDragging，所以看捕获 -->
+      <Trigger Property="IsMouseCaptured" Value="True">
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -1250,6 +1237,37 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <ControlTemplate x:Key="ColorPickerSliderThumb" TargetType="{x:Type Thumb}">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+      <!-- 外环（白色） -->
+      <Ellipse x:Name="Ring" Width="20" Height="20" Fill="Transparent" Stroke="White" StrokeThickness="2.5" Opacity="{Binding KnobOpacity, ElementName=Lens}" />
+      <!-- 光晕（悬浮时显示） -->
+      <Ellipse x:Name="shadow" Width="28" Height="28" Fill="White" Opacity="0" />
+      <!-- 只在液态玻璃质感下、按住时出现：圆环变成镜片 -->
+      <pf:LiquidThumb x:Name="Lens" Fill="{DynamicResource RegionBrush}" StartOpacity="0.06" TintOpacity="0.06" Knob="{Binding ElementName=Ring}" />
+    </Grid>
+    <ControlTemplate.Triggers>
+      <Trigger Property="IsDragging" Value="True">
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
+      </Trigger>
+      <Trigger Property="IsMouseOver" Value="True">
+        <Trigger.EnterActions>
+          <BeginStoryboard>
+            <Storyboard>
+              <DoubleAnimation Storyboard.TargetName="shadow" Storyboard.TargetProperty="Opacity" To=".2" Duration="0:0:0.15" />
+            </Storyboard>
+          </BeginStoryboard>
+        </Trigger.EnterActions>
+        <Trigger.ExitActions>
+          <BeginStoryboard>
+            <Storyboard>
+              <DoubleAnimation Storyboard.TargetName="shadow" Storyboard.TargetProperty="Opacity" To=".0" Duration="0:0:0.15" />
+            </Storyboard>
+          </BeginStoryboard>
+        </Trigger.ExitActions>
+      </Trigger>
+    </ControlTemplate.Triggers>
+  </ControlTemplate>
   <ControlTemplate x:Key="ColorPickerSliderHorizontal" TargetType="{x:Type Slider}">
     <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
       <Grid>
@@ -1351,13 +1369,7 @@ Themes\Styles\Custom\Window.xaml
         </Rectangle>
         <!-- 2D 选取画布 -->
         <Canvas x:Name="PART_SaturationBrightnessPicker" Background="Transparent" ClipToBounds="True" Focusable="True">
-          <Thumb x:Name="PART_SaturationBrightnessPickerThumb" Canvas.Left="20" Canvas.Top="20">
-            <Thumb.Template>
-              <ControlTemplate>
-                <Ellipse Width="20" Height="20" Margin="-10,-10,0,0" Fill="Transparent" Stroke="White" StrokeThickness="2" />
-              </ControlTemplate>
-            </Thumb.Template>
-          </Thumb>
+          <Thumb x:Name="PART_SaturationBrightnessPickerThumb" Canvas.Left="20" Canvas.Top="20" Template="{StaticResource ColorPickerPanelThumb}" />
         </Canvas>
       </Grid>
     </DockPanel>
@@ -1376,13 +1388,7 @@ Themes\Styles\Custom\Window.xaml
           </Rectangle.Fill>
         </Rectangle>
         <Canvas x:Name="PART_SaturationBrightnessPicker" Background="Transparent" ClipToBounds="True" Focusable="True">
-          <Thumb x:Name="PART_SaturationBrightnessPickerThumb" Canvas.Left="20" Canvas.Top="20">
-            <Thumb.Template>
-              <ControlTemplate>
-                <Ellipse Width="20" Height="20" Margin="-10,-10,0,0" Fill="Transparent" Stroke="White" StrokeThickness="2" />
-              </ControlTemplate>
-            </Thumb.Template>
-          </Thumb>
+          <Thumb x:Name="PART_SaturationBrightnessPickerThumb" Canvas.Left="20" Canvas.Top="20" Template="{StaticResource ColorPickerPanelThumb}" />
         </Canvas>
       </Grid>
     </DockPanel>
@@ -4246,14 +4252,17 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <ControlTemplate x:Key="PreviewSliderThumb" TargetType="Thumb">
     <Grid>
-      <Border Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
-      <Border Name="BorderDot" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <Border Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" Opacity="{Binding KnobOpacity, ElementName=Lens}" RenderTransform="1,0,0,1,0,1.5" />
+      <Border Name="BorderDot" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" Opacity="{Binding KnobOpacity, ElementName=Lens}" />
+      <!--  只在液态玻璃质感下、按住时出现  -->
+      <pf:LiquidThumb x:Name="Lens" Fill="{DynamicResource ButtonBrush}" Knob="{Binding ElementName=BorderDot}" />
     </Grid>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
     </ControlTemplate.Triggers>
@@ -6505,7 +6514,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="TabControl">
-          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+            <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
             <Grid.Clip>
               <MultiBinding Converter="{StaticResource BorderClipConverter}">
                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -8828,7 +8838,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Style="{StaticResource ButtonShadowStyle}" />
             <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" ClipToBounds="True">
-              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+              <pf:Ripple x:Name="Ripple" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                   <StackPanel HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Orientation="Horizontal">
                     <Path x:Name="PathMain" Width="{Binding Path=(pf:IconElement.Width), RelativeSource={RelativeSource TemplatedParent}}" Height="{Binding Path=(pf:IconElement.Height), RelativeSource={RelativeSource TemplatedParent}}" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{Binding Path=(TextElement.Foreground), ElementName=contentPresenter}" SnapsToDevicePixels="True" Stretch="Uniform" />
@@ -8870,6 +8880,10 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="BorderRoot" Property="CornerRadius" Value="8" />
+              <!--  这时不放水波纹，不用裁剪；水滴流动时每帧都要把各项重画两遍，每多一层裁剪都很费显卡  -->
+              <Setter TargetName="BorderRoot" Property="ClipToBounds" Value="False" />
+              <Setter TargetName="Ripple" Property="ClipToBounds" Value="False" />
+              <Setter TargetName="Ripple" Property="CornerRadius" Value="0" />
               <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
               <Setter TargetName="PathMain" Property="Fill" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
             </DataTrigger>
@@ -9885,7 +9899,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="TabControl">
-          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+            <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
             <Grid.Clip>
               <MultiBinding Converter="{StaticResource BorderClipConverter}">
                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -9960,7 +9975,7 @@ Themes\Styles\Custom\Window.xaml
           <Grid>
             <Border x:Name="Shadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
             <Border x:Name="BorderRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-              <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+              <pf:Ripple x:Name="Ripple" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                 <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
               </pf:Ripple>
             </Border>
@@ -9988,6 +10003,10 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="Inset" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="BorderRoot" Property="CornerRadius" Value="8" />
+              <!--  这时不放水波纹，不用裁剪；水滴流动时每帧都要把各项重画两遍，每多一层裁剪都很费显卡  -->
+              <Setter TargetName="BorderRoot" Property="ClipToBounds" Value="False" />
+              <Setter TargetName="Ripple" Property="ClipToBounds" Value="False" />
+              <Setter TargetName="Ripple" Property="CornerRadius" Value="0" />
               <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
             </DataTrigger>
             <MultiDataTrigger>
@@ -12773,6 +12792,12 @@ Themes\Styles\Custom\Window.xaml
               <ContentPresenter x:Name="ContentPresenter" Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" Focusable="False" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             </pf:SimplePanel>
           </Border>
+          <ControlTemplate.Triggers>
+            <!--  液态玻璃质感：选中由 RibbonIndicator 画，不再画下划线  -->
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:Ribbon}}" Value="True">
+              <Setter TargetName="BorderBottom" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -13061,7 +13086,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="TabControl">
-          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+          <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+            <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
             <Grid.Clip>
               <MultiBinding Converter="{StaticResource BorderClipConverter}">
                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -17576,7 +17602,8 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <ControlTemplate x:Key="TabControlPlusTemplate" TargetType="pf:TabControl">
     <Border CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-      <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
+      <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
         <Grid.Clip>
           <MultiBinding Converter="{StaticResource BorderClipConverter}">
             <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -17615,7 +17642,8 @@ Themes\Styles\Custom\Window.xaml
   </ControlTemplate>
   <ControlTemplate x:Key="TabControlPlusScrollableTemplate" TargetType="pf:TabControl">
     <Border CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-      <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
+      <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
         <Grid.Clip>
           <MultiBinding Converter="{StaticResource BorderClipConverter}">
             <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -19303,13 +19331,16 @@ Themes\Styles\Custom\Window.xaml
               <ToggleButton Grid.Column="1" Width="16" Height="20" Margin="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" Padding="2,0" HorizontalAlignment="Right" VerticalAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconSwitchElement.GeometrySelected="{StaticResource NailGeometry}" Command="pf:ControlCommands.Switch" IsChecked="{Binding IsMinimized, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Style="{StaticResource ToggleButtonIconTransparent}" />
             </Grid>
             <ContentPresenter Grid.Row="0" Grid.Column="0" ContentSource="PrefixContent" />
-            <pf:RibbonTabHeaderItemsControl x:Name="PART_TabHeaderItemsControl" Grid.Row="0" Grid.Column="1" Margin="0,0,0,2" Background="{TemplateBinding Background}" Focusable="False">
+            <!--  底色单独一层：放在选项卡自己身上会盖住水滴的底  -->
+            <Border Grid.Row="0" Grid.Column="1" Margin="0,0,0,2" Background="{TemplateBinding Background}" />
+            <pf:RibbonTabHeaderItemsControl x:Name="PART_TabHeaderItemsControl" Grid.Row="0" Grid.Column="1" Margin="0,0,0,2" Background="Transparent" Focusable="False">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                   <StackPanel Margin="{Binding Padding, RelativeSource={RelativeSource AncestorType=pf:Ribbon}}" Orientation="Horizontal" />
                 </ItemsPanelTemplate>
               </ItemsControl.ItemsPanel>
             </pf:RibbonTabHeaderItemsControl>
+            <pf:RibbonIndicator Grid.Row="0" Grid.Column="1" Margin="0,0,0,2" Backdrop="{Binding ElementName=PART_TabHeaderItemsControl}" Fill="{DynamicResource RegionBrush}" />
             <ContentPresenter Grid.Row="0" Grid.Column="2" ContentSource="PostfixContent" />
           </pf:ClipGrid>
         </ControlTemplate>

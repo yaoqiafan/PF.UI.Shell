@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Shapes;
 using PF.UI.Shared.Data;
 using PF.UI.Shared.Tools;
 
@@ -65,6 +66,16 @@ public class LiquidThumb : FrameworkElement
     {
         get => (double) GetValue(TintOpacityProperty);
         set => SetValue(TintOpacityProperty, value);
+    }
+
+    public static readonly DependencyProperty StartOpacityProperty = DependencyProperty.Register(
+        nameof(StartOpacity), typeof(double), typeof(LiquidThumb), new PropertyMetadata(1.0));
+
+    /// <summary>刚按下时的颜色浓度，0～1。默认 1，与实心圆钮衔接；圆钮是空心圆环时设成与 <see cref="TintOpacity" /> 一样，否则会先闪一下实心。</summary>
+    public double StartOpacity
+    {
+        get => (double) GetValue(StartOpacityProperty);
+        set => SetValue(StartOpacityProperty, value);
     }
 
     public static readonly DependencyProperty RefractionProperty = DependencyProperty.Register(
@@ -172,7 +183,7 @@ public class LiquidThumb : FrameworkElement
         using var context = _scene.RenderOpen();
     }
 
-    /// <summary>找出圆钮后面的各层：轨道前面的底条，再加轨道里除圆钮以外的各段。</summary>
+    /// <summary>找出圆钮后面的各层：轨道前面的底条（取色板是几层渐变矩形），再加轨道里除圆钮以外的各段。</summary>
     private void FindLayers()
     {
         _layers.Clear();
@@ -190,9 +201,9 @@ public class LiquidThumb : FrameworkElement
                     break;
                 }
 
-                if (child is Border { IsVisible: true } border)
+                if (child is Border or Shape && child is FrameworkElement { IsVisible: true } layer)
                 {
-                    Add(border);
+                    Add(layer);
                 }
             }
         }
@@ -227,7 +238,8 @@ public class LiquidThumb : FrameworkElement
         RenderScene(Rect.Inflate(lens, 24, 24));
 
         var color = GetColor(Fill);
-        var alpha = 1 - (1 - Math.Clamp(TintOpacity, 0, 1)) * t;
+        var start = Math.Clamp(StartOpacity, 0, 1);
+        var alpha = start + (Math.Clamp(TintOpacity, 0, 1) - start) * t;
         _drop.Opacity = Math.Min(t * 4, 1);
         _drop.Render(this, _scene, LiquidFlow.Rest(lens, lens.Width / 2), new LiquidLook
         {

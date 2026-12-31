@@ -253,6 +253,18 @@ public partial class Ripple : ContentControl
         UpdateClip();
     }
 
+    /// <summary>
+    ///     圆角裁剪已经把范围限制在自己大小以内，ClipToBounds 再给一个同样大的矩形是多余的：
+    ///     WPF 会把两者合成一个求交集的图形，周围有动画时每帧都要重算。矩形比自己小（被父元素截断）时仍然保留。
+    /// </summary>
+    protected override Geometry? GetLayoutClip(Size layoutSlotSize)
+    {
+        var clip = base.GetLayoutClip(layoutSlotSize);
+        return Clip != null && clip is RectangleGeometry { RadiusX: 0 } rectangle && rectangle.Rect.Contains(new Rect(RenderSize))
+            ? null
+            : clip;
+    }
+
     private void UpdateClip()
     {
         var cr = CornerRadius;

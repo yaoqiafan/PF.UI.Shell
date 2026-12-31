@@ -23,13 +23,21 @@
     <ControlTemplate x:Key="ColorPickerSliderThumb" TargetType="{x:Type Thumb}">
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
             <!-- 外环（白色） -->
-            <Ellipse Width="20" Height="20" Fill="Transparent"
-                     Stroke="White" StrokeThickness="2.5" />
+            <Ellipse x:Name="Ring" Width="20" Height="20" Fill="Transparent"
+                     Stroke="White" StrokeThickness="2.5"
+                     Opacity="{Binding KnobOpacity, ElementName=Lens}" />
             <!-- 光晕（悬浮时显示） -->
             <Ellipse x:Name="shadow" Width="28" Height="28"
                      Fill="White" Opacity="0" />
+            <!-- 只在液态玻璃质感下、按住时出现：圆环变成镜片 -->
+            <pf:LiquidThumb x:Name="Lens" Fill="{DynamicResource RegionBrush}"
+                            StartOpacity="0.06" TintOpacity="0.06"
+                            Knob="{Binding ElementName=Ring}" />
         </Grid>
         <ControlTemplate.Triggers>
+            <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
+            </Trigger>
             <Trigger Property="IsMouseOver" Value="True">
                 <Trigger.EnterActions>
                     <BeginStoryboard>
@@ -49,6 +57,28 @@
                         </Storyboard>
                     </BeginStoryboard>
                 </Trigger.ExitActions>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <!-- 取色板上的圆环 -->
+    <ControlTemplate x:Key="ColorPickerPanelThumb" TargetType="{x:Type Thumb}">
+        <Grid>
+            <Ellipse x:Name="Ring" Width="20" Height="20"
+                     Margin="-10,-10,0,0"
+                     Fill="Transparent"
+                     Stroke="White"
+                     StrokeThickness="2"
+                     Opacity="{Binding KnobOpacity, ElementName=Lens}" />
+            <!-- 只在液态玻璃质感下、按住时出现；着色要很淡，免得看不准颜色 -->
+            <pf:LiquidThumb x:Name="Lens" Fill="White"
+                            StartOpacity="0.02" TintOpacity="0.02"
+                            Knob="{Binding ElementName=Ring}" />
+        </Grid>
+        <ControlTemplate.Triggers>
+            <!-- 点在取色板空白处时只捕获鼠标、没有 IsDragging，所以看捕获 -->
+            <Trigger Property="IsMouseCaptured" Value="True">
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -185,17 +215,8 @@
                         ClipToBounds="True"
                         Focusable="True">
                     <Thumb x:Name="PART_SaturationBrightnessPickerThumb"
-                           Canvas.Left="20" Canvas.Top="20">
-                        <Thumb.Template>
-                            <ControlTemplate>
-                                <Ellipse Width="20" Height="20"
-                                         Margin="-10,-10,0,0"
-                                         Fill="Transparent"
-                                         Stroke="White"
-                                         StrokeThickness="2" />
-                            </ControlTemplate>
-                        </Thumb.Template>
-                    </Thumb>
+                           Canvas.Left="20" Canvas.Top="20"
+                           Template="{StaticResource ColorPickerPanelThumb}" />
                 </Canvas>
             </Grid>
         </DockPanel>
@@ -228,17 +249,8 @@
                         ClipToBounds="True"
                         Focusable="True">
                     <Thumb x:Name="PART_SaturationBrightnessPickerThumb"
-                           Canvas.Left="20" Canvas.Top="20">
-                        <Thumb.Template>
-                            <ControlTemplate>
-                                <Ellipse Width="20" Height="20"
-                                         Margin="-10,-10,0,0"
-                                         Fill="Transparent"
-                                         Stroke="White"
-                                         StrokeThickness="2" />
-                            </ControlTemplate>
-                        </Thumb.Template>
-                    </Thumb>
+                           Canvas.Left="20" Canvas.Top="20"
+                           Template="{StaticResource ColorPickerPanelThumb}" />
                 </Canvas>
             </Grid>
         </DockPanel>

@@ -962,6 +962,7 @@
                 Background="{DynamicResource ButtonShadowBrush}"
                 CornerRadius="9"
                 IsHitTestVisible="False"
+                Opacity="{Binding KnobOpacity, ElementName=Lens}"
                 RenderTransform="1,0,0,1,0,1.5" />
             <Border
                 Name="BorderDot"
@@ -970,13 +971,20 @@
                 Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
-                CornerRadius="9" />
+                CornerRadius="9"
+                Opacity="{Binding KnobOpacity, ElementName=Lens}" />
+            <!--  只在液态玻璃质感下、按住时出现  -->
+            <pf:LiquidThumb
+                x:Name="Lens"
+                Fill="{DynamicResource ButtonBrush}"
+                Knob="{Binding ElementName=BorderDot}" />
             </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
         </ControlTemplate.Triggers>

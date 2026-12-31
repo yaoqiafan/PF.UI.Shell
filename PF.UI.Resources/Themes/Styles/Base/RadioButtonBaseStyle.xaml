@@ -357,7 +357,7 @@
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
                         ClipToBounds="True">
-                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                        <pf:Ripple x:Name="Ripple" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <pf:ElasticPadding Padding="{TemplateBinding Padding}">
                                 <StackPanel
                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -414,6 +414,10 @@
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="BorderRoot" Property="CornerRadius" Value="8" />
+                            <!--  这时不放水波纹，不用裁剪；水滴流动时每帧都要把各项重画两遍，每多一层裁剪都很费显卡  -->
+                            <Setter TargetName="BorderRoot" Property="ClipToBounds" Value="False" />
+                            <Setter TargetName="Ripple" Property="ClipToBounds" Value="False" />
+                            <Setter TargetName="Ripple" Property="CornerRadius" Value="0" />
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="PathMain" Property="Fill" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
                         </DataTrigger>

@@ -96,7 +96,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabControl">
-                    <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" ClipToBounds="true" SnapsToDevicePixels="true">
+                    <Grid x:Name="templateRoot" Background="{TemplateBinding Background}" SnapsToDevicePixels="true">
+                        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
                         <Grid.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -178,7 +179,7 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                         BorderThickness="{TemplateBinding BorderThickness}"
                         ClipToBounds="True"
                         CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
-                        <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                        <pf:Ripple x:Name="Ripple" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
                             <ContentPresenter x:Name="contentPresenter" ContentSource="Header" TextElement.Foreground="{TemplateBinding Foreground}" Focusable="False" HorizontalAlignment="Center" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center" />
                         </pf:Ripple>
                     </Border>
@@ -206,6 +207,10 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
                             <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="Inset" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="BorderRoot" Property="CornerRadius" Value="8" />
+                            <!--  这时不放水波纹，不用裁剪；水滴流动时每帧都要把各项重画两遍，每多一层裁剪都很费显卡  -->
+                            <Setter TargetName="BorderRoot" Property="ClipToBounds" Value="False" />
+                            <Setter TargetName="Ripple" Property="ClipToBounds" Value="False" />
+                            <Setter TargetName="Ripple" Property="CornerRadius" Value="0" />
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
                         </DataTrigger>
                         <MultiDataTrigger>
@@ -299,7 +304,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <ControlTemplate x:Key="TabControlPlusTemplate" TargetType="pf:TabControl">
         <Border CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-            <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
+            <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+                        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
                         <Grid.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -339,7 +345,8 @@ xmlns:system="clr-namespace:System;assembly=mscorlib">
 
     <ControlTemplate x:Key="TabControlPlusScrollableTemplate" TargetType="pf:TabControl">
         <Border CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-            <Grid x:Name="templateRoot" ClipToBounds="true" SnapsToDevicePixels="true">
+            <Grid x:Name="templateRoot" SnapsToDevicePixels="true">
+                        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
                         <Grid.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />

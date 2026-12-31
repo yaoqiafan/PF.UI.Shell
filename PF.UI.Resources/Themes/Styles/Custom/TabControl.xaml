@@ -174,8 +174,8 @@
                     <Grid
                         x:Name="templateRoot"
                         Background="{TemplateBinding Background}"
-                        ClipToBounds="true"
                         SnapsToDevicePixels="true">
+                        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
                         <Grid.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
@@ -330,8 +330,8 @@
                     <Grid
                         x:Name="templateRoot"
                         Background="{TemplateBinding Background}"
-                        ClipToBounds="true"
                         SnapsToDevicePixels="true">
+                        <!--  不要再加 ClipToBounds：范围与 Clip 相同，两个一起设时 WPF 每帧都要重算两者的交集  -->
                         <Grid.Clip>
                             <MultiBinding Converter="{StaticResource BorderClipConverter}">
                                 <Binding Path="ActualWidth" RelativeSource="{RelativeSource Self}" />
