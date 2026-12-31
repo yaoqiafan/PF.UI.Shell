@@ -2597,12 +2597,25 @@ Themes\Styles\Custom\Window.xaml
                 </pf:Ripple>
                 <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" pf:BorderElement.CornerRadius="4" />
                 <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                <!--  液态玻璃：选中项的一圈高光  -->
+                <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="4" Visibility="Collapsed" />
               </Grid>
             </Border>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="true">
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="true" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -2624,6 +2637,11 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
+      <!--  水滴正流过来：先不画自己的选中，文字由水滴换色  -->
+      <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+        <Setter Property="Background" Value="{DynamicResource ItemBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+      </Trigger>
       <Trigger Property="GridView.ColumnCollection" Value="{x:Null}">
         <Setter Property="Template">
           <Setter.Value>
@@ -2637,12 +2655,25 @@ Themes\Styles\Custom\Window.xaml
                     </pf:Ripple>
                     <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" pf:BorderElement.CornerRadius="4" />
                     <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                    <!--  液态玻璃：选中项的一圈高光  -->
+                    <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="4" Visibility="Collapsed" />
                   </Grid>
                 </Border>
               </Grid>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsSelected" Value="true">
                   <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected" Value="true" />
+                    <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                </MultiTrigger>
+                <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+                  <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                  <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -3701,14 +3732,17 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <ControlTemplate x:Key="SliderThumb" TargetType="Thumb">
     <pf:AxleCanvas>
-      <Border Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
-      <Border Name="BorderDot" Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <Border Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" Opacity="{Binding KnobOpacity, ElementName=Lens}" RenderTransform="1,0,0,1,0,1.5" />
+      <Border Name="BorderDot" Opacity="{Binding KnobOpacity, ElementName=Lens}" Canvas.Bottom="0" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <!--  只在液态玻璃质感下、按住时出现  -->
+      <pf:LiquidThumb x:Name="Lens" Canvas.Left="0" Canvas.Top="0" Fill="{DynamicResource ButtonBrush}" Knob="{Binding ElementName=BorderDot}" />
     </pf:AxleCanvas>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
     </ControlTemplate.Triggers>
@@ -3988,6 +4022,8 @@ Themes\Styles\Custom\Window.xaml
           </DrawingBrush>
         </Border.Background>
       </Border>
+      <!--  液态玻璃：按住时手柄变成镜片，折弯下面的两张图  -->
+      <pf:LiquidThumb x:Name="Lens" Fill="{DynamicResource PrimarySolidBrush}" Knob="{Binding ElementName=grip}" PressedScale="1.5" Refraction="16" TintOpacity="0.25" />
       <Border x:Name="grip" Width="30" Height="30" Background="White" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="15">
         <pf:SimplePanel Width="30" Height="30" Margin="-1,-1,0,0">
           <Path x:Name="PathLeft" Width="12" Height="12" Margin="6,8" HorizontalAlignment="Left" Data="{StaticResource LeftGeometry}" RenderTransformOrigin="0.5,0.5" Stretch="Uniform" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1">
@@ -4021,6 +4057,17 @@ Themes\Styles\Custom\Window.xaml
           <BeginStoryboard Storyboard="{StaticResource Storyboard2}" />
         </Trigger.ExitActions>
       </Trigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsDragging, RelativeSource={RelativeSource Self}}" Value="True" />
+          <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
+        <Setter TargetName="grip" Property="Background" Value="Transparent" />
+        <Setter TargetName="grip" Property="BorderBrush" Value="Transparent" />
+        <Setter TargetName="PathLeft" Property="Stroke" Value="White" />
+        <Setter TargetName="PathRight" Property="Stroke" Value="White" />
+      </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="CompareSliderHorizontal" TargetType="pf:CompareSlider">
@@ -4079,6 +4126,8 @@ Themes\Styles\Custom\Window.xaml
           </DrawingBrush>
         </Border.Background>
       </Border>
+      <!--  液态玻璃：按住时手柄变成镜片，折弯下面的两张图  -->
+      <pf:LiquidThumb x:Name="Lens" Fill="{DynamicResource PrimarySolidBrush}" Knob="{Binding ElementName=grip}" PressedScale="1.5" Refraction="16" TintOpacity="0.25" />
       <Border x:Name="grip" Width="30" Height="30" Background="White" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="15">
         <pf:SimplePanel Width="30" Height="30" Margin="-1,-1,0,0">
           <Path x:Name="PathUp" Width="12" Height="12" Margin="9,6" VerticalAlignment="Top" Data="{StaticResource UpGeometry}" RenderTransformOrigin="0.5,0.5" Stretch="Uniform" Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1">
@@ -4115,6 +4164,17 @@ Themes\Styles\Custom\Window.xaml
           <BeginStoryboard Storyboard="{StaticResource Storyboard2}" />
         </Trigger.ExitActions>
       </Trigger>
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsDragging, RelativeSource={RelativeSource Self}}" Value="True" />
+          <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
+        <Setter TargetName="grip" Property="Background" Value="Transparent" />
+        <Setter TargetName="grip" Property="BorderBrush" Value="Transparent" />
+        <Setter TargetName="PathUp" Property="Stroke" Value="White" />
+        <Setter TargetName="PathDown" Property="Stroke" Value="White" />
+      </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="CompareSliderVertical" TargetType="pf:CompareSlider">
@@ -4249,14 +4309,17 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <ControlTemplate x:Key="RangeSliderThumb" TargetType="pf:RangeThumb">
     <Grid>
-      <Border Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" RenderTransform="1,0,0,1,0,1.5" />
-      <Border Name="BorderDot" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <Border Width="18" Height="18" Background="{DynamicResource ButtonShadowBrush}" CornerRadius="9" IsHitTestVisible="False" Opacity="{Binding KnobOpacity, ElementName=Lens}" RenderTransform="1,0,0,1,0,1.5" />
+      <Border Name="BorderDot" Opacity="{Binding KnobOpacity, ElementName=Lens}" Width="18" Height="18" Background="{DynamicResource ButtonBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="2" CornerRadius="9" />
+      <!--  只在液态玻璃质感下、按住时出现  -->
+      <pf:LiquidThumb x:Name="Lens" Fill="{DynamicResource ButtonBrush}" Knob="{Binding ElementName=BorderDot}" />
     </Grid>
     <ControlTemplate.Triggers>
       <Trigger Property="IsMouseOver" Value="True">
         <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
       </Trigger>
       <Trigger Property="IsDragging" Value="True">
+        <Setter TargetName="Lens" Property="IsPressed" Value="True" />
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
     </ControlTemplate.Triggers>
@@ -4275,6 +4338,10 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
+      <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TipRangeSliderThumbHorizontalBottom" TargetType="pf:RangeThumb">
@@ -4291,6 +4358,10 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
+      <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TipRangeSliderThumbVerticalLeft" TargetType="pf:RangeThumb">
@@ -4307,6 +4378,10 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
+      <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="TipRangeSliderThumbVerticalRight" TargetType="pf:RangeThumb">
@@ -4323,6 +4398,10 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsDragging" Value="True">
         <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
       </Trigger>
+      <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+      </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
   <ControlTemplate x:Key="RangeSliderHorizontal" TargetType="pf:RangeSlider">
@@ -4352,6 +4431,8 @@ Themes\Styles\Custom\Window.xaml
           <pf:RangeThumb x:Name="ThumbEnd" Width="18" Height="18" Margin="-9,0" VerticalAlignment="Center" ClipToBounds="False" Content="{TemplateBinding ValueEnd}" Focusable="False" OverridesDefaultStyle="True" Template="{StaticResource RangeSliderThumb}" />
         </pf:RangeTrack.ThumbEnd>
       </pf:RangeTrack>
+      <!--  液态玻璃的数值提示；标准质感下不画  -->
+      <pf:RangeSliderTip x:Name="Tip" Grid.Row="1" End="{Binding ElementName=ThumbEnd}" Fill="{DynamicResource DarkPrimaryBrush}" Foreground="{DynamicResource OnPrimaryBrush}" Start="{Binding ElementName=ThumbStart}" Visibility="Collapsed" />
     </Grid>
     <ControlTemplate.Triggers>
       <MultiTrigger>
@@ -4361,6 +4442,8 @@ Themes\Styles\Custom\Window.xaml
         </MultiTrigger.Conditions>
         <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalTop}" />
         <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalTop}" />
+        <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Tip" Property="Side" Value="Top" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -4369,6 +4452,8 @@ Themes\Styles\Custom\Window.xaml
         </MultiTrigger.Conditions>
         <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalBottom}" />
         <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalBottom}" />
+        <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Tip" Property="Side" Value="Bottom" />
       </MultiTrigger>
       <Trigger Property="TickPlacement" Value="TopLeft">
         <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
@@ -4409,6 +4494,8 @@ Themes\Styles\Custom\Window.xaml
           <pf:RangeThumb x:Name="ThumbEnd" Width="18" Height="18" Margin="0,-9" HorizontalAlignment="Center" Content="{TemplateBinding ValueEnd}" Focusable="False" OverridesDefaultStyle="True" Template="{StaticResource RangeSliderThumb}" />
         </pf:RangeTrack.ThumbEnd>
       </pf:RangeTrack>
+      <!--  液态玻璃的数值提示；标准质感下不画  -->
+      <pf:RangeSliderTip x:Name="Tip" Grid.Column="1" End="{Binding ElementName=ThumbEnd}" Fill="{DynamicResource DarkPrimaryBrush}" Foreground="{DynamicResource OnPrimaryBrush}" Start="{Binding ElementName=ThumbStart}" Visibility="Collapsed" />
     </Grid>
     <ControlTemplate.Triggers>
       <MultiTrigger>
@@ -4418,6 +4505,8 @@ Themes\Styles\Custom\Window.xaml
         </MultiTrigger.Conditions>
         <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalLeft}" />
         <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalLeft}" />
+        <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Tip" Property="Side" Value="Left" />
       </MultiTrigger>
       <MultiTrigger>
         <MultiTrigger.Conditions>
@@ -4426,6 +4515,8 @@ Themes\Styles\Custom\Window.xaml
         </MultiTrigger.Conditions>
         <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalRight}" />
         <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalRight}" />
+        <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+        <Setter TargetName="Tip" Property="Side" Value="Right" />
       </MultiTrigger>
       <Trigger Property="TickPlacement" Value="TopLeft">
         <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
@@ -5559,6 +5650,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource ListViewItemBaseStyle}" />
+    <!--  显式写 False，免得继承到外层表格的值；要用液态玻璃选中时设 pf:LiquidSelection.IsEnabled="True"  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
     <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
     <Setter Property="pf:GridViewAttach.ColumnHeaderHeight" Value="44" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
@@ -6844,6 +6937,8 @@ Themes\Styles\Custom\Window.xaml
             </Border>
             <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
             <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+            <!--  液态玻璃：高亮项的一圈高光  -->
+            <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
             <MultiTrigger>
@@ -6859,6 +6954,27 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
               <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
               <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="pf:LiquidSelection.IsTarget" Value="True" />
+            </Trigger>
+            <Trigger Property="IsSelected" Value="True">
+              <Setter Property="pf:LiquidSelection.IsTarget" Value="True" />
+            </Trigger>
+            <!--  液态玻璃：高光和水滴都跟着高亮的一项走  -->
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="pf:LiquidSelection.IsTarget" Value="True" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -6884,6 +7000,9 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="VerticalContentAlignment" Value="Center" />
     <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource AutoCompleteTextBoxItemBaseStyle}" />
+    <!--  液态玻璃质感下，下拉列表的高亮像水滴一样滑动；标准质感下没有变化  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+    <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
     <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />
     <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
     <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
@@ -8060,12 +8179,25 @@ Themes\Styles\Custom\Window.xaml
                 </pf:Ripple>
                 <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
                 <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                <!--  液态玻璃：选中项的一圈高光  -->
+                <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
               </Grid>
             </Border>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsSelected" Value="true">
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="true" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -8087,6 +8219,11 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
+      <!--  水滴正流过来：先不画自己的选中，文字由水滴换色  -->
+      <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+        <Setter Property="Background" Value="{DynamicResource ItemBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+      </Trigger>
       <Trigger Property="IsEnabled" Value="false">
         <Setter Property="Opacity" Value=".4" />
       </Trigger>
@@ -8106,12 +8243,25 @@ Themes\Styles\Custom\Window.xaml
                     </pf:Ripple>
                     <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
                     <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                    <!--  液态玻璃：选中项的一圈高光  -->
+                    <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
                   </Grid>
                 </Border>
               </Grid>
               <ControlTemplate.Triggers>
                 <Trigger Property="IsSelected" Value="true">
                   <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                </Trigger>
+                <MultiTrigger>
+                  <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected" Value="true" />
+                    <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+                  </MultiTrigger.Conditions>
+                  <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                </MultiTrigger>
+                <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+                  <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                  <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
                 </Trigger>
               </ControlTemplate.Triggers>
             </ControlTemplate>
@@ -8135,6 +8285,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="Padding" Value="2,2,2,0" />
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource ListBoxItemBaseStyle}" />
+    <!--  显式写 False，免得继承到外层表格的值；要用液态玻璃选中时设 pf:LiquidSelection.IsEnabled="True"  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
     <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
     <Setter Property="Template">
       <Setter.Value>
@@ -8898,6 +9050,8 @@ Themes\Styles\Custom\Window.xaml
             </Border>
             <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
             <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+            <!--  液态玻璃：高亮项的一圈高光  -->
+            <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -8909,6 +9063,24 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
               <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
               <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter Property="pf:LiquidSelection.IsTarget" Value="True" />
+            </Trigger>
+            <!--  液态玻璃：高光和水滴都跟着高亮的一项走  -->
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="pf:LiquidSelection.IsTarget" Value="True" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -9499,6 +9671,8 @@ Themes\Styles\Custom\Window.xaml
       <Grid>
         <TextBlock x:Name="Number" Foreground="{TemplateBinding Foreground}" Style="{StaticResource TextBlockDefaultThiLight}" Text="{Binding Index, RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" />
         <pf:PackIcon x:Name="Done" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource OnPrimaryBrush}" Kind="Check" Visibility="Collapsed" />
+        <!--  液态玻璃：当前步骤的一圈高光  -->
+        <pf:LiquidRim x:Name="Rim" Margin="-2" CornerRadius="12" Visibility="Collapsed" />
       </Grid>
     </Border>
     <ControlTemplate.Triggers>
@@ -9507,6 +9681,23 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
         <Setter TargetName="Number" Property="Visibility" Value="Collapsed" />
         <Setter TargetName="Done" Property="Visibility" Value="Visible" />
+      </DataTrigger>
+      <!--  液态玻璃：当前步骤是实心的一滴；水滴还没流到时先按未开始的样子  -->
+      <MultiDataTrigger>
+        <MultiDataTrigger.Conditions>
+          <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+          <Condition Binding="{Binding Status, RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" Value="UnderWay" />
+        </MultiDataTrigger.Conditions>
+        <Setter TargetName="Node" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+        <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+        <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+      </MultiDataTrigger>
+      <DataTrigger Binding="{Binding Path=(pf:LiquidSelection.IsFlowing), RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" Value="True">
+        <Setter TargetName="Node" Property="Background" Value="{DynamicResource RegionBrush}" />
+        <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource ThirdlyTextBrush}" />
+        <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
+        <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
       </DataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -9558,12 +9749,16 @@ Themes\Styles\Custom\Window.xaml
     <pf:SimplePanel>
       <ProgressBar Name="PART_ProgressBarBack" Height="2" Margin="0,11,0,0" HorizontalAlignment="Center" VerticalAlignment="Top" Background="{DynamicResource BorderBrush}" Style="{StaticResource ProgressBarFlat}" />
       <ItemsPresenter />
+      <!--  液态玻璃：换步骤时流过去的水滴；标准质感下不画  -->
+      <pf:StepBarIndicator Fill="{DynamicResource DarkPrimaryBrush}" />
     </pf:SimplePanel>
   </ControlTemplate>
   <ControlTemplate x:Key="StepBarHorizontalBottomControlTemplate" TargetType="pf:StepBar">
     <pf:SimplePanel>
       <ProgressBar Name="PART_ProgressBarBack" Height="2" Margin="0,0,0,11" HorizontalAlignment="Center" VerticalAlignment="Bottom" Background="{DynamicResource BorderBrush}" Style="{StaticResource ProgressBarFlat}" />
       <ItemsPresenter VerticalAlignment="Bottom" />
+      <!--  液态玻璃：换步骤时流过去的水滴；标准质感下不画  -->
+      <pf:StepBarIndicator Fill="{DynamicResource DarkPrimaryBrush}" />
     </pf:SimplePanel>
   </ControlTemplate>
   <ControlTemplate x:Key="StepBarVerticalControlTemplate" TargetType="pf:StepBar">
@@ -9576,6 +9771,8 @@ Themes\Styles\Custom\Window.xaml
         </ProgressBar.RenderTransform>
       </ProgressBar>
       <ItemsPresenter />
+      <!--  液态玻璃：换步骤时流过去的水滴；标准质感下不画  -->
+      <pf:StepBarIndicator Fill="{DynamicResource DarkPrimaryBrush}" />
     </pf:SimplePanel>
   </ControlTemplate>
   <Style x:Key="StepBarBaseStyle" TargetType="pf:StepBar">
@@ -11580,6 +11777,14 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="SurfaceBorder" Property="Background" Value="{DynamicResource FloatingTintBrush}" />
               <Setter TargetName="SurfaceBorder" Property="BorderBrush" Value="{DynamicResource FloatingHighlightBrush}" />
               <Setter TargetName="SurfaceBorder" Property="BorderThickness" Value="1" />
+            </Trigger>
+            <!--  液态玻璃质感：底由玻璃画，状态色条缩进来，不顶到圆角  -->
+            <Trigger Property="IsGlass" Value="True">
+              <Setter TargetName="SurfaceBorder" Property="Background" Value="Transparent" />
+              <Setter TargetName="SurfaceBorder" Property="BorderBrush" Value="Transparent" />
+              <Setter TargetName="SurfaceBorder" Property="Effect" Value="{x:Null}" />
+              <Setter TargetName="StatusBar" Property="Margin" Value="6,14,0,14" />
+              <Setter TargetName="StatusBar" Property="CornerRadius" Value="1.5" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -19504,6 +19709,9 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="TagSpacing" Value="4" />
     <Setter Property="SelectionMode" Value="Single" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource SearchComboBoxItemBaseStyle}" />
+    <!--  液态玻璃质感下，下拉列表的高亮像水滴一样滑动；标准质感下没有变化  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+    <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
     <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
     <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
     <Setter Property="ScrollViewer.CanContentScroll" Value="true" />

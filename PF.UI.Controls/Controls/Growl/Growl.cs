@@ -64,6 +64,23 @@ public class Growl : Control
         nameof(ConfirmStr), typeof(string), typeof(Growl), new PropertyMetadata(default(string)));
     private static readonly DependencyProperty IsCreatedAutomaticallyProperty = DependencyProperty.RegisterAttached(
         "IsCreatedAutomatically", typeof(bool), typeof(Growl), new PropertyMetadata(ValueBoxes.FalseBox));
+
+    /// <summary>同一个面板里最多几条通知用玻璃：每条都要取一次页面的画面，同时弹出很多条时其余的用普通底色。</summary>
+    private const int MaxGlassCount = 3;
+
+    private static readonly DependencyPropertyKey IsGlassPropertyKey = DependencyProperty.RegisterReadOnly(
+        nameof(IsGlass), typeof(bool), typeof(Growl), new PropertyMetadata(ValueBoxes.FalseBox));
+
+    public static readonly DependencyProperty IsGlassProperty = IsGlassPropertyKey.DependencyProperty;
+
+    /// <summary>
+    ///     这条通知正以液态玻璃为底（模板据此去掉自己的底色）。控件质感是液态玻璃、通知显示在窗口的默认位置时才会用；
+    ///     桌面通知是单独的窗口，用 Token 放进页面里的面板被页面包着，都取不到背后的画面，仍是普通底色。
+    /// </summary>
+    public bool IsGlass => (bool) GetValue(IsGlassProperty);
+
+    private LiquidGlass _glass;
+
     private static GrowlWindow GrowlWindow;
     private static readonly Dictionary<string, Panel> PanelDic = new();
 
@@ -283,7 +300,55 @@ public class Growl : Control
         PopupMaterial.SetIsActive(this, PopupMaterial.ShouldUse(this));
 
         CheckNull();
+        UpdateGlass();
         Update();
+    }
+
+    private void UpdateGlass()
+    {
+        var backdrop = GetGlassBackdrop();
+        SetValue(IsGlassPropertyKey, ValueBoxes.BooleanBox(backdrop != null));
+        if (backdrop == null)
+        {
+            _glass = null;
+            return;
+        }
+
+        _glass = new LiquidGlass
+        {
+            Backdrop = backdrop,
+            CornerRadius = 14,
+            BezelWidth = 14,
+            Refraction = 26,
+            BlurRadius = 6,
+            // 文字要看得清，着色要浓
+            TintOpacity = 0.72
+        };
+        Grid.SetRowSpan(_glass, 2);
+        Grid.SetColumnSpan(_glass, 3);
+        _gridMain.Children.Insert(0, _glass);
+    }
+
+    /// <summary>通知在窗口的装饰层里时，背后就是装饰层旁边的整个页面。</summary>
+    private FrameworkElement GetGlassBackdrop()
+    {
+        if (!LiquidGlassSupport.IsActive || DesignerHelper.IsInDesignMode
+            || Parent is Panel panel && panel.Children.OfType<Growl>().Count(growl => growl != this && growl._glass != null) >= MaxGlassCount
+            || VisualHelper.GetParent<AdornerLayer>(this) is not { } layer)
+        {
+            return null;
+        }
+
+        return (VisualTreeHelper.GetParent(layer) as AdornerDecorator)?.Child as FrameworkElement;
+    }
+
+    /// <summary>有通知进出时整列都在用 RenderTransform 移动，玻璃里的画面要跟着换。</summary>
+    private static void FollowMotion(Panel panel)
+    {
+        foreach (var growl in panel.Children.OfType<Growl>())
+        {
+            growl._glass?.FollowMotion(TimeSpan.FromMilliseconds(700));
+        }
     }
 
     private void CheckNull()
@@ -400,6 +465,7 @@ public class Growl : Control
         };
         _gridMain.RenderTransform = transform;
         transform.BeginAnimation(TranslateTransform.XProperty, AnimationHelper.CreateAnimation(0));
+        if (Parent is Panel panel) FollowMotion(panel);
         if (!_staysOpen) StartTimer();
     }
 
@@ -507,8 +573,10 @@ public class Growl : Control
                     }
                     else
                     {
-                        // 默认面板所在窗口已关闭（没有走 Closed 事件的情况）时重新创建
-                        if (GrowlPanel != null && GetIsCreatedAutomatically(GrowlPanel) && PresentationSource.FromVisual(GrowlPanel) == null)
+                        // 默认面板所在窗口已关闭（没有走 Closed 事件的情况）时重新创建。
+                        // 看外面的滚动区：面板要等排版后才进可视树，看它自己的话，连着弹出几条时会以为窗口关了，每条各建一个面板、叠在一起
+                        if (GrowlPanel != null && GetIsCreatedAutomatically(GrowlPanel)
+                            && PresentationSource.FromVisual(GrowlPanel.Parent as Visual ?? GrowlPanel) == null)
                         {
                             GrowlPanel = null;
                         }
@@ -943,6 +1011,7 @@ public class Growl : Control
             if (Parent is Panel panel)
             {
                 panel.Children.Remove(this);
+                FollowMotion(panel);
 
                 if (GrowlWindow != null && ReferenceEquals(panel, GrowlWindow.GrowlPanel))
                 {
@@ -964,6 +1033,7 @@ public class Growl : Control
             }
         };
         transform.BeginAnimation(TranslateTransform.XProperty, animation);
+        _glass?.FollowMotion(TimeSpan.FromMilliseconds(400));
     }
 
     /// <summary>

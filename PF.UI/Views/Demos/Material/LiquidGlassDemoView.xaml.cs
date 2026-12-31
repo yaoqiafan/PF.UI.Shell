@@ -39,6 +39,11 @@ namespace PF.UI.Views.Demos
             <!-- 表格、树：默认关闭，要用时各自打开 -->
             <DataGrid SelectionMode="Single" pf:LiquidSelection.IsEnabled="True" />
             <TreeView pf:LiquidSelection.IsEnabled="True" />
+            <ListBox pf:LiquidSelection.IsEnabled="True" />
+
+            <!-- 抽屉、页内对话框：默认关闭；内容自己不要再设背景 -->
+            <pf:Drawer IsLiquidGlass="True"> … </pf:Drawer>
+            <pf:DialogOverlay IsLiquidGlass="True"> … </pf:DialogOverlay>
 
             <!-- 全局参数：代码里 LiquidGlassOptions.Refraction = 1.5，或者在设置页直接绑定 -->
             <Slider Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Refraction), Mode=TwoWay}" />
@@ -53,13 +58,33 @@ namespace PF.UI.Views.Demos
             InitializeComponent();
             UsageCode.Code = Usage;
             DeviceList.ItemsSource = TagList.ItemsSource = CreateDevices();
-            RecipeBox.ItemsSource = new[] { "配方 01 标准件", "配方 02 薄板", "配方 03 厚铜", "配方 04 软板", "配方 05 试产", "配方 06 返修" };
+            RecipeBox.ItemsSource = SearchRecipeBox.ItemsSource = AutoRecipeBox.ItemsSource = RecipeList.ItemsSource = new[] { "配方 01 标准件", "配方 02 薄板", "配方 03 厚铜", "配方 04 软板", "配方 05 试产", "配方 06 返修" };
             SingleGrid.ItemsSource = CreateJoints(5000);
             MultiGrid.ItemsSource = CreateJoints(40);
+            JointList.ItemsSource = CreateJoints(40);
             Viewer.ImageSource = CreateBoardImage();
+            CompareBefore.Source = Viewer.ImageSource;
+            CompareAfter.Source = new FormatConvertedBitmap((BitmapSource) Viewer.ImageSource, PixelFormats.Gray8, null, 0);
 
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
+        }
+
+        private void OnPrevStep(object sender, RoutedEventArgs e) => Steps.Prev();
+
+        private void OnNextStep(object sender, RoutedEventArgs e) => Steps.Next();
+
+        private void OnShowGrowl(object sender, RoutedEventArgs e) => Growl.Info("配方 02 薄板已下发，设备准备就绪");
+
+        private void OnShowDrawer(object sender, RoutedEventArgs e) => GlassDrawer.IsOpen = true;
+
+        private async void OnShowDialog(object sender, RoutedEventArgs e)
+        {
+            var close = new Button { Content = "知道了", Width = 110, Margin = new Thickness(0, 16, 0, 0) };
+            close.Click += (_, _) => DialogOverlay.Close(null, GlassDialog.Token);
+            var text = new TextBlock { Text = "真空压力低于设定值，请检查吸嘴。", TextWrapping = TextWrapping.Wrap };
+            text.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryTextBrush");
+            await DialogOverlay.Show(new StackPanel { Width = 220, Margin = new Thickness(24), Children = { text, close } }, GlassDialog.Token);
         }
 
         private void OnLoaded(object sender, RoutedEventArgs e)

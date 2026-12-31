@@ -90,12 +90,25 @@
                                 </pf:Ripple>
                                 <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" pf:BorderElement.CornerRadius="4" />
                                 <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                                <!--  液态玻璃：选中项的一圈高光  -->
+                                <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="4" Visibility="Collapsed" />
                             </Grid>
                         </Border>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="true">
                             <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="true" />
+                                <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+                            <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -117,6 +130,11 @@
                 <Setter Property="Background" Value="{DynamicResource ItemHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
+            <!--  水滴正流过来：先不画自己的选中，文字由水滴换色  -->
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+                <Setter Property="Background" Value="{DynamicResource ItemBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            </Trigger>
             <Trigger Property="GridView.ColumnCollection" Value="{x:Null}">
                 <Setter Property="Template">
                     <Setter.Value>
@@ -141,12 +159,25 @@
                                         </pf:Ripple>
                                         <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" pf:BorderElement.CornerRadius="4" />
                                         <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" pf:BorderElement.CornerRadius="4" />
+                                        <!--  液态玻璃：选中项的一圈高光  -->
+                                        <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="4" Visibility="Collapsed" />
                                     </Grid>
                                 </Border>
                             </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsSelected" Value="true">
                                     <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
+                                </Trigger>
+                                <MultiTrigger>
+                                    <MultiTrigger.Conditions>
+                                        <Condition Property="IsSelected" Value="true" />
+                                        <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+                                    </MultiTrigger.Conditions>
+                                    <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                                </MultiTrigger>
+                                <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+                                    <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                                    <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

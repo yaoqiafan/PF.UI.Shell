@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
   
@@ -148,6 +149,14 @@
                             <Setter TargetName="SurfaceBorder" Property="Background" Value="{DynamicResource FloatingTintBrush}" />
                             <Setter TargetName="SurfaceBorder" Property="BorderBrush" Value="{DynamicResource FloatingHighlightBrush}" />
                             <Setter TargetName="SurfaceBorder" Property="BorderThickness" Value="1" />
+                        </Trigger>
+                        <!--  液态玻璃质感：底由玻璃画，状态色条缩进来，不顶到圆角  -->
+                        <Trigger Property="IsGlass" Value="True">
+                            <Setter TargetName="SurfaceBorder" Property="Background" Value="Transparent" />
+                            <Setter TargetName="SurfaceBorder" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="SurfaceBorder" Property="Effect" Value="{x:Null}" />
+                            <Setter TargetName="StatusBar" Property="Margin" Value="6,14,0,14" />
+                            <Setter TargetName="StatusBar" Property="CornerRadius" Value="1.5" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

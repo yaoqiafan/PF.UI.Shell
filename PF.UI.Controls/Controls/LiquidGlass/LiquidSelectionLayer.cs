@@ -26,7 +26,8 @@ internal sealed class LiquidSelectionLayer : Adorner
 
     private static readonly DependencyProperty ProgressProperty = DependencyProperty.Register(
         "Progress", typeof(double), typeof(LiquidSelectionLayer),
-        new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender, (d, _) => ((LiquidSelectionLayer) d).OnProgress()));
+        // 不用 AffectsRender：那样每一帧都会让整个窗口排一次版
+        new PropertyMetadata(1.0, (d, _) => ((LiquidSelectionLayer) d).OnProgress()));
 
     private readonly ScrollContentPresenter _viewport;
     private readonly AdornerLayer _layer;
@@ -189,6 +190,7 @@ internal sealed class LiquidSelectionLayer : Adorner
 
     private void OnProgress()
     {
+        RenderDrop();
         var t = (double) GetValue(ProgressProperty);
         if (!_shown || _target == null || t < Settle)
         {
@@ -258,7 +260,9 @@ internal sealed class LiquidSelectionLayer : Adorner
         }
     }
 
-    protected override void OnRender(DrawingContext drawingContext)
+    protected override void OnRender(DrawingContext drawingContext) => RenderDrop();
+
+    private void RenderDrop()
     {
         if (!_shown || PresentationSource.FromVisual(this) == null)
         {
@@ -310,13 +314,20 @@ internal sealed class LiquidSelectionLayer : Adorner
 
     private LiquidLook GetLook(FrameworkElement item)
     {
+        // 列表时钟的时分秒，选中是主色底白字，其余列表是浅色底
+        var isClock = item is ListBoxItem and not ComboBoxItem
+                      && ItemsControl.ItemsControlFromItemContainer(item)?.TemplatedParent is ClockBase;
         // 与各项样式里选中时用的画刷一致；下拉列表里高亮但没选中的一项用悬停色
         var (fillKey, baseKey) = item switch
         {
             DataGridRow => ("RowActiveBrush", "RowBrush"),
             ComboBoxItem { IsSelected: false } => ("PopupItemHoverBrush", "PopupItemBrush"),
             ComboBoxItem => ("ItemActiveVividBrush", "PopupItemBrush"),
-            ListBoxItem => ("DarkPrimaryBrush", ""),
+            SearchComboBoxItem { IsSelected: false } => ("PopupItemHoverBrush", "PopupItemBrush"),
+            SearchComboBoxItem => ("ItemActiveBrush", "PopupItemBrush"),
+            ListBoxItem when isClock => ("DarkPrimaryBrush", ""),
+            ListViewItem => ("ItemActiveVividBrush", "ItemBrush"),
+            ListBoxItem => ("ItemActiveBrush", "ItemBrush"),
             _ => ("ItemActiveBrush", "")
         };
         var fill = TryFindResource(fillKey) as Brush;
@@ -346,10 +357,9 @@ internal sealed class LiquidSelectionLayer : Adorner
             // 行与行之间的空隙垫上行的底色，水滴里就不会露出一道道深色条
             look.Fill = TryFindResource(baseKey) as Brush;
         }
-        else if (item is not (DataGridRow or ComboBoxItem { IsSelected: false }))
+        else if (item is not (DataGridRow or ComboBoxItem { IsSelected: false } or SearchComboBoxItem { IsSelected: false }))
         {
-            // 列表时钟的时分秒，选中是主色底白字
-            look.Ink = TryFindResource(item is ListBoxItem and not ComboBoxItem ? "OnPrimaryBrush" : "ItemActiveTextBrush") as Brush;
+            look.Ink = TryFindResource(isClock ? "OnPrimaryBrush" : "ItemActiveTextBrush") as Brush;
             look.InkSource = TryFindResource("PrimaryTextBrush") as Brush;
         }
 

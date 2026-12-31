@@ -199,8 +199,9 @@ LiquidGlassOptions.Refraction = 1.5;                  // 倍率 0～3，默认 1
 LiquidGlassOptions.Duration = 320;                    // 滑动时长，毫秒
 ```
 
-- 打开后，侧边菜单、按钮组、胶囊选项卡、分页、下拉列表和时间控件的选中块像水滴一样流到新的一项；开关、滑块数值提示、滚轮、图片工具条、回到顶部、放大镜也换成玻璃。不调用 `ApplyMaterial` 的程序没有变化。
-- 表格和树默认不变，要用时逐个打开：`<DataGrid pf:LiquidSelection.IsEnabled="True" />`。
+- 打开后，侧边菜单、按钮组、胶囊选项卡、分页、步骤条、下拉列表（含搜索下拉、自动完成）和时间控件的选中块像水滴一样流到新的一项，普通选项卡的下划线拉长、断开再合上；开关、滑块数值提示、滚轮、图片工具条、回到顶部、放大镜也换成玻璃。滑块圆钮和对比滑块的手柄按住时变成镜片；区间滑块的两个数值靠近时融成一条；窗口内的通知以玻璃为底，同时最多 3 条，桌面通知不变。不调用 `ApplyMaterial` 的程序没有变化。
+- 表格、树、`ListBox`、`ListView` 默认不变，要用时逐个打开：`<DataGrid pf:LiquidSelection.IsEnabled="True" />`。
+- 抽屉和页内对话框默认不变，要用时设 `<pf:Drawer IsLiquidGlass="True">`、`<pf:DialogOverlay IsLiquidGlass="True">`，内容自己不要再设背景。
 - 自己放一块玻璃用 `pf:LiquidGlass`，`Backdrop` 指向它背后的元素；浮在内容上的搜索框用 `SearchBarGlass` 样式。
 - 没有完整显卡加速、远程桌面或关闭动画时自动按标准显示，原因见 `LiquidGlassSupport.FallbackReason`。
 - 只能透出同一个窗口里的内容。背景每变一次玻璃都要重算，不要铺满页面，也不要盖在相机实时画面上。

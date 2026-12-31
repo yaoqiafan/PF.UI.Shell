@@ -67,9 +67,11 @@
                 Background="{DynamicResource ButtonShadowBrush}"
                 CornerRadius="9"
                 IsHitTestVisible="False"
+                Opacity="{Binding KnobOpacity, ElementName=Lens}"
                 RenderTransform="1,0,0,1,0,1.5" />
             <Border
                 Name="BorderDot"
+                Opacity="{Binding KnobOpacity, ElementName=Lens}"
                 Canvas.Bottom="0"
                 Width="18"
                 Height="18"
@@ -77,12 +79,20 @@
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
+            <!--  只在液态玻璃质感下、按住时出现  -->
+            <pf:LiquidThumb
+                x:Name="Lens"
+                Canvas.Left="0"
+                Canvas.Top="0"
+                Fill="{DynamicResource ButtonBrush}"
+                Knob="{Binding ElementName=BorderDot}" />
         </pf:AxleCanvas>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
         </ControlTemplate.Triggers>
@@ -594,6 +604,14 @@
                     </DrawingBrush>
                 </Border.Background>
             </Border>
+            <!--  液态玻璃：按住时手柄变成镜片，折弯下面的两张图  -->
+            <pf:LiquidThumb
+                x:Name="Lens"
+                Fill="{DynamicResource PrimarySolidBrush}"
+                Knob="{Binding ElementName=grip}"
+                PressedScale="1.5"
+                Refraction="16"
+                TintOpacity="0.25" />
             <Border
                 x:Name="grip"
                 Width="30"
@@ -657,6 +675,17 @@
                     <BeginStoryboard Storyboard="{StaticResource Storyboard2}" />
                 </Trigger.ExitActions>
             </Trigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsDragging, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
+                <Setter TargetName="grip" Property="Background" Value="Transparent" />
+                <Setter TargetName="grip" Property="BorderBrush" Value="Transparent" />
+                <Setter TargetName="PathLeft" Property="Stroke" Value="White" />
+                <Setter TargetName="PathRight" Property="Stroke" Value="White" />
+            </MultiDataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -739,6 +768,14 @@
                     </DrawingBrush>
                 </Border.Background>
             </Border>
+            <!--  液态玻璃：按住时手柄变成镜片，折弯下面的两张图  -->
+            <pf:LiquidThumb
+                x:Name="Lens"
+                Fill="{DynamicResource PrimarySolidBrush}"
+                Knob="{Binding ElementName=grip}"
+                PressedScale="1.5"
+                Refraction="16"
+                TintOpacity="0.25" />
             <Border
                 x:Name="grip"
                 Width="30"
@@ -805,6 +842,17 @@
                     <BeginStoryboard Storyboard="{StaticResource Storyboard2}" />
                 </Trigger.ExitActions>
             </Trigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsDragging, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
+                <Setter TargetName="grip" Property="Background" Value="Transparent" />
+                <Setter TargetName="grip" Property="BorderBrush" Value="Transparent" />
+                <Setter TargetName="PathUp" Property="Stroke" Value="White" />
+                <Setter TargetName="PathDown" Property="Stroke" Value="White" />
+            </MultiDataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1036,21 +1084,29 @@
                 Background="{DynamicResource ButtonShadowBrush}"
                 CornerRadius="9"
                 IsHitTestVisible="False"
+                Opacity="{Binding KnobOpacity, ElementName=Lens}"
                 RenderTransform="1,0,0,1,0,1.5" />
             <Border
                 Name="BorderDot"
+                Opacity="{Binding KnobOpacity, ElementName=Lens}"
                 Width="18"
                 Height="18"
                 Background="{DynamicResource ButtonBrush}"
                 BorderBrush="{DynamicResource PrimaryBrush}"
                 BorderThickness="2"
                 CornerRadius="9" />
+            <!--  只在液态玻璃质感下、按住时出现  -->
+            <pf:LiquidThumb
+                x:Name="Lens"
+                Fill="{DynamicResource ButtonBrush}"
+                Knob="{Binding ElementName=BorderDot}" />
             </Grid>
         <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
                 <Setter TargetName="BorderDot" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
             </Trigger>
             <Trigger Property="IsDragging" Value="True">
+                <Setter TargetName="Lens" Property="IsPressed" Value="True" />
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
         </ControlTemplate.Triggers>
@@ -1092,6 +1148,10 @@
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
+            <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1131,6 +1191,10 @@
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
+            <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1170,6 +1234,10 @@
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
+            <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1209,6 +1277,10 @@
             <Trigger Property="IsDragging" Value="True">
                 <Setter TargetName="BorderDot" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
             </Trigger>
+            <!--  液态玻璃：数值由 RangeSlider 模板里的 RangeSliderTip 画  -->
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter TargetName="LabelValue" Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
 
@@ -1313,6 +1385,15 @@
                         Template="{StaticResource RangeSliderThumb}" />
                 </pf:RangeTrack.ThumbEnd>
             </pf:RangeTrack>
+            <!--  液态玻璃的数值提示；标准质感下不画  -->
+            <pf:RangeSliderTip
+                x:Name="Tip"
+                Grid.Row="1"
+                End="{Binding ElementName=ThumbEnd}"
+                Fill="{DynamicResource DarkPrimaryBrush}"
+                Foreground="{DynamicResource OnPrimaryBrush}"
+                Start="{Binding ElementName=ThumbStart}"
+                Visibility="Collapsed" />
         </Grid>
         <ControlTemplate.Triggers>
             <MultiTrigger>
@@ -1322,6 +1403,8 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalTop}" />
                 <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalTop}" />
+                <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Tip" Property="Side" Value="Top" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -1330,6 +1413,8 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalBottom}" />
                 <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbHorizontalBottom}" />
+                <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Tip" Property="Side" Value="Bottom" />
             </MultiTrigger>
             <Trigger Property="TickPlacement" Value="TopLeft">
                 <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />
@@ -1443,6 +1528,15 @@
                         Template="{StaticResource RangeSliderThumb}" />
                 </pf:RangeTrack.ThumbEnd>
             </pf:RangeTrack>
+            <!--  液态玻璃的数值提示；标准质感下不画  -->
+            <pf:RangeSliderTip
+                x:Name="Tip"
+                Grid.Column="1"
+                End="{Binding ElementName=ThumbEnd}"
+                Fill="{DynamicResource DarkPrimaryBrush}"
+                Foreground="{DynamicResource OnPrimaryBrush}"
+                Start="{Binding ElementName=ThumbStart}"
+                Visibility="Collapsed" />
         </Grid>
         <ControlTemplate.Triggers>
             <MultiTrigger>
@@ -1452,6 +1546,8 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalLeft}" />
                 <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalLeft}" />
+                <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Tip" Property="Side" Value="Left" />
             </MultiTrigger>
             <MultiTrigger>
                 <MultiTrigger.Conditions>
@@ -1460,6 +1556,8 @@
                 </MultiTrigger.Conditions>
                 <Setter TargetName="ThumbStart" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalRight}" />
                 <Setter TargetName="ThumbEnd" Property="Template" Value="{StaticResource TipRangeSliderThumbVerticalRight}" />
+                <Setter TargetName="Tip" Property="Visibility" Value="Visible" />
+                <Setter TargetName="Tip" Property="Side" Value="Right" />
             </MultiTrigger>
             <Trigger Property="TickPlacement" Value="TopLeft">
                 <Setter TargetName="TopTick" Property="Visibility" Value="Visible" />

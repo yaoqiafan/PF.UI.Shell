@@ -272,6 +272,8 @@ namespace PF.UI.Controls
             // 放开对背景的引用，重新加载时 UpdateMode 会接上
             _brush.Visual = null;
             _effect.Detach();
+            if (!IsLoaded)
+                StopFollowing();
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateMode();
@@ -348,6 +350,37 @@ namespace PF.UI.Controls
                 _pad = pad;
                 InvalidateArrange();
             }
+        }
+
+        private long _motionEnd;
+        private bool _isFollowing;
+
+        /// <summary>
+        ///     接下来这段时间里玻璃被 RenderTransform 移动（抽屉滑出、通知滑入）：没有布局事件，每帧对一次取景框，到时间自己停。
+        /// </summary>
+        internal void FollowMotion(TimeSpan duration)
+        {
+            _motionEnd = Math.Max(_motionEnd, Environment.TickCount64 + (long) duration.TotalMilliseconds);
+            if (!_isFollowing)
+            {
+                _isFollowing = true;
+                CompositionTarget.Rendering += OnRendering;
+            }
+        }
+
+        private void OnRendering(object? sender, EventArgs e)
+        {
+            UpdateViewbox();
+            if (Environment.TickCount64 >= _motionEnd)
+                StopFollowing();
+        }
+
+        private void StopFollowing()
+        {
+            if (!_isFollowing)
+                return;
+            _isFollowing = false;
+            CompositionTarget.Rendering -= OnRendering;
         }
 
         /// <summary>让画刷取景框对准玻璃正后方。</summary>

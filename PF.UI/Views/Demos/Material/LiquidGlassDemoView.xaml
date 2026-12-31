@@ -527,6 +527,41 @@
                                 pf:TipElement.Visibility="Visible" pf:TipElement.Placement="Top" pf:TipElement.StringFormat="0 mm/s" />
                     </DockPanel>
                     <TextBlock Style="{StaticResource Hint}" Margin="0,18,0,8"
+                               Text="步骤条的当前步骤是一滴，点“上一步 / 下一步”看它流过去；普通选项卡的下划线拉长、断开再合上。左下的区间滑块，把两个圆钮拖近，两个数值会并排融成一条；右下按住圆钮拖动，圆钮变成镜片，透出下面的轨道。" />
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition Width="24" /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <pf:StepBar x:Name="Steps" StepIndex="1" IsMouseSelectable="True">
+                                <pf:StepBarItem Content="上料" />
+                                <pf:StepBarItem Content="点胶" />
+                                <pf:StepBarItem Content="固化" />
+                                <pf:StepBarItem Content="检测" />
+                                <pf:StepBarItem Content="下料" />
+                            </pf:StepBar>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,12,0,0">
+                                <Button Content="上一步" Width="90" Margin="0,0,10,0" Click="OnPrevStep" />
+                                <Button Content="下一步" Width="90" Click="OnNextStep" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TabControl Grid.Column="2" Height="96">
+                            <TabItem Header="实时"><TextBlock Margin="14" Text="节拍 12.4 s" /></TabItem>
+                            <TabItem Header="历史记录"><TextBlock Margin="14" Text="最近 30 天" /></TabItem>
+                            <TabItem Header="报表"><TextBlock Margin="14" Text="班报、日报" /></TabItem>
+                            <TabItem Header="设备维护"><TextBlock Margin="14" Text="距下次保养 6 天" /></TabItem>
+                        </TabControl>
+                    </Grid>
+                    <Grid Margin="0,34,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition Width="24" /><ColumnDefinition /><ColumnDefinition Width="24" /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <pf:RangeSlider Maximum="200" ValueStart="60" ValueEnd="110" VerticalAlignment="Center"
+                                        pf:TipElement.Visibility="Visible" pf:TipElement.Placement="Top" pf:TipElement.StringFormat="0 ℃" />
+                        <Slider Grid.Column="2" Maximum="100" Value="40" VerticalAlignment="Center" />
+                        <pf:RangeSlider Grid.Column="4" Maximum="100" ValueStart="20" ValueEnd="70" VerticalAlignment="Center" />
+                    </Grid>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,8"
                                Text="按钮：液态玻璃下没有水波纹，按下处亮起一团柔光，按钮轻轻压扁，松开弹回。切回标准质感再点，是原来的水波纹。" />
                     <WrapPanel>
                         <Button Content="启动" Width="120" Style="{StaticResource ButtonPrimary}" Margin="0,0,12,0" />
@@ -614,21 +649,73 @@
                                 <pf:NumericUpDown Value="120" Margin="0,0,0,14" />
                                 <ComboBox x:Name="RecipeBox" SelectedIndex="1" Margin="0,0,12,0" />
                                 <pf:SearchBar pf:InfoElement.Placeholder="表单里的搜索框" />
+                                <pf:SearchComboBox x:Name="SearchRecipeBox" Margin="0,14,12,0" />
+                                <pf:AutoCompleteTextBox x:Name="AutoRecipeBox" Margin="0,14,0,0" pf:InfoElement.Placeholder="输入“配方”试试" />
                             </UniformGrid>
                         </StackPanel>
                     </Grid>
                 </StackPanel>
             </Border>
 
-            <!-- ═══════════ 6. 表格与树 ═══════════ -->
-            <TextBlock Text="6. 表格与树：默认关闭，各有开关" Style="{StaticResource SectionTitle}" />
+            <!-- ═══════════ 通知、抽屉、对话框 ═══════════ -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="这两个开关对应 pf:LiquidSelection.IsEnabled，表格和树分开设，不设就和原来一样。打开后，单选表格和树的选中块会流到新的一行，滚动时跟着行走；旧的一行已经滚出画面时，直接出现在新的一行。多选表格从一行换到另一行时也流动，同时选中几行时只加高光。左边的表格有 5000 行，打开开关后滚动，对照右上角的帧率。" />
+                               Text="按住左图中间的手柄拖动，手柄变成镜片，折弯两张图。右边是玻璃面板：窗口内的通知自动用玻璃，同时最多 3 条，多出来的用普通底色，桌面通知取不到背后的画面，不变；抽屉和对话框默认不用，设 IsLiquidGlass=&quot;True&quot; 才用，内容自己不要再设背景。" />
+                    <Grid Height="260">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition Width="16" /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <pf:CompareSlider Maximum="100" Value="50">
+                            <pf:CompareSlider.TargetContent>
+                                <Image x:Name="CompareBefore" Stretch="UniformToFill" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=pf:CompareSlider}}" />
+                            </pf:CompareSlider.TargetContent>
+                            <pf:CompareSlider.SourceContent>
+                                <Image x:Name="CompareAfter" Stretch="UniformToFill" Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=pf:CompareSlider}}" />
+                            </pf:CompareSlider.SourceContent>
+                        </pf:CompareSlider>
+                        <pf:DialogOverlay x:Name="GlassDialog" Grid.Column="2" Token="LiquidGlassDialog" CloseOnClickAway="True" IsLiquidGlass="True">
+                            <pf:DrawerContainer>
+                                <Border CornerRadius="10" ClipToBounds="True">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#1B7FBD" /><GradientStop Color="#0F9D8A" Offset="0.5" /><GradientStop Color="#E07A1F" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Grid>
+                                        <TextBlock Margin="16" Foreground="White" FontSize="13" LineHeight="22" TextWrapping="Wrap"
+                                                   Text="焊点 R12 偏移 0.032 mm　焊点 R13 偏移 0.018 mm　焊点 C07 偏移 0.041 mm　线宽 0.152 mm　线距 0.148 mm　焊点 R14 偏移 0.022 mm　焊点 C08 偏移 0.015 mm　焊点 C09 偏移 0.037 mm" />
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,18">
+                                            <Button Content="通知" Width="84" Margin="0,0,10,0" Click="OnShowGrowl" />
+                                            <Button Content="抽屉" Width="84" Margin="0,0,10,0" Click="OnShowDrawer" />
+                                            <Button Content="对话框" Width="84" Click="OnShowDialog" />
+                                        </StackPanel>
+                                        <pf:Drawer x:Name="GlassDrawer" Dock="Right" IsLiquidGlass="True">
+                                            <StackPanel Width="190" Margin="20">
+                                                <TextBlock Text="配方参数" FontSize="16" FontWeight="Bold" Margin="0,0,0,12" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                <TextBlock Text="点胶压力 0.32 MPa" Margin="0,0,0,6" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                <TextBlock Text="固化温度 185 ℃" Margin="0,0,0,16" Foreground="{DynamicResource PrimaryTextBrush}" />
+                                                <Button Content="关闭" Command="pf:ControlCommands.Close" />
+                                            </StackPanel>
+                                        </pf:Drawer>
+                                    </Grid>
+                                </Border>
+                            </pf:DrawerContainer>
+                        </pf:DialogOverlay>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════ 6. 表格与树 ═══════════ -->
+            <TextBlock Text="6. 表格、树与列表：默认关闭，各有开关" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="这三个开关对应 pf:LiquidSelection.IsEnabled，表格、树和列表分开设，不设就和原来一样。打开后，单选表格和树的选中块会流到新的一行，滚动时跟着行走；旧的一行已经滚出画面时，直接出现在新的一行。多选表格从一行换到另一行时也流动，同时选中几行时只加高光。左边的表格有 5000 行，打开开关后滚动，对照右上角的帧率。" />
                     <WrapPanel Margin="0,0,0,12">
                         <ToggleButton x:Name="GridSwitch" Style="{StaticResource ToggleButtonSwitch}" Content="表格" Margin="0,0,28,0" />
-                        <ToggleButton x:Name="TreeSwitch" Style="{StaticResource ToggleButtonSwitch}" Content="树" />
+                        <ToggleButton x:Name="TreeSwitch" Style="{StaticResource ToggleButtonSwitch}" Content="树" Margin="0,0,28,0" />
+                        <ToggleButton x:Name="ListSwitch" Style="{StaticResource ToggleButtonSwitch}" Content="列表" />
                     </WrapPanel>
                     <Grid Height="290">
                         <Grid.ColumnDefinitions>
@@ -666,6 +753,19 @@
                             </TreeViewItem>
                         </TreeView>
                     </Grid>
+                    <UniformGrid Columns="2" Height="200" Margin="0,12,0,0">
+                        <ListBox x:Name="RecipeList" SelectedIndex="0" Margin="0,0,6,0"
+                                 pf:LiquidSelection.IsEnabled="{Binding IsChecked, ElementName=ListSwitch}" />
+                        <ListView x:Name="JointList" SelectedIndex="0" Margin="6,0,0,0"
+                                  pf:LiquidSelection.IsEnabled="{Binding IsChecked, ElementName=ListSwitch}">
+                            <ListView.View>
+                                <GridView>
+                                    <GridViewColumn Header="焊点" Width="150" DisplayMemberBinding="{Binding Name}" />
+                                    <GridViewColumn Header="偏移 mm" Width="110" DisplayMemberBinding="{Binding Offset, StringFormat=0.000}" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </UniformGrid>
                 </StackPanel>
             </Border>
 

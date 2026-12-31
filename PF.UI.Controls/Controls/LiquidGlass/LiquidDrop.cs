@@ -65,11 +65,11 @@ internal sealed class LiquidDrop : DrawingVisual
 
     /// <summary>画出水滴。</summary>
     /// <param name="owner">挂着这个绘图层的元素，坐标都以它为准。</param>
-    /// <param name="backdrop">玻璃背后的元素，不能包含 owner；null 时只有底色。</param>
+    /// <param name="backdrop">玻璃背后的元素，不能包含 owner；null 时只有底色。不在可视树里的绘图层，坐标与 owner 相同。</param>
     /// <param name="state">三块的位置、大小、圆角和合并范围。</param>
     /// <param name="look">外观。</param>
     /// <param name="reserve">动画期间预留的范围，避免每一帧都换大小；停着时是 <see cref="LiquidReserve.None" />。</param>
-    public void Render(FrameworkElement owner, FrameworkElement? backdrop, in LiquidState state, in LiquidLook look, in LiquidReserve reserve)
+    public void Render(FrameworkElement owner, Visual? backdrop, in LiquidState state, in LiquidLook look, in LiquidReserve reserve)
     {
         var region = Rect.Union(Rect.Union(state.A, state.B), reserve.Area);
         var margin = Math.Ceiling(look.ShadowSize + Math.Max(state.Merge, reserve.Merge) / 4 + 2);
@@ -96,6 +96,10 @@ internal sealed class LiquidDrop : DrawingVisual
             {
                 _brush.Viewbox = viewbox;
             }
+        }
+        else if (backdrop != null)
+        {
+            _brush.Viewbox = region;
         }
 
         if (region != _region)

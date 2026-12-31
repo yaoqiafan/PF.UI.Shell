@@ -76,8 +76,7 @@ public class DialogOverlay : ContentControl
             RenderTransform = _cardScale,
             Focusable = false,
         };
-        var cardBinding = new System.Windows.Data.Binding(nameof(DialogContent)) { Source = this };
-        _cardHost.SetBinding(ContentControl.ContentProperty, cardBinding);
+        BindContent(_cardHost);
 
         // 路由命令（按钮关闭）
         CommandBindings.Add(new CommandBinding(CloseDialogCommand, (_, e) =>
@@ -89,6 +88,9 @@ public class DialogOverlay : ContentControl
         Loaded += RegisterMe;
         Unloaded += UnregisterMe;
     }
+
+    private void BindContent(ContentControl host) =>
+        host.SetBinding(ContentControl.ContentProperty, new System.Windows.Data.Binding(nameof(DialogContent)) { Source = this });
 
     private void RegisterMe(object sender, RoutedEventArgs e)
     {
@@ -191,6 +193,64 @@ public class DialogOverlay : ContentControl
         DependencyProperty.Register(nameof(CloseOnClickAway), typeof(bool), typeof(DialogOverlay), new PropertyMetadata(false));
     public bool CloseOnClickAway { get => (bool)GetValue(CloseOnClickAwayProperty); set => SetValue(CloseOnClickAwayProperty, value); }
 
+    /// <summary>
+    ///     对话卡片用液态玻璃做底（默认 False），透出下面的页面。打开时控件质感是液态玻璃才有玻璃，其余情况是主题的浮层实底，所以内容自己不要再设背景。
+    /// </summary>
+    public static readonly DependencyProperty IsLiquidGlassProperty =
+        DependencyProperty.Register(nameof(IsLiquidGlass), typeof(bool), typeof(DialogOverlay),
+            new PropertyMetadata(false, (d, _) => ((DialogOverlay)d).OnIsLiquidGlassChanged()));
+    public bool IsLiquidGlass { get => (bool)GetValue(IsLiquidGlassProperty); set => SetValue(IsLiquidGlassProperty, value); }
+
+    // 玻璃底，没打开 IsLiquidGlass 时是 null
+    private LiquidGlass? _glass;
+
+    private void OnIsLiquidGlassChanged()
+    {
+        // 内容只能有一个父元素，先从旧的容器里拿出来
+        System.Windows.Data.BindingOperations.ClearBinding(_cardHost, ContentControl.ContentProperty);
+        _cardHost.Content = null;
+        if (_glass != null)
+        {
+            var old = (ContentControl)_glass.Child;
+            System.Windows.Data.BindingOperations.ClearBinding(old, ContentControl.ContentProperty);
+            old.Content = null;
+            _glass.Backdrop = null;
+            _glass = null;
+        }
+
+        if (!IsLiquidGlass)
+        {
+            BindContent(_cardHost);
+            return;
+        }
+
+        var content = new ContentControl { Focusable = false };
+        BindContent(content);
+        _glass = new LiquidGlass
+        {
+            CornerRadius = 20,
+            BezelWidth = 20,
+            Refraction = 36,
+            BlurRadius = 8,
+            TintOpacity = 0.75,
+            Child = content
+        };
+        _glass.SetResourceReference(LiquidGlass.FallbackBackgroundProperty, "FloatingSurfaceBrush");
+        UpdateGlassBackdrop();
+        _cardHost.Content = _glass;
+    }
+
+    /// <summary>玻璃背后是模板里的页面内容，不含遮罩和卡片。</summary>
+    private void UpdateGlassBackdrop()
+    {
+        if (_glass != null)
+        {
+            _glass.Backdrop = IsOpen && LiquidGlassSupport.IsActive
+                ? _rootGrid?.Children.OfType<ContentPresenter>().FirstOrDefault()
+                : null;
+        }
+    }
+
     // ── 静态 API ────────────────────────────────────────────────────
     public static Task<object?> Show(object content, string token = "")
     {
@@ -287,6 +347,8 @@ public class DialogOverlay : ContentControl
             _overlayBorder.InvalidateProperty(Border.BackgroundProperty);
         }
         PopupMaterial.SetIsActive(this, frosted);
+        UpdateGlassBackdrop();
+        _glass?.FollowMotion(dur.TimeSpan + TimeSpan.FromMilliseconds(150));
 
         _overlayBorder.BeginAnimation(OpacityProperty,
             new DoubleAnimation(0, frosted || blurred != null ? 1 : 0.56, dur) { EasingFunction = ease });
@@ -369,6 +431,7 @@ public class DialogOverlay : ContentControl
                 _overlayBorder.Visibility = Visibility.Collapsed;
                 _cardHost.Visibility = Visibility.Collapsed;
                 ReleaseBackdrop();
+                UpdateGlassBackdrop();
             }
 
             closing?.TrySetResult(result);
@@ -381,5 +444,6 @@ public class DialogOverlay : ContentControl
             new DoubleAnimation(0.85, dur) { EasingFunction = ease });
         _cardScale.BeginAnimation(ScaleTransform.ScaleYProperty,
             new DoubleAnimation(0.85, dur) { EasingFunction = ease });
+        _glass?.FollowMotion(dur.TimeSpan);
     }
 }

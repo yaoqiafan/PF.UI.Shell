@@ -1,3 +1,4 @@
+using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -76,6 +77,52 @@ public class TabIndicator : SlidingIndicator
             _ => new Rect(b.Left, b.Bottom - t, b.Width, t)
         };
     }
+
+    // ─── 液态玻璃质感：线太细看不出折射，只做形状 ─────────────────────
+
+    /// <summary>断开时两段之间最宽的空隙。</summary>
+    private const double MaxSplit = 14;
+
+    private protected override bool FlowsAsLine => !IsLiquidOnly && LiquidGlassSupport.IsActive;
+
+    private bool IsVertical => (Host as System.Windows.Controls.TabControl)?.TabStripPlacement is Dock.Left or Dock.Right;
+
+    /// <summary>前端先走，后端慢半拍，中间拉成一长条。</summary>
+    private protected override Rect GetFlowBody(Rect from, Rect to, double t) =>
+        Rect.Union(Between(from, to, 1 - Math.Pow(1 - Math.Min(t / 0.55, 1), 3)), Between(from, to, LiquidFlow.Smooth((t - 0.2) / 0.7)));
+
+    private static Rect Between(Rect a, Rect b, double t) => new(
+        a.X + (b.X - a.X) * t, a.Y + (b.Y - a.Y) * t, a.Width + (b.Width - a.Width) * t, a.Height + (b.Height - a.Height) * t);
+
+    /// <summary>拉长的线从中间断成两段，后一段追上前一段再合成一条。</summary>
+    private protected override void DrawFlow(DrawingContext drawingContext, Rect from, Rect to, double t)
+    {
+        var body = GetFlowBody(from, to, t);
+        var length = IsVertical ? body.Height : body.Width;
+        var gap = MaxSplit * LiquidFlow.Smooth((t - 0.25) / 0.2) * (1 - LiquidFlow.Smooth((t - 0.6) / 0.25));
+        if (gap < 0.5 || length < 60)
+        {
+            DrawPiece(drawingContext, body);
+            return;
+        }
+
+        // 断口靠近后端：前面一段长，后面一段短
+        var forward = IsVertical ? to.Y >= from.Y : to.X >= from.X;
+        var first = (length - gap) * (forward ? 0.35 : 0.65);
+        if (IsVertical)
+        {
+            DrawPiece(drawingContext, new Rect(body.X, body.Y, body.Width, first));
+            DrawPiece(drawingContext, new Rect(body.X, body.Y + first + gap, body.Width, length - first - gap));
+        }
+        else
+        {
+            DrawPiece(drawingContext, new Rect(body.X, body.Y, first, body.Height));
+            DrawPiece(drawingContext, new Rect(body.X + first + gap, body.Y, length - first - gap, body.Height));
+        }
+    }
+
+    private void DrawPiece(DrawingContext drawingContext, Rect rect) =>
+        drawingContext.DrawRoundedRectangle(Fill, null, rect, Thickness / 2, Thickness / 2);
 
     protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius) =>
         drawingContext.DrawRectangle(Fill, null, shape);

@@ -46,6 +46,8 @@
                     Foreground="{DynamicResource OnPrimaryBrush}"
                     Kind="Check"
                     Visibility="Collapsed" />
+                <!--  液态玻璃：当前步骤的一圈高光  -->
+                <pf:LiquidRim x:Name="Rim" Margin="-2" CornerRadius="12" Visibility="Collapsed" />
             </Grid>
         </Border>
         <ControlTemplate.Triggers>
@@ -54,6 +56,23 @@
                 <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter TargetName="Number" Property="Visibility" Value="Collapsed" />
                 <Setter TargetName="Done" Property="Visibility" Value="Visible" />
+            </DataTrigger>
+            <!--  液态玻璃：当前步骤是实心的一滴；水滴还没流到时先按未开始的样子  -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+                    <Condition Binding="{Binding Status, RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" Value="UnderWay" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="Node" Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
+                <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+                <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiDataTrigger>
+            <DataTrigger Binding="{Binding Path=(pf:LiquidSelection.IsFlowing), RelativeSource={RelativeSource AncestorType=pf:StepBarItem}}" Value="True">
+                <Setter TargetName="Node" Property="Background" Value="{DynamicResource RegionBrush}" />
+                <Setter TargetName="Node" Property="BorderBrush" Value="{DynamicResource ThirdlyTextBrush}" />
+                <Setter TargetName="Number" Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
+                <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
             </DataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -137,6 +156,8 @@
                 Background="{DynamicResource BorderBrush}"
                 Style="{StaticResource ProgressBarFlat}" />
             <ItemsPresenter />
+            <!--  液态玻璃：换步骤时流过去的水滴；标准质感下不画  -->
+            <pf:StepBarIndicator Fill="{DynamicResource DarkPrimaryBrush}" />
         </pf:SimplePanel>
     </ControlTemplate>
 
@@ -151,6 +172,8 @@
                 Background="{DynamicResource BorderBrush}"
                 Style="{StaticResource ProgressBarFlat}" />
             <ItemsPresenter VerticalAlignment="Bottom" />
+            <!--  液态玻璃：换步骤时流过去的水滴；标准质感下不画  -->
+            <pf:StepBarIndicator Fill="{DynamicResource DarkPrimaryBrush}" />
         </pf:SimplePanel>
     </ControlTemplate>
 
@@ -173,6 +196,8 @@
                 </ProgressBar.RenderTransform>
             </ProgressBar>
             <ItemsPresenter />
+            <!--  液态玻璃：换步骤时流过去的水滴；标准质感下不画  -->
+            <pf:StepBarIndicator Fill="{DynamicResource DarkPrimaryBrush}" />
         </pf:SimplePanel>
     </ControlTemplate>
 

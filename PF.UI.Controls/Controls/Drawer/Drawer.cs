@@ -152,6 +152,43 @@ public class Drawer : FrameworkElement
         set => SetValue(ContentProperty, value);
     }
 
+    public static readonly DependencyProperty IsLiquidGlassProperty = DependencyProperty.Register(
+        nameof(IsLiquidGlass), typeof(bool), typeof(Drawer), new PropertyMetadata(ValueBoxes.FalseBox));
+
+    /// <summary>
+    ///     抽屉面板用液态玻璃做底，默认 False。打开时控件质感是液态玻璃才有玻璃，其余情况是主题的浮层实底，所以内容自己不要再设背景。
+    ///     改动在下次打开时生效。
+    /// </summary>
+    public bool IsLiquidGlass
+    {
+        get => (bool) GetValue(IsLiquidGlassProperty);
+        set => SetValue(IsLiquidGlassProperty, ValueBoxes.BooleanBox(value));
+    }
+
+    // 玻璃底和它里面放内容的容器，没打开 IsLiquidGlass 时都是 null
+    private LiquidGlass _glass;
+    private ContentControl _glassContent;
+
+    /// <summary>开合动画结束后多跟一会儿，保证最后停下的位置也对准。</summary>
+    private static readonly TimeSpan GlassMotion = TimeSpan.FromMilliseconds(500);
+
+    private object CreateGlass()
+    {
+        _glassContent = new ContentControl { Content = Content, Focusable = false };
+        _glass = new LiquidGlass
+        {
+            Backdrop = LiquidGlassSupport.IsActive ? _contentElement as FrameworkElement : null,
+            CornerRadius = 16,
+            BezelWidth = 16,
+            Refraction = 32,
+            BlurRadius = 8,
+            TintOpacity = 0.75,
+            Child = _glassContent
+        };
+        _glass.SetResourceReference(LiquidGlass.FallbackBackgroundProperty, "FloatingSurfaceBrush");
+        return _glass;
+    }
+
     private void CreateContainer()
     {
         _storyboard = new Storyboard();
@@ -160,7 +197,7 @@ public class Drawer : FrameworkElement
         _translateTransform = new TranslateTransform();
         _animationControl = new ContentControl
         {
-            Content = Content,
+            Content = IsLiquidGlass ? CreateGlass() : Content,
             RenderTransform = _translateTransform,
             DataContext = this
         };
@@ -256,6 +293,15 @@ public class Drawer : FrameworkElement
         _contentElement.SetCurrentValue(RenderTransformOriginProperty, _contentRenderTransformOrigin);
         _layer.Remove(_container);
         _animationControl.Content = null;
+        if (_glassContent != null)
+        {
+            // 内容要还回来，下次打开放进新的容器
+            _glassContent.Content = null;
+            _glass.Backdrop = null;
+            _glassContent = null;
+            _glass = null;
+        }
+
         _container = null;
         _maskElement = null;
     }
@@ -377,6 +423,7 @@ public class Drawer : FrameworkElement
             _storyboard.Children.Add(drawerAnimation);
         }
         _storyboard.Begin();
+        _glass?.FollowMotion(GlassMotion);
     }
 
     private void ShowByPush(bool isOpen)

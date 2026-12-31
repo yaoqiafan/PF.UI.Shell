@@ -133,6 +133,19 @@ public abstract partial class SlidingIndicator : FrameworkElement
     /// <summary>画出当前形状。</summary>
     protected abstract void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius);
 
+    /// <summary>
+    ///     形状太细、看不出玻璃的指示条（选项卡下划线）只借用流动的形状，不用着色器：返回 true 时过渡由 <see cref="DrawFlow" /> 画。
+    /// </summary>
+    private protected virtual bool FlowsAsLine => false;
+
+    /// <summary>画流动途中的样子，<paramref name="t" /> 是 0～1 的进度。</summary>
+    private protected virtual void DrawFlow(DrawingContext drawingContext, Rect from, Rect to, double t)
+    {
+    }
+
+    /// <summary>流动途中占住的整个范围，被打断时从它出发。</summary>
+    private protected virtual Rect GetFlowBody(Rect from, Rect to, double t) => to;
+
     /// <summary>位置会不会随窗口里别处的布局变化。只取决于自己大小的（开关）返回 false，不监听全局的 LayoutUpdated。</summary>
     protected virtual bool TracksLayout => true;
 
@@ -399,10 +412,13 @@ public abstract partial class SlidingIndicator : FrameworkElement
             _from = Current(out _fromRadius);
             _to = shape;
             _toRadius = radius;
-            BeginAnimation(ProgressProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(250))
-            {
-                EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
-            }, HandoffBehavior.SnapshotAndReplace);
+            _flowsAsLine = FlowsAsLine;
+            BeginAnimation(ProgressProperty, _flowsAsLine
+                ? new DoubleAnimation(0, 1, LiquidGlassOptions.FlowTime)
+                : new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(250))
+                {
+                    EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
+                }, HandoffBehavior.SnapshotAndReplace);
         }
         else
         {
@@ -413,6 +429,9 @@ public abstract partial class SlidingIndicator : FrameworkElement
             InvalidateVisual();
         }
     }
+
+    /// <summary>这一段过渡是不是按 <see cref="DrawFlow" /> 画。出发时定下，中途切换质感不受影响。</summary>
+    private bool _flowsAsLine;
 
     private Rect GetBounds(FrameworkElement item)
     {
@@ -441,6 +460,12 @@ public abstract partial class SlidingIndicator : FrameworkElement
             return _to;
         }
 
+        if (_flowsAsLine)
+        {
+            radius = _toRadius;
+            return GetFlowBody(_from, _to, t);
+        }
+
         radius = new CornerRadius(
             Lerp(_fromRadius.TopLeft, _toRadius.TopLeft, t),
             Lerp(_fromRadius.TopRight, _toRadius.TopRight, t),
@@ -465,6 +490,12 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
         if (_to.IsEmpty || Fill == null)
         {
+            return;
+        }
+
+        if (_flowsAsLine && !_from.IsEmpty && (double) GetValue(ProgressProperty) is var t and < 1)
+        {
+            DrawFlow(drawingContext, _from, _to, t);
             return;
         }
 

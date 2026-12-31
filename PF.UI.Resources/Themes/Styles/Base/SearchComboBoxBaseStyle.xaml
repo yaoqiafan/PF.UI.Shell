@@ -90,6 +90,8 @@
                         </Border>
                         <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
                         <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                        <!--  液态玻璃：高亮项的一圈高光  -->
+                        <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -101,6 +103,24 @@
                             <Setter TargetName="ActiveChrome" Property="Visibility" Value="Visible" />
                             <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
                             <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="pf:LiquidSelection.IsTarget" Value="True" />
+                        </Trigger>
+                        <!--  液态玻璃：高光和水滴都跟着高亮的一项走  -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="pf:LiquidSelection.IsTarget" Value="True" />
+                                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+                            <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemBrush}" />
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -298,6 +318,9 @@
         <Setter Property="TagSpacing" Value="4" />
         <Setter Property="SelectionMode" Value="Single" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource SearchComboBoxItemBaseStyle}" />
+        <!--  液态玻璃质感下，下拉列表的高亮像水滴一样滑动；标准质感下没有变化  -->
+        <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+        <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="ScrollViewer.CanContentScroll" Value="true" />

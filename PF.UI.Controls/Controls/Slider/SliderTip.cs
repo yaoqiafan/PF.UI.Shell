@@ -139,6 +139,19 @@ public class SliderTip : FrameworkElement
         return neck;
     }
 
+    /// <summary>气泡从圆钮中心升到文字的位置，边走边变大。</summary>
+    internal static Rect GetBubble(Rect knob, Rect target, double t)
+    {
+        var small = knob;
+        small.Inflate(-knob.Width * 0.2, -knob.Height * 0.2);
+        var grow = Math.Pow(t, 1.6);
+        var bubble = new Rect(0, 0, small.Width + (target.Width - small.Width) * grow, small.Height + (target.Height - small.Height) * grow);
+        bubble.Offset(
+            knob.X + knob.Width / 2 + (target.X + target.Width / 2 - knob.X - knob.Width / 2) * t - bubble.Width / 2,
+            knob.Y + knob.Height / 2 + (target.Y + target.Height / 2 - knob.Y - knob.Height / 2) * t - bubble.Height / 2);
+        return bubble;
+    }
+
     protected override void OnRender(DrawingContext drawingContext)
     {
         var t = (double) GetValue(ProgressProperty);
@@ -150,14 +163,8 @@ public class SliderTip : FrameworkElement
 
         _lastTarget = target;
 
-        // 气泡从圆钮中心升到文字的位置，边走边变大；离开圆钮后脖子变细，最后收成一个小尖
-        var small = knob;
-        small.Inflate(-knob.Width * 0.2, -knob.Height * 0.2);
-        var grow = Math.Pow(t, 1.6);
-        var bubble = new Rect(0, 0, small.Width + (target.Width - small.Width) * grow, small.Height + (target.Height - small.Height) * grow);
-        bubble.Offset(
-            knob.X + knob.Width / 2 + (target.X + target.Width / 2 - knob.X - knob.Width / 2) * t - bubble.Width / 2,
-            knob.Y + knob.Height / 2 + (target.Y + target.Height / 2 - knob.Y - knob.Height / 2) * t - bubble.Height / 2);
+        // 离开圆钮后脖子变细，最后收成一个小尖
+        var bubble = GetBubble(knob, target, t);
 
         _drop.Opacity = Math.Min(t * 5, 1);
         var state = new LiquidState(knob, knob.Height / 2, bubble, Math.Min(bubble.Height / 2, 10), GetNeck(knob, bubble, t), 14 * Math.Min(t * 4, 1), 0);

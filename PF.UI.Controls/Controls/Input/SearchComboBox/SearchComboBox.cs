@@ -71,6 +71,8 @@ public class SearchComboBox : ListBox
 
         if (!(bool)e.NewValue)
         {
+            LiquidSelection.NotifyDropDownClosed(ctl);
+
             // 等本次鼠标事件处理完再释放捕获
             ctl.Dispatcher.BeginInvoke(new Action(() => MouseCaptureHelper.Release(ctl)), DispatcherPriority.Input);
 
