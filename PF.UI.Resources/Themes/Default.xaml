@@ -466,6 +466,15 @@ Themes\Styles\Custom\Window.xaml
     <!--  字体从 DataGrid 继承，不在每个行 / 单元格上重复设置  -->
     <Setter Property="TextTrimming" Value="CharacterEllipsis" />
   </Style>
+  <ControlTemplate x:Key="GotoTopLiquidTemplate" TargetType="pf:GotoTop">
+    <pf:LiquidGlass Backdrop="{Binding Target, RelativeSource={RelativeSource TemplatedParent}}" BezelWidth="16" BlurRadius="2" CornerRadius="25" Refraction="26" TintOpacity="0.35">
+      <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+        <pf:ElasticPadding Padding="{TemplateBinding Padding}">
+          <Path HorizontalAlignment="Center" VerticalAlignment="Center" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" Stretch="Uniform" />
+        </pf:ElasticPadding>
+      </pf:Ripple>
+    </pf:LiquidGlass>
+  </ControlTemplate>
   <ControlTemplate x:Key="GroupBoxBaseTopTemplate" TargetType="GroupBox">
     <Grid>
       <Grid.RowDefinitions>
@@ -527,6 +536,16 @@ Themes\Styles\Custom\Window.xaml
   <ItemsPanelTemplate x:Key="DockItemsPanelTemplate">
     <DockPanel FocusVisualStyle="{x:Null}" LastChildFill="True" />
   </ItemsPanelTemplate>
+  <ControlTemplate x:Key="MagnifierLiquidTemplate" TargetType="pf:Magnifier">
+    <Grid>
+      <Ellipse x:Name="Picture">
+        <Ellipse.Fill>
+          <VisualBrush x:Name="PART_VisualBrush" ViewboxUnits="Absolute" Visual="{Binding Target, RelativeSource={RelativeSource TemplatedParent}}" />
+        </Ellipse.Fill>
+      </Ellipse>
+      <pf:LiquidGlass Backdrop="{Binding ElementName=Picture}" BezelWidth="26" BlurRadius="0" CornerRadius="400" Dispersion="0.16" Highlight="1" Refraction="34" Shadow="0.9" Tint="{TemplateBinding Background}" TintOpacity="0" />
+    </Grid>
+  </ControlTemplate>
   <LinearGradientBrush x:Key="ProgressBarIndicatorAnimatedFill" o:Freeze="True" StartPoint="0,0" EndPoint="1,0">
     <GradientStop Offset="0" Color="#00FFFFFF" />
     <GradientStop Offset="0.4" Color="#60FFFFFF" />
@@ -1660,6 +1679,12 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <LinearGradientBrush x:Key="LiquidCellRimBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Offset="0" Color="#F0FFFFFF" />
+    <GradientStop Offset="0.12" Color="{DynamicResource PrimaryColor}" />
+    <GradientStop Offset="0.9" Color="{DynamicResource PrimaryColor}" />
+    <GradientStop Offset="1" Color="#C0FFFFFF" />
+  </LinearGradientBrush>
   <ControlTemplate x:Key="DataGridRowRippleTemplate" TargetType="DataGridRow">
     <SelectiveScrollingGrid>
       <SelectiveScrollingGrid.ColumnDefinitions>
@@ -1678,6 +1703,8 @@ Themes\Styles\Custom\Window.xaml
       <Border x:Name="DGR_Border" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{DynamicResource RowBlockMargin}" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource RowStrokeBrush}" BorderThickness="{DynamicResource RowBlockBorderThickness}" CornerRadius="{DynamicResource RowBlockCornerRadius}" SnapsToDevicePixels="True" />
       <Border x:Name="RowHighlight" Grid.RowSpan="2" Grid.ColumnSpan="2" Height="1" Margin="8,2,8,0" VerticalAlignment="Top" Background="{DynamicResource EmbossHighlightBrush}" IsHitTestVisible="False" SnapsToDevicePixels="True" />
       <Border x:Name="SelectionBar" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="3" Margin="{DynamicResource RowBarMargin}" HorizontalAlignment="Left" Background="{DynamicResource RowBarBrush}" CornerRadius="{DynamicResource RowBarCornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+      <!--  液态玻璃：选中行的一圈高光，不压扁、不折射，数字不会晃  -->
+      <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{DynamicResource RowBlockMargin}" CornerRadius="{DynamicResource RowBlockCornerRadius}" Visibility="Collapsed" />
       <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
       <pf:Ripple Grid.Row="0" Grid.Column="1" FontFamily="{TemplateBinding FontFamily}">
         <DataGridCellsPresenter MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
@@ -1690,6 +1717,20 @@ Themes\Styles\Custom\Window.xaml
         <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
         <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
         <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+      </MultiTrigger>
+      <!--  水滴正流过来：先不画自己的选中  -->
+      <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+        <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+        <Setter TargetName="SelectionBar" Property="Visibility" Value="Collapsed" />
+        <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowSoftBrush}" />
+        <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowStrokeBrush}" />
       </Trigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -1731,6 +1772,8 @@ Themes\Styles\Custom\Window.xaml
             <Border x:Name="DGR_Border" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{DynamicResource RowBlockMargin}" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource RowStrokeBrush}" BorderThickness="{DynamicResource RowBlockBorderThickness}" CornerRadius="{DynamicResource RowBlockCornerRadius}" SnapsToDevicePixels="True" />
             <Border x:Name="RowHighlight" Grid.RowSpan="2" Grid.ColumnSpan="2" Height="1" Margin="8,2,8,0" VerticalAlignment="Top" Background="{DynamicResource EmbossHighlightBrush}" IsHitTestVisible="False" SnapsToDevicePixels="True" />
             <Border x:Name="SelectionBar" Grid.RowSpan="2" Grid.ColumnSpan="2" Width="3" Margin="{DynamicResource RowBarMargin}" HorizontalAlignment="Left" Background="{DynamicResource RowBarBrush}" CornerRadius="{DynamicResource RowBarCornerRadius}" IsHitTestVisible="False" Visibility="Collapsed" />
+            <!--  液态玻璃：选中行的一圈高光，不压扁、不折射，数字不会晃  -->
+            <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" Grid.RowSpan="2" Grid.ColumnSpan="2" Margin="{DynamicResource RowBlockMargin}" CornerRadius="{DynamicResource RowBlockCornerRadius}" Visibility="Collapsed" />
             <DataGridCellsPresenter Grid.Row="0" Grid.Column="1" MinHeight="{TemplateBinding MinHeight}" VerticalContentAlignment="Center" ItemsPanel="{TemplateBinding ItemsPanel}" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
             <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" Visibility="{TemplateBinding DetailsVisibility}" />
             <DataGridRowHeader Grid.Row="0" Grid.Column="0" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType=DataGrid}}" />
@@ -1740,6 +1783,20 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
               <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
               <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
+            </Trigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="True" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  水滴正流过来：先不画自己的选中  -->
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="SelectionBar" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowSoftBrush}" />
+              <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowStrokeBrush}" />
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -1768,6 +1825,9 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
+      <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+        <Setter Property="Background" Value="{DynamicResource RowBrush}" />
+      </Trigger>
     </Style.Triggers>
   </Style>
   <Style x:Key="ColumnHeaderGripperStyle" TargetType="Thumb">
@@ -2634,6 +2694,11 @@ Themes\Styles\Custom\Window.xaml
         </ControlTemplate>
       </Setter.Value>
     </Setter>
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter Property="Template" Value="{StaticResource MagnifierLiquidTemplate}" />
+      </DataTrigger>
+    </Style.Triggers>
   </Style>
   <Style x:Key="MenuBaseStyle" TargetType="Menu">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
@@ -5079,6 +5144,11 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Text" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
               <Setter TargetName="Text" Property="TextElement.FontWeight" Value="SemiBold" />
             </Trigger>
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
+              <Setter TargetName="Chip" Property="Background" Value="Transparent" />
+              <Setter TargetName="Chip" Property="Effect" Value="{x:Null}" />
+              <Setter TargetName="Text" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -6480,11 +6550,20 @@ Themes\Styles\Custom\Window.xaml
                 <SolidColorBrush Opacity="0.85" Color="{DynamicResource FloatingSurfaceColor}" />
               </Border.Background>
             </Border>
+            <!--  液态玻璃：选中带换成盖在数字上面的一块镜片，数字滚过上下边缘时被折弯  -->
+            <pf:LiquidGlass x:Name="Lens" Height="{TemplateBinding ItemHeight}" Margin="2,0" VerticalAlignment="Center" Backdrop="{Binding ElementName=PART_ScrollViewer}" BezelWidth="13" BlurRadius="0" CornerRadius="13" Highlight="0.9" IsHitTestVisible="False" Refraction="13" Shadow="0.45" Tint="{DynamicResource SecondaryRegionBrush}" TintOpacity="0" Visibility="Collapsed">
+              <Border x:Name="LensFocus" BorderBrush="Transparent" BorderThickness="1" CornerRadius="13" />
+            </pf:LiquidGlass>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsKeyboardFocused" Value="True">
               <Setter TargetName="Band" Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+              <Setter TargetName="LensFocus" Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
             </Trigger>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+              <Setter TargetName="Lens" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Band" Property="Visibility" Value="Hidden" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -7583,8 +7662,13 @@ Themes\Styles\Custom\Window.xaml
             </Border>
             <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" />
             <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+            <!--  液态玻璃：选中项的一圈高光  -->
+            <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
           </Grid>
           <ControlTemplate.Triggers>
+            <Trigger Property="IsHighlighted" Value="True">
+              <Setter Property="pf:LiquidSelection.IsTarget" Value="True" />
+            </Trigger>
             <MultiTrigger>
               <MultiTrigger.Conditions>
                 <Condition Property="IsSelected" Value="False" />
@@ -7602,6 +7686,21 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
               <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
             </MultiTrigger>
+            <!--  液态玻璃：高光和水滴都跟着高亮的一项走  -->
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsHighlighted" Value="True" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Chrome" Property="Visibility" Value="Visible" />
+              <Setter TargetName="Bd" Property="Background" Value="{DynamicResource PopupItemBrush}" />
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -7610,6 +7709,9 @@ Themes\Styles\Custom\Window.xaml
   <Style x:Key="ComboBoxBaseStyle" BasedOn="{StaticResource InputElementBaseStyle}" TargetType="ComboBox">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
+    <!--  液态玻璃质感下，下拉列表的高亮像水滴一样滑动；标准质感下没有变化  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+    <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
     <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />
     <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
     <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
@@ -7734,6 +7836,24 @@ Themes\Styles\Custom\Window.xaml
         <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
       </MultiTrigger>
+      <!--  液态玻璃：选中的单元格描边换成玻璃高光（不加元素，单元格太多）  -->
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
+          <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="BorderBrush" Value="{StaticResource LiquidCellRimBrush}" />
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="IsSelected" Value="True" />
+          <Condition Property="pf:DataGridAttach.IsRowSelected" Value="False" />
+          <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
+          <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="BorderBrush" Value="{StaticResource LiquidCellRimBrush}" />
+      </MultiTrigger>
     </Style.Triggers>
   </Style>
   <Style x:Key="DataGridEditingComboBoxColumnStyle" TargetType="ComboBox">
@@ -7741,6 +7861,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="FocusVisualStyle" Value="{x:Null}" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
     <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+    <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
     <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />
     <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
     <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
@@ -7796,6 +7918,9 @@ Themes\Styles\Custom\Window.xaml
       <Trigger Property="IsPressed" Value="True">
         <Setter Property="Background" Value="{DynamicResource BorderBrush}" />
       </Trigger>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter Property="Template" Value="{StaticResource GotoTopLiquidTemplate}" />
+      </DataTrigger>
     </Style.Triggers>
   </Style>
   <Style x:Key="ListBoxItemBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="ListBoxItem">
@@ -9969,6 +10094,8 @@ Themes\Styles\Custom\Window.xaml
                 </pf:Ripple>
                 <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" Visibility="Collapsed" />
                 <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                <!--  液态玻璃：选中项的一圈高光  -->
+                <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
               </Grid>
             </Border>
             <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" />
@@ -10001,6 +10128,21 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemHoverBrush}" />
               <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="IsSelected" Value="true" />
+                <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  水滴正流过来：先不画自己的选中，文字由水滴换色  -->
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+              <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Bd" Property="Background" Value="Transparent" />
+              <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            </Trigger>
             <Trigger Property="IsEnabled" Value="false">
               <Setter Property="Opacity" Value=".4" />
             </Trigger>
@@ -10010,6 +10152,8 @@ Themes\Styles\Custom\Window.xaml
     </Setter>
   </Style>
   <Style x:Key="TreeViewBaseStyle" BasedOn="{StaticResource BaseStyle}" TargetType="TreeView">
+    <!--  显式写 False，免得继承到外层表格的值；要用液态玻璃选中时设 pf:LiquidSelection.IsEnabled="True"  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
@@ -10878,6 +11022,12 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
               <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
             </Trigger>
+            <!--  液态玻璃：底色由水滴画，文字颜色由水滴盖到哪里决定  -->
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
+              <Setter TargetName="Chip" Property="Background" Value="Transparent" />
+              <Setter TargetName="Chip" Property="Effect" Value="{x:Null}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -11206,6 +11356,12 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
               <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
             </Trigger>
+            <!--  液态玻璃：选中的底色和描边由水滴画  -->
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+              <Setter TargetName="Chip" Property="Background" Value="{DynamicResource RegionBrush}" />
+              <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+              <Setter TargetName="Text" Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -11368,6 +11524,15 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="BorderRoot" Property="Background" Value="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
               <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
             </Trigger>
+            <!--  液态玻璃：底色和边框由底槽和水滴画，自己只留页码  -->
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:Pagination}}" Value="True">
+              <Setter TargetName="BorderRoot" Property="Background" Value="Transparent" />
+              <Setter TargetName="BorderRoot" Property="BorderBrush" Value="Transparent" />
+              <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+            </DataTrigger>
             <Trigger Property="Content" Value="{x:Null}">
               <Setter TargetName="contentPresenter" Property="Visibility" Value="Collapsed" />
             </Trigger>
@@ -11407,32 +11572,48 @@ Themes\Styles\Custom\Window.xaml
         <ControlTemplate TargetType="pf:Pagination">
           <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
             <Button x:Name="PART_ButtonLeft" Height="{DynamicResource DefaultControlHeight}" MinWidth="{DynamicResource DefaultControlHeight}" pf:IconElement.Height="12" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}" pf:IconElement.Geometry="{StaticResource LeftGeometry}" Command="pf:ControlCommands.Prev" />
-            <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" ZIndex="999">
-              <pf:Interaction.Triggers>
-                <pf:RoutedEventTrigger RoutedEvent="RadioButton.Checked">
-                  <pf:EventToCommand Command="pf:ControlCommands.Selected" PassEventArgsToCommand="True" />
-                </pf:RoutedEventTrigger>
-              </pf:Interaction.Triggers>
-              <RadioButton Name="PART_ButtonFirst" Content="1" IsChecked="True" Style="{TemplateBinding PaginationButtonStyle}" />
-              <Grid Name="PART_MoreLeft" Margin="-1,0,0,0">
-                <Border Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
-                <Border Padding="10,0" Background="{DynamicResource ButtonBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Cursor="No">
-                  <pf:SimpleText VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource SecondaryTextBrush}" Text="..." />
-                </Border>
-              </Grid>
-              <StackPanel Name="PART_PanelMain" Orientation="Horizontal" />
-              <Grid Name="PART_MoreRight" Margin="-1,0,0,0">
-                <Border Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
-                <Border Padding="10,0" Background="{DynamicResource ButtonBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Cursor="No">
-                  <pf:SimpleText VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource SecondaryTextBrush}" Text="..." />
-                </Border>
-              </Grid>
-              <RadioButton Name="PART_ButtonLast" Content="10" Style="{TemplateBinding PaginationButtonStyle}" />
-            </StackPanel>
+            <Grid HorizontalAlignment="Center" Panel.ZIndex="999">
+              <!--  液态玻璃的底槽，标准质感下隐藏  -->
+              <Border x:Name="LiquidTrack" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
+              <StackPanel x:Name="Pages" Orientation="Horizontal">
+                <pf:Interaction.Triggers>
+                  <pf:RoutedEventTrigger RoutedEvent="RadioButton.Checked">
+                    <pf:EventToCommand Command="pf:ControlCommands.Selected" PassEventArgsToCommand="True" />
+                  </pf:RoutedEventTrigger>
+                </pf:Interaction.Triggers>
+                <RadioButton Name="PART_ButtonFirst" Content="1" IsChecked="True" Style="{TemplateBinding PaginationButtonStyle}" />
+                <Grid Name="PART_MoreLeft" Margin="-1,0,0,0">
+                  <Border x:Name="MoreLeftShadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
+                  <Border x:Name="MoreLeftBox" Padding="10,0" Background="{DynamicResource ButtonBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Cursor="No">
+                    <pf:SimpleText VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource SecondaryTextBrush}" Text="..." />
+                  </Border>
+                </Grid>
+                <StackPanel Name="PART_PanelMain" Orientation="Horizontal" />
+                <Grid Name="PART_MoreRight" Margin="-1,0,0,0">
+                  <Border x:Name="MoreRightShadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
+                  <Border x:Name="MoreRightBox" Padding="10,0" Background="{DynamicResource ButtonBrush}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Cursor="No">
+                    <pf:SimpleText VerticalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource SecondaryTextBrush}" Text="..." />
+                  </Border>
+                </Grid>
+                <RadioButton Name="PART_ButtonLast" Content="10" Style="{TemplateBinding PaginationButtonStyle}" />
+              </StackPanel>
+              <pf:PaginationIndicator Backdrop="{Binding ElementName=Pages}" LiquidFill="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" LiquidInk="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Grid>
             <Button x:Name="PART_ButtonRight" Height="{DynamicResource DefaultControlHeight}" MinWidth="{DynamicResource DefaultControlHeight}" pf:IconElement.Height="12" Margin="-1,0,0,0" Padding="10,8" pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}" pf:IconElement.Geometry="{StaticResource RightGeometry}" Command="pf:ControlCommands.Next" />
             <pf:NumericUpDown x:Name="PART_Jump" Margin="6,0,0,0" IsEnabled="{TemplateBinding IsJumpEnabled}" Maximum="{Binding MaxPageCount, RelativeSource={RelativeSource TemplatedParent}}" Minimum="1" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
             <Button Margin="6,0,0,0" Command="pf:ControlCommands.Jump" Content="{DynamicResource Lang.GoTo}" IsEnabled="{TemplateBinding IsJumpEnabled}" Visibility="{TemplateBinding IsJumpEnabled,                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
           </StackPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+              <Setter TargetName="LiquidTrack" Property="Visibility" Value="Visible" />
+              <Setter TargetName="MoreLeftShadow" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="MoreLeftBox" Property="Background" Value="Transparent" />
+              <Setter TargetName="MoreLeftBox" Property="BorderBrush" Value="Transparent" />
+              <Setter TargetName="MoreRightShadow" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="MoreRightBox" Property="Background" Value="Transparent" />
+              <Setter TargetName="MoreRightBox" Property="BorderBrush" Value="Transparent" />
+            </Trigger>
+          </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
     </Setter>
@@ -15740,30 +15921,34 @@ Themes\Styles\Custom\Window.xaml
               </Border>
               <!-- Toolbar (bottom, hover-reveal) -->
               <Border UseLayoutRounding="True" Name="PART_BorderBottom" Visibility="{TemplateBinding ShowToolBar, Converter={StaticResource Boolean2VisibilityConverter}}" Opacity="0" CornerRadius="4,4,0,0" Grid.Row="1" HorizontalAlignment="Center" Background="{DynamicResource DarkOpacityBrush}">
-                <StackPanel Margin="16,6" VerticalAlignment="Center" Orientation="Horizontal">
-                  <!-- Save -->
-                  <Button Command="pf:ControlCommands.Save" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource SaveGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
-                  <!-- Open in OS -->
-                  <Button Command="pf:ControlCommands.Open" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource WindowsGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
-                  <Border Margin="6,4" Background="{DynamicResource ThirdlyTextBrush}" Style="{StaticResource BorderVerticallySplitter}" />
-                  <!-- Reduce -->
-                  <Button Command="pf:ControlCommands.Reduce" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource ReduceGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
-                  <!-- Scale label -->
-                  <TextBlock Margin="4,0" VerticalAlignment="Center" FontSize="11" Text="{TemplateBinding ScaleStr}" Foreground="{DynamicResource TextIconBrush}" />
-                  <!-- Enlarge -->
-                  <Button Command="pf:ControlCommands.Enlarge" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource EnlargeGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
-                  <!-- 1:1 -->
-                  <Button Command="pf:ControlCommands.Restore" Height="28" Margin="2,0" Background="Transparent" Style="{StaticResource ButtonCustom}" Foreground="{DynamicResource TextIconBrush}">
-                    <Border BorderThickness="1" BorderBrush="White" Padding="3,1">
-                      <TextBlock Text="1:1" FontSize="11" Foreground="{DynamicResource TextIconBrush}" />
-                    </Border>
-                  </Button>
-                  <Border Margin="6,4" Background="{DynamicResource ThirdlyTextBrush}" Style="{StaticResource BorderVerticallySplitter}" />
-                  <!-- Rotate left -->
-                  <Button Command="pf:ControlCommands.RotateLeft" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource RotateLeftGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
-                  <!-- Rotate right -->
-                  <Button Command="pf:ControlCommands.RotateRight" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource RotateRightGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
-                </StackPanel>
+                <Grid>
+                  <!-- 液态玻璃：图片从工具条下面透出来；着色跟随主题的浮层底色，深浅主题下图标都看得清 -->
+                  <pf:LiquidGlass x:Name="ToolBarGlass" Visibility="Collapsed" Backdrop="{Binding ElementName=PART_PanelMain}" CornerRadius="20" BezelWidth="16" Refraction="26" BlurRadius="3" TintOpacity="0.6" />
+                  <StackPanel Margin="16,6" VerticalAlignment="Center" Orientation="Horizontal">
+                    <!-- Save -->
+                    <Button Command="pf:ControlCommands.Save" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource SaveGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
+                    <!-- Open in OS -->
+                    <Button Command="pf:ControlCommands.Open" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource WindowsGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
+                    <Border Margin="6,4" Background="{DynamicResource ThirdlyTextBrush}" Style="{StaticResource BorderVerticallySplitter}" />
+                    <!-- Reduce -->
+                    <Button Command="pf:ControlCommands.Reduce" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource ReduceGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
+                    <!-- Scale label -->
+                    <TextBlock Margin="4,0" VerticalAlignment="Center" FontSize="11" Text="{TemplateBinding ScaleStr}" Foreground="{DynamicResource TextIconBrush}" />
+                    <!-- Enlarge -->
+                    <Button Command="pf:ControlCommands.Enlarge" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource EnlargeGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
+                    <!-- 1:1 -->
+                    <Button Command="pf:ControlCommands.Restore" Height="28" Margin="2,0" Background="Transparent" Style="{StaticResource ButtonCustom}" Foreground="{DynamicResource TextIconBrush}">
+                      <Border BorderThickness="1" BorderBrush="White" Padding="3,1">
+                        <TextBlock Text="1:1" FontSize="11" Foreground="{DynamicResource TextIconBrush}" />
+                      </Border>
+                    </Button>
+                    <Border Margin="6,4" Background="{DynamicResource ThirdlyTextBrush}" Style="{StaticResource BorderVerticallySplitter}" />
+                    <!-- Rotate left -->
+                    <Button Command="pf:ControlCommands.RotateLeft" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource RotateLeftGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
+                    <!-- Rotate right -->
+                    <Button Command="pf:ControlCommands.RotateRight" Width="28" Height="28" Margin="2,0" Foreground="{DynamicResource TextIconBrush}" Style="{StaticResource ButtonIcon}" pf:IconElement.Geometry="{StaticResource RotateRightGeometry}" pf:IconElement.Width="16" pf:IconElement.Height="16" Padding="4" />
+                  </StackPanel>
+                </Grid>
               </Border>
             </Grid>
           </Border>
@@ -15817,6 +16002,11 @@ Themes\Styles\Custom\Window.xaml
               <Setter TargetName="PART_TipOverlay" Property="HorizontalAlignment" Value="Right" />
               <Setter TargetName="PART_TipOverlay" Property="VerticalAlignment" Value="Bottom" />
             </Trigger>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+              <Setter TargetName="ToolBarGlass" Property="Visibility" Value="Visible" />
+              <Setter TargetName="PART_BorderBottom" Property="Background" Value="Transparent" />
+              <Setter TargetName="PART_BorderBottom" Property="Margin" Value="0,0,0,12" />
+            </DataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
       </Setter.Value>
@@ -16081,6 +16271,32 @@ Themes\Styles\Custom\Window.xaml
       </Setter.Value>
     </Setter>
   </Style>
+  <Style x:Key="NumericSpinButtonStyle" BasedOn="{StaticResource RepeatButtonIcon}" TargetType="RepeatButton">
+    <Style.Triggers>
+      <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+        <Setter Property="pf:BorderElement.CornerRadius" Value="5" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="RepeatButton">
+              <Grid Margin="0,2,3,2" Background="Transparent">
+                <Border x:Name="Pad" Background="{DynamicResource ItemHoverBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Opacity="0" />
+                <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource BorderStrongBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Opacity="0" />
+                <pf:Ripple CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+                  <Path Width="{TemplateBinding pf:IconElement.Width}" Height="{TemplateBinding pf:IconElement.Height}" Margin="6,0" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{TemplateBinding pf:IconElement.Geometry}" Fill="{TemplateBinding Foreground}" SnapsToDevicePixels="True" Stretch="Uniform" />
+                </pf:Ripple>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Pad" Property="Opacity" Value="1" />
+                  <Setter TargetName="Rim" Property="Opacity" Value="1" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </DataTrigger>
+    </Style.Triggers>
+  </Style>
   <Style x:Key="NumericUpDownBaseStyle" BasedOn="{StaticResource InputElementBaseStyle}" TargetType="pf:NumericUpDown">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     <Setter Property="CaretBrush" Value="{DynamicResource PrimaryTextBrush}" />
@@ -16104,8 +16320,8 @@ Themes\Styles\Custom\Window.xaml
                 <RowDefinition />
               </Grid.RowDefinitions>
               <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-              <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
-              <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
+              <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                             Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                              Converter={StaticResource Boolean2VisibilityConverter}}" />
             </Grid>
           </pf:SimplePanel>
           <ControlTemplate.Triggers>
@@ -16144,8 +16360,8 @@ Themes\Styles\Custom\Window.xaml
           <RowDefinition />
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16186,8 +16402,8 @@ Themes\Styles\Custom\Window.xaml
           <RowDefinition />
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="1" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16240,8 +16456,8 @@ Themes\Styles\Custom\Window.xaml
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Button Name="ButtonClear" Grid.RowSpan="2" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -16300,8 +16516,8 @@ Themes\Styles\Custom\Window.xaml
         </Grid.RowDefinitions>
         <pf:WatermarkTextBox x:Name="PART_TextBox" Grid.RowSpan="2" Padding="{TemplateBinding Padding}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" CaretBrush="{TemplateBinding CaretBrush}" Focusable="True" Foreground="{TemplateBinding Foreground}" IsReadOnly="{TemplateBinding IsReadOnly}" Watermark="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" />
         <Button Name="ButtonClear" Grid.RowSpan="2" Grid.Column="1" Width="Auto" Height="Auto" Padding="0,0,2,0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" pf:IconElement.Geometry="{StaticResource DeleteFillCircleGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Clear" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" Style="{StaticResource ButtonIcon}" Visibility="Collapsed" />
-        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
-        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource RepeatButtonIcon}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="UpButton" Grid.Row="0" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Bottom" pf:IconElement.Geometry="{StaticResource UpGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Prev" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
+        <RepeatButton x:Name="DownButton" Grid.Row="1" Grid.Column="2" Width="Auto" Height="Auto" Padding="{Binding Padding, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource ThicknessSplitConverter}, ConverterParameter='0,0,1,0'}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalContentAlignment="Top" pf:IconElement.Geometry="{StaticResource DownGeometry}" pf:IconElement.Height="{DynamicResource SpinnerIconHeight}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Next" Focusable="False" Foreground="{DynamicResource SecondaryTextBrush}" IsEnabled="{TemplateBinding IsReadOnly,                                                 Converter={StaticResource Boolean2BooleanReConverter}}" Style="{StaticResource NumericSpinButtonStyle}" Visibility="{TemplateBinding ShowUpDownButton,                                                  Converter={StaticResource Boolean2VisibilityConverter}}" />
       </Grid>
     </Grid>
     <ControlTemplate.Triggers>
@@ -17806,6 +18022,8 @@ Themes\Styles\Custom\Window.xaml
     <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
     <!--  写给单元格样式用的可继承状态（本表显式写 FullRow，避免嵌套表格继承外层的值）  -->
     <Setter Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
+    <!--  同上；要用液态玻璃选中时设 pf:LiquidSelection.IsEnabled="True"  -->
+    <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="DataGrid">
@@ -17966,21 +18184,25 @@ Themes\Styles\Custom\Window.xaml
       </StackPanel>
       <!--  快捷区间分段按钮  -->
       <Border x:Name="PresetBar" Grid.Column="1" Height="36" Margin="0,0,8,0" Padding="2" VerticalAlignment="Center" Background="{DynamicResource SecondaryRegionBrush}" CornerRadius="{DynamicResource DefaultCornerRadius}">
-        <StackPanel Orientation="Horizontal">
-          <ListBox Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorSegmentItemStyle}" ItemsSource="{TemplateBinding BarPresets}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
-            <ListBox.Template>
-              <ControlTemplate TargetType="ListBox">
-                <ItemsPresenter />
-              </ControlTemplate>
-            </ListBox.Template>
-            <ListBox.ItemsPanel>
-              <ItemsPanelTemplate>
-                <StackPanel Orientation="Horizontal" />
-              </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-          </ListBox>
-          <ToggleButton Command="{x:Static pf:DateTimeSelector.ToggleDropDownCommand}" Content="{DynamicResource Lang.Custom}" IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}" IsChecked="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource Object2BooleanReConverter}}" Style="{StaticResource DateTimeSelectorSegmentToggleStyle}" />
-        </StackPanel>
+        <Grid>
+          <StackPanel x:Name="PresetItems" Orientation="Horizontal">
+            <ListBox x:Name="PresetList" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorSegmentItemStyle}" ItemsSource="{TemplateBinding BarPresets}" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+              <ListBox.Template>
+                <ControlTemplate TargetType="ListBox">
+                  <ItemsPresenter />
+                </ControlTemplate>
+              </ListBox.Template>
+              <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+              </ListBox.ItemsPanel>
+            </ListBox>
+            <ToggleButton Command="{x:Static pf:DateTimeSelector.ToggleDropDownCommand}" Content="{DynamicResource Lang.Custom}" IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}" IsChecked="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource Object2BooleanReConverter}}" x:Name="PresetCustom" Style="{StaticResource DateTimeSelectorSegmentToggleStyle}" />
+          </StackPanel>
+          <!--  液态玻璃的选中块，标准质感下隐藏；没有选中快捷区间时停在“自定义”上  -->
+          <pf:SelectorIndicator Backdrop="{Binding ElementName=PresetItems}" LiquidFill="{DynamicResource FloatingSurfaceBrush}" LiquidInk="{DynamicResource AccentTextBrush}" Selector="{Binding ElementName=PresetList}" UnselectedElement="{Binding ElementName=PresetCustom}" />
+        </Grid>
       </Border>
       <!--  起止输入框  -->
       <Border x:Name="border" Grid.Column="2" Height="36" VerticalAlignment="Center" Background="{DynamicResource InputBrush}" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource DefaultCornerRadius}" ToolTip="{TemplateBinding ErrorText}" ToolTipService.IsEnabled="{TemplateBinding HasError}">
@@ -18096,7 +18318,10 @@ Themes\Styles\Custom\Window.xaml
         <ListBox Margin="0,6,0,-6" x:Name="Chips" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorChipItemStyle}" ItemsSource="{TemplateBinding BarPresets}" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
           <ListBox.Template>
             <ControlTemplate TargetType="ListBox">
-              <ItemsPresenter />
+              <Grid>
+                <ItemsPresenter x:Name="Items" />
+                <pf:SelectorIndicator Backdrop="{Binding ElementName=Items}" CornerRadius="14" LiquidInk="{DynamicResource AccentTextBrush}" LiquidTint="{DynamicResource PrimarySolidBrush}" />
+              </Grid>
             </ControlTemplate>
           </ListBox.Template>
           <ListBox.ItemsPanel>
@@ -18236,7 +18461,10 @@ Themes\Styles\Custom\Window.xaml
           <ListBox Margin="0,12,0,-6" x:Name="Chips" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorChipItemStyle}" ItemsSource="{TemplateBinding BarPresets}" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
             <ListBox.Template>
               <ControlTemplate TargetType="ListBox">
-                <ItemsPresenter />
+                <Grid>
+                  <ItemsPresenter x:Name="Items" />
+                  <pf:SelectorIndicator Backdrop="{Binding ElementName=Items}" CornerRadius="14" LiquidInk="{DynamicResource AccentTextBrush}" LiquidTint="{DynamicResource PrimarySolidBrush}" />
+                </Grid>
               </ControlTemplate>
             </ListBox.Template>
             <ListBox.ItemsPanel>
@@ -18326,7 +18554,10 @@ Themes\Styles\Custom\Window.xaml
           <ListBox Margin="0,12,0,-6" x:Name="Chips" Background="Transparent" BorderThickness="0" Focusable="False" ItemContainerStyle="{StaticResource DateTimeSelectorChipItemStyle}" ItemsSource="{TemplateBinding BarPresets}" SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
             <ListBox.Template>
               <ControlTemplate TargetType="ListBox">
-                <ItemsPresenter />
+                <Grid>
+                  <ItemsPresenter x:Name="Items" />
+                  <pf:SelectorIndicator Backdrop="{Binding ElementName=Items}" CornerRadius="14" LiquidInk="{DynamicResource AccentTextBrush}" LiquidTint="{DynamicResource PrimarySolidBrush}" />
+                </Grid>
               </ControlTemplate>
             </ListBox.Template>
             <ListBox.ItemsPanel>
@@ -18707,6 +18938,40 @@ Themes\Styles\Custom\Window.xaml
   </Style>
   <Style BasedOn="{StaticResource SearchBarBaseStyle}" TargetType="pf:SearchBar">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
+  </Style>
+  <Style x:Key="SearchBarGlass" BasedOn="{StaticResource SearchBarBaseStyle}" TargetType="pf:SearchBar">
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Padding" Value="16,0,14,0" />
+    <Setter Property="pf:BorderElement.CornerRadius" Value="20" />
+    <Setter Property="pf:FocusEffect.Mode" Value="Border" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="pf:SearchBar">
+          <Grid x:Name="root">
+            <pf:LiquidGlass Backdrop="{Binding Path=(pf:LiquidGlass.Backdrop), RelativeSource={RelativeSource TemplatedParent}}" BezelWidth="16" BlurRadius="5" CornerRadius="20" Refraction="24" TintOpacity="0.68" />
+            <!--  只用来定焦点柔光的位置  -->
+            <Border x:Name="border" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" IsHitTestVisible="False" />
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition Width="Auto" />
+              </Grid.ColumnDefinitions>
+              <TextBlock Margin="{TemplateBinding Padding}" VerticalAlignment="Center" Foreground="{DynamicResource SecondaryTextBrush}" IsHitTestVisible="False" Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{TemplateBinding Text,                                                              Converter={StaticResource String2VisibilityReConverter}}" />
+              <ScrollViewer x:Name="PART_ContentHost" Margin="-2,0" Padding="{TemplateBinding Padding}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+              <Button Grid.Column="1" Width="32" Height="32" Margin="0,0,4,0" Padding="8" pf:BorderElement.CornerRadius="16" pf:IconElement.Geometry="{StaticResource SearchGeometry}" pf:IconElement.Width="{DynamicResource InputIconSize}" Command="pf:ControlCommands.Search" Focusable="False" Foreground="{DynamicResource PrimaryTextBrush}" Style="{StaticResource ButtonIcon}" />
+            </Grid>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsEnabled" Value="false">
+              <Setter TargetName="root" Property="Opacity" Value="0.4" />
+            </Trigger>
+            <Trigger Property="IsFocused" Value="true">
+              <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
   <Style x:Key="SearchBar.Small" BasedOn="{StaticResource SearchBarBaseStyle}" TargetType="pf:SearchBar">
     <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />

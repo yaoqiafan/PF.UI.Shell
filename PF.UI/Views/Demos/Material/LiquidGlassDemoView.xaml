@@ -510,8 +510,132 @@
                 </StackPanel>
             </Border>
 
-            <!-- ═══════════ 5. 用法 ═══════════ -->
-            <TextBlock Text="5. 用法与限制" Style="{StaticResource SectionTitle}" />
+            <!-- ═══════════ 5. 浮层与小部件 ═══════════ -->
+            <TextBlock Text="5. 库里的控件：浮层与小部件" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="鼠标移到图片上，工具条浮出来；右边滚动列表，看颜色从搜索框和回到顶部按钮下面经过。把鼠标放进下面的彩色文字区，会出现放大镜。" />
+                    <Grid Height="250" Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition /><ColumnDefinition Width="16" /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <pf:ImageViewer x:Name="Viewer" ShowImgMap="False" />
+                        <Grid Grid.Column="2" ClipToBounds="True">
+                            <pf:ScrollViewer x:Name="TagScroll" VerticalScrollBarVisibility="Hidden" IsInertiaEnabled="True">
+                                <ItemsControl x:Name="TagList" Margin="0,56,0,0">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Height="52" CornerRadius="10" Margin="0,0,0,6" Padding="14,0" Background="{Binding Color}">
+                                                <DockPanel TextElement.Foreground="White">
+                                                    <TextBlock DockPanel.Dock="Right" Text="{Binding State}" VerticalAlignment="Center" FontWeight="Bold" />
+                                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center" />
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </pf:ScrollViewer>
+                            <pf:SearchBar Style="{StaticResource SearchBarGlass}" VerticalAlignment="Top" Margin="14,8,14,0"
+                                          pf:LiquidGlass.Backdrop="{Binding ElementName=TagScroll}"
+                                          pf:InfoElement.Placeholder="搜索设备" />
+                            <pf:GotoTop Target="{Binding ElementName=TagScroll}" AutoHiding="False"
+                                        HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,14,14" />
+                        </Grid>
+                    </Grid>
+                    <Border Height="84" CornerRadius="10" Margin="0,0,0,18">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#1B7FBD" /><GradientStop Color="#0F9D8A" Offset="0.5" /><GradientStop Color="#E07A1F" Offset="1" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <pf:AdornerElement.Instance>
+                            <pf:Magnifier Scale="2.5" Width="130" Height="130" HorizontalOffset="16" VerticalOffset="-65" />
+                        </pf:AdornerElement.Instance>
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White" FontSize="13" LineHeight="22"
+                                   TextAlignment="Center"
+                                   Text="焊点 R12 偏移 0.032 mm　焊点 R13 偏移 0.018 mm　焊点 C07 偏移 0.041 mm&#x0a;线宽 0.152 mm　线距 0.148 mm　鼠标移到这里" />
+                    </Border>
+
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="快捷时段、分页的当前页和上一节一样会流动；滚轮中间那一条是镜片，拨动滚轮看数字在上下边缘被折弯。输入框保持实底，点进去时边缘亮一圈柔光；数字框的加减按钮移上去是两个小玻璃块。下拉列表打开后用鼠标或方向键上下移动，高亮跟着流动。" />
+                    <pf:DateTimeSelector Mode="Range" ShowCheckBox="False" HorizontalAlignment="Left" Margin="0,0,0,12" />
+                    <pf:DateTimeSelector Mode="Split" ShowCheckBox="False" HorizontalAlignment="Left" Margin="0,0,0,14" />
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="230" /><ColumnDefinition Width="24" /><ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Border Padding="8" CornerRadius="10" Background="{DynamicResource FloatingSurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+                            <UniformGrid Columns="3">
+                                <pf:WheelPicker Minimum="0" Maximum="23" Value="7" />
+                                <pf:WheelPicker Minimum="0" Maximum="59" Value="16" />
+                                <pf:WheelPicker Minimum="0" Maximum="59" Value="30" />
+                            </UniformGrid>
+                        </Border>
+                        <StackPanel Grid.Column="2">
+                            <pf:Pagination MaxPageCount="20" PageIndex="4" HorizontalAlignment="Left" Margin="0,0,0,18" />
+                            <UniformGrid Columns="2">
+                                <TextBox Text="LOT-20261230-02" Margin="0,0,12,14" />
+                                <pf:NumericUpDown Value="120" Margin="0,0,0,14" />
+                                <ComboBox x:Name="RecipeBox" SelectedIndex="1" Margin="0,0,12,0" />
+                                <pf:SearchBar pf:InfoElement.Placeholder="表单里的搜索框" />
+                            </UniformGrid>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════ 6. 表格与树 ═══════════ -->
+            <TextBlock Text="6. 表格与树：默认关闭，各有开关" Style="{StaticResource SectionTitle}" />
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="这两个开关对应 pf:LiquidSelection.IsEnabled，表格和树分开设，不设就和原来一样。打开后，单选表格和树的选中块会流到新的一行，滚动时跟着行走；旧的一行已经滚出画面时，直接出现在新的一行。多选表格只加高光，整行不压扁。左边的表格有 5000 行，打开开关后滚动，对照右上角的帧率。" />
+                    <WrapPanel Margin="0,0,0,12">
+                        <ToggleButton x:Name="GridSwitch" Style="{StaticResource ToggleButtonSwitch}" Content="表格" Margin="0,0,28,0" />
+                        <ToggleButton x:Name="TreeSwitch" Style="{StaticResource ToggleButtonSwitch}" Content="树" />
+                    </WrapPanel>
+                    <Grid Height="290">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="5*" /><ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="4*" /><ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+                        <DataGrid x:Name="SingleGrid" SelectionMode="Single" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  pf:LiquidSelection.IsEnabled="{Binding IsChecked, ElementName=GridSwitch}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="单选" Binding="{Binding Id}" Width="64" />
+                                <DataGridTextColumn Header="焊点" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="偏移 mm" Binding="{Binding Offset, StringFormat=0.000}" Width="84" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <DataGrid x:Name="MultiGrid" Grid.Column="2" SelectionMode="Extended" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
+                                  pf:LiquidSelection.IsEnabled="{Binding IsChecked, ElementName=GridSwitch}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="多选" Binding="{Binding Name}" Width="*" />
+                                <DataGridTextColumn Header="偏移 mm" Binding="{Binding Offset, StringFormat=0.000}" Width="84" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TreeView Grid.Column="4" pf:LiquidSelection.IsEnabled="{Binding IsChecked, ElementName=TreeSwitch}">
+                            <TreeViewItem Header="产线 A" IsExpanded="True">
+                                <TreeViewItem Header="上料" IsSelected="True" />
+                                <TreeViewItem Header="点胶" IsExpanded="True">
+                                    <TreeViewItem Header="点胶阀" />
+                                    <TreeViewItem Header="加热平台" />
+                                </TreeViewItem>
+                                <TreeViewItem Header="检测" />
+                            </TreeViewItem>
+                            <TreeViewItem Header="产线 B">
+                                <TreeViewItem Header="上料" />
+                                <TreeViewItem Header="包装" />
+                            </TreeViewItem>
+                        </TreeView>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══════════ 7. 用法 ═══════════ -->
+            <TextBlock Text="7. 用法与限制" Style="{StaticResource SectionTitle}" />
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"

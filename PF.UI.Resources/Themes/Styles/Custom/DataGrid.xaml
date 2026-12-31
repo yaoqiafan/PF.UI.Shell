@@ -42,6 +42,8 @@
         <Setter Property="pf:BorderElement.CornerRadius" Value="{StaticResource DefaultCornerRadius}" />
         <!--  写给单元格样式用的可继承状态（本表显式写 FullRow，避免嵌套表格继承外层的值）  -->
         <Setter Property="pf:DataGridAttach.SelectionUnit" Value="FullRow" />
+        <!--  同上；要用液态玻璃选中时设 pf:LiquidSelection.IsEnabled="True"  -->
+        <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="DataGrid">

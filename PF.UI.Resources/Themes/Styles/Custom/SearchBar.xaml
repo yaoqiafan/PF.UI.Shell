@@ -8,6 +8,83 @@
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
     </Style>
 
+    <!--
+        玻璃胶囊搜索框，浮在内容上面时用：pf:LiquidGlass.Backdrop 指定背后的元素（不能包含搜索框自己），
+        不指定或画不了玻璃时是半透明胶囊。表单里的搜索框仍用默认样式，底色保持实底。
+    -->
+    <Style
+        x:Key="SearchBarGlass"
+        BasedOn="{StaticResource SearchBarBaseStyle}"
+        TargetType="pf:SearchBar">
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="16,0,14,0" />
+        <Setter Property="pf:BorderElement.CornerRadius" Value="20" />
+        <Setter Property="pf:FocusEffect.Mode" Value="Border" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="pf:SearchBar">
+                    <Grid x:Name="root">
+                        <pf:LiquidGlass
+                            Backdrop="{Binding Path=(pf:LiquidGlass.Backdrop), RelativeSource={RelativeSource TemplatedParent}}"
+                            BezelWidth="16"
+                            BlurRadius="5"
+                            CornerRadius="20"
+                            Refraction="24"
+                            TintOpacity="0.68" />
+                        <!--  只用来定焦点柔光的位置  -->
+                        <Border
+                            x:Name="border"
+                            CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}"
+                            IsHitTestVisible="False" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Margin="{TemplateBinding Padding}"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource SecondaryTextBrush}"
+                                IsHitTestVisible="False"
+                                Text="{Binding Path=(pf:InfoElement.Placeholder), RelativeSource={RelativeSource TemplatedParent}}"
+                                Visibility="{TemplateBinding Text,
+                                                             Converter={StaticResource String2VisibilityReConverter}}" />
+                            <ScrollViewer
+                                x:Name="PART_ContentHost"
+                                Margin="-2,0"
+                                Padding="{TemplateBinding Padding}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Focusable="false"
+                                HorizontalScrollBarVisibility="Hidden"
+                                VerticalScrollBarVisibility="Hidden" />
+                            <Button
+                                Grid.Column="1"
+                                Width="32"
+                                Height="32"
+                                Margin="0,0,4,0"
+                                Padding="8"
+                                pf:BorderElement.CornerRadius="16"
+                                pf:IconElement.Geometry="{StaticResource SearchGeometry}"
+                                pf:IconElement.Width="{DynamicResource InputIconSize}"
+                                Command="pf:ControlCommands.Search"
+                                Focusable="False"
+                                Foreground="{DynamicResource PrimaryTextBrush}"
+                                Style="{StaticResource ButtonIcon}" />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEnabled" Value="false">
+                            <Setter TargetName="root" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                        <Trigger Property="IsFocused" Value="true">
+                            <Setter Property="pf:FocusEffect.IsActive" Value="True" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style
         x:Key="SearchBar.Small"
         BasedOn="{StaticResource SearchBarBaseStyle}"

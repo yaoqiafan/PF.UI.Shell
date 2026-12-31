@@ -141,7 +141,15 @@ public static class FocusEffect
             IsHitTestVisible = false;
             SnapsToDevicePixels = true;
             SetResourceReference(BrushProperty, "PrimarySolidBrush");
+            Loaded += (_, _) =>
+            {
+                LiquidGlassSupport.Changed -= OnLiquidSupportChanged;
+                LiquidGlassSupport.Changed += OnLiquidSupportChanged;
+            };
+            Unloaded += (_, _) => LiquidGlassSupport.Changed -= OnLiquidSupportChanged;
         }
+
+        private void OnLiquidSupportChanged(object? sender, EventArgs e) => InvalidateVisual();
 
         private bool IsAnimated => AnimationHelper.IsAnimationEnabled && BorderElement.GetIsFocusAnimationEnabled(AdornedElement);
 
@@ -217,6 +225,12 @@ public static class FocusEffect
                 thickness = 1;
             }
 
+            if (LiquidGlassSupport.IsActive)
+            {
+                DrawGlow(dc, size, radius, ((brush as SolidColorBrush)?.Color).GetValueOrDefault(Colors.Transparent), progress);
+                return;
+            }
+
             // 关闭动画（IsFocusAnimationEnabled=False）时显示整圈边框，与旧版一致
             if (mode == FocusEffectMode.Border || !BorderElement.GetIsFocusAnimationEnabled(AdornedElement))
             {
@@ -233,6 +247,31 @@ public static class FocusEffect
             var lineWidth = Math.Max(0, size.Width - thickness * 2) * progress;
             var line = new Rect((size.Width - lineWidth) / 2, size.Height - thickness - 2, lineWidth, 2);
             dc.DrawRectangle(brush, null, line);
+        }
+
+        /// <summary>沿边缘的一圈柔光：外侧逐圈变淡，边线最亮，内侧再透进来一点，像光照在玻璃边上。</summary>
+        private static void DrawGlow(DrawingContext dc, Size size, double radius, Color color, double progress)
+        {
+            const int outer = 6;
+            for (var i = outer; i >= 1; i--)
+            {
+                Ring(-i + 0.5, 0.26 * Math.Pow(1 - (i - 1) / (double) outer, 1.6), 1);
+            }
+
+            Ring(1.5, 0.22, 1);
+            Ring(2.5, 0.1, 1);
+            Ring(0.5, 1, 1);
+            return;
+
+            // inset 是离外边线多远，负数在外面；光圈随进度从边线往外长
+            void Ring(double inset, double alpha, double thickness)
+            {
+                var offset = inset < 0 ? inset * progress : inset;
+                var brush = new SolidColorBrush(Color.FromArgb((byte) (color.A * alpha * progress), color.R, color.G, color.B));
+                var rect = new Rect(offset, offset, Math.Max(0, size.Width - offset * 2), Math.Max(0, size.Height - offset * 2));
+                var r = Math.Max(0, radius - offset);
+                dc.DrawRoundedRectangle(null, new Pen(brush, thickness), rect, r, r);
+            }
         }
     }
 }

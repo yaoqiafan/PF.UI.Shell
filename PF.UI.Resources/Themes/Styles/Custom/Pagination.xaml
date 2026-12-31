@@ -70,6 +70,15 @@
                             <Setter TargetName="BorderRoot" Property="Background" Value="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}" />
                             <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
                         </Trigger>
+                        <!--  液态玻璃：底色和边框由底槽和水滴画，自己只留页码  -->
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:Pagination}}" Value="True">
+                            <Setter TargetName="BorderRoot" Property="Background" Value="Transparent" />
+                            <Setter TargetName="BorderRoot" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="Shadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="TopHighlight" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Relief" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="contentPresenter" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </DataTrigger>
                         <Trigger Property="Content" Value="{x:Null}">
                             <Setter TargetName="contentPresenter" Property="Visibility" Value="Collapsed" />
                         </Trigger>
@@ -118,10 +127,10 @@
                             pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='1,0,0,1'}"
                             pf:IconElement.Geometry="{StaticResource LeftGeometry}"
                             Command="pf:ControlCommands.Prev" />
-                        <StackPanel
-                            HorizontalAlignment="Center"
-                            Orientation="Horizontal"
-                            ZIndex="999">
+                        <Grid HorizontalAlignment="Center" Panel.ZIndex="999">
+                        <!--  液态玻璃的底槽，标准质感下隐藏  -->
+                        <Border x:Name="LiquidTrack" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
+                        <StackPanel x:Name="Pages" Orientation="Horizontal">
                             <pf:Interaction.Triggers>
                                 <pf:RoutedEventTrigger RoutedEvent="RadioButton.Checked">
                                     <pf:EventToCommand Command="pf:ControlCommands.Selected" PassEventArgsToCommand="True" />
@@ -133,8 +142,9 @@
                                 IsChecked="True"
                                 Style="{TemplateBinding PaginationButtonStyle}" />
                             <Grid Name="PART_MoreLeft" Margin="-1,0,0,0">
-                        <Border Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
+                        <Border x:Name="MoreLeftShadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
                         <Border
+                                x:Name="MoreLeftBox"
                                 Padding="10,0"
                                 Background="{DynamicResource ButtonBrush}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -149,8 +159,9 @@
                     </Grid>
                             <StackPanel Name="PART_PanelMain" Orientation="Horizontal" />
                             <Grid Name="PART_MoreRight" Margin="-1,0,0,0">
-                        <Border Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
+                        <Border x:Name="MoreRightShadow" Margin="0,2,0,-2" Background="{DynamicResource ButtonShadowBrush}" />
                         <Border
+                                x:Name="MoreRightBox"
                                 Padding="10,0"
                                 Background="{DynamicResource ButtonBrush}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
@@ -168,6 +179,11 @@
                                 Content="10"
                                 Style="{TemplateBinding PaginationButtonStyle}" />
                         </StackPanel>
+                        <pf:PaginationIndicator
+                            Backdrop="{Binding ElementName=Pages}"
+                            LiquidFill="{Binding Path=(pf:VisualElement.HighlightBackground), RelativeSource={RelativeSource TemplatedParent}}"
+                            LiquidInk="{Binding Path=(pf:VisualElement.HighlightForeground), RelativeSource={RelativeSource TemplatedParent}}" />
+                        </Grid>
                         <Button
                             x:Name="PART_ButtonRight"
                             Height="{DynamicResource DefaultControlHeight}"
@@ -194,6 +210,17 @@
                             Visibility="{TemplateBinding IsJumpEnabled,
                                                          Converter={StaticResource Boolean2VisibilityConverter}}" />
                     </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+                            <Setter TargetName="LiquidTrack" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="MoreLeftShadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="MoreLeftBox" Property="Background" Value="Transparent" />
+                            <Setter TargetName="MoreLeftBox" Property="BorderBrush" Value="Transparent" />
+                            <Setter TargetName="MoreRightShadow" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="MoreRightBox" Property="Background" Value="Transparent" />
+                            <Setter TargetName="MoreRightBox" Property="BorderBrush" Value="Transparent" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

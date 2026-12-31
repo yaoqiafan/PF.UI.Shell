@@ -35,6 +35,12 @@
                             <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
                             <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
                         </Trigger>
+                        <!--  液态玻璃：底色由水滴画，文字颜色由水滴盖到哪里决定  -->
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Chip" Property="Effect" Value="{x:Null}" />
+                            <Setter TargetName="Text" Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -70,6 +76,11 @@
                             <Setter TargetName="Text" Property="TextElement.Foreground" Value="{DynamicResource AccentTextBrush}" />
                             <Setter TargetName="Text" Property="TextElement.FontWeight" Value="SemiBold" />
                         </Trigger>
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Chip" Property="Effect" Value="{x:Null}" />
+                            <Setter TargetName="Text" Property="TextElement.Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -228,8 +239,10 @@
                 VerticalAlignment="Center"
                 Background="{DynamicResource SecondaryRegionBrush}"
                 CornerRadius="{DynamicResource DefaultCornerRadius}">
-                <StackPanel Orientation="Horizontal">
+                <Grid>
+                <StackPanel x:Name="PresetItems" Orientation="Horizontal">
                     <ListBox
+                        x:Name="PresetList"
                         Background="Transparent"
                         BorderThickness="0"
                         Focusable="False"
@@ -253,8 +266,17 @@
                         Content="{DynamicResource Lang.Custom}"
                         IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}"
                         IsChecked="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource Object2BooleanReConverter}}"
+                        x:Name="PresetCustom"
                         Style="{StaticResource DateTimeSelectorSegmentToggleStyle}" />
                 </StackPanel>
+                <!--  液态玻璃的选中块，标准质感下隐藏；没有选中快捷区间时停在“自定义”上  -->
+                <pf:SelectorIndicator
+                    Backdrop="{Binding ElementName=PresetItems}"
+                    LiquidFill="{DynamicResource FloatingSurfaceBrush}"
+                    LiquidInk="{DynamicResource AccentTextBrush}"
+                    Selector="{Binding ElementName=PresetList}"
+                    UnselectedElement="{Binding ElementName=PresetCustom}" />
+                </Grid>
             </Border>
 
             <!--  起止输入框  -->
@@ -1282,6 +1304,12 @@
                             <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
                             <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
                         </Trigger>
+                        <!--  液态玻璃：选中的底色和描边由水滴画  -->
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="{DynamicResource RegionBrush}" />
+                            <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+                            <Setter TargetName="Text" Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -1349,7 +1377,10 @@
                             SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                             <ListBox.Template>
                                 <ControlTemplate TargetType="ListBox">
-                                    <ItemsPresenter />
+                                    <Grid>
+                                        <ItemsPresenter x:Name="Items" />
+                                        <pf:SelectorIndicator Backdrop="{Binding ElementName=Items}" CornerRadius="14" LiquidInk="{DynamicResource AccentTextBrush}" LiquidTint="{DynamicResource PrimarySolidBrush}" />
+                                    </Grid>
                                 </ControlTemplate>
                             </ListBox.Template>
                             <ListBox.ItemsPanel>
@@ -1630,7 +1661,10 @@
                                 SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                                 <ListBox.Template>
                                     <ControlTemplate TargetType="ListBox">
-                                        <ItemsPresenter />
+                                        <Grid>
+                                            <ItemsPresenter x:Name="Items" />
+                                            <pf:SelectorIndicator Backdrop="{Binding ElementName=Items}" CornerRadius="14" LiquidInk="{DynamicResource AccentTextBrush}" LiquidTint="{DynamicResource PrimarySolidBrush}" />
+                                        </Grid>
                                     </ControlTemplate>
                                 </ListBox.Template>
                                 <ListBox.ItemsPanel>
@@ -1803,7 +1837,10 @@
                                 SelectedItem="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
                                 <ListBox.Template>
                                     <ControlTemplate TargetType="ListBox">
-                                        <ItemsPresenter />
+                                        <Grid>
+                                            <ItemsPresenter x:Name="Items" />
+                                            <pf:SelectorIndicator Backdrop="{Binding ElementName=Items}" CornerRadius="14" LiquidInk="{DynamicResource AccentTextBrush}" LiquidTint="{DynamicResource PrimarySolidBrush}" />
+                                        </Grid>
                                     </ControlTemplate>
                                 </ListBox.Template>
                                 <ListBox.ItemsPanel>

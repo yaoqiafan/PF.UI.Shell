@@ -82,6 +82,13 @@
                                     Opacity="0" CornerRadius="4,4,0,0"
                                     Grid.Row="1" HorizontalAlignment="Center"
                                     Background="{DynamicResource DarkOpacityBrush}">
+                                <Grid>
+                                <!-- 液态玻璃：图片从工具条下面透出来；着色跟随主题的浮层底色，深浅主题下图标都看得清 -->
+                                <pf:LiquidGlass x:Name="ToolBarGlass"
+                                                Visibility="Collapsed"
+                                                Backdrop="{Binding ElementName=PART_PanelMain}"
+                                                CornerRadius="20" BezelWidth="16" Refraction="26" BlurRadius="3"
+                                                TintOpacity="0.6" />
                                 <StackPanel Margin="16,6" VerticalAlignment="Center" Orientation="Horizontal">
                                     <!-- Save -->
                                     <Button Command="pf:ControlCommands.Save"
@@ -160,6 +167,7 @@
                                             pf:IconElement.Height="16"
                                             Padding="4" />
                                 </StackPanel>
+                                </Grid>
                             </Border>
                         </Grid>
                     </Border>
@@ -213,6 +221,11 @@
                             <Setter TargetName="PART_TipOverlay" Property="HorizontalAlignment" Value="Right" />
                             <Setter TargetName="PART_TipOverlay" Property="VerticalAlignment" Value="Bottom" />
                         </Trigger>
+                        <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                            <Setter TargetName="ToolBarGlass" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_BorderBottom" Property="Background" Value="Transparent" />
+                            <Setter TargetName="PART_BorderBottom" Property="Margin" Value="0,0,0,12" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

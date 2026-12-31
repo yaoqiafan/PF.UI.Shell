@@ -85,6 +85,8 @@
                                 </pf:Ripple>
                                 <Control x:Name="Chrome" Style="{StaticResource ItemChromeStyle}" Visibility="Collapsed" />
                                 <Control x:Name="ActiveChrome" Style="{StaticResource ItemActiveChromeStyle}" />
+                                <!--  液态玻璃：选中项的一圈高光  -->
+                                <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
                             </Grid>
                         </Border>
                         <ItemsPresenter x:Name="ItemsHost" Grid.Row="1" />
@@ -117,6 +119,21 @@
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource ItemHoverBrush}" />
                             <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
                         </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="true" />
+                                <Condition Property="pf:LiquidSelection.IsActive" Value="true" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <!--  水滴正流过来：先不画自己的选中，文字由水滴换色  -->
+                        <Trigger Property="pf:LiquidSelection.IsFlowing" Value="true">
+                            <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ActiveChrome" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="Bd" Property="Background" Value="Transparent" />
+                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                        </Trigger>
                         <Trigger Property="IsEnabled" Value="false">
                             <Setter Property="Opacity" Value=".4" />
                         </Trigger>
@@ -130,6 +147,8 @@
         x:Key="TreeViewBaseStyle"
         BasedOn="{StaticResource BaseStyle}"
         TargetType="TreeView">
+        <!--  显式写 False，免得继承到外层表格的值；要用液态玻璃选中时设 pf:LiquidSelection.IsEnabled="True"  -->
+        <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />

@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using PF.UI.Controls;
 using PF.UI.Views.Controls;
 
@@ -29,6 +30,14 @@ namespace PF.UI.Views.Demos
                     … 按钮、文字 …
                 </pf:LiquidGlass>
             </Grid>
+
+            <!-- 浮在内容上的搜索框 -->
+            <pf:SearchBar Style="{StaticResource SearchBarGlass}"
+                          pf:LiquidGlass.Backdrop="{Binding ElementName=Page}" />
+
+            <!-- 表格、树：默认关闭，要用时各自打开 -->
+            <DataGrid SelectionMode="Single" pf:LiquidSelection.IsEnabled="True" />
+            <TreeView pf:LiquidSelection.IsEnabled="True" />
             """;
 
         private Point _grab;
@@ -39,7 +48,11 @@ namespace PF.UI.Views.Demos
         {
             InitializeComponent();
             UsageCode.Code = Usage;
-            DeviceList.ItemsSource = CreateDevices();
+            DeviceList.ItemsSource = TagList.ItemsSource = CreateDevices();
+            RecipeBox.ItemsSource = new[] { "配方 01 标准件", "配方 02 薄板", "配方 03 厚铜", "配方 04 软板", "配方 05 试产", "配方 06 返修" };
+            SingleGrid.ItemsSource = CreateJoints(5000);
+            MultiGrid.ItemsSource = CreateJoints(40);
+            Viewer.ImageSource = CreateBoardImage();
 
             Loaded += OnLoaded;
             Unloaded += OnUnloaded;
@@ -176,6 +189,52 @@ namespace PF.UI.Views.Demos
                 brush.Freeze();
                 return new Device(r.Item1, r.Item2, r.Item3, r.Item4, brush);
             });
+        }
+
+        private sealed record Joint(int Id, string Name, double Offset);
+
+        private static Joint[] CreateJoints(int count)
+        {
+            // 固定种子，每次打开内容一样
+            var random = new Random(7);
+            var joints = new Joint[count];
+            for (var i = 0; i < count; i++)
+                joints[i] = new Joint(i + 1, $"{"RCUQ"[i % 4]}{i / 4 + 1:000}", random.NextDouble() * 0.05);
+            return joints;
+        }
+
+        /// <summary>画一张电路板图给图片查看器用，免得往仓库里放图片文件。</summary>
+        private static BitmapFrame CreateBoardImage()
+        {
+            const int width = 1200, height = 800;
+            var random = new Random(3);
+            var visual = new DrawingVisual();
+            using (var dc = visual.RenderOpen())
+            {
+                dc.DrawRectangle(new SolidColorBrush(Color.FromRgb(0x0E, 0x6B, 0x4A)), null, new Rect(0, 0, width, height));
+                var trace = new Pen(new SolidColorBrush(Color.FromRgb(0x3F, 0xB9, 0x86)), 6);
+                for (var i = 0; i < 26; i++)
+                {
+                    var y = 20 + i * 30;
+                    var x = random.Next(200, 900);
+                    dc.DrawLine(trace, new Point(0, y), new Point(x, y));
+                    dc.DrawLine(trace, new Point(x, y), new Point(x + 60, y + 60));
+                    dc.DrawEllipse(Brushes.Gold, null, new Point(x + 60, y + 60), 11, 11);
+                }
+
+                Color[] parts = { Color.FromRgb(0x20, 0x24, 0x28), Color.FromRgb(0xC9, 0xCF, 0xD4), Color.FromRgb(0xD9, 0x8E, 0x32), Color.FromRgb(0x2B, 0x6C, 0xC4) };
+                for (var i = 0; i < 46; i++)
+                {
+                    var body = new Rect(random.Next(20, width - 150), random.Next(20, height - 90), random.Next(40, 130), random.Next(26, 70));
+                    dc.DrawRoundedRectangle(new SolidColorBrush(parts[i % parts.Length]), new Pen(Brushes.White, 2), body, 4, 4);
+                }
+            }
+
+            var bitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
+            bitmap.Render(visual);
+            var frame = BitmapFrame.Create(bitmap);
+            frame.Freeze();
+            return frame;
         }
     }
 }

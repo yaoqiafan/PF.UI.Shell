@@ -4,6 +4,31 @@
     xmlns:local="clr-namespace:PF.UI.Resources"
     xmlns:pf="clr-namespace:PF.UI.Controls;assembly=PF.UI.Controls">
    
+    <!--  液态玻璃：细边框换成一圈弧面镜片，放大的画面在边缘被折弯并带色散  -->
+    <ControlTemplate x:Key="MagnifierLiquidTemplate" TargetType="pf:Magnifier">
+        <Grid>
+            <Ellipse x:Name="Picture">
+                <Ellipse.Fill>
+                    <VisualBrush
+                        x:Name="PART_VisualBrush"
+                        ViewboxUnits="Absolute"
+                        Visual="{Binding Target, RelativeSource={RelativeSource TemplatedParent}}" />
+                </Ellipse.Fill>
+            </Ellipse>
+            <pf:LiquidGlass
+                Backdrop="{Binding ElementName=Picture}"
+                BezelWidth="26"
+                BlurRadius="0"
+                CornerRadius="400"
+                Dispersion="0.16"
+                Highlight="1"
+                Refraction="34"
+                Shadow="0.9"
+                Tint="{TemplateBinding Background}"
+                TintOpacity="0" />
+        </Grid>
+    </ControlTemplate>
+
     <Style x:Key="MagnifierBaseStyle" TargetType="pf:Magnifier">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="IsHitTestVisible" Value="False" />
@@ -34,6 +59,11 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                <Setter Property="Template" Value="{StaticResource MagnifierLiquidTemplate}" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>

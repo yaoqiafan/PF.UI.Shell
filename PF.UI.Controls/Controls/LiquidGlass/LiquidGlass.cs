@@ -75,9 +75,14 @@ namespace PF.UI.Controls
 
         #region 属性
 
-        public static readonly DependencyProperty BackdropProperty = DependencyProperty.Register(
+        public static readonly DependencyProperty BackdropProperty = DependencyProperty.RegisterAttached(
             nameof(Backdrop), typeof(FrameworkElement), typeof(LiquidGlass),
-            new PropertyMetadata(null, (d, _) => ((LiquidGlass) d).UpdateMode()));
+            new PropertyMetadata(null, (d, _) => (d as LiquidGlass)?.UpdateMode()));
+
+        /// <summary>也能设在模板里含玻璃的控件上（SearchBarGlass 样式的搜索框），由模板转给里面的玻璃。</summary>
+        public static void SetBackdrop(DependencyObject element, FrameworkElement? value) => element.SetValue(BackdropProperty, value);
+
+        public static FrameworkElement? GetBackdrop(DependencyObject element) => (FrameworkElement?) element.GetValue(BackdropProperty);
 
         /// <summary>玻璃背后的元素，不能包含玻璃自己。没有设置时显示半透明底。</summary>
         public FrameworkElement? Backdrop

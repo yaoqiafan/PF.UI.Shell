@@ -83,11 +83,39 @@
                                 <SolidColorBrush Opacity="0.85" Color="{DynamicResource FloatingSurfaceColor}" />
                             </Border.Background>
                         </Border>
+                        <!--  液态玻璃：选中带换成盖在数字上面的一块镜片，数字滚过上下边缘时被折弯  -->
+                        <pf:LiquidGlass
+                            x:Name="Lens"
+                            Height="{TemplateBinding ItemHeight}"
+                            Margin="2,0"
+                            VerticalAlignment="Center"
+                            Backdrop="{Binding ElementName=PART_ScrollViewer}"
+                            BezelWidth="13"
+                            BlurRadius="0"
+                            CornerRadius="13"
+                            Highlight="0.9"
+                            IsHitTestVisible="False"
+                            Refraction="13"
+                            Shadow="0.45"
+                            Tint="{DynamicResource SecondaryRegionBrush}"
+                            TintOpacity="0"
+                            Visibility="Collapsed">
+                            <Border
+                                x:Name="LensFocus"
+                                BorderBrush="Transparent"
+                                BorderThickness="1"
+                                CornerRadius="13" />
+                        </pf:LiquidGlass>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="Band" Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
+                            <Setter TargetName="LensFocus" Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
                         </Trigger>
+                        <DataTrigger Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True">
+                            <Setter TargetName="Lens" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="Band" Property="Visibility" Value="Hidden" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

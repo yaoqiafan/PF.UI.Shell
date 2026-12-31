@@ -19,6 +19,14 @@
         </Setter>
     </Style>
 
+    <!--  液态玻璃的单元格描边：主色，左上和右下发亮  -->
+    <LinearGradientBrush x:Key="LiquidCellRimBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Offset="0" Color="#F0FFFFFF" />
+        <GradientStop Offset="0.12" Color="{DynamicResource PrimaryColor}" />
+        <GradientStop Offset="0.9" Color="{DynamicResource PrimaryColor}" />
+        <GradientStop Offset="1" Color="#C0FFFFFF" />
+    </LinearGradientBrush>
+
     <Style x:Key="DataGridCellStyle" TargetType="DataGridCell">
         <!--  字体从 DataGrid 继承，不在每个行 / 单元格上重复设置  -->
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisualMargin0}" />
@@ -106,6 +114,24 @@
                 <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
+            <!--  液态玻璃：选中的单元格描边换成玻璃高光（不加元素，单元格太多）  -->
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected" Value="True" />
+                    <Condition Property="pf:DataGridAttach.SelectionUnit" Value="Cell" />
+                    <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderBrush" Value="{StaticResource LiquidCellRimBrush}" />
+            </MultiTrigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected" Value="True" />
+                    <Condition Property="pf:DataGridAttach.IsRowSelected" Value="False" />
+                    <Condition Property="pf:DataGridAttach.SelectionUnit" Value="CellOrRowHeader" />
+                    <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter Property="BorderBrush" Value="{StaticResource LiquidCellRimBrush}" />
+            </MultiTrigger>
         </Style.Triggers>
     </Style>
 
@@ -163,6 +189,15 @@
                 CornerRadius="{DynamicResource RowBarCornerRadius}"
                 IsHitTestVisible="False"
                 Visibility="Collapsed" />
+            <!--  液态玻璃：选中行的一圈高光，不压扁、不折射，数字不会晃  -->
+            <pf:LiquidRim
+                x:Name="Rim"
+                Accent="{DynamicResource PrimarySolidBrush}"
+                Grid.RowSpan="2"
+                Grid.ColumnSpan="2"
+                Margin="{DynamicResource RowBlockMargin}"
+                CornerRadius="{DynamicResource RowBlockCornerRadius}"
+                Visibility="Collapsed" />
             <!--  Ripple 作为 DataGridCellsPresenter 的父级，使其在点击路径上  -->
             <pf:Ripple
                 Grid.Row="0"
@@ -190,6 +225,20 @@
                 <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
                 <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
                 <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
+            </Trigger>
+            <MultiTrigger>
+                <MultiTrigger.Conditions>
+                    <Condition Property="IsSelected" Value="True" />
+                    <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+                </MultiTrigger.Conditions>
+                <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+            </MultiTrigger>
+            <!--  水滴正流过来：先不画自己的选中  -->
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+                <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="SelectionBar" Property="Visibility" Value="Collapsed" />
+                <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowSoftBrush}" />
+                <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowStrokeBrush}" />
             </Trigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>
@@ -271,6 +320,15 @@
                             CornerRadius="{DynamicResource RowBarCornerRadius}"
                             IsHitTestVisible="False"
                             Visibility="Collapsed" />
+                        <!--  液态玻璃：选中行的一圈高光，不压扁、不折射，数字不会晃  -->
+                        <pf:LiquidRim
+                            x:Name="Rim"
+                            Accent="{DynamicResource PrimarySolidBrush}"
+                            Grid.RowSpan="2"
+                            Grid.ColumnSpan="2"
+                            Margin="{DynamicResource RowBlockMargin}"
+                            CornerRadius="{DynamicResource RowBlockCornerRadius}"
+                            Visibility="Collapsed" />
                         <DataGridCellsPresenter
                             Grid.Row="0"
                             Grid.Column="1"
@@ -294,6 +352,20 @@
                             <Setter TargetName="SelectionBar" Property="Visibility" Value="Visible" />
                             <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowBrush}" />
                             <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowActiveStrokeBrush}" />
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="True" />
+                                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <!--  水滴正流过来：先不画自己的选中  -->
+                        <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+                            <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="SelectionBar" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="RowShadow" Property="Background" Value="{DynamicResource EmbossShadowSoftBrush}" />
+                            <Setter TargetName="DGR_Border" Property="BorderBrush" Value="{DynamicResource RowStrokeBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -322,6 +394,9 @@
                 <Setter Property="Background" Value="{DynamicResource RowHoverBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </MultiTrigger>
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+                <Setter Property="Background" Value="{DynamicResource RowBrush}" />
+            </Trigger>
         </Style.Triggers>
     </Style>
 
@@ -469,6 +544,8 @@
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
+        <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+        <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
         <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />
         <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True" />
         <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
