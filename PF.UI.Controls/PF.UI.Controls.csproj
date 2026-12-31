@@ -8,50 +8,25 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Version>$(PFUIVersion)</Version>
     <PackageReleaseNotes>
+v3.4.0 — 新增液态玻璃质感，另有修复
+[新增 — 液态玻璃，ThemeManager.ApplyMaterial(UIMaterial.LiquidGlass) 打开后生效]
+- 选中块像水滴一样流到新的一项：SideMenu、ButtonGroup、胶囊选项卡、开关、Pagination、ComboBox 下拉列表、日历、时钟、DateTimeSelector 和 RangeCalendar。约 0.3 秒，连续点击直接流向最新一项。
+- 按钮按下时亮一团柔光并轻轻压扁，代替水波纹；滑块的数值提示从圆钮里鼓出来。
+- LiquidGlass 控件：把 Backdrop 指定的背景折射后透出来，可调折射、模糊、色散、斜面宽度和着色；LiquidRim：一圈玻璃高光。
+- LiquidSelection.IsEnabled（附加属性，设在 DataGrid、TreeView 上）：选中行也流动，默认关闭。同时选中几行或按单元格选择时只有高光。
+- LiquidGlassOptions：全局参数，改了立即生效，可以直接绑定。Motion 聚合动效（Random 随机，默认 / Split 拉断 / Stretch 果冻 / Beads 水珠 / Condense 凝珠 / Bridge 搭桥）、Duration 时长、Opacity 不透明度，以及 Refraction 折射、Dispersion 色散、Blur 模糊、BezelWidth 弧面宽度、Highlight 高光、Shadow 投影的倍率；Reset() 恢复默认。
+- LiquidGlassSupport.FallbackReason 说明为什么没有画玻璃。
+- 没有完整显卡加速、远程桌面或关闭动画时，自动按标准质感显示。
+- DateTimeSelector 新增只读属性 IsCustomActive。
+[修复 — 标准质感下同样生效]
+- WheelPicker：打开时没有滚到当前值，一直停在第一行；滚轮、方向键改了值画面也不动。
+- DateTimeSelector：点“自定义”打开弹层时按钮不高亮；已经高亮时再点会熄灭。
+
 v3.3.1 — 修复 SearchComboBox 鼠标点选无效
 [修复]
 - SearchComboBox：3.0.0 起用鼠标点下拉里的项，下拉直接关闭、选不中，绑定值也不更新（搜索后点选同样）。
   原因是关闭下拉时立即刷新列表，被点的项还没选中就脱离了列表；改为等本次点击处理完再清空搜索。用到该控件的项目请升级。
 - SearchComboBox：选中后点在已选文字上打不开下拉，只能点右边空白处或箭头；现在点文字也能打开，点 × 仍是清除。
-
-v3.3.0 — 修复与键盘、关闭动画时的表现补全
-[升级须知 — 行为变更]
-- Pagination.PageIndex 改为默认双向绑定：翻页会写回数据源。绑到只读属性的要写明 Mode=OneWay，否则会报绑定错误。
-- SearchComboBox.IsSynchronizedWithCurrentItem 默认改为 False：绑定的值不在列表里时，不再一显示就选中第一项并写回数据源。需要跟随当前项的显式设 True。
-- 动画关闭或远程桌面时不再播放水波纹，按钮按住时内容变淡。
-- Window 最大化时不再改写 Padding，自己设的 Padding 保持不变（伸出屏幕的部分由 MaximizedInset 处理）。
-- GlowWindow 默认套用 WindowGlow 样式，发光为主题色。
-- DialogOverlay 还开着时再次 Show：前一次等待以空结果结束，原来会一直等下去。
-[新增]
-- ThemeTransition.Apply(颜色, 起点元素)：换品牌主色时播放圆形扩散动画。
-- WallpaperBackdrop.Detach()：换成别的背景前停止跟随窗口和壁纸。
-[修复 — 窗口]
-- 程序还没创建过控件库窗口就先用到 DialogWindowStyle 等窗口样式，或先用到 ElementGroup 的样式时，不再抛 TypeInitializationException，之后的样式也能正常加载。
-- GlowWindow 一显示发光就报错（引用了不存在的图片）；发光改由代码生成。
-- 副屏在主屏上方或左侧时，拖 GlowWindow 边框不再抛溢出异常。
-- 全屏、隐藏标题栏与最大化交替切换后，标题栏高度不再变成 0。
-- 远程桌面连上或断开后，窗口材质会重新应用。
-[修复 — 输入]
-- DateTimePicker、TimePicker：值被程序设为空时，框里的文字同步清空。
-- DateTimeSegmentBox：值为空时只是点进去再离开，不再写入默认日期；只读时也不再显示默认日期。
-- SearchComboBox：搜索时已选中的项不再被取消并写回空值；DisplayMemberPath 支持 Dept.Name 这样的多级路径。
-- CheckComboBox、SearchComboBox：关闭下拉时只释放自己的鼠标捕获。
-- WheelPicker、ShiftRangePicker：程序跨天、跨年一直开着时，新打开的控件按当天日期计算范围。
-[修复 — 弹出与通知]
-- Drawer：所在页面被切走时遮罩一起移除；关闭时活动窗口已变也能正常关；再次打开时改过的内容、方向和遮罩会生效。
-- DialogOverlay：关闭动画没播完又打开时，新内容不再被收起；重新套用模板不再抛异常。
-- Growl：全部清除后，已清掉的通知不会再触发 ActionBeforeClose；桌面通知窗口被直接关掉后还能再弹；右键菜单"关闭全部"有文字了；桌面通知避开顶部任务栏。
-[修复 — 数据与其他]
-- SideMenu：移除别的菜单项时保留当前选中，不再出现两项同时高亮。
-- PropertyGrid：SelectedObject 设为空时清空列表；搜索时名称为空的属性不再报错。
-- DataGridAttach：小尺寸列样式会带上基样式里的设置和触发器；列上自己写的属性不会被基样式盖掉。
-- NumberRoll：值为无穷大时不再抛异常。
-- DeferredContent：某一块加载出错时，后面的继续加载。
-- SlidingTabContainer：页面里的下拉框、列表换选中项时，不再误播切页动画。
-- ImageViewer：图片尺寸无效时不再弹消息框。
-- Skeleton：占位隐藏后停止光带动画，不再空转。
-[其他]
-- 包内附带 XML 注释文档。
 
 更早的版本见仓库根目录 CHANGELOG.md。
     </PackageReleaseNotes>

@@ -26,6 +26,7 @@ dotnet add package PF.UI.Resources   # 提供样式，二者需搭配使用
 | `Growl/` | 消息通知（Growl、GrowlWindow） |
 | `Image/` | ImageViewer、ImageSelector |
 | `Input/` | AutoCompleteTextBox、CheckComboBox、SearchComboBox 等增强输入控件 |
+| `LiquidGlass/` | 液态玻璃：`LiquidGlass` 控件、`LiquidSelection`（表格、树的水滴选中）、`LiquidGlassOptions`（动效、不透明度、折射等全局参数）、`LiquidGlassSupport`（退回状态），着色器源码在 `Shaders/` |
 | `Loading/` | 加载指示器（LoadingLine、LoadingCircle） |
 | `Other/` | Notification、PackIcon、Ripple、Poptip、DialogFrame/Overlay、DeferredContent 等 |
 | `Panel/` | 布局面板 |

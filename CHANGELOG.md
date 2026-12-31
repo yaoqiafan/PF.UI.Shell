@@ -4,6 +4,38 @@
 
 ## PF.UI.Resources
 
+### 3.3.0 — 支持品牌主色与界面密度，样式修复与键盘操作补全
+[升级须知]
+- 自己整份复制过色板的，要补上新键：FloatingBorderColor、PrimaryFillTextColor / PrimaryFillTextBrush、EmbossShadowSoftBrush、EmbossShadowFadeBrush。
+- RadioButtonBaseStyle 默认改为撑满所在位置；直接用这个样式又没写 HorizontalAlignment 的，点击范围会变宽。默认的单选按钮不受影响。
+[新增]
+- 尺寸键（随 ThemeManager.ApplyDensity 变化）：ControlPadding、TableRowHeight、TableHeaderHeight、IndicatorSize、RadioIndicatorSize、SwitchHeight、InputIconSize 等，内置样式改为用 DynamicResource 引用。
+- PrimaryFillTextBrush：直接压在 PrimaryBrush 上的文字用它，换品牌主色后仍看得清。
+[外观变更]
+- 深色扁平风格下，弹出层的边线调亮。
+- ListBox、ListView、TreeView 去掉选中时的延迟遮罩，选中立即变色。
+- 扁平风格：列表选中色 ItemActiveVividBrush 由 #02AD8B 加深为 #01856A，白字更清楚。
+- 与按钮同款的单选按钮：选中框由 4 px 深色改为内缩的 1 px 细线，颜色跟随文字。
+- 不可用的密码框变淡，与其他输入框一致。
+- 扁平风格下，SideMenuAccordion 也用整行底色加左色条的指示。
+[修复]
+- 图标切换按钮只设一个图标时，选中后图标不再消失。
+- 日期、时间、日期时间选择框校验出错时显示红色边框。
+- 环形、波浪进度条的百分比按 Minimum 和 Maximum 计算，例如 50 / 200 显示 25%，原来显示 50%。
+- 输入框的清除按钮在键盘进入时也显示；没有内容或只读时隐藏。
+- ComboBox、AutoCompleteTextBox 用键盘上下移动时高亮当前项；多选、搜索下拉项和单选按钮补上键盘焦点框。
+- SearchBar 的搜索按钮不再占用 Tab 顺序。
+- 内容延伸到标题栏的窗口最大化后，边缘不再被屏幕裁掉。
+- 水波纹按控件圆角裁剪（列表、树、Shield 等）。
+[启动屏 Splash]
+- LoadingAction 抛出异常时不再直接结束程序：启动屏正常关闭，ShowDialog 返回 false，原因见新增的 LoadingException 属性。
+- 用 Show() 打开、或开在自己的线程上时，加载完能正常关闭。
+- 显示期间切换主题，半透明底色会跟着变。
+[性能]
+- 列表、表格行、卡片的投影改用现成的半透明画刷，不再逐项叠加透明度。
+[其他]
+- README 增加"画刷怎么选"；包内附带 XML 注释文档。
+
 ### 3.2.0 — 新增扁平风格色板和侧边菜单样式，四份色板重新配色
 [行为变更 — 颜色，画刷键名不变]
 - 浅色微浮雕：窗口底色 #BEC8B8 → #D7DDD2，卡片 #E7ECE3 → #EFF2EB，边框 #8F9D88 → #B0BBB0；深色微浮雕：去掉绿灰偏色，选中项改为更暗的翡翠色。
@@ -334,6 +366,45 @@ WindowWin10 样式默认窗体描边（PrimaryBrush 1px，按整窗尺寸绘制�
 
 ## PF.UI.Controls
 
+### 3.3.0 — 修复与键盘、关闭动画时的表现补全
+[升级须知 — 行为变更]
+- Pagination.PageIndex 改为默认双向绑定：翻页会写回数据源。绑到只读属性的要写明 Mode=OneWay，否则会报绑定错误。
+- SearchComboBox.IsSynchronizedWithCurrentItem 默认改为 False：绑定的值不在列表里时，不再一显示就选中第一项并写回数据源。需要跟随当前项的显式设 True。
+- 动画关闭或远程桌面时不再播放水波纹，按钮按住时内容变淡。
+- Window 最大化时不再改写 Padding，自己设的 Padding 保持不变（伸出屏幕的部分由 MaximizedInset 处理）。
+- GlowWindow 默认套用 WindowGlow 样式，发光为主题色。
+- DialogOverlay 还开着时再次 Show：前一次等待以空结果结束，原来会一直等下去。
+[新增]
+- ThemeTransition.Apply(颜色, 起点元素)：换品牌主色时播放圆形扩散动画。
+- WallpaperBackdrop.Detach()：换成别的背景前停止跟随窗口和壁纸。
+[修复 — 窗口]
+- 程序还没创建过控件库窗口就先用到 DialogWindowStyle 等窗口样式，或先用到 ElementGroup 的样式时，不再抛 TypeInitializationException，之后的样式也能正常加载。
+- GlowWindow 一显示发光就报错（引用了不存在的图片）；发光改由代码生成。
+- 副屏在主屏上方或左侧时，拖 GlowWindow 边框不再抛溢出异常。
+- 全屏、隐藏标题栏与最大化交替切换后，标题栏高度不再变成 0。
+- 远程桌面连上或断开后，窗口材质会重新应用。
+[修复 — 输入]
+- DateTimePicker、TimePicker：值被程序设为空时，框里的文字同步清空。
+- DateTimeSegmentBox：值为空时只是点进去再离开，不再写入默认日期；只读时也不再显示默认日期。
+- SearchComboBox：搜索时已选中的项不再被取消并写回空值；DisplayMemberPath 支持 Dept.Name 这样的多级路径。
+- CheckComboBox、SearchComboBox：关闭下拉时只释放自己的鼠标捕获。
+- WheelPicker、ShiftRangePicker：程序跨天、跨年一直开着时，新打开的控件按当天日期计算范围。
+[修复 — 弹出与通知]
+- Drawer：所在页面被切走时遮罩一起移除；关闭时活动窗口已变也能正常关；再次打开时改过的内容、方向和遮罩会生效。
+- DialogOverlay：关闭动画没播完又打开时，新内容不再被收起；重新套用模板不再抛异常。
+- Growl：全部清除后，已清掉的通知不会再触发 ActionBeforeClose；桌面通知窗口被直接关掉后还能再弹；右键菜单"关闭全部"有文字了；桌面通知避开顶部任务栏。
+[修复 — 数据与其他]
+- SideMenu：移除别的菜单项时保留当前选中，不再出现两项同时高亮。
+- PropertyGrid：SelectedObject 设为空时清空列表；搜索时名称为空的属性不再报错。
+- DataGridAttach：小尺寸列样式会带上基样式里的设置和触发器；列上自己写的属性不会被基样式盖掉。
+- NumberRoll：值为无穷大时不再抛异常。
+- DeferredContent：某一块加载出错时，后面的继续加载。
+- SlidingTabContainer：页面里的下拉框、列表换选中项时，不再误播切页动画。
+- ImageViewer：图片尺寸无效时不再弹消息框。
+- Skeleton：占位隐藏后停止光带动画，不再空转。
+[其他]
+- 包内附带 XML 注释文档。
+
 ### 3.2.0 — 新增界面风格切换（微浮雕 / 扁平）
 [新增]
 - ThemeTransition.Apply(UIStyle, origin)：切换界面风格并播放圆形扩散动画。
@@ -598,6 +669,22 @@ WindowWin10 样式默认窗体描边（PrimaryBrush 1px，按整窗尺寸绘制�
 ### 1.0.0 - 初始版本
 
 ## PF.UI.Shared
+
+### 3.3.0 — 新增品牌主色与界面密度，另有修复；与 PF.UI.Controls / PF.UI.Resources 同步版本号
+[新增]
+- ThemeManager.ApplyAccent(颜色)：换品牌主色，传 null 恢复默认的绿色。按钮、选中、焦点、进度条等一起变，文字颜色自动调整保证看得清；切换主题或风格后仍然保留。成功、警告、危险、信息这几种状态色不变。
+- ThemeManager.ApplyDensity(UIDensity)：界面密度，Compact 紧凑（控件高 28）/ Standard 标准（30，默认，与原来一样）/ Touch 触摸（44）。
+  页面里写死的 Height、Padding 和 *.Small 样式不跟随；想跟随的改用 DynamicResource 引用 DefaultControlHeight、ControlPadding、TableRowHeight 等键。
+[修复]
+- ThemeManager：只在 App.xaml 里合并了深色或扁平色板、没调用过 ApplyTheme 的程序，第一次切换风格或主题时会变回浅色微浮雕；现在先按已合并的色板认出当前外观。
+- ResourceHelper：从多个 UI 线程取资源不再抛跨线程异常；没有 Application 时返回空，不再报空引用。
+- WindowHelper.GetActiveWindow：不再给还没显示的窗口提前创建句柄（之后就不能再设 AllowsTransparency）。
+- 任务栏自动隐藏的判断：任务栏只设了"总在最前"时不再误判为自动隐藏。
+- TouchDragMoveWindowHelper：停用时释放鼠标捕获，不会再出现窗口里的按钮点不到。
+- MouseHook：多停一次不会把别处还在用的钩子卸掉；某个订阅方抛异常时，鼠标消息仍会传给其他程序。
+- LanguageManager.FailedDictionaries 只保留最近一次切换的失败项。
+[其他]
+- 包内附带 XML 注释文档，写代码时能看到成员说明。
 
 ### 3.2.0 — 新增界面风格：微浮雕（默认，与 3.1.0 外观相同）/ 扁平（2.x 的配色和侧边菜单）
 [新增]

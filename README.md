@@ -8,7 +8,7 @@
 
 **面向现代桌面与工业上位机的企业级 WPF UI 组件库**
 
-[![Version](https://img.shields.io/badge/version-3.3.1-02AD8B?style=flat-square)](./Directory.Build.props)
+[![Version](https://img.shields.io/badge/version-3.4.0-02AD8B?style=flat-square)](./Directory.Build.props)
 [![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%2010.0-512BD4?style=flat-square)](./Common.Desktop.props)
 [![Platform](https://img.shields.io/badge/platform-WPF%20%7C%20Windows-0078D4?style=flat-square)](#运行演示应用)
 [![Dependencies](https://img.shields.io/badge/runtime%20deps-0%20third--party-10893E?style=flat-square)](#架构与分包体系)
@@ -59,15 +59,15 @@
 
 | 项目 / NuGet 包 | 版本策略 | 说明 | 文档 |
 | :--- | :---: | :--- | :---: |
-| **`PF.UI.Shared`** | `3.3.1`（核心锁定） | 底层工具集：33 个转换器、`ThemeManager`、`LanguageManager`、`AnimationAssist`、颜色/DPI/视觉树帮助类、Win32 Interop | [文档](./PF.UI.Shared/README.md) |
-| **`PF.UI.Controls`** | `3.3.1`（核心锁定） | 自定义控件层：90+ 控件、28+ 附加属性、窗口材质、交互行为与命令（不含视觉模板） | [文档](./PF.UI.Controls/README.md) |
-| **`PF.UI.Resources`** | `3.3.1`（核心锁定） | 主题资源层：深浅色板、全部样式与 `ControlTemplate`、`GlobalFontFamily`、内置中英文文案、启动屏 `Splash` | [文档](./PF.UI.Resources/README.md) |
+| **`PF.UI.Shared`** | `3.4.0`（核心锁定） | 底层工具集：33 个转换器、`ThemeManager`、`LanguageManager`、`AnimationAssist`、颜色/DPI/视觉树帮助类、Win32 Interop | [文档](./PF.UI.Shared/README.md) |
+| **`PF.UI.Controls`** | `3.4.0`（核心锁定） | 自定义控件层：90+ 控件、28+ 附加属性、窗口材质、交互行为与命令（不含视觉模板） | [文档](./PF.UI.Controls/README.md) |
+| **`PF.UI.Resources`** | `3.4.0`（核心锁定） | 主题资源层：深浅色板、全部样式与 `ControlTemplate`、`GlobalFontFamily`、内置中英文文案、启动屏 `Splash` | [文档](./PF.UI.Resources/README.md) |
 | **`PF.UI.Fonts.SourceHan`** | 独立版本（可选） | 思源黑体 SC（无衬线 · 7 字重 · ~111 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.SourceHan/README.md) |
 | **`PF.UI.Fonts.SourceHanSerif`** | 独立版本（可选） | 思源宋体 SC（衬线 · 7 字重 · ~162 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.SourceHanSerif/README.md) |
 | **`PF.UI.Fonts.LXGW`** | 独立版本（可选） | 霞鹜文楷（楷体 · 3 字重 · ~76 MB · SIL OFL 1.1） | [文档](./PF.UI.Fonts.LXGW/README.md) |
 | **`PF.UI`** | 不打包 | Prism 9 + DryIoc 演示应用，包含 65 个演示页与发版「回归点检」页 | [文档](./PF.UI/README.md) |
 
-> **精确版本锁定（v3.0 起）**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 的代码与 XAML 模板强绑定，三包共享 `Directory.Build.props` 中的 `PFUIVersion`，打包时自动写入精确版本依赖（`[3.3.1]`），防止只升级单个包导致运行时模板错配。
+> **精确版本锁定（v3.0 起）**：`PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 的代码与 XAML 模板强绑定，三包共享 `Directory.Build.props` 中的 `PFUIVersion`，打包时自动写入精确版本依赖（`[3.4.0]`），防止只升级单个包导致运行时模板错配。
 
 ---
 
@@ -76,9 +76,9 @@
 ### 1. 安装核心 NuGet 包
 
 ```powershell
-dotnet add package PF.UI.Controls --version 3.3.1
-dotnet add package PF.UI.Resources --version 3.3.1
-dotnet add package PF.UI.Shared --version 3.3.1
+dotnet add package PF.UI.Controls --version 3.4.0
+dotnet add package PF.UI.Resources --version 3.4.0
+dotnet add package PF.UI.Shared --version 3.4.0
 
 # 可选：按需安装一套开源嵌入式字体（黑 / 宋 / 楷三选一，不装则零配置使用系统字体）
 # dotnet add package PF.UI.Fonts.SourceHan
@@ -186,6 +186,26 @@ ThemeManager.ApplyDensity(UIDensity.Touch);                 // 控件高度：Co
 - 文字直接压在 `PrimaryBrush` 上时，前景用 `PrimaryFillTextBrush`；压在主按钮底色 `DarkPrimaryBrush` 上时用 `OnPrimaryBrush`。
 - 密度通过 `DefaultControlHeight`、`ControlPadding`、`TableRowHeight` 等尺寸键生效。页面里写死的高度和 `*.Small` 样式不会跟着变，需要跟随时用 `DynamicResource` 引用这些键。
 - 两者都不会自己保存，程序启动时按保存的设置调用一次即可。
+
+#### 控件质感：液态玻璃（3.4）
+
+```csharp
+ThemeManager.ApplyMaterial(UIMaterial.LiquidGlass);   // Standard 标准（默认）/ LiquidGlass 液态玻璃，与主题、风格、主色互相独立
+
+// 全局参数：整个程序的玻璃一起变，已经显示的立即更新
+LiquidGlassOptions.Motion = LiquidMotion.Stretch;     // 聚合动效：Random 随机（默认）/ Split 拉断 / Stretch 果冻 / Beads 水珠 / Condense 凝珠 / Bridge 搭桥
+LiquidGlassOptions.Opacity = 0.8;                     // 不透明度 0～1，默认 1
+LiquidGlassOptions.Refraction = 1.5;                  // 倍率 0～3，默认 1；同类的还有 Dispersion 色散、Blur 模糊、BezelWidth 弧面宽度、Highlight 高光、Shadow 投影
+LiquidGlassOptions.Duration = 320;                    // 滑动时长，毫秒
+```
+
+- 打开后，侧边菜单、按钮组、胶囊选项卡、分页、下拉列表和时间控件的选中块像水滴一样流到新的一项；开关、滑块数值提示、滚轮、图片工具条、回到顶部、放大镜也换成玻璃。不调用 `ApplyMaterial` 的程序没有变化。
+- 表格和树默认不变，要用时逐个打开：`<DataGrid pf:LiquidSelection.IsEnabled="True" />`。
+- 自己放一块玻璃用 `pf:LiquidGlass`，`Backdrop` 指向它背后的元素；浮在内容上的搜索框用 `SearchBarGlass` 样式。
+- 没有完整显卡加速、远程桌面或关闭动画时自动按标准显示，原因见 `LiquidGlassSupport.FallbackReason`。
+- 只能透出同一个窗口里的内容。背景每变一次玻璃都要重算，不要铺满页面，也不要盖在相机实时画面上。
+- 设置页可以直接双向绑定：`Value="{Binding Path=(pf:LiquidGlassOptions.Refraction), Mode=TwoWay}"`。`LiquidGlassOptions.Reset()` 恢复默认。
+- 质感和参数都不会自己保存，程序启动时按保存的设置赋值一次即可，写法见演示程序的 `LiquidGlassSettings.cs`。
 
 #### 主题自定义工作流
 
@@ -332,6 +352,7 @@ _dialogService.ShowDialog("MyDialog", parameters, r => { /* ... */ });
 | **反馈与浮层** | `Badge` `Card` `Growl` `Notification` `Poptip` `Divider` `Empty` `Magnifier` `ConfettiCannon` `ChatBubble` `DialogOverlay` `DialogFrame` |
 | **加载、进度与骨架** | `LoadingCircle` `LoadingLine` `CircleProgressBar` `WaveProgressBar` `Skeleton` `SkeletonPanel` `DeferredContent` |
 | **图像与媒体** | `ImageViewer` `CoverFlow` `CoverView` `Screenshot` `ScreenshotWindow` |
+| **液态玻璃** | `LiquidGlass` `LiquidRim`（附加属性 `LiquidSelection`） |
 | **图标与动画** | `PackIcon`（7400+ 图标）`Ripple` `TransitioningContentControl` `AnimationPath` `Sprite` `RunningBlock` `ToggleBlock` |
 | **标签、评分与滑块** | `Tag` `TagContainer` `Rate` `RateItem` `PreviewSlider` `RangeSlider` `CompareSlider` |
 | **属性与窗口** | `PropertyGrid`（11 种内置延迟编辑器）`Window` `BlurWindow` `GlowWindow` `Splash` |
@@ -400,9 +421,9 @@ dotnet run --project PF.UI -f net10.0-windows
 ```powershell
 dotnet build -c Release
 # 生成产物（核心三包默认同时内含 lib/net8.0-windows 与 lib/net10.0-windows，字体包只含 net8.0-windows）：
-#   nupkg/PF.UI.Shared.3.3.1.nupkg
-#   nupkg/PF.UI.Controls.3.3.1.nupkg
-#   nupkg/PF.UI.Resources.3.3.1.nupkg
+#   nupkg/PF.UI.Shared.3.4.0.nupkg
+#   nupkg/PF.UI.Controls.3.4.0.nupkg
+#   nupkg/PF.UI.Resources.3.4.0.nupkg
 #   nupkg/PF.UI.Fonts.*.nupkg
 ```
 
@@ -414,7 +435,7 @@ dotnet build -c Release
 <summary><strong>点击展开：3.0 破坏性变更与完整迁移检查清单</strong></summary>
 
 ### 1. 版本号与依赖策略
-- `PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 统一为 `3.3.1` 且采用精确依赖 `[3.3.1]`，必须三包同步升级。
+- `PF.UI.Shared`、`PF.UI.Controls`、`PF.UI.Resources` 统一为 `3.4.0` 且采用精确依赖 `[3.4.0]`，必须三包同步升级。
 
 ### 2. 已移除的控件、资源与类型（升级前请全局检索）
 - **控件**：`pf:Chip`（改用 `pf:Tag`）、`PopupWindow`（改用 Prism 对话框或 `pf:Window`）、`pf:NotifyIcon`（改用 WinForms `NotifyIcon`）。
