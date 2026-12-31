@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
@@ -13,7 +14,7 @@ namespace PF.UI.Controls;
 /// </summary>
 public class PaginationTrack : FrameworkElement
 {
-    private static readonly Duration MergeDuration = TimeSpan.FromMilliseconds(360);
+    private const double MergeDuration = 360;
 
     private readonly LiquidDrop _drop = new();
 
@@ -22,7 +23,17 @@ public class PaginationTrack : FrameworkElement
         IsHitTestVisible = false;
         AddVisualChild(_drop);
         SizeChanged += (_, _) => InvalidateVisual();
-        Unloaded += (_, _) => _drop.Clear();
+        Loaded += (_, _) =>
+        {
+            // Loaded 可能连续触发两次
+            LiquidGlassOptions.StaticPropertyChanged -= OnOptionsChanged;
+            LiquidGlassOptions.StaticPropertyChanged += OnOptionsChanged;
+        };
+        Unloaded += (_, _) =>
+        {
+            LiquidGlassOptions.StaticPropertyChanged -= OnOptionsChanged;
+            _drop.Clear();
+        };
         IsVisibleChanged += (_, _) =>
         {
             // 刚显示出来时直接到位
@@ -33,6 +44,8 @@ public class PaginationTrack : FrameworkElement
             }
         };
     }
+
+    private void OnOptionsChanged(object? sender, PropertyChangedEventArgs e) => InvalidateVisual();
 
     public static readonly DependencyProperty PagesProperty = DependencyProperty.Register(
         nameof(Pages), typeof(FrameworkElement), typeof(PaginationTrack), new PropertyMetadata(null, OnPagesChanged));
@@ -144,7 +157,7 @@ public class PaginationTrack : FrameworkElement
             _rightTo = to;
         }
 
-        BeginAnimation(property, new DoubleAnimation(to, MergeDuration)
+        BeginAnimation(property, new DoubleAnimation(to, LiquidGlassOptions.Scale(MergeDuration))
         {
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut }
         }, HandoffBehavior.SnapshotAndReplace);

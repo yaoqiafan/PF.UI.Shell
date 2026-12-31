@@ -71,7 +71,7 @@
                     BorderThickness="0"
                     Cursor="Hand"
                     Click="LookBtn_Click"
-                    ToolTip="品牌主色与界面密度">
+                    ToolTip="品牌主色、界面密度与聚合动效">
                 <pf:PackIcon Kind="PaletteOutline"
                              Width="20" Height="20"
                              Foreground="{DynamicResource PrimaryTextBrush}" />

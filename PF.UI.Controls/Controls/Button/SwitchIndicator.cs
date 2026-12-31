@@ -61,7 +61,8 @@ public class SwitchIndicator : SlidingIndicator
         Highlight = 0.8,
         Edge = 0.12,
         Shadow = 0.8,
-        ShadowSize = 5
+        ShadowSize = 5,
+        IsSolid = true
     };
 
     protected override void Draw(DrawingContext drawingContext, Rect shape, CornerRadius radius)

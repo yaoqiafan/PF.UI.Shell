@@ -37,6 +37,9 @@ internal struct LiquidLook
 
     /// <summary>投影淡出范围。</summary>
     public double ShadowSize;
+
+    /// <summary>不跟随全局不透明度（开关的圆钮：停着时要是实心）。</summary>
+    public bool IsSolid;
 }
 
 /// <summary>
@@ -110,12 +113,18 @@ internal sealed class LiquidDrop : DrawingVisual
         _effect.BoxB = ToBox(state.B, region);
         _effect.BoxC = ToBox(state.C, region);
         _effect.Blocks = state.IsSingle ? 1 : 3;
-        _effect.Shape = new Point4D(state.RadiusA, state.RadiusB, state.Merge, look.Bezel);
-        _effect.Optics = new Point4D(look.Refraction, 0.1, look.Highlight, look.Shadow);
+        _effect.Shape = new Point4D(state.RadiusA, state.RadiusB, state.Merge, look.Bezel * LiquidGlassOptions.BezelWidth);
+        _effect.Optics = new Point4D(look.Refraction * LiquidGlassOptions.Refraction, 0.1 * LiquidGlassOptions.Dispersion,
+            look.Highlight * LiquidGlassOptions.Highlight, look.Shadow * LiquidGlassOptions.Shadow);
         _effect.Finish = new Point4D(look.ShadowSize, look.ShadowSize / 5, 1, look.Edge);
-        _effect.Tint = look.Tint;
-        (_effect.FillTop, _effect.FillBottom) = GetColors(look.Fill);
-        var recolor = look is { Ink: SolidColorBrush, InkSource: SolidColorBrush };
+        _effect.Tint = look.IsSolid ? look.Tint : LiquidGlassOptions.Fade(look.Tint);
+        var (top, bottom) = GetColors(look.Fill);
+        // 底色一直按不透明画，主题画刷自带的透明度不看；透明只由全局参数决定
+        top.A = 255;
+        _effect.FillTop = look.IsSolid ? top : LiquidGlassOptions.Fade(top);
+        _effect.FillBottom = bottom;
+        var recolor = look is { Ink: SolidColorBrush ink, InkSource: SolidColorBrush source }
+                      && IsReadable(ink.Color, source.Color, top, LiquidGlassOptions.Opacity);
         _effect.Ink = recolor ? ((SolidColorBrush) look.Ink!).Color : Colors.Transparent;
         _effect.InkSource = recolor ? ((SolidColorBrush) look.InkSource!).Color : Colors.Black;
         Effect = _effect;
@@ -134,6 +143,26 @@ internal sealed class LiquidDrop : DrawingVisual
         Effect = null;
         using var context = RenderOpen();
     }
+
+    /// <summary>
+    ///     底色变淡后，换上的文字颜色还看不看得清。真正的背后是什么颜色不知道，按文字原来的颜色推断：深色字压在浅底上，反之亦然。
+    /// </summary>
+    private static bool IsReadable(Color ink, Color source, Color fill, double opacity)
+    {
+        if (opacity >= 1)
+        {
+            return true;
+        }
+
+        var behind = GetLuminance(source) < 0.4 ? 1.0 : 0.02;
+        var back = GetLuminance(fill) * opacity + behind * (1 - opacity);
+        var contrast = GetContrast(GetLuminance(ink), back);
+        return contrast >= 3 || contrast >= GetContrast(GetLuminance(source), back);
+    }
+
+    private static double GetContrast(double a, double b) => (Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05);
+
+    private static double GetLuminance(Color color) => 0.2126 * color.ScR + 0.7152 * color.ScG + 0.0722 * color.ScB;
 
     private static Point4D ToBox(Rect rect, Rect region) => new(
         rect.X + rect.Width / 2 - region.X, rect.Y + rect.Height / 2 - region.Y, rect.Width / 2, rect.Height / 2);

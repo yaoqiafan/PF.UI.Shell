@@ -35,6 +35,9 @@ namespace PF.UI.Views
         private static readonly string MaterialFilePath =
             Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "material.txt");
 
+        private static readonly string LiquidGlassFilePath =
+            Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "liquid-glass.json");
+
         private static readonly string DensityFilePath =
             Path.Combine(Path.GetDirectoryName(ThemeFilePath)!, "density.txt");
 
@@ -52,6 +55,7 @@ namespace PF.UI.Views
 
             if (Enum.TryParse<UIMaterial>(ReadSaved(MaterialFilePath), out var material) && Enum.IsDefined(material))
                 ThemeManager.ApplyMaterial(material);
+            LiquidGlassSettings.Attach(LiquidGlassFilePath);
 
             InitializeComponent();
             ThemeIcon.Kind = _isDarkTheme ? PackIconKind.WeatherSunny : PackIconKind.WeatherNight;
@@ -143,7 +147,7 @@ namespace PF.UI.Views
                     : "控件质感：液态玻璃，点击切换到标准";
         }
 
-        // ─── 品牌主色与界面密度 ───────────────────────────────────────────
+        // ─── 品牌主色、界面密度与聚合动效 ───────────────────────────────────────────
 
         private static readonly (string Name, string? Color)[] Accents =
         {
@@ -154,6 +158,12 @@ namespace PF.UI.Views
         private static readonly (string Name, UIDensity Density)[] Densities =
         {
             ("紧凑（控件高 28）", UIDensity.Compact), ("标准（控件高 30）", UIDensity.Standard), ("触摸（控件高 44）", UIDensity.Touch)
+        };
+
+        private static readonly (string Name, LiquidMotion Motion)[] Motions =
+        {
+            ("随机", LiquidMotion.Random), ("拉断", LiquidMotion.Split), ("果冻", LiquidMotion.Stretch),
+            ("水珠", LiquidMotion.Beads), ("凝珠", LiquidMotion.Condense), ("搭桥", LiquidMotion.Bridge)
         };
 
         private void LookBtn_Click(object sender, RoutedEventArgs e)
@@ -198,6 +208,21 @@ namespace PF.UI.Views
                     ThemeManager.ApplyDensity(density);
                     Save(DensityFilePath, density.ToString());
                 };
+                menu.Items.Add(item);
+            }
+
+            // 只在液态玻璃质感下有用，标准质感时变灰
+            menu.Items.Add(new Separator());
+
+            foreach (var (name, motion) in Motions)
+            {
+                var item = new MenuItem
+                {
+                    Header = "聚合动效：" + name,
+                    IsChecked = LiquidGlassOptions.Motion == motion,
+                    IsEnabled = ThemeManager.Material == UIMaterial.LiquidGlass
+                };
+                item.Click += (_, _) => LiquidGlassOptions.Motion = motion;
                 menu.Items.Add(item);
             }
 

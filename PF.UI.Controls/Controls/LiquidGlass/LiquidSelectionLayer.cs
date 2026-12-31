@@ -14,7 +14,6 @@ namespace PF.UI.Controls;
 /// </summary>
 internal sealed class LiquidSelectionLayer : Adorner
 {
-    private static readonly Duration FlowDuration = TimeSpan.FromMilliseconds(320);
 
     /// <summary>走到这里时选中项开始画自己的选中，水滴在它上面淡出。</summary>
     private const double Settle = 0.86;
@@ -127,9 +126,9 @@ internal sealed class LiquidSelectionLayer : Adorner
         _targetItem = GetItem(item);
         _look = GetLook(item);
         _settled = false;
-        _motion = LiquidFlow.Pick(LiquidGlassSupport.Motion, _motion);
+        _motion = LiquidFlow.Pick(LiquidGlassOptions.Motion, _motion);
         Show();
-        BeginAnimation(ProgressProperty, new DoubleAnimation(0, 1, FlowDuration), HandoffBehavior.SnapshotAndReplace);
+        BeginAnimation(ProgressProperty, new DoubleAnimation(0, 1, LiquidGlassOptions.FlowTime), HandoffBehavior.SnapshotAndReplace);
         return true;
     }
 
@@ -311,10 +310,11 @@ internal sealed class LiquidSelectionLayer : Adorner
 
     private LiquidLook GetLook(FrameworkElement item)
     {
-        // 与各项样式里选中时用的画刷一致
+        // 与各项样式里选中时用的画刷一致；下拉列表里高亮但没选中的一项用悬停色
         var (fillKey, baseKey) = item switch
         {
             DataGridRow => ("RowActiveBrush", "RowBrush"),
+            ComboBoxItem { IsSelected: false } => ("PopupItemHoverBrush", "PopupItemBrush"),
             ComboBoxItem => ("ItemActiveVividBrush", "PopupItemBrush"),
             ListBoxItem => ("DarkPrimaryBrush", ""),
             _ => ("ItemActiveBrush", "")
@@ -346,7 +346,7 @@ internal sealed class LiquidSelectionLayer : Adorner
             // 行与行之间的空隙垫上行的底色，水滴里就不会露出一道道深色条
             look.Fill = TryFindResource(baseKey) as Brush;
         }
-        else if (item is not DataGridRow)
+        else if (item is not (DataGridRow or ComboBoxItem { IsSelected: false }))
         {
             // 列表时钟的时分秒，选中是主色底白字
             look.Ink = TryFindResource(item is ListBoxItem and not ComboBoxItem ? "OnPrimaryBrush" : "ItemActiveTextBrush") as Brush;

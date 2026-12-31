@@ -97,7 +97,7 @@ public class SliderTip : FrameworkElement
             return;
         }
 
-        BeginAnimation(ProgressProperty, new DoubleAnimation(to, TimeSpan.FromMilliseconds(IsOpen ? 300 : 200))
+        BeginAnimation(ProgressProperty, new DoubleAnimation(to, LiquidGlassOptions.Scale(IsOpen ? 300 : 200))
         {
             EasingFunction = new CubicEase { EasingMode = IsOpen ? EasingMode.EaseOut : EasingMode.EaseIn }
         }, HandoffBehavior.SnapshotAndReplace);

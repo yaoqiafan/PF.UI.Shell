@@ -104,7 +104,7 @@ public abstract partial class SlidingIndicator : FrameworkElement
     /// <summary>宿主控件（模板的 TemplatedParent）。</summary>
     protected FrameworkElement? Host => _host;
 
-    /// <summary>订阅宿主的选中变化，变化时调用 <see cref="RequestUpdate" />。</summary>
+    /// <summary>订阅宿主的选中变化，变化时调用 <see cref="RequestUpdate()" />。</summary>
     protected abstract void Attach(FrameworkElement host);
 
     protected abstract void Detach(FrameworkElement host);
@@ -144,6 +144,7 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
         Attach(_host);
         LiquidGlassSupport.Changed += OnLiquidSupportChanged;
+        LiquidGlassOptions.StaticPropertyChanged += OnLiquidOptionsChanged;
         UpdateActive();
     }
 
@@ -161,6 +162,7 @@ public abstract partial class SlidingIndicator : FrameworkElement
         }
 
         LiquidGlassSupport.Changed -= OnLiquidSupportChanged;
+        LiquidGlassOptions.StaticPropertyChanged -= OnLiquidOptionsChanged;
         _active = _working = false;
         TrackLayout(false);
         ClearDrop();
@@ -257,9 +259,14 @@ public abstract partial class SlidingIndicator : FrameworkElement
 
     /// <summary>
     ///     选中变化：等这一轮布局完（新选中项可能还没排好）再取位置，滑过去。
-    ///     <paramref name="animate" /> 为 False 时直接对齐，用于内容整个换掉（日历翻月）；同一轮里只要有一次要滑就滑。
     /// </summary>
-    protected void RequestUpdate(bool animate = true)
+    protected void RequestUpdate() => RequestUpdate(true);
+
+    /// <summary>
+    ///     同 <see cref="RequestUpdate()" />；<paramref name="animate" /> 为 False 时直接对齐，用于内容整个换掉（日历翻月）。
+    ///     同一轮里只要有一次要滑就滑。
+    /// </summary>
+    protected void RequestUpdate(bool animate)
     {
         _pendingAnimate |= animate;
         if (_pending)

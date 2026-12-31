@@ -40,11 +40,6 @@ public static class LiquidGlassSupport
     /// <summary>供 XAML 触发器绑定：<c>{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}</c>。</summary>
     public static LiquidGlassState State { get; } = new();
 
-    /// <summary>
-    ///     选中块滑到新一项时用哪种动效，默认每次随机。随时可以改，下一次切换生效；不影响滑块的数值气泡。
-    /// </summary>
-    public static LiquidMotion Motion { get; set; } = LiquidMotion.Random;
-
     /// <summary>强制退回，用来预览没有显卡加速时的样子。</summary>
     public static bool ForceFallback
     {

@@ -19,7 +19,7 @@
         <Style x:Key="ParamValue" TargetType="TextBlock">
             <Setter Property="FontSize" Value="11" />
             <Setter Property="FontFamily" Value="Consolas" />
-            <Setter Property="Width" Value="40" />
+            <Setter Property="Width" Value="48" />
             <Setter Property="TextAlignment" Value="Right" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
@@ -46,12 +46,12 @@
             <Setter Property="Foreground" Value="{DynamicResource ThirdlyTextBrush}" />
         </Style>
 
-        <!-- 四个参数由页面顶部的滑块统一调 -->
+        <!-- 页面顶部的滑块是全局倍率，会乘在这几个值上 -->
         <Style x:Key="TunedGlass" TargetType="pf:LiquidGlass">
-            <Setter Property="Refraction" Value="{Binding Value, ElementName=RefractionSlider}" />
-            <Setter Property="BlurRadius" Value="{Binding Value, ElementName=BlurSlider}" />
-            <Setter Property="Dispersion" Value="{Binding Value, ElementName=DispersionSlider}" />
-            <Setter Property="BezelWidth" Value="{Binding Value, ElementName=BezelSlider}" />
+            <Setter Property="Refraction" Value="45" />
+            <Setter Property="BlurRadius" Value="5" />
+            <Setter Property="Dispersion" Value="0.12" />
+            <Setter Property="BezelWidth" Value="26" />
         </Style>
 
         <!-- 玻璃工具条上的图标按钮 -->
@@ -235,7 +235,7 @@
         </Style>
     </UserControl.Resources>
 
-    <controls:DemoPage Title="液态玻璃（样板）"
+    <controls:DemoPage Title="液态玻璃"
                        Subtitle="边缘折射 · 色散 · 高光 · 水滴融合，用像素着色器实现">
         <controls:DemoPage.HeaderExtra>
             <Border CornerRadius="8" Padding="12,8" MinWidth="220"
@@ -251,33 +251,59 @@
         </controls:DemoPage.HeaderExtra>
 
         <StackPanel>
-            <!-- ═══════════ 参数 ═══════════ -->
+            <!-- ═══════════ 全局参数 ═══════════ -->
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="这些是全局参数（pf:LiquidGlassOptions），整个程序的玻璃一起变，选了会保存。100% 是内置样式的效果；不透明度调低后文字会不好认，模糊只对下面第 1、2 节这类玻璃块有用。" />
                     <UniformGrid Columns="2">
                         <DockPanel Margin="0,0,20,10">
-                            <TextBlock Text="折射" Style="{StaticResource ParamName}" />
+                            <TextBlock Text="不透明度" Style="{StaticResource ParamName}" />
                             <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
-                                       Text="{Binding Value, ElementName=RefractionSlider, StringFormat=F0}" />
-                            <Slider x:Name="RefractionSlider" Maximum="100" Value="45" VerticalAlignment="Center" />
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Opacity), StringFormat=P0}" />
+                            <Slider Minimum="0.2" Maximum="1" Value="{Binding Path=(pf:LiquidGlassOptions.Opacity), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
                         </DockPanel>
                         <DockPanel Margin="0,0,0,10">
-                            <TextBlock Text="模糊" Style="{StaticResource ParamName}" />
+                            <TextBlock Text="折射" Style="{StaticResource ParamName}" />
                             <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
-                                       Text="{Binding Value, ElementName=BlurSlider, StringFormat=F0}" />
-                            <Slider x:Name="BlurSlider" Maximum="40" Value="5" VerticalAlignment="Center" />
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Refraction), StringFormat=P0}" />
+                            <Slider Minimum="0" Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Refraction), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
                         </DockPanel>
                         <DockPanel Margin="0,0,20,10">
                             <TextBlock Text="色散" Style="{StaticResource ParamName}" />
                             <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
-                                       Text="{Binding Value, ElementName=DispersionSlider, StringFormat=P0}" />
-                            <Slider x:Name="DispersionSlider" Maximum="0.5" Value="0.12" SmallChange="0.01" LargeChange="0.05" VerticalAlignment="Center" />
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Dispersion), StringFormat=P0}" />
+                            <Slider Minimum="0" Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Dispersion), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
                         </DockPanel>
                         <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="模糊" Style="{StaticResource ParamName}" />
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Blur), StringFormat=P0}" />
+                            <Slider Minimum="0" Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Blur), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,20,10">
                             <TextBlock Text="弧面宽度" Style="{StaticResource ParamName}" />
                             <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
-                                       Text="{Binding Value, ElementName=BezelSlider, StringFormat=F0}" />
-                            <Slider x:Name="BezelSlider" Maximum="60" Value="26" VerticalAlignment="Center" />
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.BezelWidth), StringFormat=P0}" />
+                            <Slider Minimum="0" Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.BezelWidth), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="高光" Style="{StaticResource ParamName}" />
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Highlight), StringFormat=P0}" />
+                            <Slider Minimum="0" Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Highlight), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,20,10">
+                            <TextBlock Text="投影" Style="{StaticResource ParamName}" />
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Shadow), StringFormat=P0}" />
+                            <Slider Minimum="0" Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Shadow), Mode=TwoWay}" SmallChange="0.01" LargeChange="0.1" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <TextBlock Text="动画时长" Style="{StaticResource ParamName}" />
+                            <TextBlock DockPanel.Dock="Right" Style="{StaticResource ParamValue}"
+                                       Text="{Binding Path=(pf:LiquidGlassOptions.Duration), StringFormat=0 ms}" />
+                            <Slider Minimum="0" Maximum="1200" Value="{Binding Path=(pf:LiquidGlassOptions.Duration), Mode=TwoWay}" SmallChange="10" LargeChange="100" VerticalAlignment="Center" />
                         </DockPanel>
                     </UniformGrid>
                     <WrapPanel>
@@ -286,6 +312,7 @@
                         <CheckBox x:Name="FallbackBox" Content="强制退回半透明"
                                   ToolTip="预览没有显卡加速、用远程桌面或关闭动画时的样子"
                                   Checked="OnForceFallbackChanged" Unchecked="OnForceFallbackChanged" />
+                        <Button Content="恢复默认参数" Margin="24,0,0,0" Click="OnResetOptions" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -436,7 +463,7 @@
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="平时是白色实心圆钮，按住时变大并变成玻璃，透出下面的轨道。按住不放再拖动，看得最清楚。这一节的折射是固定值，不受顶部滑块影响。" />
+                               Text="平时是白色实心圆钮，按住时变大并变成玻璃，透出下面的轨道。按住不放再拖动，看得最清楚。" />
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
@@ -456,11 +483,11 @@
             <Border Style="{StaticResource Card}">
                 <StackPanel>
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="这些是控件库原有的控件，没有单独写样式。点窗口右上角的水滴按钮切换控件质感：选液态玻璃后，切换时选中块像水滴一样流到新的一项；左边的侧边菜单也一样。动效有五种，默认每次随机，也可以在下面固定一种逐个比较。连续快速点几下，水滴会直接流向最后点的那一项。" />
+                               Text="这些是控件库原有的控件，没有单独写样式。点窗口右上角的水滴按钮切换控件质感：选液态玻璃后，切换时选中块像水滴一样流到新的一项；左边的侧边菜单也一样。动效有五种，默认每次随机。它是全局参数，在下面或窗口右上角的外观菜单里选，整个程序一起变，选了会保存。连续快速点几下，水滴会直接流向最后点的那一项。" />
                     <DockPanel Margin="0,4,0,14">
                         <TextBlock Text="聚合动效" Width="72" VerticalAlignment="Center" />
                         <pf:ButtonGroup x:Name="MotionGroup" Width="520" HorizontalAlignment="Left" RadioButton.Checked="OnMotionChecked">
-                            <RadioButton Content="随机" Tag="{x:Static pf:LiquidMotion.Random}" IsChecked="True" />
+                            <RadioButton Content="随机" Tag="{x:Static pf:LiquidMotion.Random}" />
                             <RadioButton Content="拉断" Tag="{x:Static pf:LiquidMotion.Split}" />
                             <RadioButton Content="果冻" Tag="{x:Static pf:LiquidMotion.Stretch}" />
                             <RadioButton Content="水珠" Tag="{x:Static pf:LiquidMotion.Beads}" />
@@ -558,7 +585,7 @@
                     </Border>
 
                     <TextBlock Style="{StaticResource Hint}"
-                               Text="快捷时段、分页的当前页和上一节一样会流动；分页翻到首页或尾页时，那一侧的圆按钮融进中间，离开时再分出来。滚轮中间那一条是镜片，拨动滚轮看数字在上下边缘被折弯。输入框保持实底，点进去时边缘亮一圈柔光；数字框的加减按钮移上去是两个小玻璃块。下拉列表点另一项时，选中块流过去再收起，鼠标经过没有动画。" />
+                               Text="快捷时段、分页的当前页和上一节一样会流动；分页翻到首页或尾页时，那一侧的圆按钮融进中间，离开时再分出来。滚轮中间那一条是镜片，拨动滚轮看数字在上下边缘被折弯。输入框保持实底，点进去时边缘亮一圈柔光；数字框的加减按钮移上去是两个小玻璃块。下拉列表打开后用鼠标或方向键上下移动，高亮跟着流动。" />
                     <pf:DateTimeSelector Mode="Range" ShowCheckBox="False" HorizontalAlignment="Left" Margin="0,0,0,12" />
                     <pf:DateTimeSelector Mode="Split" ShowCheckBox="False" HorizontalAlignment="Left" Margin="0,0,0,14" />
                     <TextBlock Style="{StaticResource Hint}"

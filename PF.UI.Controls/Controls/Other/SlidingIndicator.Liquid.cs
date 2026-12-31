@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -14,8 +15,6 @@ namespace PF.UI.Controls;
 /// </remarks>
 public abstract partial class SlidingIndicator
 {
-    private static readonly TimeSpan FlowDuration = TimeSpan.FromMilliseconds(320);
-
     /// <summary>目标太远时（长菜单跨很多组）只画最后这一段，否则一帧要跨过半个屏幕，看着是闪。</summary>
     private const double MaxTravel = 560;
 
@@ -128,6 +127,14 @@ public abstract partial class SlidingIndicator
 
     private void OnLiquidSupportChanged(object? sender, EventArgs e) => UpdateActive();
 
+    private void OnLiquidOptionsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (_isLiquid)
+        {
+            InvalidateVisual();
+        }
+    }
+
     private void UpdateLiquid()
     {
         var wasLiquid = _isLiquid;
@@ -176,8 +183,8 @@ public abstract partial class SlidingIndicator
         _fromRadius = new CornerRadius(state.RadiusA);
         _to = shape;
         _toRadius = radius;
-        _motion = LiquidFlow.Pick(LiquidGlassSupport.Motion, _motion);
-        BeginAnimation(ProgressProperty, new DoubleAnimation(0, 1, FlowDuration), HandoffBehavior.SnapshotAndReplace);
+        _motion = LiquidFlow.Pick(LiquidGlassOptions.Motion, _motion);
+        BeginAnimation(ProgressProperty, new DoubleAnimation(0, 1, LiquidGlassOptions.FlowTime), HandoffBehavior.SnapshotAndReplace);
     }
 
     private LiquidState Flow(double t)

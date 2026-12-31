@@ -1,6 +1,6 @@
 namespace PF.UI.Controls;
 
-/// <summary>液态玻璃质感下，选中块滑到新一项的动效。由 <see cref="LiquidGlassSupport.Motion" /> 指定。</summary>
+/// <summary>液态玻璃质感下，选中块滑到新一项的动效。全局参数，由 <see cref="LiquidGlassOptions.Motion" /> 指定。</summary>
 public enum LiquidMotion
 {
     /// <summary>每次随机选一种，不连续重复。默认。</summary>

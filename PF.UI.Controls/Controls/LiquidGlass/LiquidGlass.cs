@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -9,7 +10,7 @@ using System.Windows.Shapes;
 namespace PF.UI.Controls
 {
     /// <summary>
-    ///     液态玻璃（样板）：把 <see cref="Backdrop" /> 在玻璃正后方的那一块画面取过来，先模糊，再由着色器折射。
+    ///     液态玻璃：把 <see cref="Backdrop" /> 在玻璃正后方的那一块画面取过来，先模糊，再由着色器折射。
     /// </summary>
     /// <remarks>
     ///     <para>
@@ -256,6 +257,8 @@ namespace PF.UI.Controls
             // Loaded 可能连续触发两次而中间没有 Unloaded，先退订避免重复
             OnUnloaded(sender, e);
             LiquidGlassSupport.Changed += OnSupportChanged;
+            LiquidGlassOptions.StaticPropertyChanged += OnOptionsChanged;
+            ApplyParameters();
             LayoutUpdated += OnLayoutUpdated;
             UpdateMode();
         }
@@ -263,12 +266,15 @@ namespace PF.UI.Controls
         private void OnUnloaded(object sender, RoutedEventArgs e)
         {
             LiquidGlassSupport.Changed -= OnSupportChanged;
+            LiquidGlassOptions.StaticPropertyChanged -= OnOptionsChanged;
             LayoutUpdated -= OnLayoutUpdated;
             // 放开对背景的引用，重新加载时 UpdateMode 会接上
             _brush.Visual = null;
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateMode();
+
+        private void OnOptionsChanged(object? sender, PropertyChangedEventArgs e) => ApplyParameters();
 
         private void OnLayoutUpdated(object? sender, EventArgs e) => UpdateViewbox();
 
@@ -309,20 +315,24 @@ namespace PF.UI.Controls
 
         private void ApplyParameters()
         {
-            var blur = Math.Max(BlurRadius, 0);
+            var blur = Math.Max(BlurRadius, 0) * LiquidGlassOptions.Blur;
             _blur.Radius = blur;
             _view.Effect = blur >= 0.5 ? _blur : null;
 
             var radius = Math.Max(CornerRadius, 0);
-            _effect.Shape = new Point4D(radius, radius, 0, Math.Max(BezelWidth, 0));
-            _effect.Optics = new Point4D(Math.Max(Refraction, 0), Dispersion, Highlight, Shadow);
+            _effect.Shape = new Point4D(radius, radius, 0, Math.Max(BezelWidth, 0) * LiquidGlassOptions.BezelWidth);
+            _effect.Optics = new Point4D(Math.Max(Refraction, 0) * LiquidGlassOptions.Refraction, Dispersion * LiquidGlassOptions.Dispersion,
+                Highlight * LiquidGlassOptions.Highlight, Shadow * LiquidGlassOptions.Shadow);
             // 略微提高饱和度，模糊之后颜色不发灰
             _effect.Finish = new Point4D(20, 4, 1.2, 0);
 
             var color = ((Tint ?? GetValue(ThemeTintProperty)) as SolidColorBrush)?.Color ?? Colors.White;
             _effect.FillTop = color;
             _effect.FillBottom = color;
+            // 完全不透明的是实心圆钮之类，不跟随全局不透明度
             color.A = (byte) Math.Round(255 * Math.Clamp(TintOpacity, 0, 1));
+            if (color.A < 255)
+                color = LiquidGlassOptions.Fade(color);
             var opaque = color.A == 255;
             var changed = opaque != (_effect.Tint.A == 255);
             _effect.Tint = color;

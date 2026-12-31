@@ -88,8 +88,8 @@ namespace PF.UI.ViewModels
                     },
                     new NavItem
                     {
-                        Title = "液态玻璃（样板）",
-                        Description = "LiquidGlass 样板：边缘折射、色散、高光，看效果和帧率",
+                        Title = "液态玻璃",
+                        Description = "控件质感 UIMaterial.LiquidGlass 与 LiquidGlass 控件：折射、色散、高光、水滴融合",
                         ViewName = nameof(LiquidGlassDemoView),
                         Icon = PackIconKind.Blur
                     }

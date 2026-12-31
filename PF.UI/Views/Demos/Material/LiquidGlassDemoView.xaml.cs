@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -10,7 +11,7 @@ using PF.UI.Views.Controls;
 namespace PF.UI.Views.Demos
 {
     /// <summary>
-    ///     液态玻璃样板页：只看效果和帧率，没有业务数据，所以没有 ViewModel。
+    ///     液态玻璃演示页：只看效果和帧率，没有业务数据，所以没有 ViewModel。
     ///     玻璃在 PF.UI.Controls 的 Controls/LiquidGlass，着色器在它的 Shaders。
     /// </summary>
     public partial class LiquidGlassDemoView : UserControl
@@ -38,6 +39,9 @@ namespace PF.UI.Views.Demos
             <!-- 表格、树：默认关闭，要用时各自打开 -->
             <DataGrid SelectionMode="Single" pf:LiquidSelection.IsEnabled="True" />
             <TreeView pf:LiquidSelection.IsEnabled="True" />
+
+            <!-- 全局参数：代码里 LiquidGlassOptions.Refraction = 1.5，或者在设置页直接绑定 -->
+            <Slider Maximum="3" Value="{Binding Path=(pf:LiquidGlassOptions.Refraction), Mode=TwoWay}" />
             """;
 
         private Point _grab;
@@ -65,7 +69,8 @@ namespace PF.UI.Views.Demos
             if (AutoScrollBox.IsChecked == true)
                 CompositionTarget.Rendering += OnAutoScroll;
             LiquidGlassSupport.ForceFallback = FallbackBox.IsChecked == true;
-            LiquidGlassSupport.Motion = _motion;
+            LiquidGlassOptions.StaticPropertyChanged += OnOptionsChanged;
+            UpdateMotion();
             UpdateStatus();
         }
 
@@ -73,17 +78,29 @@ namespace PF.UI.Views.Demos
         {
             LiquidGlassSupport.Changed -= OnSupportChanged;
             CompositionTarget.Rendering -= OnAutoScroll;
-            // 强制退回和固定动效只用来在这一页预览，离开后恢复
+            LiquidGlassOptions.StaticPropertyChanged -= OnOptionsChanged;
+            // 强制退回只用来在这一页预览，离开后恢复
             LiquidGlassSupport.ForceFallback = false;
-            LiquidGlassSupport.Motion = LiquidMotion.Random;
         }
-
-        private LiquidMotion _motion = LiquidMotion.Random;
 
         private void OnMotionChecked(object sender, RoutedEventArgs e)
         {
             if (e.OriginalSource is RadioButton { Tag: LiquidMotion motion })
-                LiquidGlassSupport.Motion = _motion = motion;
+                LiquidGlassOptions.Motion = motion;
+        }
+
+        private void OnOptionsChanged(object? sender, PropertyChangedEventArgs e) => UpdateMotion();
+
+        private void OnResetOptions(object sender, RoutedEventArgs e) => LiquidGlassOptions.Reset();
+
+        /// <summary>动效是全局参数，别处（窗口右上角的菜单）改了这里跟着变。</summary>
+        private void UpdateMotion()
+        {
+            foreach (var item in MotionGroup.Items)
+            {
+                if (item is RadioButton { Tag: LiquidMotion motion } button && motion == LiquidGlassOptions.Motion)
+                    button.IsChecked = true;
+            }
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateStatus();
@@ -123,7 +140,7 @@ namespace PF.UI.Views.Demos
 
         // ─── 背景滚动 ─────────────────────────────────────────────────────
 
-        /// <summary>样板里的滚动区到头后把滚轮交还给页面，否则鼠标停在上面时整页滚不动。</summary>
+        /// <summary>演示里的滚动区到头后把滚轮交还给页面，否则鼠标停在上面时整页滚不动。</summary>
         private void OnStageMouseWheel(object sender, MouseWheelEventArgs e)
         {
             var scroll = (System.Windows.Controls.ScrollViewer) sender;

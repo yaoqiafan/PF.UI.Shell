@@ -14,7 +14,7 @@ float4 Shape       : register(c3);  // A 的圆角，B 的圆角，合并范围�
 float4 Optics      : register(c4);  // 折射位移，色散比例，高光强度，投影强度
 float4 Finish      : register(c5);  // 投影淡出范围，投影下移，饱和度，外沿描暗强度
 float4 Tint        : register(c6);  // 盖在背景上面的着色，A 是浓度
-float4 FillTop     : register(c7);  // 垫在背景下面的底色（背景透明的地方露出来），上缘
+float4 FillTop     : register(c7);  // 垫在背景下面的底色（背景透明的地方露出来），上缘；A 是底色的不透明度
 float4 FillBottom  : register(c8);  // 同上，下缘；A 不用
 float4 PixelStep   : register(c9);  // WPF 填入：相邻两个屏幕像素的 uv 差（ddx.xy, ddy.xy）
 float4 BoxC        : register(c10); // 圆角矩形 C，两头总是半圆：脖子、水珠或水桥
@@ -63,8 +63,8 @@ float4 Sample(float2 p)
     return tex2Dlod(Backdrop, float4(p / ElementSize, 0, 0));
 }
 
-// 玻璃本体的颜色，d 是到边线的距离，n 是外法线
-float3 Glass(float2 p, float2 n, float d)
+// 玻璃本体的颜色（预乘透明度），d 是到边线的距离，n 是外法线。底色不透明时整块都不透明
+float4 Glass(float2 p, float2 n, float d)
 {
     // 弧面不能比圆角宽，否则四条边的弧面在角上相交，会出现一条折痕
     float  bezel = max(min(Shape.w, max(min(Shape.x, min(BoxA.z, BoxA.w)), min(Shape.y, min(BoxB.z, BoxB.w)))), 0.5);
@@ -117,18 +117,22 @@ float3 Glass(float2 p, float2 n, float d)
         text = lerp(text, Ink.rgb * alpha, Ink.a * match);
     }
 
-    float3 color = text + fill * (1 - alpha);
+    // 底色透明时，没有文字的地方跟着透明，露出真正的背后；文字的笔画照样盖住
+    float3 color = text + fill * FillTop.a * (1 - alpha);
+    float  solid = FillTop.a + green.a * (1 - FillTop.a);
     float  gray  = dot(color, float3(0.299, 0.587, 0.114));
-    color = saturate(lerp(gray.xxx, color, Finish.z));
+    color = clamp(lerp(gray.xxx, color, Finish.z), 0, solid);
     color = lerp(color, Tint.rgb, Tint.a);
+    solid = lerp(solid, 1, Tint.a);
 
     // 高光：光从左上来，左上和右下两侧的边最亮，另加弧面内侧一圈很淡的亮边
     float facing = dot(n, float2(-0.6, -0.8));
     float glint  = facing * facing;
     float rim    = saturate(1 + (d + 0.5) / 1.5);
     float light  = Optics.z * (rim * (0.25 + 0.75 * glint) + u2 * u2 * (0.05 + 0.2 * glint));
-    color *= 1 - Finish.w * saturate(1 + d) * (1 - 0.6 * glint);
-    return color + (1 - color) * saturate(light);
+    float  edge  = Finish.w * saturate(1 + d) * (1 - 0.6 * glint);
+    float4 glass = float4(color * (1 - edge), solid + (1 - solid) * edge);
+    return glass + (1 - glass) * saturate(light);
 }
 
 // 元素范围里大半是投影外的空白，玻璃里大半是没有弯折的中间部分，所以分区域算，用不上的跳过
@@ -153,7 +157,7 @@ float4 main(float2 uv : TEXCOORD) : COLOR
     [branch]
     if (cover > 0)
     {
-        result += float4(Glass(p, m.xy, d) * cover, cover);
+        result += Glass(p, m.xy, d) * cover;
     }
 
     return result;
