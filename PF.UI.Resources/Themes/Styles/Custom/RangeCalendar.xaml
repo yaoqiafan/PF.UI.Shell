@@ -68,6 +68,33 @@
                             <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource DarkPrimaryBrush}" />
                             <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
                         </DataTrigger>
+                        <!--  液态玻璃：区间底色改成半透明，水滴经过时才透得出自己的颜色  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:RangeCalendar}}" Value="True" />
+                                <Condition Binding="{Binding IsInRange}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Band" Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter TargetName="Band" Property="Opacity" Value="0.18" />
+                        </MultiDataTrigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:RangeCalendar}}" Value="True" />
+                                <Condition Binding="{Binding IsPreview}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Band" Property="Background" Value="{DynamicResource PrimaryBrush}" />
+                            <Setter TargetName="Band" Property="Opacity" Value="0.1" />
+                        </MultiDataTrigger>
+                        <!--  液态玻璃：两端的底由水滴画，文字颜色由水滴盖到哪里决定；补在前后的邻月日子没有水滴，照旧自己画  -->
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:RangeCalendar}}" Value="True" />
+                                <Condition Binding="{Binding IsInMonth}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Chip" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Chip" Property="CornerRadius" Value="9" />
+                            <Setter TargetName="Text" Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+                        </MultiDataTrigger>
                         <DataTrigger Binding="{Binding IsFocused}" Value="True">
                             <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource FocusBrush}" />
                         </DataTrigger>
@@ -217,6 +244,21 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
+
+                            <!--  液态玻璃的两端，标准质感下隐藏  -->
+                            <pf:RangeCalendarIndicator
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Backdrop="{Binding ElementName=MonthsHost}"
+                                LiquidFill="{DynamicResource DarkPrimaryBrush}"
+                                LiquidInk="{DynamicResource OnPrimaryBrush}" />
+                            <pf:RangeCalendarIndicator
+                                Grid.Row="0"
+                                Grid.RowSpan="2"
+                                Backdrop="{Binding ElementName=MonthsHost}"
+                                IsEnd="True"
+                                LiquidFill="{DynamicResource DarkPrimaryBrush}"
+                                LiquidInk="{DynamicResource OnPrimaryBrush}" />
 
                             <!--  月份格子视图  -->
                             <Grid

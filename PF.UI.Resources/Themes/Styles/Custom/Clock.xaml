@@ -57,6 +57,10 @@
                                 <BeginStoryboard Storyboard="{StaticResource Storyboard2}" />
                             </Trigger.ExitActions>
                         </Trigger>
+                        <!--  液态玻璃：选中的底由水滴画，文字颜色由水滴盖到哪里决定  -->
+                        <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:Clock}}" Value="True">
+                            <Setter TargetName="optionMark" Property="Visibility" Value="Collapsed" />
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -65,6 +69,9 @@
             <Trigger Property="IsChecked" Value="True">
                 <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
             </Trigger>
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:Clock}}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+            </DataTrigger>
         </Style.Triggers>
     </Style>
 
@@ -134,6 +141,13 @@
                                     Diameter="130"
                                     KeepVertical="True"
                                     OffsetAngle="-60" />
+                                <!--  液态玻璃的选中小时，标准质感下隐藏  -->
+                                <pf:ClockIndicator
+                                    Width="178"
+                                    Height="178"
+                                    Backdrop="{Binding ElementName=PART_PanelNum}"
+                                    LiquidFill="{DynamicResource DarkPrimaryBrush}"
+                                    LiquidInk="{DynamicResource OnPrimaryBrush}" />
                                 <Border
                                     Name="PART_BorderClock"
                                     Canvas.Left="88"
@@ -152,10 +166,15 @@
                                     Stroke="{DynamicResource PrimaryBrush}"
                                     StrokeThickness="2" />
                             </Canvas>
-                            <pf:ClockRadioButton
-                                x:Name="PART_ButtonAm"
+                            <Grid
+                                x:Name="AmPm"
                                 Grid.Row="1"
                                 Grid.Column="0"
+                                Grid.ColumnSpan="3"
+                                Height="46"
+                                VerticalAlignment="Bottom">
+                            <pf:ClockRadioButton
+                                x:Name="PART_ButtonAm"
                                 Width="30"
                                 Height="30"
                                 Margin="16,0,0,16"
@@ -167,8 +186,6 @@
                                 Style="{StaticResource ClockRadioButtonStyle}" />
                             <pf:ClockRadioButton
                                 x:Name="PART_ButtonPm"
-                                Grid.Row="1"
-                                Grid.Column="2"
                                 Width="30"
                                 Height="30"
                                 Margin="0,0,16,16"
@@ -177,6 +194,16 @@
                                 Background="{DynamicResource DarkPrimaryBrush}"
                                 Content="PM"
                                 Style="{StaticResource ClockRadioButtonStyle}" />
+                            </Grid>
+                            <pf:ClockIndicator
+                                Grid.Row="1"
+                                Grid.Column="0"
+                                Grid.ColumnSpan="3"
+                                Height="46"
+                                VerticalAlignment="Bottom"
+                                Backdrop="{Binding ElementName=AmPm}"
+                                LiquidFill="{DynamicResource DarkPrimaryBrush}"
+                                LiquidInk="{DynamicResource OnPrimaryBrush}" />
                             <Button
                                 Name="PART_ButtonConfirm"
                                 Grid.Row="1"
@@ -218,16 +245,33 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border
-                        Margin="4,1"
-                        Padding="{TemplateBinding Padding}"
-                        Background="{TemplateBinding Background}"
-                        CornerRadius="{StaticResource DefaultCornerRadius}">
-                        <ContentPresenter
-                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                            SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
-                    </Border>
+                    <Grid>
+                        <Border
+                            x:Name="Bd"
+                            Margin="4,1"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{StaticResource DefaultCornerRadius}">
+                            <ContentPresenter
+                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <!--  液态玻璃：选中项的一圈高光  -->
+                        <pf:LiquidRim x:Name="Rim" Margin="4,1" CornerRadius="{StaticResource DefaultCornerRadius}" Visibility="Collapsed" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="True" />
+                                <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiTrigger>
+                        <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+                            <Setter TargetName="Rim" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -238,6 +282,11 @@
             <Trigger Property="IsSelected" Value="true">
                 <Setter Property="Background" Value="{DynamicResource DarkPrimaryBrush}" />
                 <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}" />
+            </Trigger>
+            <!--  水滴正流过来，先不画自己的选中  -->
+            <Trigger Property="pf:LiquidSelection.IsFlowing" Value="True">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
             </Trigger>
             <Trigger Property="IsEnabled" Value="false">
                 <Setter Property="Opacity" Value=".4" />
@@ -282,6 +331,9 @@
         <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ClockListBoxItemStyle}" />
+        <!--  液态玻璃质感下，选中的时分秒像水滴一样流过去；标准质感下没有变化  -->
+        <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
+        <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
     </Style>
 

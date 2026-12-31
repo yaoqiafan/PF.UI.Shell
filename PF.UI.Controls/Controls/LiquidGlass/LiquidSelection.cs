@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using PF.UI.Shared.Data;
@@ -14,7 +15,7 @@ using WpfComboBox = System.Windows.Controls.ComboBox;
 
 /// <summary>
 ///     树、表格、下拉列表的液态玻璃选中：单选时选中块像水滴一样从旧的一项流到新的一项，停下后选中项带一圈玻璃高光；
-///     表格多选或按单元格选择时不流动，只有高光。
+///     可以多选的表格，从一行换到另一行时也流动，同时选中几行时只有高光；按单元格选择时不流动。
 ///     <para>
 ///         用 <c>pf:LiquidSelection.IsEnabled="True"</c> 打开，设在 TreeView、DataGrid 上，各管各的。
 ///         <b>默认关闭</b>：数据页要看得清、滚得快，由使用者决定哪张表用。下拉列表在样式里默认打开。
@@ -55,17 +56,6 @@ public static class LiquidSelection
 
     public static bool GetIsFlowing(DependencyObject element) => (bool) element.GetValue(IsFlowingProperty);
 
-    /// <summary>
-    ///     下拉列表里当前高亮的一项，由 ComboBoxItem 的模板触发器设置。WPF 的高亮没有对应的事件，靠它得知；
-    ///     下拉列表一点就收起，看不到选中项变化，所以水滴跟着高亮走。
-    /// </summary>
-    public static readonly DependencyProperty IsTargetProperty = DependencyProperty.RegisterAttached(
-        "IsTarget", typeof(bool), typeof(LiquidSelection), new PropertyMetadata(ValueBoxes.FalseBox, OnIsTargetChanged));
-
-    public static void SetIsTarget(DependencyObject element, bool value) => element.SetValue(IsTargetProperty, ValueBoxes.BooleanBox(value));
-
-    public static bool GetIsTarget(DependencyObject element) => (bool) element.GetValue(IsTargetProperty);
-
     private static readonly DependencyProperty TrackerProperty = DependencyProperty.RegisterAttached(
         "Tracker", typeof(Tracker), typeof(LiquidSelection));
 
@@ -78,15 +68,6 @@ public static class LiquidSelection
 
         (host.GetValue(TrackerProperty) as Tracker)?.Dispose();
         host.SetValue(TrackerProperty, (bool) e.NewValue ? new Tracker(host) : null);
-    }
-
-    private static void OnIsTargetChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
-    {
-        if ((bool) e.NewValue && d is FrameworkElement item
-                              && ItemsControl.ItemsControlFromItemContainer(item)?.GetValue(TrackerProperty) is Tracker tracker)
-        {
-            tracker.FollowTarget(item);
-        }
     }
 
     /// <summary>跟踪一个控件的选中变化，决定水滴从哪里流到哪里。</summary>
@@ -109,6 +90,9 @@ public static class LiquidSelection
         private LiquidSelectionLayer? _layer;
         private Func<FrameworkElement?>? _resolve;
         private bool _queued;
+
+        // 下拉列表等水滴到位再收起
+        private bool _closing;
 
         public Tracker(ItemsControl host)
         {
@@ -181,6 +165,8 @@ public static class LiquidSelection
                         tree.SelectedItemChanged += OnTreeSelectionChanged;
                         break;
                     case WpfComboBox combo:
+                        combo.PreviewMouseLeftButtonUp += OnItemMouseUp;
+                        combo.SelectionChanged += OnSelectionChanged;
                         combo.DropDownClosed += OnDropDownClosed;
                         break;
                     case Selector selector:
@@ -198,6 +184,8 @@ public static class LiquidSelection
                         tree.SelectedItemChanged -= OnTreeSelectionChanged;
                         break;
                     case WpfComboBox combo:
+                        combo.PreviewMouseLeftButtonUp -= OnItemMouseUp;
+                        combo.SelectionChanged -= OnSelectionChanged;
                         combo.DropDownClosed -= OnDropDownClosed;
                         break;
                     case Selector selector:
@@ -233,8 +221,7 @@ public static class LiquidSelection
             }
 
             var selector = (Selector) _host;
-            if (selector is DataGrid grid
-                && (grid.SelectionMode != DataGridSelectionMode.Single || grid.SelectionUnit != DataGridSelectionUnit.FullRow))
+            if (selector is WpfComboBox { IsDropDownOpen: false } || selector is DataGrid grid && !IsRowToRow(grid, e))
             {
                 End();
                 Remember(null);
@@ -249,17 +236,65 @@ public static class LiquidSelection
                 : selector.ItemContainerGenerator.ContainerFromIndex(selector.SelectedIndex) as FrameworkElement);
         }
 
-        public void FollowTarget(FrameworkElement item)
+        /// <summary>可以多选的表格，变化前后都只选中一整行时也算单选；加选、框选时选中的不止一块，不流动。</summary>
+        private static bool IsRowToRow(DataGrid grid, SelectionChangedEventArgs e)
         {
-            if (_active && _host is WpfComboBox { IsDropDownOpen: true })
+            if (grid.SelectionUnit != DataGridSelectionUnit.FullRow)
             {
-                Request(GetCurrent(), () => GetIsTarget(item) ? item : null);
+                return false;
+            }
+
+            if (grid.SelectionMode == DataGridSelectionMode.Single)
+            {
+                return true;
+            }
+
+            var count = grid.SelectedItems.Count;
+            return count == 1 && count - e.AddedItems.Count + e.RemovedItems.Count == 1;
+        }
+
+        /// <summary>
+        ///     下拉列表点一项就收起，看不到选中块流过去。所以点了另一项时先选中，等它流到位再收起（约 0.3 秒，期间可以改点别的）。
+        ///     值立刻就变，只有列表晚一点收；键盘选择、点当前项、旧的一项不在画面里时照旧马上收起。
+        /// </summary>
+        private void OnItemMouseUp(object sender, MouseButtonEventArgs e)
+        {
+            var combo = (WpfComboBox) _host;
+            if (!combo.IsDropDownOpen || e.OriginalSource is not DependencyObject source
+                                      || ItemsControl.ContainerFromElement(combo, source) is not ComboBoxItem { IsEnabled: true } item)
+            {
+                return;
+            }
+
+            var index = combo.ItemContainerGenerator.IndexFromContainer(item);
+            if (index < 0 || index == combo.SelectedIndex
+                          || combo.ItemContainerGenerator.ContainerFromIndex(combo.SelectedIndex) is not FrameworkElement { IsVisible: true })
+            {
+                return;
+            }
+
+            e.Handled = true;
+            _closing = true;
+            combo.SetCurrentValue(Selector.SelectedIndexProperty, index);
+            if (!_queued)
+            {
+                CloseDropDown();
+            }
+        }
+
+        private void CloseDropDown()
+        {
+            if (_closing)
+            {
+                _closing = false;
+                _host.SetCurrentValue(WpfComboBox.IsDropDownOpenProperty, ValueBoxes.FalseBox);
             }
         }
 
         private void OnDropDownClosed(object? sender, EventArgs e)
         {
-            // 下次打开时从当前选中项开始，不从上次关闭时的高亮开始
+            // 收起后选中项的容器可能被回收，下次打开时重新取
+            _closing = false;
             End();
             _resolve = null;
             Remember(null);
@@ -334,12 +369,17 @@ public static class LiquidSelection
         }
 
         /// <summary>水滴快停下时先把选中项自己的样子亮出来，水滴在它上面淡出。</summary>
-        private void OnFlowSettling() => SetFlowing(null);
+        private void OnFlowSettling()
+        {
+            SetFlowing(null);
+            CloseDropDown();
+        }
 
         private void End()
         {
             _layer?.Hide();
             SetFlowing(null);
+            CloseDropDown();
         }
 
         private void SetFlowing(FrameworkElement? item)

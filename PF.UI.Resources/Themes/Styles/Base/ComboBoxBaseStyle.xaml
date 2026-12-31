@@ -1040,9 +1040,6 @@
                         <pf:LiquidRim x:Name="Rim" Accent="{DynamicResource PrimarySolidBrush}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Visibility="Collapsed" />
                     </Grid>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsHighlighted" Value="True">
-                            <Setter Property="pf:LiquidSelection.IsTarget" Value="True" />
-                        </Trigger>
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
                                 <Condition Property="IsSelected" Value="False" />
@@ -1060,10 +1057,10 @@
                             <Setter TargetName="Chrome" Property="Visibility" Value="Collapsed" />
                             <Setter Property="Foreground" Value="{DynamicResource ItemActiveTextBrush}" />
                         </MultiTrigger>
-                        <!--  液态玻璃：高光和水滴都跟着高亮的一项走  -->
+                        <!--  液态玻璃：选中项带一圈高光；点另一项时水滴流过去再收起列表，鼠标经过没有动画  -->
                         <MultiTrigger>
                             <MultiTrigger.Conditions>
-                                <Condition Property="IsHighlighted" Value="True" />
+                                <Condition Property="IsSelected" Value="True" />
                                 <Condition Property="pf:LiquidSelection.IsActive" Value="True" />
                             </MultiTrigger.Conditions>
                             <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
@@ -1088,7 +1085,7 @@
         TargetType="ComboBox">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource ComboBoxItemBaseStyle}" />
-        <!--  液态玻璃质感下，下拉列表的高亮像水滴一样滑动；标准质感下没有变化  -->
+        <!--  液态玻璃质感下，点下拉列表的另一项时选中块像水滴一样流过去；标准质感下没有变化  -->
         <Setter Property="pf:LiquidSelection.IsActive" Value="False" />
         <Setter Property="pf:LiquidSelection.IsEnabled" Value="True" />
         <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackVerticalItemsPanelTemplate}" />

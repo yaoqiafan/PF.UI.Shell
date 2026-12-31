@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
+using PF.UI.Shared.Data;
 
 namespace PF.UI.Controls;
 
@@ -31,6 +32,17 @@ public class SelectorIndicator : SlidingIndicator
     {
         get => (FrameworkElement?) GetValue(UnselectedElementProperty);
         set => SetValue(UnselectedElementProperty, value);
+    }
+
+    public static readonly DependencyProperty IsUnselectedProperty = DependencyProperty.Register(
+        nameof(IsUnselected), typeof(bool), typeof(SelectorIndicator),
+        new PropertyMetadata(ValueBoxes.FalseBox, (d, _) => ((SelectorIndicator) d).RequestUpdate()));
+
+    /// <summary>列表有选中项时也停在 <see cref="UnselectedElement" /> 上（正在选“自定义”，还没确定）。</summary>
+    public bool IsUnselected
+    {
+        get => (bool) GetValue(IsUnselectedProperty);
+        set => SetValue(IsUnselectedProperty, ValueBoxes.BooleanBox(value));
     }
 
     public static readonly DependencyProperty InsetProperty = DependencyProperty.Register(
@@ -91,6 +103,7 @@ public class SelectorIndicator : SlidingIndicator
     protected override FrameworkElement? FindSelected(FrameworkElement host) => _selector switch
     {
         null => null,
+        _ when IsUnselected => UnselectedElement,
         { SelectedIndex: < 0 } => UnselectedElement,
         var selector => selector.ItemContainerGenerator.ContainerFromIndex(selector.SelectedIndex) as FrameworkElement
     };

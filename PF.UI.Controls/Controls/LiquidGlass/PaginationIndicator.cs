@@ -60,8 +60,9 @@ public class PaginationIndicator : SlidingIndicator
 
     protected override Rect GetShape(FrameworkElement item, Rect b, out CornerRadius radius)
     {
-        radius = new CornerRadius(8);
+        // 底槽两头是半圆，首页、尾页要跟它同心
         b.Inflate(-2, -2);
+        radius = new CornerRadius(b.Height / 2);
         return b;
     }
 

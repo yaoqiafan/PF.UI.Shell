@@ -238,6 +238,7 @@ namespace PF.UI.Controls
 
             UpdateFlags();
             UpdateMonthCells();
+            EndsChanged?.Invoke(this, false);
         }
 
         private void UpdateMonthCells()
@@ -301,7 +302,23 @@ namespace PF.UI.Controls
             }
 
             SetValue(IsPickingEndPropertyKey, ValueBoxes.BooleanBox(preview));
+
+            // 等结束日时两端都停在开始日，点了结束日再分开
+            var ends = preview ? (_pending, _pending) : (from, to);
+            if (_ends != ends)
+            {
+                _ends = ends;
+                EndsChanged?.Invoke(this, true);
+            }
         }
+
+        private (DateTime? Start, DateTime? End) _ends;
+
+        /// <summary>当前两端的日期，给 <see cref="RangeCalendarIndicator" /> 用。</summary>
+        internal (DateTime? Start, DateTime? End) Ends => _ends;
+
+        /// <summary>两端换了日期（True），或者翻了月、格子全部换掉（False）。</summary>
+        internal event EventHandler<bool> EndsChanged;
 
         #endregion
 

@@ -253,9 +253,15 @@ public abstract partial class SlidingIndicator : FrameworkElement
         }
     }
 
-    /// <summary>选中变化：等这一轮布局完（新选中项可能还没排好）再取位置，滑过去。</summary>
-    protected void RequestUpdate()
+    private bool _pendingAnimate;
+
+    /// <summary>
+    ///     选中变化：等这一轮布局完（新选中项可能还没排好）再取位置，滑过去。
+    ///     <paramref name="animate" /> 为 False 时直接对齐，用于内容整个换掉（日历翻月）；同一轮里只要有一次要滑就滑。
+    /// </summary>
+    protected void RequestUpdate(bool animate = true)
     {
+        _pendingAnimate |= animate;
         if (_pending)
         {
             return;
@@ -276,7 +282,9 @@ public abstract partial class SlidingIndicator : FrameworkElement
                 if (indicator._pending)
                 {
                     indicator._pending = false;
-                    indicator.Update(true, true);
+                    var slide = indicator._pendingAnimate;
+                    indicator._pendingAnimate = false;
+                    indicator.Update(slide, true);
                 }
             }
 

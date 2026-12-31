@@ -35,6 +35,13 @@
                             <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
                             <Setter TargetName="Text" Property="FontWeight" Value="SemiBold" />
                         </Trigger>
+                        <!--  正在点“自定义”选时间、还没确定：选中的样子让给“自定义”  -->
+                        <DataTrigger Binding="{Binding IsCustomActive, RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
+                            <Setter TargetName="Chip" Property="Background" Value="Transparent" />
+                            <Setter TargetName="Chip" Property="Effect" Value="{x:Null}" />
+                            <Setter TargetName="Text" Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <Setter TargetName="Text" Property="FontWeight" Value="Normal" />
+                        </DataTrigger>
                         <!--  液态玻璃：底色由水滴画，文字颜色由水滴盖到哪里决定  -->
                         <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
                             <Setter TargetName="Chip" Property="Background" Value="Transparent" />
@@ -100,6 +107,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
+                    <Grid>
                     <Border
                         x:Name="Chip"
                         Margin="0,1"
@@ -111,6 +119,13 @@
                             pf:TimeRangePresetText.Preset="{Binding}"
                             Foreground="{TemplateBinding Foreground}" />
                     </Border>
+                    <!--  液态玻璃：悬停的一项带一圈高光  -->
+                    <pf:LiquidRim
+                        x:Name="Rim"
+                        Margin="0,1"
+                        Accent="{DynamicResource PrimarySolidBrush}"
+                        Visibility="Collapsed" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chip" Property="Background" Value="{DynamicResource SecondaryRegionBrush}" />
@@ -118,6 +133,13 @@
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
                         </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -136,6 +158,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
+                    <Grid>
                     <Border
                         x:Name="Chip"
                         Background="{DynamicResource SecondaryRegionBrush}"
@@ -148,6 +171,11 @@
                             pf:TimeRangePresetText.Preset="{Binding}"
                             Foreground="{TemplateBinding Foreground}" />
                     </Border>
+                    <pf:LiquidRim
+                        x:Name="Rim"
+                        Accent="{DynamicResource PrimarySolidBrush}"
+                        Visibility="Collapsed" />
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Chip" Property="BorderBrush" Value="{DynamicResource BorderStrongBrush}" />
@@ -155,6 +183,13 @@
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Chip" Property="Background" Value="{DynamicResource DeepDarkPrimaryBrush}" />
                         </Trigger>
+                        <MultiDataTrigger>
+                            <MultiDataTrigger.Conditions>
+                                <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True" />
+                                <Condition Binding="{Binding IsActive, Source={x:Static pf:LiquidGlassSupport.State}}" Value="True" />
+                            </MultiDataTrigger.Conditions>
+                            <Setter TargetName="Rim" Property="Visibility" Value="Visible" />
+                        </MultiDataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
@@ -261,17 +296,19 @@
                             </ItemsPanelTemplate>
                         </ListBox.ItemsPanel>
                     </ListBox>
-                    <ToggleButton
+                    <!--  用 RadioButton：已经亮着时再点不会被切成没选中  -->
+                    <RadioButton
                         Command="{x:Static pf:DateTimeSelector.ToggleDropDownCommand}"
                         Content="{DynamicResource Lang.Custom}"
                         IsHitTestVisible="{Binding IsOpen, ElementName=PART_DropDown, Converter={StaticResource Boolean2BooleanReConverter}}"
-                        IsChecked="{Binding ActivePreset, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay, Converter={StaticResource Object2BooleanReConverter}}"
+                        IsChecked="{Binding IsCustomActive, RelativeSource={RelativeSource TemplatedParent}, Mode=OneWay}"
                         x:Name="PresetCustom"
                         Style="{StaticResource DateTimeSelectorSegmentToggleStyle}" />
                 </StackPanel>
-                <!--  液态玻璃的选中块，标准质感下隐藏；没有选中快捷区间时停在“自定义”上  -->
+                <!--  液态玻璃的选中块，标准质感下隐藏；没有选中快捷区间、或正在选自定义时间时停在“自定义”上  -->
                 <pf:SelectorIndicator
                     Backdrop="{Binding ElementName=PresetItems}"
+                    IsUnselected="{TemplateBinding IsCustomActive}"
                     LiquidFill="{DynamicResource FloatingSurfaceBrush}"
                     LiquidInk="{DynamicResource AccentTextBrush}"
                     Selector="{Binding ElementName=PresetList}"
@@ -1978,6 +2015,20 @@
         <Setter Property="Height" Value="48" />
         <Setter Property="Command" Value="{x:Static pf:DateTimeSelector.OpenDropDownCommand}" />
         <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+        <!--  液态玻璃：选中的底色和描边由水滴画，自己只留文字；这个样式只用在触摸弹层里  -->
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Path=(pf:SlidingIndicator.IsLiquid), RelativeSource={RelativeSource AncestorType=pf:DateTimeSelector}}" Value="True">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="Transparent">
+                                <ContentPresenter VerticalAlignment="Center" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <!--  region 方案 E：触摸滚轮（Mode=Touch）  -->
@@ -2098,7 +2149,14 @@
                         <KeyBinding Key="Escape" Command="{x:Static pf:DateTimeSelector.CancelCommand}" />
                     </Border.InputBindings>
                     <StackPanel Margin="14,12">
-                        <UniformGrid Margin="0,0,0,12" Columns="2">
+                        <Grid Margin="0,0,0,12">
+                        <!--  液态玻璃的底槽，标准质感下隐藏  -->
+                        <Border
+                            x:Name="TabTrack"
+                            Background="{DynamicResource SecondaryRegionBrush}"
+                            CornerRadius="8"
+                            Visibility="Collapsed" />
+                        <UniformGrid x:Name="Tabs" Columns="2">
                             <Button
                                 x:Name="StartTab"
                                 Margin="0,0,4,0"
@@ -2120,6 +2178,13 @@
                                 </StackPanel>
                             </Button>
                         </UniformGrid>
+                        <pf:PairIndicator
+                            Backdrop="{Binding ElementName=Tabs}"
+                            First="{Binding ElementName=StartTab}"
+                            IsSecond="{TemplateBinding IsEditingEnd}"
+                            LiquidFill="{DynamicResource FloatingSurfaceBrush}"
+                            Second="{Binding ElementName=EndTab}" />
+                        </Grid>
                         <Grid>
                             <pf:DateTimeWheel
                                 x:Name="StartWheel"
@@ -2180,6 +2245,9 @@
             <Trigger Property="IsEditingEnd" Value="False">
                 <Setter TargetName="StartTab" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
                 <Setter TargetName="StartTab" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
+                <Setter TargetName="TabTrack" Property="Visibility" Value="Visible" />
             </Trigger>
             <Trigger Property="ShowSeconds" Value="False">
                 <Setter TargetName="StartBigText" Property="Visibility" Value="Collapsed" />

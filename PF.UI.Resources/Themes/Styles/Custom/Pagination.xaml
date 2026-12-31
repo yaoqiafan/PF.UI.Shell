@@ -103,6 +103,32 @@
         </Style.Triggers>
     </Style>
 
+    <!--  液态玻璃下的左右翻页按钮：只有图标，圆形的底由底槽画  -->
+    <ControlTemplate x:Key="PaginationArrowLiquidTemplate" TargetType="Button">
+        <pf:Ripple
+            Width="{Binding ActualHeight, RelativeSource={RelativeSource Self}}"
+            Background="Transparent"
+            CornerRadius="16">
+            <Path
+                x:Name="Icon"
+                Width="{TemplateBinding pf:IconElement.Height}"
+                Height="{TemplateBinding pf:IconElement.Height}"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Data="{TemplateBinding pf:IconElement.Geometry}"
+                Fill="{TemplateBinding Foreground}"
+                Stretch="Uniform" />
+        </pf:Ripple>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Icon" Property="Fill" Value="{DynamicResource PrimaryBrush}" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Icon" Property="Opacity" Value="0.35" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <Style TargetType="pf:Pagination">
         <Setter Property="FontFamily" Value="{DynamicResource GlobalFontFamily}" />
         <Setter Property="pf:VisualElement.HighlightBorderBrush" Value="{DynamicResource TitleBrush}" />
@@ -118,6 +144,16 @@
             <Setter.Value>
                 <ControlTemplate TargetType="pf:Pagination">
                     <StackPanel VerticalAlignment="Top" Orientation="Horizontal">
+                        <Grid>
+                        <!--  液态玻璃的底槽，标准质感下隐藏  -->
+                        <pf:PaginationTrack
+                            x:Name="LiquidTrack"
+                            Fill="{DynamicResource ThirdlyRegionBrush}"
+                            MaxPageCount="{TemplateBinding MaxPageCount}"
+                            PageIndex="{TemplateBinding PageIndex}"
+                            Pages="{Binding ElementName=Pages}"
+                            Visibility="Collapsed" />
+                        <StackPanel Orientation="Horizontal">
                         <Button
                             x:Name="PART_ButtonLeft"
                             Height="{DynamicResource DefaultControlHeight}"
@@ -128,8 +164,6 @@
                             pf:IconElement.Geometry="{StaticResource LeftGeometry}"
                             Command="pf:ControlCommands.Prev" />
                         <Grid HorizontalAlignment="Center" Panel.ZIndex="999">
-                        <!--  液态玻璃的底槽，标准质感下隐藏  -->
-                        <Border x:Name="LiquidTrack" Background="{DynamicResource ThirdlyRegionBrush}" CornerRadius="9" IsHitTestVisible="False" Visibility="Collapsed" />
                         <StackPanel x:Name="Pages" Orientation="Horizontal">
                             <pf:Interaction.Triggers>
                                 <pf:RoutedEventTrigger RoutedEvent="RadioButton.Checked">
@@ -194,6 +228,8 @@
                             pf:BorderElement.CornerRadius="{Binding Path=(pf:BorderElement.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource CornerRadiusSplitConverter}, ConverterParameter='0,1,1,0'}"
                             pf:IconElement.Geometry="{StaticResource RightGeometry}"
                             Command="pf:ControlCommands.Next" />
+                        </StackPanel>
+                        </Grid>
                         <pf:NumericUpDown
                             x:Name="PART_Jump"
                             Margin="6,0,0,0"
@@ -213,6 +249,10 @@
                     <ControlTemplate.Triggers>
                         <Trigger Property="pf:SlidingIndicator.IsLiquid" Value="True">
                             <Setter TargetName="LiquidTrack" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PART_ButtonLeft" Property="Template" Value="{StaticResource PaginationArrowLiquidTemplate}" />
+                            <Setter TargetName="PART_ButtonLeft" Property="Margin" Value="0,0,8,0" />
+                            <Setter TargetName="PART_ButtonRight" Property="Template" Value="{StaticResource PaginationArrowLiquidTemplate}" />
+                            <Setter TargetName="PART_ButtonRight" Property="Margin" Value="8,0,0,0" />
                             <Setter TargetName="MoreLeftShadow" Property="Visibility" Value="Collapsed" />
                             <Setter TargetName="MoreLeftBox" Property="Background" Value="Transparent" />
                             <Setter TargetName="MoreLeftBox" Property="BorderBrush" Value="Transparent" />

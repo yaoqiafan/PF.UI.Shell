@@ -58,6 +58,12 @@ internal static class LiquidFlow
         }
 
         var travel = Center(to) - Center(from);
+        // 脖子、水桥和拉长都是横平竖直的，斜着走（日历、指针时钟）会出现台阶，换成沿直线飞过去的两种
+        if (Math.Min(Math.Abs(travel.X), Math.Abs(travel.Y)) > Math.Min(to.Width, to.Height) * 0.4)
+        {
+            motion = motion is LiquidMotion.Split or LiquidMotion.Beads ? LiquidMotion.Beads : LiquidMotion.Condense;
+        }
+
         var path = new Path(from, to, Math.Abs(travel.Y) > Math.Abs(travel.X), Lerp(fromRadius, toRadius, t));
         return motion switch
         {

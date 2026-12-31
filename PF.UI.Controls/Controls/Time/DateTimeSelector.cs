@@ -97,7 +97,11 @@ namespace PF.UI.Controls
                 SetCurrentValue(IsEditingEndProperty, ValueBoxes.BooleanBox(e.Parameter as string == "End"));
             }));
             CommandBindings.Add(new CommandBinding(NextFieldCommand, (_, _) => SetCurrentValue(IsEditingEndProperty, ValueBoxes.TrueBox)));
-            CommandBindings.Add(new CommandBinding(ToggleDropDownCommand, (_, _) => SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.BooleanBox(!IsDropDownOpen))));
+            CommandBindings.Add(new CommandBinding(ToggleDropDownCommand, (_, _) =>
+            {
+                _openedByCustom = !IsDropDownOpen;
+                SetCurrentValue(IsDropDownOpenProperty, ValueBoxes.BooleanBox(!IsDropDownOpen));
+            }));
         }
 
         #region Constants
@@ -343,6 +347,8 @@ namespace PF.UI.Controls
             // 打开时从已生效的值开始编辑；没点“确定”就关了，丢掉未确定的修改
             c._pendingPreset = (bool) e.NewValue ? c.ActivePreset : null;
             if ((bool) e.NewValue) c.SetCurrentValue(IsEditingEndProperty, ValueBoxes.FalseBox);
+            else c._openedByCustom = false;
+            c.UpdateIsCustomActive();
             c.SyncEditToCommitted();
         }
 
@@ -657,7 +663,25 @@ namespace PF.UI.Controls
             var available = _presets.Where(p => p != null && (!p.RequiresShifts || hasShifts)).ToList();
             SetValue(AvailablePresetsPropertyKey, new ReadOnlyObservableCollection<TimeRangePreset>(new ObservableCollection<TimeRangePreset>(available)));
             SetValue(BarPresetsPropertyKey, new ReadOnlyObservableCollection<TimeRangePreset>(new ObservableCollection<TimeRangePreset>(available.Where(p => p.ShowInBar))));
+            UpdateIsCustomActive();
         }
+
+        /// <summary>弹层是点快捷按钮条上的“自定义”打开的。</summary>
+        private bool _openedByCustom;
+
+        private static readonly DependencyPropertyKey IsCustomActivePropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(IsCustomActive), typeof(bool), typeof(DateTimeSelector), new PropertyMetadata(ValueBoxes.FalseBox));
+
+        /// <summary>
+        ///     快捷按钮条上是否该亮“自定义”：没有生效的快捷区间、生效的那个不在按钮条里，或者正在点“自定义”打开的弹层里选。
+        ///     取消弹层时回到原来的快捷区间。
+        /// </summary>
+        public static readonly DependencyProperty IsCustomActiveProperty = IsCustomActivePropertyKey.DependencyProperty;
+
+        public bool IsCustomActive => (bool) GetValue(IsCustomActiveProperty);
+
+        private void UpdateIsCustomActive() => SetValue(IsCustomActivePropertyKey, ValueBoxes.BooleanBox(
+            ActivePreset == null || _openedByCustom && IsDropDownOpen || BarPresets?.Contains(ActivePreset) == false));
 
         /// <summary>
         ///     当前生效的快捷区间。手动改了时间后变为 null（界面显示“自定义”）。
@@ -677,6 +701,7 @@ namespace PF.UI.Controls
         {
             var c = (DateTimeSelector) d;
             c.SyncLegacyRadios();
+            c.UpdateIsCustomActive();
             if (c._applyingPreset || e.NewValue is not TimeRangePreset preset) return;
             if (!c.ApplyPreset(preset))
             {

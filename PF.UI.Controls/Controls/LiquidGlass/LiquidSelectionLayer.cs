@@ -311,12 +311,12 @@ internal sealed class LiquidSelectionLayer : Adorner
 
     private LiquidLook GetLook(FrameworkElement item)
     {
-        // 与各项样式里选中时用的画刷一致；下拉列表里高亮但没选中的一项用悬停色
+        // 与各项样式里选中时用的画刷一致
         var (fillKey, baseKey) = item switch
         {
             DataGridRow => ("RowActiveBrush", "RowBrush"),
-            ComboBoxItem { IsSelected: false } => ("PopupItemHoverBrush", "PopupItemBrush"),
             ComboBoxItem => ("ItemActiveVividBrush", "PopupItemBrush"),
+            ListBoxItem => ("DarkPrimaryBrush", ""),
             _ => ("ItemActiveBrush", "")
         };
         var fill = TryFindResource(fillKey) as Brush;
@@ -346,9 +346,10 @@ internal sealed class LiquidSelectionLayer : Adorner
             // 行与行之间的空隙垫上行的底色，水滴里就不会露出一道道深色条
             look.Fill = TryFindResource(baseKey) as Brush;
         }
-        else if (item is not (DataGridRow or ComboBoxItem { IsSelected: false }))
+        else if (item is not DataGridRow)
         {
-            look.Ink = TryFindResource("ItemActiveTextBrush") as Brush;
+            // 列表时钟的时分秒，选中是主色底白字
+            look.Ink = TryFindResource(item is ListBoxItem and not ComboBoxItem ? "OnPrimaryBrush" : "ItemActiveTextBrush") as Brush;
             look.InkSource = TryFindResource("PrimaryTextBrush") as Brush;
         }
 
