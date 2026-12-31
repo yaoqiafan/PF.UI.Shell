@@ -202,6 +202,13 @@ namespace PF.UI.Controls
 
         private void ScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
         {
+            if (e.ExtentHeightChange != 0 || e.ViewportHeightChange != 0)
+            {
+                // 各行刚排好（弹层第一次打开时，Loaded 那次滚动早于各行生成）或行数变了：重新对到选中值，不当成拖动
+                ScrollToValue();
+                return;
+            }
+
             if (_scrollingByCode || e.VerticalChange == 0) return;
 
             // 拖动、惯性滚动停下后吸附到最近的一行
