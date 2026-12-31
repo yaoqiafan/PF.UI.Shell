@@ -13,14 +13,15 @@ namespace PF.UI.Controls
     ///     一列滚轮：从 Minimum 到 Maximum 的整数，中间那一行是选中值。手指或鼠标拖动有惯性，松手吸附到整行；
     ///     鼠标滚轮、↑ ↓ 一次一行，点某一行直接选它。每行默认 44 px（触摸也好点）。
     /// </summary>
-    [TemplatePart(Name = ElementScrollViewer, Type = typeof(ScrollViewer))]
+    [TemplatePart(Name = ElementScrollViewer, Type = typeof(System.Windows.Controls.ScrollViewer))]
     public class WheelPicker : Control
     {
         private const string ElementScrollViewer = "PART_ScrollViewer";
 
         public static readonly RoutedCommand SelectItemCommand = new(nameof(SelectItemCommand), typeof(WheelPicker));
 
-        private ScrollViewer _scrollViewer;
+        // 写全名：同一命名空间里还有库自己的 ScrollViewer，模板里用的是 WPF 的，写简称会取不到
+        private System.Windows.Controls.ScrollViewer _scrollViewer;
         private readonly DispatcherTimer _snapTimer;
         private bool _scrollingByCode;
 
@@ -189,7 +190,7 @@ namespace PF.UI.Controls
         {
             if (_scrollViewer != null) _scrollViewer.ScrollChanged -= ScrollViewer_ScrollChanged;
             base.OnApplyTemplate();
-            _scrollViewer = GetTemplateChild(ElementScrollViewer) as ScrollViewer;
+            _scrollViewer = GetTemplateChild(ElementScrollViewer) as System.Windows.Controls.ScrollViewer;
             if (_scrollViewer != null)
             {
                 _scrollViewer.ScrollChanged += ScrollViewer_ScrollChanged;
