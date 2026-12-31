@@ -28,9 +28,16 @@ internal sealed class LiquidGlassEffect : ShaderEffect
         return shader;
     }
 
+    /// <summary>
+    ///     接上着色器。共享的 PixelShader 是静态的，会强引用每个用着它的效果，进而留住整个页面，
+    ///     所以显示时才接上，不显示时必须 <see cref="Detach" />。
+    /// </summary>
+    public void Attach() => PixelShader = Shader;
+
+    public void Detach() => PixelShader = null;
+
     public LiquidGlassEffect()
     {
-        PixelShader = Shader;
         DdxUvDdyUvRegisterIndex = 9;
 
         UpdateShaderValue(BackdropProperty);

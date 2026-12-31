@@ -127,6 +127,7 @@ internal sealed class LiquidDrop : DrawingVisual
                       && IsReadable(ink.Color, source.Color, top, LiquidGlassOptions.Opacity);
         _effect.Ink = recolor ? ((SolidColorBrush) look.Ink!).Color : Colors.Transparent;
         _effect.InkSource = recolor ? ((SolidColorBrush) look.InkSource!).Color : Colors.Black;
+        _effect.Attach();
         Effect = _effect;
     }
 
@@ -141,6 +142,7 @@ internal sealed class LiquidDrop : DrawingVisual
         _region = Rect.Empty;
         _brush.Visual = null;
         Effect = null;
+        _effect.Detach();
         using var context = RenderOpen();
     }
 

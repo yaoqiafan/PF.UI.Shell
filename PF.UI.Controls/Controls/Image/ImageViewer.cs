@@ -951,7 +951,8 @@ public class ImageViewer : Control
     private void OnMoveGestureChanged(MouseGesture newValue)
     {
         if (_mouseMoveBinding != null) InputBindings.Remove(_mouseMoveBinding);
-        _mouseMoveBinding = new MouseBinding(ControlCommands.MouseMove, newValue);
+        // 默认手势是静态的，MouseBinding 会订阅它的事件；用副本，否则每个 ImageViewer 都不会被回收
+        _mouseMoveBinding = new MouseBinding(ControlCommands.MouseMove, new MouseGesture(newValue.MouseAction, newValue.Modifiers));
         InputBindings.Add(_mouseMoveBinding);
     }
 }

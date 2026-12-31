@@ -99,7 +99,22 @@ public abstract partial class SlidingIndicator : FrameworkElement
     /// <summary>过渡进度 0→1：当前形状 = 旧形状与新形状按进度插值。</summary>
     private static readonly DependencyProperty ProgressProperty = DependencyProperty.Register(
         "Progress", typeof(double), typeof(SlidingIndicator),
-        new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsRender));
+        new FrameworkPropertyMetadata(1.0, (d, _) => ((SlidingIndicator) d).OnProgress()));
+
+    /// <summary>
+    ///     水滴是单独的绘图层，每一帧直接改它的参数；InvalidateVisual 会让整个窗口排一次版，还会叫醒所有监听 LayoutUpdated 的控件。
+    /// </summary>
+    private void OnProgress()
+    {
+        if (_isLiquid)
+        {
+            RenderDrop();
+        }
+        else
+        {
+            InvalidateVisual();
+        }
+    }
 
     /// <summary>宿主控件（模板的 TemplatedParent）。</summary>
     protected FrameworkElement? Host => _host;

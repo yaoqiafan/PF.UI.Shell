@@ -256,6 +256,7 @@ namespace PF.UI.Controls
         {
             // Loaded 可能连续触发两次而中间没有 Unloaded，先退订避免重复
             OnUnloaded(sender, e);
+            _effect.Attach();
             LiquidGlassSupport.Changed += OnSupportChanged;
             LiquidGlassOptions.StaticPropertyChanged += OnOptionsChanged;
             ApplyParameters();
@@ -270,6 +271,7 @@ namespace PF.UI.Controls
             LayoutUpdated -= OnLayoutUpdated;
             // 放开对背景的引用，重新加载时 UpdateMode 会接上
             _brush.Visual = null;
+            _effect.Detach();
         }
 
         private void OnSupportChanged(object? sender, EventArgs e) => UpdateMode();
