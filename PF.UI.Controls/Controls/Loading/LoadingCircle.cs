@@ -51,10 +51,7 @@ public class LoadingCircle : LoadingBase
         PrivateCanvas.Children.Clear();
 
         //定义动画
-        Storyboard = new Storyboard
-        {
-            RepeatBehavior = RepeatBehavior.Forever
-        };
+        Storyboard = CreateLoop();
 
         //创建圆点
         for (var i = 0; i < dotCount; i++)
@@ -181,6 +178,40 @@ public class LoadingCircle : LoadingBase
 
         Storyboard.Begin();
         UpdateRunState();
+    }
+
+    private static RotateTransform RotateOf(UIElement dot) => (RotateTransform) ((TransformGroup) dot.RenderTransform).Children[0];
+
+    private protected override bool HoldDots()
+    {
+        foreach (UIElement dot in PrivateCanvas.Children)
+        {
+            var angle = RotateOf(dot).Angle;
+            RotateOf(dot).Angle = angle;
+            dot.Visibility = dot.Visibility;
+        }
+
+        return true;
+    }
+
+    private protected override void ResetDots()
+    {
+        for (var i = 0; i < PrivateCanvas.Children.Count; i++)
+        {
+            RotateOf(PrivateCanvas.Children[i]).Angle = -DotInterval * i;
+            PrivateCanvas.Children[i].Visibility = NeedHidden ? Visibility.Collapsed : Visibility.Visible;
+        }
+    }
+
+    /// <summary>圆点均匀排成一圈。</summary>
+    private protected override void ShowStillFrame()
+    {
+        var count = PrivateCanvas.Children.Count;
+        for (var i = 0; i < count; i++)
+        {
+            RotateOf(PrivateCanvas.Children[i]).Angle = 360.0 * i / count;
+            PrivateCanvas.Children[i].Visibility = Visibility.Visible;
+        }
     }
 
     private Border CreateBorder(int index, double dotInterval, bool needHidden)

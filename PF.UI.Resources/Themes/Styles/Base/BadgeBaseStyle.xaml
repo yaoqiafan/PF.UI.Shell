@@ -112,7 +112,7 @@
                     Duration="0:0:1" />
             </Storyboard>
         </ControlTemplate.Resources>
-        <pf:SimplePanel>
+        <pf:SimplePanel x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource BadgeProcessingStoryboard}">
             <ContentPresenter />
             <Ellipse
                 x:Name="ProcessingEllipse"
@@ -150,12 +150,7 @@
                     <Condition Binding="{Binding ShowBadge, RelativeSource={RelativeSource Self}}" Value="True" />
                     <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
                 </MultiDataTrigger.Conditions>
-                <MultiDataTrigger.EnterActions>
-                    <BeginStoryboard x:Name="BeginBadgeProcessing" Storyboard="{StaticResource BadgeProcessingStoryboard}" />
-                </MultiDataTrigger.EnterActions>
-                <MultiDataTrigger.ExitActions>
-                    <StopStoryboard BeginStoryboardName="BeginBadgeProcessing" />
-                </MultiDataTrigger.ExitActions>
+                <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
             </MultiDataTrigger>
         </ControlTemplate.Triggers>
     </ControlTemplate>

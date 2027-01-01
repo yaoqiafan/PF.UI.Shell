@@ -8,6 +8,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Media.Media3D;
 using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 using PF.UI.Shared.Tools.Extension;
 
 namespace PF.UI.Controls;
@@ -144,7 +145,7 @@ public class CoverFlow : Control
         UpdateShowRange();
 
         if (_camera == null) return;
-        _point3DAnimation = new Point3DAnimation(new Point3D(CoverFlowItem.Interval * PageIndex, _camera.Position.Y, _camera.Position.Z), new Duration(TimeSpan.FromMilliseconds(200)));
+        _point3DAnimation = new Point3DAnimation(new Point3D(CoverFlowItem.Interval * PageIndex, _camera.Position.Y, _camera.Position.Z), new Duration(TimeSpan.FromMilliseconds(AnimationHelper.AdjustDuration(200))));
         _camera.BeginAnimation(ProjectionCamera.PositionProperty, _point3DAnimation);
     }
 
@@ -246,7 +247,7 @@ public class CoverFlow : Control
         });
 
         _point3DAnimation = new Point3DAnimation(new Point3D(CoverFlowItem.Interval * newIndex, _camera.Position.Y,
-            _camera.Position.Z), new Duration(TimeSpan.FromMilliseconds(200)));
+            _camera.Position.Z), new Duration(TimeSpan.FromMilliseconds(AnimationHelper.AdjustDuration(200))));
 
         _camera.BeginAnimation(ProjectionCamera.PositionProperty, _point3DAnimation);
     }

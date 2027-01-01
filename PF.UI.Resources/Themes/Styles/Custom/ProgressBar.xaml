@@ -184,7 +184,7 @@
                         </Storyboard>
                     </ControlTemplate.Resources>
                     <pf:SimplePanel
-                        x:Name="TemplateRoot"
+                        x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource IsIndeterminate}"
                         ClipToBounds="True"
                         SnapsToDevicePixels="true">
                         <Rectangle
@@ -219,12 +219,7 @@
                                 <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
                                 <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
                             </MultiDataTrigger.Conditions>
-                            <MultiDataTrigger.EnterActions>
-                                <BeginStoryboard x:Name="BeginFlatIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-                            </MultiDataTrigger.EnterActions>
-                            <MultiDataTrigger.ExitActions>
-                                <StopStoryboard BeginStoryboardName="BeginFlatIndeterminate" />
-                            </MultiDataTrigger.ExitActions>
+                            <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
                         </MultiDataTrigger>
                         <Trigger Property="Orientation" Value="Vertical">
                             <Setter Property="Height" Value="{x:Static system:Double.NaN}" />

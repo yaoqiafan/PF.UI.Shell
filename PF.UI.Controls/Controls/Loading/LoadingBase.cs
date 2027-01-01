@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
@@ -66,25 +67,86 @@ public abstract class LoadingBase : ContentControl
         // 隐藏/折叠时暂停无限循环动画，避免看不见的加载控件让 WPF 一直以 60 帧重绘
         IsVisibleChanged += (_, _) => UpdateRunState();
         // 系统动画开关（含远程桌面）变化时立即停 / 恢复
-        Loaded += (_, _) => AnimationAssist.Changed += OnAnimationAssistChanged;
+        Loaded += (_, _) =>
+        {
+            // Loaded 可能连续触发两次而中间没有 Unloaded：先退订，不会重复订阅静态事件
+            AnimationAssist.Changed -= OnAnimationAssistChanged;
+            AnimationAssist.Changed += OnAnimationAssistChanged;
+        };
         Unloaded += (_, _) => AnimationAssist.Changed -= OnAnimationAssistChanged;
     }
 
-    private void OnAnimationAssistChanged(object? sender, System.EventArgs e) => UpdateRunState();
+    private void OnAnimationAssistChanged(object? sender, EventArgs e) => UpdateRunState();
+
+    // 动画已经停掉（圆点的当前位置写成了本地值），恢复时要从 _position 重新开始
+    private bool _held;
+
+    private TimeSpan _position;
 
     /// <summary>
-    ///     只在 IsRunning、可见且系统允许动画（<see cref="AnimationAssist.IsEnabled" />）时运行，否则停在当前帧。
+    ///     只在 IsRunning、可见且系统允许动画（<see cref="AnimationAssist.IsEnabled" />）时运行，否则停在当前帧；
+    ///     系统关闭动画时停在圆点全部露出的一帧。
     /// </summary>
+    /// <remarks>不能用 Storyboard.Pause：WPF 里暂停的时钟仍然每帧要求刷新，看不见的控件会让界面线程一直空转。</remarks>
     protected void UpdateRunState()
     {
+        if (Storyboard == null) return;
+
         if (IsRunning && IsVisible && AnimationAssist.IsEnabled)
         {
-            Storyboard?.Resume();
+            if (_held)
+            {
+                _held = false;
+                ResetDots();
+                Storyboard.Begin();
+                Storyboard.Seek(_position);
+            }
+            else
+            {
+                Storyboard.Resume();
+            }
+
+            return;
         }
-        else
+
+        if (!_held)
         {
-            Storyboard?.Pause();
+            if (!HoldDots())
+            {
+                Storyboard.Pause();
+                return;
+            }
+
+            _held = true;
+            _position = Storyboard.GetCurrentTime();
+            Storyboard.Stop();
         }
+
+        if (!AnimationAssist.IsEnabled)
+        {
+            ShowStillFrame();
+        }
+    }
+
+    /// <summary>把圆点正在显示的位置写成本地值，动画停掉后停在原处。返回 False 表示不支持，改用暂停。</summary>
+    private protected virtual bool HoldDots() => false;
+
+    /// <summary>圆点回到动画开始前的位置。</summary>
+    private protected virtual void ResetDots()
+    {
+    }
+
+    /// <summary>系统关闭动画时显示的静止画面。</summary>
+    private protected virtual void ShowStillFrame()
+    {
+    }
+
+    /// <summary>循环动画限制在 60 帧：高刷新率屏幕上看不出差别，开销减半。程序统一设过帧率时以程序为准。</summary>
+    private protected static Storyboard CreateLoop()
+    {
+        var storyboard = new Storyboard { RepeatBehavior = RepeatBehavior.Forever };
+        LoopAnimation.LimitFrameRate(storyboard, 60);
+        return storyboard;
     }
 
     public int DotCount
@@ -137,6 +199,7 @@ public abstract class LoadingBase : ContentControl
         // 每次重绘都会重建动画；先停掉旧的 Forever 动画，否则旧时钟会一直累积运行
         Storyboard?.Stop();
         Storyboard = null;
+        _held = false;
         UpdateDots();
         UpdateRunState();
     }

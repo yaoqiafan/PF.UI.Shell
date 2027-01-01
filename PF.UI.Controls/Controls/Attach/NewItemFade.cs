@@ -18,11 +18,17 @@ namespace PF.UI.Controls;
 /// </summary>
 internal static class NewItemFade
 {
+    /// <summary>一轮里超过这么多新增项就算批量载入：一屏也显示不下，逐项查找容器还会让载入变慢。</summary>
+    private const int MaxPending = 100;
+
     private sealed class State
     {
         public readonly HashSet<object> Pending = new(ReferenceEqualityComparer.Instance);
 
         public bool ClearQueued;
+
+        /// <summary>这一轮新增太多（批量载入），不再播放。</summary>
+        public bool Skip;
     }
 
     private static readonly ConditionalWeakTable<ItemsControl, State> States = new();
@@ -62,13 +68,24 @@ internal static class NewItemFade
                 return;
             }
 
-            foreach (var item in e.NewItems)
+            if (!state.Skip)
             {
-                if (item != null) state.Pending.Add(item);
-            }
+                foreach (var item in e.NewItems)
+                {
+                    if (item != null) state.Pending.Add(item);
+                }
 
-            // 已经有容器的（非虚拟化面板会立刻生成）直接播放
-            Play(control, state);
+                if (state.Pending.Count > MaxPending)
+                {
+                    state.Skip = true;
+                    state.Pending.Clear();
+                }
+                else
+                {
+                    // 已经有容器的（非虚拟化面板会立刻生成）直接播放
+                    Play(control, state);
+                }
+            }
 
             if (!state.ClearQueued)
             {
@@ -76,6 +93,7 @@ internal static class NewItemFade
                 control.Dispatcher.BeginInvoke(new Action(() =>
                 {
                     state.ClearQueued = false;
+                    state.Skip = false;
                     state.Pending.Clear();
                 }), DispatcherPriority.ApplicationIdle);
             }
@@ -103,7 +121,7 @@ internal static class NewItemFade
                 continue;
             }
 
-            container.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(200))
+            container.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, (double) container.GetAnimationBaseValue(UIElement.OpacityProperty), TimeSpan.FromMilliseconds(200))
             {
                 EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
                 FillBehavior = FillBehavior.Stop

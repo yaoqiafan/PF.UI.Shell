@@ -28,6 +28,13 @@ public class FlipClock : Control
     {
         var ctl = (FlipClock) s;
         var v = (DateTime) e.NewValue;
+        var old = (DateTime) e.OldValue;
+
+        // 计时器每秒走 5 次，秒数没变就不用重建数字
+        if (v.Second == old.Second && v.Minute == old.Minute && v.Hour == old.Hour)
+        {
+            return;
+        }
 
         ctl.NumberList = new List<int>
         {

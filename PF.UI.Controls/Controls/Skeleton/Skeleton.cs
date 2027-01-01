@@ -37,6 +37,8 @@ public class Skeleton : FrameworkElement
         SetResourceReference(FillProperty, "Surface3Brush");
         Loaded += (_, _) =>
         {
+            // Loaded 可能连续触发两次而中间没有 Unloaded：先退订，不会重复订阅静态事件
+            AnimationAssist.Changed -= OnAnimationAssistChanged;
             AnimationAssist.Changed += OnAnimationAssistChanged;
             UpdateShimmer();
         };
@@ -211,7 +213,10 @@ public class Skeleton : FrameworkElement
                     group.Children.Add(new RectangleGeometry(new Rect(0, y, width, LineHeight), r, r));
                 }
 
-                return group;
+                // 光带移动时 WPF 每帧都要取图形范围：冻结的 PathGeometry 有缓存，GeometryGroup 每次都重新生成
+                var path = PathGeometry.CreateFromGeometry(group);
+                path.Freeze();
+                return path;
             default:
                 var radius = Math.Min(CornerRadius, Math.Min(size.Width, size.Height) / 2);
                 return new RectangleGeometry(new Rect(size), radius, radius);
@@ -224,6 +229,8 @@ public class Skeleton : FrameworkElement
         private static readonly HashSet<Skeleton> Users = new();
 
         private static readonly TranslateTransform Move = new(-1, 0);
+
+        private static AnimationClock? _clock;
 
         public static readonly LinearGradientBrush Brush = CreateBrush();
 
@@ -246,10 +253,11 @@ public class Skeleton : FrameworkElement
         {
             if (Users.Add(skeleton) && Users.Count == 1)
             {
-                Move.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(-1, 1, TimeSpan.FromMilliseconds(1500))
+                _clock = new DoubleAnimation(-1, 1, TimeSpan.FromMilliseconds(1500))
                 {
                     RepeatBehavior = RepeatBehavior.Forever
-                });
+                }.CreateClock();
+                Move.ApplyAnimationClock(TranslateTransform.XProperty, _clock);
             }
         }
 
@@ -257,7 +265,10 @@ public class Skeleton : FrameworkElement
         {
             if (Users.Remove(skeleton) && Users.Count == 0)
             {
-                Move.BeginAnimation(TranslateTransform.XProperty, null);
+                // 只摘掉动画不够：循环的时钟在被垃圾回收之前还会一直走，界面静止时也每帧唤醒界面线程
+                Move.ApplyAnimationClock(TranslateTransform.XProperty, null);
+                _clock?.Controller?.Stop();
+                _clock = null;
             }
         }
     }

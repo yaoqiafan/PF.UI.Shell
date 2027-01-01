@@ -44,8 +44,18 @@ public class ConfettiCannon
 
     public static void Fire(Options options)
     {
+        // 纯装饰：系统关闭动画或远程桌面时不放
+        if (!AnimationAssist.IsEnabled)
+        {
+            return;
+        }
+
         ConfettiCannon confettiCannon = EnsureConfettiCannon(options.Token);
-        confettiCannon.ShowContainer(options.Token);
+        if (!confettiCannon.ShowContainer(options.Token))
+        {
+            return;
+        }
+
         confettiCannon.AddConfettis(options);
         confettiCannon.StartAnimation();
     }
@@ -95,7 +105,8 @@ public class ConfettiCannon
         return new SolidColorBrush((Color) ColorConverter.ConvertFromString(hex));
     }
 
-    private void UpdateConfetti(DrawingContext context, Confetti confetti)
+    /// <summary>往前走一步（1/60 秒）。</summary>
+    private static void Advance(Confetti confetti)
     {
         confetti.Point = new Point(
             confetti.Point.X + Math.Sin(confetti.Angle2D) * confetti.Velocity + confetti.Drift,
@@ -126,8 +137,11 @@ public class ConfettiCannon
         }
 
         double progress = (double) confetti.Tick++ / confetti.TotalTicks;
-        confetti.Brush.Opacity = 1 - progress;
+        confetti.Brush.Opacity = Math.Max(0, 1 - progress);
+    }
 
+    private static void Draw(DrawingContext context, Confetti confetti)
+    {
         double x1 = confetti.Point.X + confetti.RandomValue * confetti.TiltCos;
         double y1 = confetti.Point.Y + confetti.RandomValue * confetti.TiltSin;
         double x2 = confetti.WobbleX + confetti.RandomValue * confetti.TiltCos;
@@ -149,6 +163,7 @@ public class ConfettiCannon
                 Transform = new RotateTransform(angle, confetti.Point.X, confetti.Point.Y)
             };
 
+            geometry.Freeze();
             context.DrawGeometry(confetti.Brush, null, geometry);
         }
         else if ("star".Equals(confetti.Shape))
@@ -184,6 +199,7 @@ public class ConfettiCannon
                 }
             }
 
+            geometry.Freeze();
             context.DrawGeometry(confetti.Brush, null, geometry);
         }
         else
@@ -197,18 +213,56 @@ public class ConfettiCannon
                 sgc.LineTo(new Point(Math.Floor(x1), Math.Floor(confetti.WobbleY)), false, false);
             }
 
+            geometry.Freeze();
             context.DrawGeometry(confetti.Brush, null, geometry);
         }
     }
 
+    private const double StepMilliseconds = 1000.0 / 60;
+
+    private TimeSpan _lastTime;
+
+    private double _pending;
+
+    /// <summary>距上次绘制该走几步。Ticks、速度都按 60 帧定义，高刷新率屏幕上不能每帧走一步，否则会快两三倍。</summary>
+    private int CountSteps(TimeSpan now)
+    {
+        if (_lastTime == TimeSpan.Zero)
+        {
+            _lastTime = now;
+            return 1;
+        }
+
+        // 界面卡住时最多补 4 步，不会一下子跳完；留一点余量，60 Hz 屏幕的微小抖动不会漏掉一步
+        _pending = Math.Min(_pending + (now - _lastTime).TotalMilliseconds, StepMilliseconds * 4);
+        _lastTime = now;
+        var steps = (int) (_pending / StepMilliseconds + 0.1);
+        _pending -= steps * StepMilliseconds;
+        return steps;
+    }
+
     private void StartAnimation()
     {
+        if (_confettis.Count > 0 && _lastTime != TimeSpan.Zero)
+        {
+            // 上一次还没放完，接着走
+            return;
+        }
+
+        _lastTime = TimeSpan.Zero;
+        _pending = 0;
         CompositionTarget.Rendering -= CompositionTargetOnRendering;
         CompositionTarget.Rendering += CompositionTargetOnRendering;
     }
 
     private void CompositionTargetOnRendering(object sender, EventArgs e)
     {
+        var steps = CountSteps(((RenderingEventArgs) e).RenderingTime);
+        if (steps == 0)
+        {
+            return;
+        }
+
         RecycleConfettis();
 
         using (DrawingContext context = _offscreenVisual.RenderOpen())
@@ -216,7 +270,12 @@ public class ConfettiCannon
             context.PushClip(new RectangleGeometry(_renderRect));
             foreach (Confetti confetti in _confettis)
             {
-                UpdateConfetti(context, confetti);
+                for (int i = 0; i < steps && !confetti.IsCompleted; i++)
+                {
+                    Advance(confetti);
+                }
+
+                Draw(context, confetti);
             }
         }
 
@@ -224,6 +283,7 @@ public class ConfettiCannon
         {
             HideContainer();
             CompositionTarget.Rendering -= CompositionTargetOnRendering;
+            _lastTime = TimeSpan.Zero;
         }
     }
 
@@ -282,27 +342,30 @@ public class ConfettiCannon
         }
     }
 
-    private void ShowContainer(string token)
+    private bool ShowContainer(string token)
     {
         AdornerLayer layer = GetAdornerLayer(token);
         if (layer is null)
         {
-            return;
+            return false;
         }
 
         _renderRect = new Rect(layer.RenderSize);
 
         if (ReferenceEquals(_currentAdornerLayer, layer))
         {
-            return;
+            return true;
         }
 
+        // 换到另一个窗口：先从原来的窗口上取下来，否则空容器会一直留在那里
+        HideContainer();
         _currentAdornerLayer = layer;
 
         layer.Add(new VisualAdornerContainer(layer)
         {
             Child = _offscreenVisual
         });
+        return true;
     }
 
     private void HideContainer()
@@ -363,7 +426,8 @@ public class ConfettiCannon
         {
             if (Brushes is not null && Brushes.Count != 0)
             {
-                return Brushes;
+                // 淡出时要改透明度：复制一份，冻结的画刷（Brushes.Red 等）不能改，多次发射共用一支也会互相影响
+                return Brushes.Select(brush => brush.Clone()).ToList();
             }
 
             if (Colors is null || Colors.Count == 0)

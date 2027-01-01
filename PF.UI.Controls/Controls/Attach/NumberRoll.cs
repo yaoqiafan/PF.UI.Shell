@@ -12,7 +12,7 @@ namespace PF.UI.Controls;
 ///     <c>pf:NumberRoll.Value="{Binding Output}"</c> 变化时数字从当前显示值滚到新值，每帧按 <see cref="FormatProperty" /> 写 Text。
 ///     <list type="bullet">
 ///         <item>新值来时从正在显示的值接着滚；刷新比 <see cref="DurationProperty" /> 快时显示会略落后于真实值。</item>
-///         <item>第一次赋值、控件未加载、<see cref="AnimationAssist.IsEnabled" /> 为 False 时直接显示新值。</item>
+///         <item>第一次赋值、控件未加载或不可见、<see cref="AnimationAssist.IsEnabled" /> 为 False 时直接显示新值。</item>
 ///         <item>用了它就不要再绑定 TextBlock.Text。</item>
 ///     </list>
 /// </summary>
@@ -56,7 +56,7 @@ public static class NumberRoll
         var value = (double) e.NewValue;
         // 动画的起点和终点都必须是有限数：NaN（还没有值）、无穷大（除以 0）直接显示
         var from = (double) text.GetValue(DisplayValueProperty);
-        if (!IsFinite(value) || !IsFinite((double) e.OldValue) || !IsFinite(from) || !text.IsLoaded || !AnimationAssist.IsEnabled)
+        if (!IsFinite(value) || !IsFinite((double) e.OldValue) || !IsFinite(from) || !text.IsLoaded || !text.IsVisible || !AnimationAssist.IsEnabled)
         {
             text.BeginAnimation(DisplayValueProperty, null);
             text.SetValue(DisplayValueProperty, double.IsNaN(value) ? 0.0 : value);
@@ -70,6 +70,9 @@ public static class NumberRoll
             FillBehavior = FillBehavior.Stop,
             EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut }
         };
+        // 每帧都要重新排版文字：数字滚动 30 帧足够
+        LoopAnimation.LimitFrameRate(animation, 30);
+
         text.BeginAnimation(DisplayValueProperty, animation, HandoffBehavior.SnapshotAndReplace);
         text.SetValue(DisplayValueProperty, value);
     }

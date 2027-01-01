@@ -121,7 +121,7 @@ public static class ExpandAnimation
 
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
             var duration = TimeSpan.FromMilliseconds(200);
-            element.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, 1, duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
+            element.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, (double) element.GetAnimationBaseValue(UIElement.OpacityProperty), duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
             move.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(GetOffset(element), 0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.Stop });
         }), System.Windows.Threading.DispatcherPriority.Loaded);
     }

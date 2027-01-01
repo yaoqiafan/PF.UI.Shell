@@ -36,10 +36,7 @@ public class LoadingLine : LoadingBase
         var speedUniformLength = centerWidth / 2;
 
         //定义动画
-        Storyboard = new Storyboard
-        {
-            RepeatBehavior = RepeatBehavior.Forever
-        };
+        Storyboard = CreateLoop();
 
         //创建圆点
         for (var i = 0; i < dotCount; i++)
@@ -103,6 +100,37 @@ public class LoadingLine : LoadingBase
 
         Storyboard.Begin();
         UpdateRunState();
+    }
+
+    private protected override bool HoldDots()
+    {
+        foreach (UIElement dot in PrivateCanvas.Children)
+        {
+            var move = (TranslateTransform) dot.RenderTransform;
+            move.X = move.X;
+        }
+
+        return true;
+    }
+
+    private protected override void ResetDots()
+    {
+        foreach (UIElement dot in PrivateCanvas.Children)
+        {
+            ((TranslateTransform) dot.RenderTransform).X = 0;
+        }
+    }
+
+    /// <summary>圆点在正中间排成一行。</summary>
+    private protected override void ShowStillFrame()
+    {
+        // Margin 已经把第 i 个点往左错开 i 格，所有点加同样的位移就是一行
+        var count = PrivateCanvas.Children.Count;
+        var width = DotDiameter * count + DotInterval * (count - 1);
+        foreach (UIElement dot in PrivateCanvas.Children)
+        {
+            ((TranslateTransform) dot.RenderTransform).X = (ActualWidth + width) / 2 - DotDiameter;
+        }
     }
 
     private Ellipse CreateEllipse(int index, double dotInterval, double dotDiameter)

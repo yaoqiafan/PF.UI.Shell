@@ -2,10 +2,12 @@
 using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Media3D;
 using PF.UI.Shared.Data;
+using PF.UI.Shared.Tools;
 
 namespace PF.UI.Controls;
 
@@ -163,7 +165,7 @@ public class FlipNumber : Viewport3D
 
         InitNewNumber();
 
-        if (_isAnimating)
+        if (_isAnimating || !AnimationAssist.IsEnabled)
         {
             _isAnimating = false;
             UpdateNumber();
@@ -217,7 +219,6 @@ public class FlipNumber : Viewport3D
         textBlock = new TextBlock
         {
             RenderTransformOrigin = new Point(0.5, 0.5),
-            Foreground = Foreground,
             FontSize = FontSize,
             VerticalAlignment = VerticalAlignment.Center,
             HorizontalAlignment = HorizontalAlignment.Center,
@@ -232,11 +233,14 @@ public class FlipNumber : Viewport3D
         {
             ClipToBounds = true,
             CornerRadius = new CornerRadius(CornerRadius.TopLeft, CornerRadius.TopRight, 0, 0),
-            Background = Background,
             Width = halfWidth,
             Height = quarterHeight,
             Child = textBlock
         };
+
+        // 绑定而不是取当前值：切换主题后颜色要跟着变
+        textBlock.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { Source = this });
+        border.SetBinding(Border.BackgroundProperty, new Binding(nameof(Background)) { Source = this });
 
         var positions = new Point3DCollection
         {

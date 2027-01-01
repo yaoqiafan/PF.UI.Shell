@@ -106,16 +106,15 @@ public class CoverViewContent : ContentControl
         var animation = AnimationHelper.CreateAnimation(isOpen ? ManualHeight > 0 ? ManualHeight : ContentHeight : 0);
         _triangle.Show(false);
         this.Show(true);
+        // 动画没播完又切换时，新动画从当前高度接着走；结束时按最新的 IsOpen 决定显示
         animation.Completed += (s, e) =>
         {
-            CanSwitch = true;
             this.Show(IsOpen);
             if (IsOpen)
             {
                 _triangle.Show(true);
             }
         };
-        CanSwitch = false;
         _content.BeginAnimation(HeightProperty, animation);
     }
 }

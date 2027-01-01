@@ -965,7 +965,7 @@ Themes\Styles\Custom\Window.xaml
         <DoubleAnimation BeginTime="0" EasingFunction="{StaticResource SineEaseOut}" Storyboard.TargetName="ProcessingEllipse" Storyboard.TargetProperty="Opacity" From="1" To="0" Duration="0:0:1" />
       </Storyboard>
     </ControlTemplate.Resources>
-    <pf:SimplePanel>
+    <pf:SimplePanel x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource BadgeProcessingStoryboard}">
       <ContentPresenter />
       <Ellipse x:Name="ProcessingEllipse" Width="10" Height="10" Margin="{TemplateBinding BadgeMargin}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Fill="{TemplateBinding Background}" RenderTransformOrigin="0.5 0.5" Visibility="{TemplateBinding ShowBadge,                                              Converter={StaticResource Boolean2VisibilityConverter}}" OpacityMask="{StaticResource BadgeProcessingMaskBrush}">
         <Ellipse.RenderTransform>
@@ -981,12 +981,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition Binding="{Binding ShowBadge, RelativeSource={RelativeSource Self}}" Value="True" />
           <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
         </MultiDataTrigger.Conditions>
-        <MultiDataTrigger.EnterActions>
-          <BeginStoryboard x:Name="BeginBadgeProcessing" Storyboard="{StaticResource BadgeProcessingStoryboard}" />
-        </MultiDataTrigger.EnterActions>
-        <MultiDataTrigger.ExitActions>
-          <StopStoryboard BeginStoryboardName="BeginBadgeProcessing" />
-        </MultiDataTrigger.ExitActions>
+        <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
       </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -2840,7 +2835,7 @@ Themes\Styles\Custom\Window.xaml
               </DoubleAnimationUsingKeyFrames>
             </Storyboard>
           </ControlTemplate.Resources>
-          <pf:SimplePanel x:Name="TemplateRoot" SnapsToDevicePixels="true">
+          <pf:SimplePanel x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource OnLoaded}" SnapsToDevicePixels="true">
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" />
             <Rectangle x:Name="PART_Track" />
             <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left">
@@ -2883,12 +2878,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
                 <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
               </MultiDataTrigger.Conditions>
-              <MultiDataTrigger.EnterActions>
-                <BeginStoryboard x:Name="BeginStripe" Storyboard="{StaticResource OnLoaded}" />
-              </MultiDataTrigger.EnterActions>
-              <MultiDataTrigger.ExitActions>
-                <StopStoryboard BeginStoryboardName="BeginStripe" />
-              </MultiDataTrigger.ExitActions>
+              <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
             </MultiDataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -2924,7 +2914,7 @@ Themes\Styles\Custom\Window.xaml
         </DoubleAnimationUsingKeyFrames>
       </Storyboard>
     </ControlTemplate.Resources>
-    <pf:SimplePanel x:Name="TemplateRoot" RenderTransformOrigin="0.5,0.5">
+    <pf:SimplePanel x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource IsIndeterminate}" RenderTransformOrigin="0.5,0.5">
       <pf:SimplePanel.RenderTransform>
         <TransformGroup>
           <RotateTransform />
@@ -2947,12 +2937,7 @@ Themes\Styles\Custom\Window.xaml
           <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
           <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
         </MultiDataTrigger.Conditions>
-        <MultiDataTrigger.EnterActions>
-          <BeginStoryboard x:Name="BeginCircleIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-        </MultiDataTrigger.EnterActions>
-        <MultiDataTrigger.ExitActions>
-          <StopStoryboard BeginStoryboardName="BeginCircleIndeterminate" />
-        </MultiDataTrigger.ExitActions>
+        <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
       </MultiDataTrigger>
     </ControlTemplate.Triggers>
   </ControlTemplate>
@@ -5969,7 +5954,7 @@ Themes\Styles\Custom\Window.xaml
               </PointAnimationUsingKeyFrames>
             </Storyboard>
           </ControlTemplate.Resources>
-          <pf:SimplePanel x:Name="TemplateRoot" ClipToBounds="True" SnapsToDevicePixels="true">
+          <pf:SimplePanel x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource IsIndeterminate}" ClipToBounds="True" SnapsToDevicePixels="true">
             <Rectangle x:Name="PART_Track" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="0" />
             <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left">
               <Rectangle x:Name="Indicator" Fill="{TemplateBinding Foreground}" />
@@ -5994,12 +5979,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
                 <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
               </MultiDataTrigger.Conditions>
-              <MultiDataTrigger.EnterActions>
-                <BeginStoryboard x:Name="BeginFlatIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-              </MultiDataTrigger.EnterActions>
-              <MultiDataTrigger.ExitActions>
-                <StopStoryboard BeginStoryboardName="BeginFlatIndeterminate" />
-              </MultiDataTrigger.ExitActions>
+              <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
             </MultiDataTrigger>
             <Trigger Property="Orientation" Value="Vertical">
               <Setter Property="Height" Value="{x:Static system:Double.NaN}" />
@@ -8458,10 +8438,10 @@ Themes\Styles\Custom\Window.xaml
               </PointAnimationUsingKeyFrames>
             </Storyboard>
           </ControlTemplate.Resources>
-          <Border x:Name="TemplateRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
+          <Border x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource IsIndeterminate}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}">
             <pf:SimplePanel>
               <Rectangle x:Name="PART_Track" />
-              <TextBlock x:Name="TrackText" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" Text="{Binding Path=(pf:VisualElement.Text), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding Visibility, ElementName=PART_GlowRect}" />
+              <TextBlock x:Name="TrackText" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{TemplateBinding Foreground}" Text="{Binding Path=(pf:VisualElement.Text), RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding Visibility, ElementName=Glow}" />
               <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="{TemplateBinding pf:BorderElement.CornerRadius}" Style="{StaticResource BorderClip}">
                 <pf:SimplePanel>
                   <Border x:Name="Indicator" Background="{TemplateBinding Foreground}">
@@ -8470,7 +8450,7 @@ Themes\Styles\Custom\Window.xaml
                     </Border>
                   </Border>
                   <Border x:Name="FillRelief" Background="{DynamicResource ButtonReliefBrush}" IsHitTestVisible="False" />
-                  <Rectangle x:Name="PART_GlowRect" Width="100" Margin="-100,0,0,0" HorizontalAlignment="Left" Fill="{StaticResource ProgressBarIndicatorAnimatedFill}" />
+                  <pf:ProgressGlow x:Name="Glow" Fill="{StaticResource ProgressBarIndicatorAnimatedFill}" />
                   <Rectangle x:Name="Animation" Fill="{TemplateBinding Foreground}" RenderTransformOrigin="0.5,0.5" Visibility="Collapsed">
                     <Rectangle.RenderTransform>
                       <TransformGroup>
@@ -8494,7 +8474,7 @@ Themes\Styles\Custom\Window.xaml
             <Trigger Property="IsIndeterminate" Value="true">
               <Setter TargetName="Indicator" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="FillRelief" Property="Visibility" Value="Collapsed" />
-              <Setter TargetName="PART_GlowRect" Property="Visibility" Value="Collapsed" />
+              <Setter TargetName="Glow" Property="Visibility" Value="Collapsed" />
               <Setter TargetName="Animation" Property="Visibility" Value="Visible" />
             </Trigger>
             <!--  只在不确定状态且可见时运行，状态结束或控件隐藏即停止  -->
@@ -8504,12 +8484,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
                 <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
               </MultiDataTrigger.Conditions>
-              <MultiDataTrigger.EnterActions>
-                <BeginStoryboard x:Name="BeginIndeterminate" Storyboard="{StaticResource IsIndeterminate}" />
-              </MultiDataTrigger.EnterActions>
-              <MultiDataTrigger.ExitActions>
-                <StopStoryboard BeginStoryboardName="BeginIndeterminate" />
-              </MultiDataTrigger.ExitActions>
+              <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
             </MultiDataTrigger>
             <!--  细条放不下文字，不显示百分比  -->
             <DataTrigger Binding="{Binding ActualHeight, ElementName=TemplateRoot, Converter={StaticResource ThinLength2BooleanConverter}, ConverterParameter=14}" Value="True">
@@ -8546,7 +8521,7 @@ Themes\Styles\Custom\Window.xaml
               </DoubleAnimationUsingKeyFrames>
             </Storyboard>
           </ControlTemplate.Resources>
-          <StackPanel>
+          <StackPanel x:Name="TemplateRoot" pf:LoopAnimation.Storyboard="{StaticResource StoryboardOnLoaded}">
             <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Style="{StaticResource BorderCircular}">
               <Viewbox>
                 <Border x:Name="PART_Clip" Width="200" Height="200" CornerRadius="100" Style="{StaticResource BorderCircularClip}">
@@ -8581,12 +8556,7 @@ Themes\Styles\Custom\Window.xaml
                 <Condition Binding="{Binding IsVisible, RelativeSource={RelativeSource Self}}" Value="True" />
                 <Condition Binding="{Binding IsEnabled, Source={x:Static tools:AnimationAssist.State}}" Value="True" />
               </MultiDataTrigger.Conditions>
-              <MultiDataTrigger.EnterActions>
-                <BeginStoryboard Name="BeginStoryboardWave" Storyboard="{StaticResource StoryboardOnLoaded}" />
-              </MultiDataTrigger.EnterActions>
-              <MultiDataTrigger.ExitActions>
-                <StopStoryboard BeginStoryboardName="BeginStoryboardWave" />
-              </MultiDataTrigger.ExitActions>
+              <Setter TargetName="TemplateRoot" Property="pf:LoopAnimation.IsActive" Value="True" />
             </MultiDataTrigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

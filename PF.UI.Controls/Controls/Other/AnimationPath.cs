@@ -19,7 +19,7 @@ public class AnimationPath : Shape
 
     public static readonly DependencyProperty DataProperty = DependencyProperty.Register(nameof(Data),
         typeof(Geometry), typeof(AnimationPath), new FrameworkPropertyMetadata(null,
-            OnPropertiesChanged));
+            FrameworkPropertyMetadataOptions.AffectsMeasure | FrameworkPropertyMetadataOptions.AffectsRender, OnPropertiesChanged));
 
     private static void OnPropertiesChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
@@ -67,7 +67,7 @@ public class AnimationPath : Shape
             }
             else
             {
-                ctl._storyboard?.Pause();
+                ctl.UpdateRunState();
             }
         }));
 
@@ -109,25 +109,68 @@ public class AnimationPath : Shape
     {
         Loaded += (s, e) =>
         {
+            // Loaded 可能连续触发两次而中间没有 Unloaded：先退订，不会重复订阅静态事件
+            AnimationAssist.Changed -= OnAnimationAssistChanged;
             AnimationAssist.Changed += OnAnimationAssistChanged;
             UpdatePath();
         };
         Unloaded += (s, e) => AnimationAssist.Changed -= OnAnimationAssistChanged;
 
-        // 默认 RepeatBehavior=Forever：看不见时暂停，重新可见再恢复，避免后台空转
-        IsVisibleChanged += (s, e) =>
-        {
-            if (_storyboard == null) return;
+        // 默认 RepeatBehavior=Forever：看不见时停下，重新可见再恢复，避免后台空转
+        IsVisibleChanged += (s, e) => UpdateRunState();
+    }
 
-            if (IsVisible && IsPlaying && AnimationAssist.IsEnabled)
+    private bool _running;
+
+    // 已经播完（RepeatBehavior 有限次），重新可见时不再播
+    private bool _finished;
+
+    private TimeSpan _position;
+
+    /// <summary>
+    ///     可见、IsPlaying 且系统允许动画时运行，否则停在当前样子。
+    /// </summary>
+    /// <remarks>不能用 Storyboard.Pause：WPF 里暂停的时钟（包括播完以后再暂停的）仍然每帧要求刷新，看不见的图标会让界面线程一直空转。</remarks>
+    private void UpdateRunState()
+    {
+        if (_storyboard == null || _finished) return;
+
+        if (IsVisible && IsPlaying && AnimationAssist.IsEnabled)
+        {
+            if (_running) return;
+
+            _running = true;
+            _storyboard.Begin();
+            if (_position > TimeSpan.Zero)
             {
-                _storyboard.Resume();
+                _storyboard.Seek(_position);
             }
-            else
-            {
-                _storyboard.Pause();
-            }
-        };
+
+            return;
+        }
+
+        if (_running)
+        {
+            _running = false;
+            _position = _storyboard.GetCurrentTime();
+            StrokeDashOffset = StrokeDashOffset;
+            _storyboard.Stop();
+        }
+
+        if (!AnimationAssist.IsEnabled)
+        {
+            ShowDrawnFrame();
+        }
+    }
+
+    /// <summary>路径按大小缩放，描边长度跟着变；首次布局晚于 Data 赋值时也从这里开始播放。</summary>
+    protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+    {
+        base.OnRenderSizeChanged(sizeInfo);
+        if (IsLoaded && PathLength <= 0)
+        {
+            UpdatePath();
+        }
     }
 
     public static readonly RoutedEvent CompletedEvent =
@@ -160,6 +203,10 @@ public class AnimationPath : Shape
             _storyboard.Stop();
             _storyboard.Completed -= Storyboard_Completed;
         }
+
+        _running = false;
+        _finished = false;
+        _position = TimeSpan.Zero;
         _storyboard = new Storyboard
         {
             RepeatBehavior = RepeatBehavior,
@@ -187,16 +234,7 @@ public class AnimationPath : Shape
         Storyboard.SetTargetProperty(frames, new PropertyPath(StrokeDashOffsetProperty));
         _storyboard.Children.Add(frames);
 
-        _storyboard.Begin();
-
-        if (!AnimationAssist.IsEnabled)
-        {
-            ShowDrawnFrame();
-        }
-        else if (!IsVisible)
-        {
-            _storyboard.Pause();
-        }
+        UpdateRunState();
     }
 
     /// <summary>系统关闭动画（含远程桌面）时停在路径完整画出的那一帧，而不是什么都不显示的起始帧。</summary>
@@ -205,28 +243,22 @@ public class AnimationPath : Shape
         if (_storyboard == null || !Duration.HasTimeSpan) return;
 
         // FillBehavior=Stop 时偏移从 L 走到 -L，0（完整画出）在一半处；否则在结尾
-        var drawn = FillBehavior == FillBehavior.Stop ? TimeSpan.FromTicks(Duration.TimeSpan.Ticks / 2) : Duration.TimeSpan;
-        _storyboard.Pause();
-        _storyboard.Seek(drawn);
+        _position = FillBehavior == FillBehavior.Stop ? TimeSpan.FromTicks(Duration.TimeSpan.Ticks / 2) : Duration.TimeSpan;
+        StrokeDashOffset = 0;
     }
 
-    private void OnAnimationAssistChanged(object? sender, EventArgs e)
+    private void OnAnimationAssistChanged(object? sender, EventArgs e) => UpdateRunState();
+
+    private void Storyboard_Completed(object sender, EventArgs e)
     {
-        if (_storyboard == null) return;
+        _running = false;
+        _finished = true;
+        // 中途停下过时基础值是当时的位置，播完要回到起点（看不见）
+        if (FillBehavior == FillBehavior.Stop)
+        {
+            StrokeDashOffset = _pathLength;
+        }
 
-        if (!AnimationAssist.IsEnabled)
-        {
-            ShowDrawnFrame();
-        }
-        else if (IsVisible && IsPlaying)
-        {
-            _storyboard.Resume();
-        }
-        else
-        {
-            _storyboard.Pause();
-        }
+        RaiseEvent(new RoutedEventArgs(CompletedEvent));
     }
-
-    private void Storyboard_Completed(object sender, EventArgs e) => RaiseEvent(new RoutedEventArgs(CompletedEvent));
 }

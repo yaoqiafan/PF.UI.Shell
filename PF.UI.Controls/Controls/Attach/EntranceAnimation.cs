@@ -139,14 +139,14 @@ public static class EntranceAnimation
             }
 
             var delay = stagger * i;
-            child.BeginAnimation(UIElement.OpacityProperty, Frames(0, 1, delay, 250, ease));
+            child.BeginAnimation(UIElement.OpacityProperty, Frames(0, (double) child.GetAnimationBaseValue(UIElement.OpacityProperty), delay, 250, ease));
             move.BeginAnimation(TranslateTransform.YProperty, Frames(offset, 0, delay, 250, ease));
         }
     }
 
     /// <summary>
     ///     起点保持到 delay，再缓动到终点。不用 BeginTime：延迟期间会显示基础值（完全不透明），出现一闪。
-    ///     播完即去掉（FillBehavior.Stop），回到基础值：透明度 1、位移 0。
+    ///     播完即去掉（FillBehavior.Stop），回到基础值：元素原来的透明度、位移 0。
     /// </summary>
     private static DoubleAnimationUsingKeyFrames Frames(double from, double to, double delayMs, double durationMs, IEasingFunction ease)
     {

@@ -356,9 +356,13 @@ public class CoverView : RegularItemsControl
     private void GenerateIndex()
     {
         var index = 0;
-        foreach (var item in _entryDic.Values)
+        // 按面板里的顺序编号：字典按加入先后排列，中间插入的项会排到最后
+        foreach (UIElement child in ItemsHost.Children)
         {
-            item.Index = index++;
+            if (child is CoverViewItem item)
+            {
+                item.Index = index++;
+            }
         }
     }
 

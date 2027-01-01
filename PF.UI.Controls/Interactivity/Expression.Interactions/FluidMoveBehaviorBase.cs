@@ -153,6 +153,26 @@ public abstract class FluidMoveBehaviorBase : Behavior<FrameworkElement>
     {
         _isUnloaded = e.RoutedEvent == FrameworkElement.UnloadedEvent;
         UpdateLayoutSubscription();
+        if (_isUnloaded && Tag == TagType.Element)
+        {
+            ForgetChildren();
+        }
+    }
+
+    /// <summary>
+    ///     TagDictionary 是静态的，过期记录要等别的面板布局时才清理：面板卸载时清掉自己的，否则整个页面会一直留在内存里。
+    ///     用 DataContext 作标记的不清，元素换到另一个面板时要靠它找到原来的位置。
+    /// </summary>
+    private void ForgetChildren()
+    {
+        TagDictionary.Remove(AssociatedObject);
+        if (AppliesTo == FluidMoveScope.Children && AssociatedObject is Panel panel)
+        {
+            foreach (UIElement child in panel.Children)
+            {
+                TagDictionary.Remove(child);
+            }
+        }
     }
 
     private void UpdateLayoutSubscription()

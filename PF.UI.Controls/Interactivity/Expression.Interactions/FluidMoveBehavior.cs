@@ -354,7 +354,7 @@ public sealed class FluidMoveBehavior : FluidMoveBehaviorBase
         }
 
         var originalChild = child;
-        if (!IsEmptyRect(empty) && !IsEmptyRect(newTagData.ParentRect) &&
+        if (PF.UI.Shared.Tools.AnimationAssist.IsEnabled && !IsEmptyRect(empty) && !IsEmptyRect(newTagData.ParentRect) &&
             (!IsClose(empty.Left, newTagData.ParentRect.Left) ||
              !IsClose(empty.Top, newTagData.ParentRect.Top)) || !Equals(child, data.Child) &&
             TransitionStoryboardDictionary.ContainsKey(tag))
